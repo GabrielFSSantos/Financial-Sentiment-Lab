@@ -11,7 +11,7 @@ Autoria acadêmica do manuscrito: ver `docs/dissertacao_ppgcc/dissertacao_ppgcc.
 ## Colaboração sem autoria de código
 
 - **Michel Carlo Rodrigues Leles** — orientação acadêmica.
-- Anotadores especialistas — ver [CONTRIBUTORS.md](CONTRIBUTORS.md) (não implica coautoria do software).
+- Anotadores especialistas e consultoria de infraestrutura (HPC) — ver [CONTRIBUTORS.md](CONTRIBUTORS.md) (não implica coautoria do software).
 
 ## Contribuições externas
 

@@ -198,4 +198,8 @@ python -m modules.research validate --run-id sabesp_r1_alpha070
 | Quota SCRATCH | Limpar `outputs/` antigos e `job_financial_*.out` |
 | Job `FAILED` em segundos | `sacct -j ID`; `tail` do `.out` / `.err`; módulos Lmod no nó GPU |
 
+### Créditos
+
+A preparação inicial deste fluxo para o Santos Dumont contou com orientação técnica de **Iago Araújo** (consultoria sobre jobs Slurm, organização da execução e separação entre aplicação e configuração do cluster). Detalhes e limites de autoria: [CONTRIBUTORS.md](../../CONTRIBUTORS.md).
+
 ---
