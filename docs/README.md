@@ -10,7 +10,8 @@ Entrada na raiz: [README.md](../README.md).
 | [documentation/](documentation/README.md) | Código — módulos, ITI, regras, testes |
 | [references/](references/) | BibTeX, PDFs, notas por obra |
 | [dissertacao_ppgcc/](dissertacao_ppgcc/) | Manuscrito LaTeX (`output/dissertacao_ppgcc.pdf`, abnTeX2) |
-| [apresentacao_ppgcc/](apresentacao_ppgcc/) | Slides de qualificação — PDF Beamer (`output/apresentacao_ppgcc.pdf`) |
+
+Slides de qualificação: Google Apresentações (deck operacional fora deste repositório). Dissertação: [`dissertacao_ppgcc/README.md`](dissertacao_ppgcc/README.md).
 
 ## Por onde começar
 
@@ -32,4 +33,4 @@ Prosa em PT-BR; paths e código em inglês — [CONTRIBUTING.md](../CONTRIBUTING
 | Anotação manual | [14_manual_annotation](documentation/14_manual_annotation.md) |
 | Campanha ITI (configs `iti_v2/`) | [part-04 §4.7](research_trail/part-04-results.md) · `./scripts/campaigns/iti_v2.sh` · aceite `logs/iti_v2/acceptance_latest.md` |
 
-Artefatos numéricos e logs de cluster: `outputs/` (gitignored). Export LaTeX da dissertação: passo opcional de `iti_v2.sh postprocess` com `FSL_HARNESS_ROOT` no ambiente local (ver [13_dev_reading_guide.md](documentation/13_dev_reading_guide.md)).
+Artefatos numéricos e logs de cluster: `outputs/` (gitignored). Export LaTeX da dissertação: passo opcional de `iti_v2.sh postprocess` com `FSL_LATEX_EXPORT_ROOT` no ambiente local (ver [13_dev_reading_guide.md](documentation/13_dev_reading_guide.md)).

@@ -50,14 +50,25 @@ flowchart TB
 
 ### Scripts de campanha
 
-Ver [`scripts/campaigns/README.md`](../../scripts/campaigns/README.md) e [`configs/campaigns/README.md`](../../configs/campaigns/README.md).
+Configuração: [`configs/campaigns/README.md`](../../configs/campaigns/README.md) · [`configs/campaigns/iti_v2/README.md`](../../configs/campaigns/iti_v2/README.md).
 
 | Script | Função |
 | --- | --- |
-| `scripts/campaigns/iti_v2.sh` | Campanha ITI-v2: `prepare` → `lock-protocol` → `infer` → `indices` → `evaluate` → `report` → `validate`; `postprocess` com `FSL_HARNESS_ROOT` opcional para LaTeX |
-| `scripts/campaigns/classifier_eval_pt.sh` | κ bateria PT (FinBERT vs controles) |
+| `scripts/campaigns/iti_v2.sh` | ITI-v2: `prepare` → `lock-protocol` → `infer` → `indices` → `evaluate` → `report` → `validate` → `postprocess` |
+| `scripts/campaigns/iti_v2_gate_local.sh` | Gate local (smoke + pytest) |
+| `scripts/campaigns/iti_v2_sdumont_preflight.sh` | Pré-voo SDumont |
+| `scripts/campaigns/classifier_eval_pt.sh` | κ FinBERT × rótulos manuais (PT) |
 
-Campanhas históricas (Sabesp R0–R9, pilotos) foram retiradas do repo; resultados na trilha §4.
+Exemplos:
+
+```bash
+./scripts/campaigns/iti_v2.sh postprocess iti_v2_prod_20261022
+./scripts/campaigns/iti_v2.sh validate iti_v2_prod_20261022
+```
+
+`postprocess` executa evaluate/report/validate/export-thesis no repo. Exportação de tabelas e figuras LaTeX requer `FSL_LATEX_EXPORT_ROOT` (ver [13_dev_reading_guide.md](13_dev_reading_guide.md)). Números canônicos: [part-04 §4.7](../research_trail/part-04-results.md).
+
+Campanhas históricas (Sabesp R0–R9, pilotos antigos) foram retiradas do repositório; resultados permanecem na trilha §4.
 
 ### CLIs `python -m modules.*`
 

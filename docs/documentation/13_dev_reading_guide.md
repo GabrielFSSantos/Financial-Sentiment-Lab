@@ -12,15 +12,15 @@ Antes de alterar comportamento científico: [12_business_rules.md](12_business_r
 
 ## Export LaTeX (dissertação ITI)
 
-O repositório versiona o pipeline e `export-thesis` (JSON). Snippets e figuras em `docs/dissertacao_ppgcc/generated/` são gerados no ambiente local do pesquisador:
+O repositório versiona o pipeline e `export-thesis` (JSON). Tabelas e figuras em `docs/dissertacao_ppgcc/generated/` são atualizadas no pós-processamento da campanha quando o ambiente local define o diretório de exportação:
 
 ```bash
-export FSL_HARNESS_ROOT=/caminho/para/harness   # pasta com scripts/dissertation/iti_v2/
+export FSL_LATEX_EXPORT_ROOT=/caminho/para/pasta-com-scripts/dissertation/iti_v2/..
 export FSL_REPO_ROOT="$PWD"
 ./scripts/campaigns/iti_v2.sh postprocess iti_v2_prod_20261022
 ```
 
-Alternativa: `$FSL_HARNESS_ROOT/scripts/dissertation/iti_v2/run_thesis_export.sh <run_id>`.
+A variável `FSL_LATEX_EXPORT_ROOT` deve apontar para a raiz que contém `scripts/dissertation/iti_v2/`.
 
 ## Gate após mudanças
 

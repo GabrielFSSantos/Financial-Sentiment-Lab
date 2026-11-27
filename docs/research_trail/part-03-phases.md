@@ -1,6 +1,6 @@
 # Parte 3 — Trajetória por fases
 
-Padronização: [phase-template.md](phase-template.md). Decisões resumidas: [decision-register.md](decision-register.md).
+Decisões resumidas: [decision-register.md](decision-register.md). Cada fase segue a mesma estrutura (objetivo, escopo, estado, evidências, artefatos).
 
 ## Transições entre fases
 

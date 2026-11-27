@@ -5,7 +5,7 @@ cd docs/dissertacao_ppgcc
 make pdf
 ```
 
-**PDF:** única cópia de entrega em `output/dissertacao_ppgcc.pdf`. Artefatos LaTeX ficam em `build/` (inclui `dissertacao_ppgcc.bbl` após BibTeX); `make clean` remove tudo efêmero.
+**PDF:** única cópia de entrega em `output/dissertacao_ppgcc.pdf`. Artefatos LaTeX ficam em `build/`; `make clean` remove efêmeros.
 
 Volume completo (`\qualificacaoparcialfalse`): espere **~56 páginas**. `make pdf` falha se o `.bbl` não for gerado ou restarem citações indefinidas. Regressão opcional: `make verify` (variável `FSL_BASELINE_PDF` aponta para um PDF de referência).
 
@@ -17,13 +17,14 @@ Volume completo (`\qualificacaoparcialfalse`): espere **~56 páginas**. `make pd
 | `chapters/` | Capítulos e pré-textual (`00_` … `99_`) |
 | `styles/` | Classe UFSJ, pacotes abnTeX2, `.bst`, `.sty` |
 | `referencias.bib` | Bibliografia |
-| `generated/` | Snippets, tabelas e figuras exportadas da campanha |
+| `generated/tables/` | Tabelas do capítulo de resultados |
+| `generated/figures/results/` | Figuras da campanha empírica |
 | `build/` | LaTeX intermediário (não versionar) |
 | `output/` | PDF final (não versionar) |
 
 ## Stack LaTeX (abnTeX2)
 
-O master usa `\documentclass{ufsj-abntex2}` — classe institucional em `styles/ufsj-abntex2.cls`, derivada do **abnTeX2** (`styles/abntex2.cls`, `abntex2cite`, estilo `abntex2-alf`). Opções de citação ABNT ficam no preamble de `dissertacao_ppgcc.tex`.
+O master usa `\documentclass{ufsj-abntex2}` — classe em `styles/ufsj-abntex2.cls`, derivada do abnTeX2.
 
 `\qualificacaoparcialtrue` no master limita a caps. 1–2 + apêndice; o padrão é o volume completo.
 
@@ -35,12 +36,6 @@ Na raiz do lab:
 ./scripts/campaigns/iti_v2.sh postprocess iti_v2_prod_20261022
 ```
 
-Com `FSL_HARNESS_ROOT`, o postprocess atualiza `generated/` e pode chamar `make pdf` nesta pasta.
-
-Apresentação de qualificação (PDF): `docs/apresentacao_ppgcc/`.
-
-## Artefatos auxiliares
-
-Relatórios de revisão oral e checklists de defesa não ficam neste diretório — apenas o manuscrito e artefatos LaTeX gerados.
+Com `FSL_LATEX_EXPORT_ROOT` apontando para o diretório que contém `scripts/dissertation/iti_v2/`, o pós-processamento atualiza `generated/` e pode chamar `make pdf` nesta pasta.
 
 Números canônicos: `docs/research_trail/part-04-results.md` §4.7.

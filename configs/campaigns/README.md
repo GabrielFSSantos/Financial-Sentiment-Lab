@@ -6,4 +6,4 @@
 | [`trilha_b/`](trilha_b/) | Diagnóstico classificador PT — `./scripts/campaigns/classifier_eval_pt.sh` |
 | [`datasets.yaml`](datasets.yaml) | Overlay de datasets (rótulos manuais, pilotos EN) — mesclado em `configs/datasets.yaml` |
 
-Campanhas históricas (Sabesp R0–R9, Marco 2, FNSPID, FinMarBa) foram retiradas do repositório; números permanecem em `docs/research_trail/`. Reprodução local: snapshot no ambiente de desenvolvimento do pesquisador (out./2026).
+Campanhas históricas (Sabesp R0–R9, Marco 2, FNSPID, FinMarBa) foram retiradas do repositório; números e protocolos permanecem em [`docs/research_trail/`](../../docs/research_trail/). O repositório mantém apenas **iti_v2** e **trilha_b** como campanhas executáveis.

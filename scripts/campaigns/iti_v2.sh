@@ -94,18 +94,18 @@ case "$cmd" in
     "$PY" -m modules.experiment.campaign.iti_v2_pipeline report --run-id "$RUN_ID"
     "$PY" -m modules.experiment.campaign.iti_v2_pipeline validate \
       --corpus-dir "$CORPUS" --run-id "$RUN_ID"
-    HARNESS_ROOT="${FSL_HARNESS_ROOT:-}"
-    if [[ -n "${HARNESS_ROOT}" && -d "${HARNESS_ROOT}/scripts/dissertation/iti_v2" ]]; then
+    EXPORT_ROOT="${FSL_LATEX_EXPORT_ROOT:-${FSL_HARNESS_ROOT:-}}"
+    if [[ -n "${EXPORT_ROOT}" && -d "${EXPORT_ROOT}/scripts/dissertation/iti_v2" ]]; then
       export FSL_REPO_ROOT="${ROOT}"
       for _ex in export_iti_v2_latex export_iti_v2_dissertation_tables generate_iti_v2_figures analyze_weekly_mean_baseline; do
-        "$PY" "${HARNESS_ROOT}/scripts/dissertation/iti_v2/${_ex}.py" "$RUN_ID"
+        "$PY" "${EXPORT_ROOT}/scripts/dissertation/iti_v2/${_ex}.py" "$RUN_ID"
       done
-      "$PY" "${HARNESS_ROOT}/scripts/dissertation/iti_v2/verify_run_snippets.py" "$RUN_ID"
+      "$PY" "${EXPORT_ROOT}/scripts/dissertation/iti_v2/verify_run_snippets.py" "$RUN_ID"
       if command -v make >/dev/null 2>&1; then
         (cd docs/dissertacao_ppgcc && make pdf) || true
       fi
     else
-      echo "[INFO] FSL_HARNESS_ROOT ausente — export LaTeX/figuras omitido; PDF ainda compila com generated/ versionado; use export-thesis para JSON." >&2
+      echo "[INFO] FSL_LATEX_EXPORT_ROOT ausente — export LaTeX/figuras omitido; PDF ainda compila com generated/ versionado; use export-thesis para JSON." >&2
     fi
     exec "$PY" -m modules.experiment.campaign.iti_v2_pipeline export-thesis --run-id "$RUN_ID"
     ;;

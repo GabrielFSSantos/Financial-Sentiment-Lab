@@ -93,7 +93,7 @@ A campanha exploratória de outubro de 2026 foi construída com 1.253 notícias 
 
 O contraste principal utiliza 94 semanas após o aquecimento do índice. Nesse painel, a correlação de Spearman entre o ITI-H7 e o retorno da semana seguinte foi de $-0{,}163$; para o Soft pontual, observado nas mesmas semanas, foi de $-0{,}203$ (Tabela~\ref{tab:iti-primary}). As duas correlações apresentaram sinal negativo e magnitude relativamente pequena.
 
-\input{generated/tables/iti_v2_table_primary.tex}
+\input{generated/tables/table_primary.tex}
 
 A diferença entre as correlações assinadas foi $\Delta\rho=+0{,}040$, com intervalo bootstrap nominal de 95\% $[-0{,}127;\,0{,}241]$ e valor $p$ exploratório de $0{,}512$. Embora $-0{,}163$ seja numericamente maior do que $-0{,}203$, sua magnitude absoluta é menor. Portanto, o sinal positivo da diferença não representa ganho do ITI-H7. O intervalo compreende tanto valores negativos como positivos, sem fornecer evidência suficiente para distinguir as associações.
 
@@ -103,7 +103,7 @@ O resultado corresponde à comparação entre uma série com memória e um sinal
 
 A campanha inclui oito contrastes adicionais para examinar a sensibilidade dos resultados a escolhas de meia-vida, horizonte financeiro, medida de correlação, representação textual, escore e suavização. Essas comparações não constituem novas confirmações da hipótese principal. A Tabela~\ref{tab:iti-secondary} apresenta as diferenças estimadas, os intervalos bootstrap nominais e os valores $p$ ajustados para a família de testes pelo procedimento de Holm \cite{holm1979multiple}.
 
-\input{generated/tables/iti_v2_table_secondary.tex}
+\input{generated/tables/table_secondary.tex}
 
 No contraste entre recorte contextual e texto integral, observou-se diferença assinada de $-0{,}061$ e intervalo nominal de 95\% $[-0{,}195;\,-0{,}013]$. Apesar de o intervalo individual não incluir zero, o valor $p$ corrigido por Holm foi $0{,}200$. Como os intervalos não foram ajustados para multiplicidade, não há evidência confirmatória de diferença nessa família de comparações.
 
@@ -115,7 +115,7 @@ A Figura~\ref{fig:iti-campanha-1} apresenta o Soft, o ITI-H7 e a quantidade diá
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{generated/figures/iti_v2/figure_daily_signal.png}
+\includegraphics[width=0.92\linewidth]{generated/figures/results/figure_daily_signal.png}
 \caption{Sinal diário sem memória (Soft), ITI-H7 e quantidade de notícias elegíveis.}
 \label{fig:iti-campanha-1}
 \par\smallskip
@@ -126,7 +126,7 @@ A Figura~\ref{fig:iti-campanha-2} compara as séries com meias-vidas de dois, se
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\linewidth]{generated/figures/iti_v2/figure_h_sensitivity.png}
+\includegraphics[width=0.88\linewidth]{generated/figures/results/figure_h_sensitivity.png}
 \caption{Sensibilidade do ITI a diferentes meias-vidas: $H=2$, $H=7$ e $H=14$ dias civis.}
 \label{fig:iti-campanha-2}
 \par\smallskip
@@ -137,7 +137,7 @@ A Figura~\ref{fig:iti-campanha-3} sintetiza as diferenças de correlação e os 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\linewidth]{generated/figures/iti_v2/figure_delta_intervals.png}
+\includegraphics[width=0.88\linewidth]{generated/figures/results/figure_delta_intervals.png}
 \caption{Diferenças de correlação dos contrastes secundários e intervalos bootstrap nominais de 95\%.}
 \label{fig:iti-campanha-3}
 \par\smallskip

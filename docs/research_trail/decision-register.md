@@ -2,7 +2,7 @@
 
 Decisões metodológicas e de engenharia que **não** precisam ser repetidas em texto longo nas Partes 2–3. Formato: **ID**, data, decisão, alternativas, artefatos, código/config.
 
-Template de fase: [phase-template.md](phase-template.md).
+Estrutura de cada fase: seções padronizadas em [part-03-phases.md](part-03-phases.md).
 
 | ID | Data | Decisão | Alternativas rejeitadas | Artefatos | Código / config |
 | --- | --- | --- | --- | --- | --- |
