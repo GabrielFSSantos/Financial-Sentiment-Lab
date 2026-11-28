@@ -98,14 +98,22 @@ def build_coverage_daily(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_exclusions(frame: pd.DataFrame) -> pd.DataFrame:
+    from modules.datasets.corpus_quality import assess_text
+
     work = _assign_news_ids(frame)
     rows: list[dict[str, object]] = []
     for _, row in work.iterrows():
         reason = None
-        if not str(row.get("noticia", "")).strip():
-            reason = "empty_body"
-        elif pd.isna(row.get("data")):
+        if pd.isna(row.get("data")):
             reason = "missing_date"
+        else:
+            q = assess_text(
+                str(row.get("titulo", "")),
+                str(row.get("noticia", "")),
+                url=str(row.get("url", "")),
+            )
+            if not q.evaluable_for_model:
+                reason = q.primary_flag
         if reason:
             rows.append({"news_id": row["news_id"], "primary_reason": reason})
     return pd.DataFrame(rows)

@@ -3,6 +3,7 @@
 - `protocol.yaml` — decisões normativas (meia-vida, cutoff, bootstrap).
 - `analysis_plan.yaml` — especificação estatística (loader estrito).
 - `research_weekly.yaml` — mapeamento empresa→ticker e métricas.
+- `research_scope.yaml` — escopo pós-qualificação (`sabesp` núcleo, reservas exploratórias vs candidata; DR-020).
 
 Fluxo local:
 

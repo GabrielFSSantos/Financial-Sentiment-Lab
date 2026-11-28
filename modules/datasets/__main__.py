@@ -106,6 +106,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     holdout_parser.add_argument("--holdout-weeks", type=int, default=12)
 
+    audit_parser = subparsers.add_parser(
+        "audit-corpus",
+        help="Relatório de qualidade textual (CSV de notícias).",
+    )
+    audit_parser.add_argument(
+        "csv_path",
+        help="Corpus CSV (ex.: data/water_utilities_corpus/articles_strict_sabesp.csv).",
+    )
+    audit_parser.add_argument(
+        "--output",
+        default="data/water_utilities_corpus/corpus_quality_audit.csv",
+        help="CSV de saída com flags por id.",
+    )
+
     return parser
 
 
@@ -236,6 +250,25 @@ def _cmd_prepare_corpus(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_audit_corpus(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.corpus_quality import audit_csv_rows, read_csv_dicts, write_audit_report
+
+    csv_path = Path(args.csv_path)
+    if not csv_path.is_absolute():
+        csv_path = PROJECT_ROOT / csv_path
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = PROJECT_ROOT / out
+    rows = read_csv_dicts(csv_path)
+    report = audit_csv_rows(rows, id_key="id")
+    write_audit_report(out, report)
+    n_bad = sum(1 for r in report if r.get("evaluable_for_annotation") == "False")
+    print(f"Audit: {len(report)} linhas, {n_bad} não elegíveis para anotação → {out}")
+    return 0
+
+
 def _cmd_select_holdout(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -274,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_prepare_corpus(args)
     if args.command == "select-holdout":
         return _cmd_select_holdout(args)
+    if args.command == "audit-corpus":
+        return _cmd_audit_corpus(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

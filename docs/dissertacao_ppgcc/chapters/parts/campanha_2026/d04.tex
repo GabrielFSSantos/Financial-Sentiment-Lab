@@ -15,24 +15,22 @@ Outra diferença refere-se ao tratamento das informações ambíguas ou insufici
 
 Essas escolhas constituem adaptações metodológicas ao objetivo da pesquisa. Não se pretende reproduzir integralmente um conjunto de anotação existente, mas utilizar procedimentos documentados na literatura para construir uma referência adequada às características das notícias corporativas em português e à análise informacional da Sabesp.
 
-### Tabela obrigatória associada ao texto D04
-
-Construir uma tabela LaTeX com as seguintes informações:
-
-| Trabalho               | Unidade textual                       | Alvo                  | Característica da anotação                        |
-| ---------------------- | ------------------------------------- | --------------------- | ------------------------------------------------- |
-| \cite{cortis2017semeval5}   | Manchetes e informações jornalísticas | Empresas e ativos     | Polaridade contínua e avaliação independente      |
-| \cite{yuan2020target}     | Parágrafos de notícias                | Entidades financeiras | Polaridade direcionada e evidências textuais      |
-| \cite{sinha2022sentfin}    | Manchetes financeiras                 | Entidades mencionadas | Tratamento de documentos com múltiplas entidades  |
-| \cite{alhamzeh2025targetllm} | Manchetes financeiras                 | Empresas selecionadas | Três anotadores em subconjunto comum              |
-| Presente trabalho      | Título e corpo das notícias           | Sabesp                | Três anotadores em toda a amostra de 120 notícias |
-
-Título recomendado:
-
-Comparação entre protocolos de anotação de sentimento financeiro orientado a entidades.
-
-Fonte:
-
-Elaborado pelo autor com base nos trabalhos citados.
-
-Não transformar essa tabela em uma comparação direta de desempenho, pois os estudos utilizam diferentes conjuntos de dados, idiomas, escalas e protocolos.
+\begin{table}[!htbp]
+\centering
+\caption{Comparação entre protocolos de anotação de sentimento financeiro orientado a entidades.}
+\label{tab:protocolos-anotacao-entidade}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{0.14\textwidth}P{0.18\textwidth}P{0.12\textwidth}L@{}}
+\toprule
+Trabalho & Unidade textual & Alvo & Característica da anotação \\
+\midrule
+\cite{cortis2017semeval5} & Manchetes e informações jornalísticas & Empresas e ativos & Polaridade contínua e avaliação independente \\
+\cite{yuan2020target} & Parágrafos de notícias & Entidades financeiras & Polaridade direcionada e evidências textuais \\
+\cite{sinha2022sentfin} & Manchetes financeiras & Entidades mencionadas & Múltiplas entidades no mesmo documento \\
+\cite{alhamzeh2025targetllm} & Manchetes financeiras & Empresas selecionadas & Três anotadores em subconjunto comum \\
+Presente trabalho & Título e corpo das notícias & Sabesp & Três anotadores em toda a amostra de 120 notícias \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize Fonte: elaboração do autor com base nos trabalhos citados. Não constitui comparação direta de desempenho entre corpora, idiomas ou escalas distintas.\par}
+\end{table}

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from modules.datasets.corpus_quality import passes_strict_corpus_gate
 from modules.scrapers.schema.csv import CORPUS_COLUMNS, dedupe_records, read_csv, write_csv
 from modules.scrapers.schema.entities import PENDING_COMPANY, match_entity
 
@@ -17,6 +18,7 @@ class CorpusBuildResult:
     classified_count: int
     pending_count: int
     discarded_count: int
+    quality_discarded_count: int = 0
 
 
 def _is_generic_corpus_record(record: dict[str, str]) -> bool:
@@ -88,8 +90,20 @@ def build_strict_corpus(
 
     merged = dedupe_records(records)
     strict_records = apply_strict_entity_filter(merged)
+    quality_ok: list[dict[str, str]] = []
+    quality_discarded = 0
+    for record in strict_records:
+        if passes_strict_corpus_gate(
+            record.get("titulo", ""),
+            record.get("noticia", ""),
+            url=record.get("url", ""),
+        ):
+            quality_ok.append(record)
+        else:
+            quality_discarded += 1
+    strict_records = quality_ok
     classified = [record for record in strict_records if _is_classified_record(record)]
-    discarded = len(merged) - len(strict_records) + len(strict_records) - len(classified)
+    discarded = len(merged) - len(classified)
 
     if discarded:
         print(
@@ -98,10 +112,15 @@ def build_strict_corpus(
         )
 
     write_csv(strict_path, classified)
+    if quality_discarded:
+        print(
+            f"Corpus strict: {quality_discarded} registro(s) descartado(s) por qualidade textual."
+        )
     return CorpusBuildResult(
         classified_count=len(classified),
         pending_count=0,
         discarded_count=discarded,
+        quality_discarded_count=quality_discarded,
     )
 
 

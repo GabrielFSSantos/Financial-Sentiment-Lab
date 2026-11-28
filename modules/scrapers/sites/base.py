@@ -17,6 +17,7 @@ from modules.scrapers.schema.entities import (
     match_entity,
     matches_sector_keywords,
 )
+from modules.datasets.corpus_quality import passes_strict_corpus_gate
 from modules.scrapers.schema.csv import normalize_url
 
 
@@ -132,6 +133,8 @@ class SiteScraper:
         body = extract_paragraphs(soup, body_selector)
         combined = f"{title} {body}".strip()
         if len(combined) < min_chars:
+            return None
+        if not passes_strict_corpus_gate(title, body, url=article_url):
             return None
 
         entity = match_entity(combined)

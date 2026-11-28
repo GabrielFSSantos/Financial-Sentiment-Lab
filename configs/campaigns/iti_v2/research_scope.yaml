@@ -1,0 +1,62 @@
+# Escopo empírico pós-qualificação (F1.1). Não altera pipeline automaticamente — contrato declarativo.
+schema_version: "2026-11-30"
+
+research_scope:
+  primary_company_id: sabesp
+  primary_ticker: SBSP3
+  enabled_companies: [sabesp]
+  analysis_companies: [sabesp]
+  optional_candidates: [copasa, sanepar]
+  extension_policy: explicit_opt_in
+  primary_estimand: delta_spearman_matched_window_sabesp
+
+entities_note: |
+  Copasa e Sanepar permanecem cadastradas em configs/entities.yaml e market.yaml
+  apenas para extensão condicional (G2). SAPR4 e SAPR11 são instrumentos da mesma emissora.
+
+historical_exploratory:
+  # Intervalos/métricas já inspecionados — não reutilizar como teste confirmatório sem nova reserva.
+  manual_labels_100:
+    status: exploratory
+    path: data/water_utilities_corpus/manual_labels_100.csv
+    n: 100
+  iti_v2_quali_run:
+    status: exploratory
+    run_id: iti_v2_prod_20261022
+    execution_mode: exploratory
+    note: Painel principal n=94 semanas (Δρ documentado em part-04 §4.7); holdout notícias n=12 semanas no painel.
+  sabesp_r1_event:
+    status: exploratory
+    run_id: sabesp_r1_alpha070
+    window: nov/2023–abr/2024
+
+temporal_reserve_candidate:
+  # Gerado em S01 sem consulta a retornos (select-holdout).
+  status: selected_calendar
+  corpus_inventory_dir: outputs/corpus_inventory/iti_v2_p02
+  selection_rule: calendar_last_12_weeks
+  holdout_weeks: 12
+  cutoff_date_inclusive: "2024-02-06"
+  corpus_date_range: ["2022-05-02", "2024-04-30"]
+  n_articles_holdout: 199
+  instruction: Não executar evaluate/report neste corte até lock temporal (G5).
+
+validation:
+  textual_test_locked: false
+  temporal_final_locked_until_protocol_freeze: true
+  report_power_and_precision: true
+
+inference:
+  commercial_api_calls_allowed: false
+  prohibit_mock_in_scientific_runs: true
+  baseline_model: lucas-leme/FinBERT-PT-BR
+  local_llm_candidate: Qwen/Qwen3-4B-Instruct-2507
+
+execution_policy:
+  daily_workflow_uses_outputs: false
+  quali_runs_status: reported_historical
+  confirmatory_temporal_engine: sdumont
+  confirmatory_after_gate: G5
+  local_outputs_retention: archive_until_new_run
+  sdumont_local_replica_20261022: superseded_pending_new_hpc_job
+  s01_prod_sdumont_crosscheck: waived

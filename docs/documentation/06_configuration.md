@@ -70,7 +70,7 @@ validation:
 | Copasa | `CSMG3.SA` |
 | Sanepar | `SAPR4.SA` |
 
-**Corpus strict.** `build_strict_corpus()` gera `noticias_strict.csv` (ou variantes por evento) reaplicando `match_entity(titulo + noticia)` nos registros de `raw/`, sem gerar PENDENTE — preserva o corpus broad em `noticias.csv`.
+**Corpus strict.** `build_strict_corpus()` gera `noticias_strict.csv` (ou variantes por evento) reaplicando `match_entity(titulo + noticia)` nos registros de `raw/`, sem gerar PENDENTE — preserva o corpus broad em `noticias.csv`. Desde DR-022, a mesma passagem descarta registros com corpo insuficiente ou padrão de navegação roundup (`modules/datasets/corpus_quality.py`); auditoria offline: `python -m modules.datasets audit-corpus data/water_utilities_corpus/articles_strict_sabesp.csv`.
 
 **Cobertura Sabesp (filtro mai/2022–abr/2024).** Após `scrape-2023` + `corpus`, `data/water_utilities_corpus/articles_strict_sabesp.csv` tem **1.254** artigos (256 em 2022; **199** em jan–abr/2023; resto mai/2023–abr/2024). Sem duplicatas de URL. A lacuna jan–abr/2023 foi preenchida sem replay ITI — ver [trajetoria §4.3](../research_trail/part-04-results.md#43-robustez-janela-expandida). Estadão e Folha ficam desligados (marketing / paywall).
 
