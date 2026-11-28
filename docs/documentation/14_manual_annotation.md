@@ -20,11 +20,15 @@ Controla a **qualidade do sinal** (FinBERT-PT-BR e variantes), não o treino de 
 | --- | --- |
 | Avaliadores | Meta de **≥3** especialistas em economia/finanças, avaliação independente e cega |
 | Consenso | Maioria simples; empate 1-1-1 com três classes → adjudicação documentada |
-| Subconjunto IAA | Mesmos `news_id` entre pares de especialistas quando aplicável |
+| Subconjunto IAA | **Campanha 2026:** mesmos 120 `news_id` para os três especialistas (360 julgamentos long); Cohen por pares, Fleiss e α de Krippendorff antes da adjudicação |
 | Rodadas do mestrando | Diagnóstico histórico — **não** gold definitivo |
 | LLM juiz | Piloto opcional (DR-007); **não** integra consenso humano |
 
 Importar exportações de planilha para os CSV canônicos preservando colunas por anotador e `annotations_long.csv`.
+
+**Formação ITI-v2:** só atualize `manual_labels_100.csv` e `annotations_long.csv` após **codebook congelado** e registro da versão de protocolo no nome do arquivo ou em `versao_protocolo`. Rótulos de rodadas exploratórias ou piloto pré-G1 permanecem fora do gate FinBERT (DR-006) e fora de métricas confirmatórias; use cópias com sufixo ou diretório de diagnóstico se precisar versionar no disco.
+
+**Qualidade textual do pacote operacional (100):** heurísticas em `modules/datasets/corpus_quality.py` (DR-022) excluem corpo=título, roundup e paywall Valor offline; a coleta futura aplica o mesmo gate em `build_strict_corpus`. Renovar os 100 itens nas planilhas de rotulação **não** altera sozinho os CSV canônicos até import explícito pós-G1.
 
 ## Métricas
 

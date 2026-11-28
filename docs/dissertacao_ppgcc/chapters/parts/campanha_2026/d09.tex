@@ -1,0 +1,20 @@
+% Gerado a partir do pacote D01-D20 (campanha 2026-11)
+O dimensionamento da amostra de anotação considera a necessidade de obter uma referência humana suficientemente informativa para a avaliação dos classificadores, respeitando as limitações de disponibilidade dos participantes.
+
+Como referência inicial de planejamento, utiliza-se o dimensionamento de uma proporção em população finita. Para uma população de tamanho N, um nível de confiança associado ao quantil Z, uma proporção esperada p e uma margem de erro e, o tamanho amostral aproximado é dado por:
+
+n = [N Z² p(1 − p)] / [e²(N − 1) + Z² p(1 − p)].
+
+A utilização de p = 0,5 corresponde ao cenário de maior variabilidade para a estimação de uma proporção, constituindo uma escolha conservadora quando seu valor populacional ainda é desconhecido.
+
+Considerando a população amostral de 858 notícias, nível de confiança de 95\% e margem de erro de planejamento de nove pontos percentuais, obtém-se um tamanho mínimo aproximado de 105 documentos. A campanha adota uma meta de 120 notícias, permitindo acomodar a distribuição pelos estratos e estabelecer um conjunto comum aos três participantes.
+
+Sob a aproximação de amostragem aleatória simples sem reposição, essa quantidade corresponde a uma margem de erro conservadora próxima de 8,3 pontos percentuais para uma proporção. Essa estimativa constitui uma referência de planejamento e não uma garantia da precisão de todas as métricas produzidas pela avaliação.
+
+O dimensionamento para a estimação de proporções não equivale ao dimensionamento necessário para medidas de concordância, métricas específicas por classe ou comparações entre classificadores. \citeonline{rotondi2012sample} (2012) discutem a necessidade de considerar as características dos avaliadores, das categorias e da concordância esperada ao planejar a precisão de coeficientes de acordo.
+
+Além disso, a presença de classes pouco frequentes pode limitar a precisão das estimativas associadas a determinadas polaridades. Os resultados deverão, portanto, ser acompanhados das quantidades de observações por classe e de medidas de incerteza compatíveis com o desenho amostral.
+
+A escolha de 120 notícias representa um compromisso entre precisão estatística, diversidade documental e viabilidade da anotação humana. O valor não é apresentado como um tamanho universalmente adequado para tarefas de sentimento financeiro, tampouco como garantia de poder estatístico para a avaliação temporal do indicador.
+
+Converter a fórmula para LaTeX e conferir os cálculos utilizando o tamanho final verificado da população.

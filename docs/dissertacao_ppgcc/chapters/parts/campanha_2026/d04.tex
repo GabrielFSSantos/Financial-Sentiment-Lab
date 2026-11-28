@@ -1,0 +1,38 @@
+% Gerado a partir do pacote D01-D20 (campanha 2026-11)
+A construção de conjuntos anotados de sentimento financeiro envolve decisões relacionadas à seleção dos documentos, à definição da unidade de julgamento, à quantidade de participantes e ao tratamento das divergências. Essas decisões influenciam tanto a consistência dos rótulos produzidos quanto a interpretação dos resultados obtidos pelos classificadores.
+
+\cite{cortis2017semeval5} utilizaram procedimentos de seleção aleatória na construção dos conjuntos da tarefa SemEval de sentimento financeiro, incluindo organização temporal dos dados e anotação independente por especialistas. A modalidade referente a manchetes e informações jornalísticas resultou em um conjunto consolidado de 1.647 itens. A classificação foi realizada em uma escala contínua direcionada às empresas ou aos ativos mencionados.
+
+\cite{yuan2020target} investigaram a anotação de sentimento financeiro orientado a entidades em notícias chinesas. O trabalho resultou em 6.336 parágrafos contendo 8.314 instâncias de anotação direcionadas a alvos específicos. Além da polaridade, a metodologia considera informações textuais associadas ao julgamento, contribuindo para a interpretação das classificações atribuídas.
+
+\cite{sinha2022sentfin} disponibilizaram um conjunto de 10.753 manchetes financeiras anotadas em relação às entidades mencionadas. Desse total, 2.847 manchetes apresentam múltiplas entidades, demonstrando a relevância de mecanismos capazes de distinguir orientações específicas em um mesmo documento.
+
+\cite{alhamzeh2025targetllm} compararam abordagens tradicionais de classificação e modelos de linguagem de grande porte em uma tarefa de sentimento financeiro direcionado a empresas. O estudo utilizou 1.476 manchetes e estabeleceu uma etapa inicial em que três participantes avaliaram individualmente um subconjunto comum de 150 documentos. A concordância nesse subconjunto foi examinada mediante o coeficiente alfa de Krippendorff. Após essa etapa, as manchetes restantes foram distribuídas entre os participantes.
+
+Em relação a esses trabalhos, a presente pesquisa adota como unidade de análise a relação entre a notícia e a Sabesp, considerando o título e o conteúdo textual disponibilizado. Diferentemente de abordagens que utilizam uma etapa de sobreposição parcial entre participantes, os três rotuladores avaliarão integralmente a mesma amostra principal. Essa configuração permite examinar a concordância entre todos os participantes sobre o mesmo conjunto de documentos.
+
+Outra diferença refere-se ao tratamento das informações ambíguas ou insuficientes. Enquanto determinadas metodologias admitem situações de incerteza na categoria neutra, o protocolo adotado neste trabalho distingue a ausência de orientação predominante da impossibilidade de realizar uma classificação fundamentada.
+
+Essas escolhas constituem adaptações metodológicas ao objetivo da pesquisa. Não se pretende reproduzir integralmente um conjunto de anotação existente, mas utilizar procedimentos documentados na literatura para construir uma referência adequada às características das notícias corporativas em português e à análise informacional da Sabesp.
+
+### Tabela obrigatória associada ao texto D04
+
+Construir uma tabela LaTeX com as seguintes informações:
+
+| Trabalho               | Unidade textual                       | Alvo                  | Característica da anotação                        |
+| ---------------------- | ------------------------------------- | --------------------- | ------------------------------------------------- |
+| \cite{cortis2017semeval5}   | Manchetes e informações jornalísticas | Empresas e ativos     | Polaridade contínua e avaliação independente      |
+| \cite{yuan2020target}     | Parágrafos de notícias                | Entidades financeiras | Polaridade direcionada e evidências textuais      |
+| \cite{sinha2022sentfin}    | Manchetes financeiras                 | Entidades mencionadas | Tratamento de documentos com múltiplas entidades  |
+| \cite{alhamzeh2025targetllm} | Manchetes financeiras                 | Empresas selecionadas | Três anotadores em subconjunto comum              |
+| Presente trabalho      | Título e corpo das notícias           | Sabesp                | Três anotadores em toda a amostra de 120 notícias |
+
+Título recomendado:
+
+Comparação entre protocolos de anotação de sentimento financeiro orientado a entidades.
+
+Fonte:
+
+Elaborado pelo autor com base nos trabalhos citados.
+
+Não transformar essa tabela em uma comparação direta de desempenho, pois os estudos utilizam diferentes conjuntos de dados, idiomas, escalas e protocolos.

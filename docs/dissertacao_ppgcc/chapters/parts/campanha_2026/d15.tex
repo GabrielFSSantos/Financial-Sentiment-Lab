@@ -1,0 +1,12 @@
+% Gerado a partir do pacote D01-D20 (campanha 2026-11)
+O FinBERT-PT-BR é utilizado como referência inicial para a classificação automática, em razão de sua adaptação a textos financeiros em português. Santos, Bianchi e Costa (2023) descrevem o desenvolvimento do modelo a partir de dados relacionados ao mercado financeiro brasileiro, incluindo uma etapa supervisionada de classificação de sentimento.
+
+A documentação do conjunto anotado associado ao modelo indica que a classificação original considera as implicações do conteúdo para retornos financeiros. Essa definição aproxima a tarefa de uma interpretação econômica das informações, distinguindo-a de uma classificação exclusivamente baseada no tom emocional da linguagem.
+
+Entretanto, a proximidade entre os domínios não assegura equivalência integral entre o protocolo original do modelo e a tarefa desenvolvida nesta pesquisa. A classificação orientada à Sabesp exige identificar a informação relacionada a uma empresa específica, inclusive quando outras entidades são mencionadas no mesmo documento.
+
+Essa diferença constitui uma possível fonte de divergência entre os julgamentos humanos e as previsões automáticas. Outras limitações podem estar associadas ao tamanho da entrada textual, ao truncamento, à representação do contexto e à capacidade de generalização do modelo.
+
+A avaliação do FinBERT-PT-BR considerará essas particularidades, examinando suas previsões em relação à referência humana construída segundo o protocolo definido neste trabalho.
+
+A classificação documental e a classificação baseada em recortes contextuais serão distinguidas, permitindo investigar se a representação textual preserva as informações necessárias para identificar a orientação referente à empresa-alvo.

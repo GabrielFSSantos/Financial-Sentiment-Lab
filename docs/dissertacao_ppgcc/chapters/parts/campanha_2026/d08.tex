@@ -1,0 +1,20 @@
+% Gerado a partir do pacote D01-D20 (campanha 2026-11)
+A seleção dos documentos destinados à avaliação humana é realizada mediante amostragem aleatória estratificada. O procedimento busca preservar a diversidade das publicações quanto à distribuição temporal e aos veículos jornalísticos presentes na população elegível.
+
+A utilização de seleção aleatória na construção de conjuntos de sentimento financeiro encontra precedentes em trabalhos como o de \cite{cortis2017semeval5}, que consideram procedimentos de amostragem e organização temporal dos dados. A estratégia adotada nesta pesquisa adapta esses princípios ao estudo de caso de uma única empresa, utilizando como dimensões de estratificação o trimestre de publicação e a fonte jornalística.
+
+Seja N a quantidade total de notícias da população amostral, N_h a quantidade de notícias pertencentes ao estrato h e n o tamanho pretendido da amostra. A quantidade de documentos atribuída a cada estrato é determinada inicialmente por alocação proporcional:
+
+n_h = n × N_h / N.
+
+Nessa expressão, n_h representa a quantidade teórica de observações selecionadas no estrato h. Como a seleção documental exige quantidades inteiras, a distribuição final considera um procedimento de arredondamento previamente definido, com tratamento explícito das situações em que a alocação proporcional não produz observações suficientes para os estratos menores.
+
+O sorteio é realizado sem reposição, utilizando uma semente fixa e critérios de ordenação documentados. Esse procedimento permite reproduzir a seleção a partir da mesma versão da população amostral e das mesmas configurações.
+
+A escolha das notícias não utiliza as classes ou probabilidades produzidas pelos classificadores automáticos. Essa restrição busca evitar que as características das previsões do próprio modelo determinem a composição do conjunto utilizado para avaliá-lo.
+
+As probabilidades de inclusão e os pesos associados ao desenho amostral são registrados para permitir que as avaliações posteriores considerem eventuais diferenças entre as frações de seleção dos estratos.
+
+Converter a expressão para uma equação LaTeX com label e utilizar a notação matemática já adotada na dissertação.
+
+Conferir se o algoritmo efetivamente implementado corresponde ao procedimento descrito.
