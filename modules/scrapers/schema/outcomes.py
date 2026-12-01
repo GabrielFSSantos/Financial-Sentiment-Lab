@@ -57,3 +57,13 @@ class ScrapeAttempt:
             ScrapeOutcome.DUPLICATE,
             ScrapeOutcome.DATE_OUT_OF_SCOPE,
         }
+
+
+def append_attempt_log(path, payload: dict[str, Any]) -> None:
+    import json
+    from pathlib import Path
+
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload, ensure_ascii=False) + "\n")

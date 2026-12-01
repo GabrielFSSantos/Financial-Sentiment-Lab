@@ -1,0 +1,26 @@
+schema_version: "campaign_1"
+campaign_id: sabesp_scraper_validation
+description: "Recoleta histórica isolada — candidatos sem promoção automática ao corpus oficial."
+official_data_immutable: false
+promote_automatically: false
+inherits_period_from: sabesp_mestrado
+run_defaults:
+  since: "2022-05-02"
+  until: "2024-04-30"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers.yaml
+paths:
+  runs_root: data/campaigns/sabesp_scraper_validation/scrapers/runs
+  candidates_root: data/campaigns/sabesp_scraper_validation/datasets/candidates
+  scrape_reports: outputs/campaigns/sabesp_scraper_validation/scrape
+sites:
+  - g1_economia
+  - infomoney
+  - money_times
+  - valor
+  - exame
+queries_version: sabesp_aliases_v1
+decision_refs:
+  - DR-037
+  - DR-034

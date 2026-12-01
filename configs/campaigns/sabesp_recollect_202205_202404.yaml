@@ -1,3 +1,4 @@
+# DEPRECATED — usar configs/campaigns/sabesp_scraper_validation/campaign.yaml (DR-037)
 # Recoleta isolada Sabesp — não escreve no strict histórico
 schema_version: "recollect_1"
 run_defaults:

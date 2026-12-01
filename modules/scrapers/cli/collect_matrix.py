@@ -13,6 +13,7 @@ import yaml
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.pipeline.runner import run_scrape
+from modules.scrapers.schema.outcomes import append_attempt_log
 
 
 def _month_windows(start: date, end: date) -> list[tuple[str, str]]:
@@ -39,7 +40,7 @@ def _month_windows(start: date, end: date) -> list[tuple[str, str]]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Recoleta matriz mensal (sem state legado).")
-    p.add_argument("--config", default="configs/campaigns/sabesp_recollect_202205_202404.yaml")
+    p.add_argument("--config", default="configs/campaigns/sabesp_scraper_validation/campaign.yaml")
     p.add_argument("--run-id", required=True)
     p.add_argument("--site", help="Rodar só um portal")
     p.add_argument("--dry-run", action="store_true")
@@ -95,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps(entry, indent=2),
                 encoding="utf-8",
             )
+            append_attempt_log(run_root / "attempts.jsonl", entry)
     summary = {
         "run_id": args.run_id,
         "generated_at": datetime.utcnow().isoformat() + "Z",

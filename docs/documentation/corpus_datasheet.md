@@ -14,7 +14,8 @@ Estudo de sentimento financeiro **orientado à entidade** Sabesp (SBSP3) para o 
 | Quality evaluable | `python -m modules.datasets layer-funnel` | 1.111 |
 | Entity eligible | idem | 502 |
 | População anotação | `population_manifest_*` + exposure/holdout | 401 (commit) |
-| Corpus oficial (ativo) | `corpus_official_manifest_20261202.json` | pendente recoleta |
+| Corpus oficial (congelado v1) | `data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv` | 502 (entity eligible) |
+| Manifesto freeze | `corpus_official_manifest.json` (releases) | status `frozen` (DR-037) |
 | Amostra anotação | `OFFICIAL_*_DEFINITIVE` | 120 |
 
 SHA-256 strict (campanha): `57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96`.

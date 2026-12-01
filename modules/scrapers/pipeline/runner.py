@@ -62,5 +62,6 @@ def run_scrape(
                 save_state(configuration.state_path, state)
         except Exception as exc:
             print(f"{site.key}: ERRO — {exc}", file=sys.stderr)
+            raise
 
     return total_new

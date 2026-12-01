@@ -1,5 +1,14 @@
 # 06 Configuracoes
 
+## Campanhas Sabesp (DR-037)
+
+| Campanha | YAML | Uso |
+|----------|------|-----|
+| `sabesp_mestrado` | `configs/campaigns/sabesp_mestrado/campaign.yaml` | Corpus congelado em `data/campaigns/sabesp_mestrado/datasets/releases/` |
+| `sabesp_scraper_validation` | `configs/campaigns/sabesp_scraper_validation/campaign.yaml` | `python -m modules.scrapers.cli.collect_matrix --run-id <id>` |
+
+Congelamento: `python -m modules.datasets freeze-corpus`.
+
 ## 6. Configurações principais
 
 ### ITI (`configs/experiment.yaml`)

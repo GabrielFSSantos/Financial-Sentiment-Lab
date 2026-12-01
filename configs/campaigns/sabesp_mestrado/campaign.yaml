@@ -1,0 +1,18 @@
+schema_version: "campaign_1"
+campaign_id: sabesp_mestrado
+description: "Corpus oficial congelado (mestrado SBSP3) — dados imutáveis para rotulação 120×3."
+official_data_immutable: true
+corpus:
+  version: corpus_official_v1_20261202
+  csv: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv
+  jsonl: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.jsonl
+  manifest: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_manifest.json
+  source_strict_sha256: 57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96
+modules:
+  - datasets
+  - evaluation
+promote_automatically: false
+decision_refs:
+  - DR-037
+  - DR-036
+  - DR-033

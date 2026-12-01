@@ -157,6 +157,21 @@ def _build_parser() -> argparse.ArgumentParser:
     funnel_parser.add_argument("csv_path", nargs="?", default="data/water_utilities_corpus/articles_strict_sabesp.csv")
     funnel_parser.add_argument("--exposure-registry", type=Path, required=False)
 
+    freeze_parser = subparsers.add_parser(
+        "freeze-corpus",
+        help="Congela corpus oficial v1 a partir do strict histórico (DR-037).",
+    )
+    freeze_parser.add_argument(
+        "csv_path",
+        nargs="?",
+        default="data/water_utilities_corpus/articles_strict_sabesp.csv",
+    )
+    freeze_parser.add_argument(
+        "--release-dir",
+        default="data/campaigns/sabesp_mestrado/datasets/releases",
+    )
+    freeze_parser.add_argument("--exposure-registry", type=Path, default=None)
+
     return parser
 
 
@@ -366,6 +381,24 @@ def _cmd_reconcile_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_freeze_corpus(args: argparse.Namespace) -> int:
+    from modules.datasets.freeze_corpus import freeze_from_strict
+
+    csv_path = Path(args.csv_path)
+    if not csv_path.is_absolute():
+        csv_path = PROJECT_ROOT / csv_path
+    release_dir = Path(args.release_dir)
+    if not release_dir.is_absolute():
+        release_dir = PROJECT_ROOT / release_dir
+    manifest = freeze_from_strict(
+        csv_path,
+        release_dir=release_dir,
+        exposure_registry=args.exposure_registry,
+    )
+    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_layer_funnel(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -417,6 +450,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_reconcile_corpus(args)
     if args.command == "layer-funnel":
         return _cmd_layer_funnel(args)
+    if args.command == "freeze-corpus":
+        return _cmd_freeze_corpus(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

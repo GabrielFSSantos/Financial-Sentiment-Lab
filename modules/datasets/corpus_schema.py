@@ -21,7 +21,7 @@ LEGACY_STRICT_COLUMNS = (
 QUALITY_RULES_VERSION = "corpus_quality_dr022_v2_20261201"
 ELIGIBILITY_RULES_VERSION = "annotation_eligibility_v4_20261201"
 SCRAPE_OUTCOME_VERSION = "scrape_outcome_dr034_20261202"
-CORPUS_OFFICIAL_VERSION = "corpus_official_pending_20261202"
+CORPUS_OFFICIAL_VERSION = "corpus_official_v1_20261202"
 
 
 @dataclass
