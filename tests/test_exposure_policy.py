@@ -62,6 +62,14 @@ def test_required_rejects_unsupported_version(tmp_path: Path) -> None:
         load_registry(p, required=True)
 
 
+def test_strict_rejects_incomplete_meta(tmp_path: Path) -> None:
+    data = {"policy_version": "2026-11-28", "by_id": {"x": {}}}
+    p = tmp_path / "v.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ExposurePolicyError, match="blocks_evaluation"):
+        load_registry(p, required=True, strict=True)
+
+
 def test_blocks_evaluation_invalid_type(tmp_path: Path) -> None:
     data = _valid_registry()
     data["by_id"]["a"]["blocks_evaluation"] = "yes"

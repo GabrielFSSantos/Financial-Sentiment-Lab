@@ -22,7 +22,9 @@ def _registry_version(data: dict[str, Any]) -> str | None:
     return str(raw).strip()
 
 
-def _validate_by_id(by_id: Any, *, required: bool) -> dict[str, dict[str, Any]]:
+def _validate_by_id(
+    by_id: Any, *, required: bool, strict: bool
+) -> dict[str, dict[str, Any]]:
     if not isinstance(by_id, dict):
         raise ExposurePolicyError("Campo by_id ausente ou não é objeto")
     if required and not by_id:
@@ -33,7 +35,15 @@ def _validate_by_id(by_id: Any, *, required: bool) -> dict[str, dict[str, Any]]:
             raise ExposurePolicyError("Chave by_id inválida")
         if not isinstance(meta, dict):
             raise ExposurePolicyError(f"Metadados inválidos para {nid}")
-        if "blocks_evaluation" in meta and not isinstance(meta["blocks_evaluation"], bool):
+        if strict or required:
+            if "blocks_evaluation" not in meta:
+                raise ExposurePolicyError(f"blocks_evaluation ausente em {nid}")
+            if not isinstance(meta["blocks_evaluation"], bool):
+                raise ExposurePolicyError(f"blocks_evaluation deve ser bool em {nid}")
+            exposure_class = meta.get("exposure_class")
+            if not isinstance(exposure_class, str) or not exposure_class.strip():
+                raise ExposurePolicyError(f"exposure_class ausente em {nid}")
+        elif "blocks_evaluation" in meta and not isinstance(meta["blocks_evaluation"], bool):
             raise ExposurePolicyError(f"blocks_evaluation deve ser bool em {nid}")
         if "exposure_class" in meta and meta["exposure_class"] is not None:
             if not isinstance(meta["exposure_class"], str):
@@ -44,11 +54,22 @@ def _validate_by_id(by_id: Any, *, required: bool) -> dict[str, dict[str, Any]]:
     return valid
 
 
-def _verify_manifest_hash(data: dict[str, Any], registry_path: Path) -> None:
+def _verify_manifest_hash(
+    data: dict[str, Any], registry_path: Path, *, strict: bool
+) -> None:
     expected = data.get("manifest_sha256") or data.get("content_sha256")
+    manifest_env = os.environ.get("FSL_OFFICIAL_MANIFEST", "").strip()
+    if strict:
+        if not expected:
+            raise ExposurePolicyError(
+                "manifest_sha256 obrigatório no registry em modo strict"
+            )
+        if not manifest_env:
+            raise ExposurePolicyError(
+                "FSL_OFFICIAL_MANIFEST obrigatório em modo strict"
+            )
     if not expected:
         return
-    manifest_env = os.environ.get("FSL_OFFICIAL_MANIFEST", "").strip()
     if not manifest_env:
         return
     manifest_path = Path(manifest_env)
@@ -63,8 +84,12 @@ def _verify_manifest_hash(data: dict[str, Any], registry_path: Path) -> None:
         )
 
 
-def load_registry(registry_path: Path, *, required: bool = False) -> dict[str, Any]:
+def load_registry(
+    registry_path: Path, *, required: bool = False, strict: bool = False
+) -> dict[str, Any]:
     """Carrega e valida o JSON de exposição."""
+    if strict and not required:
+        required = True
     if not registry_path.is_file():
         if required:
             raise ExposurePolicyError(
@@ -86,15 +111,16 @@ def load_registry(registry_path: Path, *, required: bool = False) -> dict[str, A
         if version not in SUPPORTED_POLICY_VERSIONS:
             raise ExposurePolicyError(f"Versão de política não suportada: {version}")
     by_id = data.get("by_id", {})
-    data["by_id"] = _validate_by_id(by_id, required=required)
-    if required:
-        _verify_manifest_hash(data, registry_path)
+    data["by_id"] = _validate_by_id(by_id, required=required, strict=strict)
+    if required or strict:
+        _verify_manifest_hash(data, registry_path, strict=strict)
     return data
 
 
-def load_blocks_evaluation(registry_path: Path, *, required: bool = False) -> frozenset[str]:
-    """IDs com `blocks_evaluation` no registry."""
-    data = load_registry(registry_path, required=required)
+def load_blocks_evaluation(
+    registry_path: Path, *, required: bool = False, strict: bool = False
+) -> frozenset[str]:
+    data = load_registry(registry_path, required=required, strict=strict)
     if not data:
         return frozenset()
     out: set[str] = set()
@@ -105,9 +131,9 @@ def load_blocks_evaluation(registry_path: Path, *, required: bool = False) -> fr
 
 
 def load_exposure_class(
-    registry_path: Path, class_name: str, *, required: bool = False
+    registry_path: Path, class_name: str, *, required: bool = False, strict: bool = False
 ) -> frozenset[str]:
-    data = load_registry(registry_path, required=required)
+    data = load_registry(registry_path, required=required, strict=strict)
     if not data:
         return frozenset()
     return frozenset(

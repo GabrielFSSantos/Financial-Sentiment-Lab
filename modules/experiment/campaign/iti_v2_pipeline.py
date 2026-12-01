@@ -26,7 +26,10 @@ from modules.experiment.campaign.iti_v2_statistics import (
     compute_horizon_metrics,
     metrics_to_dataframe,
 )
-from modules.experiment.campaign.temporal_reserve_policy import holdout_panel_evaluation_allowed
+from modules.experiment.campaign.temporal_reserve_policy import (
+    development_panel_only,
+    holdout_panel_evaluation_allowed,
+)
 from modules.experiment.campaign.iti_v2_evaluate_extras import (
     build_table_corpus,
     build_table_resources,
@@ -292,7 +295,11 @@ def evaluate_run(
         "metrics_inference": out_dir / "metrics_inference.json",
         "metrics_table": out_dir / "metrics_by_horizon.csv",
     }
-    panel = enrich_aligned_panel(panel, out_dir)
+    panel_full = enrich_aligned_panel(panel, out_dir)
+    panel, reserve_meta = development_panel_only(panel_full, corpus_dir, lock)
+    reserve_meta_path = out_dir / "aligned_panel_reserve_meta.json"
+    reserve_meta_path.write_text(json.dumps(reserve_meta, indent=2), encoding="utf-8")
+    paths["aligned_panel_reserve_meta"] = reserve_meta_path
     panel.to_csv(paths["aligned_panel"], index=False)
     audit.to_csv(paths["alignment_audit"], index=False)
 
@@ -322,16 +329,16 @@ def evaluate_run(
                 else None
             )
             date_series = pd.to_datetime(
-                panel.get("period_end", panel.get("date")),
+                panel_full.get("period_end", panel_full.get("date")),
                 errors="coerce",
             ).dt.normalize()
-            dev_panel = panel.loc[date_series < cutoff].copy()
+            dev_panel = panel_full.loc[date_series < cutoff].copy()
             if holdout_end is not None:
-                ho_panel = panel.loc[
+                ho_panel = panel_full.loc[
                     (date_series >= cutoff) & (date_series <= holdout_end)
                 ].copy()
             else:
-                ho_panel = panel.loc[date_series >= cutoff].copy()
+                ho_panel = panel_full.loc[date_series >= cutoff].copy()
             dev_rows = compute_horizon_metrics(
                 dev_panel,
                 signal_column=signal_col,
