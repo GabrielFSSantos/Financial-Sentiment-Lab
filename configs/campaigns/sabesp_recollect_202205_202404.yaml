@@ -1,0 +1,18 @@
+# Recoleta isolada Sabesp — não escreve no strict histórico
+schema_version: "recollect_1"
+run_defaults:
+  since: "2022-05-02"
+  until: "2024-04-30"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers.yaml
+paths:
+  runs_root: data/runs
+  scrape_reports: outputs/scrape
+sites:
+  - g1_economia
+  - infomoney
+  - money_times
+  - valor
+  - exame
+queries_version: sabesp_aliases_v1

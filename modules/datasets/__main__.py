@@ -132,6 +132,31 @@ def _build_parser() -> argparse.ArgumentParser:
         default="outputs/corpus_inventory/corpus_integral",
     )
 
+    reconcile_parser = subparsers.add_parser(
+        "reconcile-corpus",
+        help="Compara URLs strict histórico vs CSVs de recoleta.",
+    )
+    reconcile_parser.add_argument(
+        "historical_csv",
+        nargs="?",
+        default="data/water_utilities_corpus/articles_strict_sabesp.csv",
+    )
+    reconcile_parser.add_argument(
+        "--recollect-glob",
+        default="data/runs/*/raw/*.csv",
+    )
+    reconcile_parser.add_argument(
+        "--output",
+        default="outputs/corpus_inventory/reconcile_latest.json",
+    )
+
+    funnel_parser = subparsers.add_parser(
+        "layer-funnel",
+        help="Contagens por camada (DR-033) para um CSV strict.",
+    )
+    funnel_parser.add_argument("csv_path", nargs="?", default="data/water_utilities_corpus/articles_strict_sabesp.csv")
+    funnel_parser.add_argument("--exposure-registry", type=Path, required=False)
+
     return parser
 
 
@@ -321,6 +346,53 @@ def _cmd_select_holdout(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_reconcile_corpus(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.corpus_reconcile import write_reconcile_report
+
+    hist = Path(args.historical_csv)
+    if not hist.is_absolute():
+        hist = PROJECT_ROOT / hist
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = PROJECT_ROOT / out
+    report = write_reconcile_report(
+        historical_csv=hist,
+        recollect_glob=args.recollect_glob,
+        out_path=out,
+    )
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_layer_funnel(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.corpus_layers import build_layer_counts
+    from modules.datasets.corpus_quality import read_csv_dicts
+    from modules.datasets.exposure_policy import load_blocks_evaluation
+
+    csv_path = Path(args.csv_path)
+    if not csv_path.is_absolute():
+        csv_path = PROJECT_ROOT / csv_path
+    rows = read_csv_dicts(csv_path)
+    blocks: frozenset[str] = frozenset()
+    if args.exposure_registry and Path(args.exposure_registry).is_file():
+        blocks = load_blocks_evaluation(Path(args.exposure_registry), required=False)
+    hold_csv = PROJECT_ROOT / "outputs/corpus_inventory/iti_v2_p02/holdout_news_ids.csv"
+    holdout: frozenset[str] = frozenset()
+    if hold_csv.is_file():
+        holdout = frozenset(
+            r.get("id", r.get("news_id", ""))
+            for r in read_csv_dicts(hold_csv)
+            if r.get("id") or r.get("news_id")
+        )
+    counts = build_layer_counts(rows, blocks_only=blocks, holdout=holdout)
+    print(json.dumps(counts.to_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -341,6 +413,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_audit_corpus(args)
     if args.command == "audit-integral":
         return _cmd_audit_integral(args)
+    if args.command == "reconcile-corpus":
+        return _cmd_reconcile_corpus(args)
+    if args.command == "layer-funnel":
+        return _cmd_layer_funnel(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

@@ -32,7 +32,7 @@ def test_site_scraper_parses_fixture_article(project_root) -> None:
     fixture = (project_root / "tests/fixtures/valor_article.html").read_text(encoding="utf-8")
 
     with patch("modules.scrapers.sites.base.fetch_text", return_value=fixture):
-        record = scraper._fetch_article(
+        record, _miss = scraper._fetch_article(
             SearchHit(
                 url="https://valor.globo.com/empresas/noticia/2024/03/01/sabesp.ghtml",
                 published="2024-03-01",

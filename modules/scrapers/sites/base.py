@@ -73,7 +73,7 @@ class SiteScraper:
         for hit in hits:
             if len(records) >= max_articles:
                 break
-            record = self._fetch_article(
+            record, miss_kind = self._fetch_article(
                 hit,
                 since_date=since_date,
                 until_date=until_date,
@@ -88,9 +88,10 @@ class SiteScraper:
                 records.append(record)
                 misses = 0
                 continue
-            misses += 1
-            if misses >= max_misses:
-                break
+            if miss_kind == "operational":
+                misses += 1
+                if misses >= max_misses:
+                    break
         return records
 
     def _fetch_article(
@@ -105,13 +106,13 @@ class SiteScraper:
         seen_urls: set[str],
         state: Mapping[str, Any] | None,
         collection_mode: str,
-    ) -> dict[str, str] | None:
+    ) -> tuple[dict[str, str] | None, str]:
         article_url = hit.url.strip()
         normalized = normalize_url(article_url)
         if not normalized or normalized in seen_urls:
-            return None
+            return None, "reject"
         if state is not None and is_url_seen(state, normalized):
-            return None
+            return None, "reject"
         seen_urls.add(normalized)
 
         body_selector = str(
@@ -125,7 +126,7 @@ class SiteScraper:
         try:
             article_html = fetch_text(article_url, timeout=timeout)
         except Exception:
-            return None
+            return None, "operational"
         sleep(delay)
 
         soup = parse_html(article_html)
@@ -133,14 +134,14 @@ class SiteScraper:
         body = extract_paragraphs(soup, body_selector)
         combined = f"{title} {body}".strip()
         if len(combined) < min_chars:
-            return None
+            return None, "reject"
         if not passes_strict_corpus_gate(title, body, url=article_url):
-            return None
+            return None, "reject"
 
         entity = match_entity(combined)
         if entity is None:
             if collection_mode != "broad" or not matches_sector_keywords(combined):
-                return None
+                return None, "reject"
             empresa = PENDING_COMPANY
             setor = "Saneamento"
             ticker = ""
@@ -151,11 +152,17 @@ class SiteScraper:
 
         parsed_date = hit.published or self._extract_date(soup, article_url, until_date)
         if not parsed_date:
-            return None
+            return None, "reject"
 
         article_date = datetime.strptime(parsed_date, "%Y-%m-%d").date()
         if article_date < since_date or article_date > until_date:
-            return None
+            return None, "reject"
+
+        body_text = (body or "").strip()
+        if collection_mode == "strict" and not body_text:
+            return None, "reject"
+        if not body_text and collection_mode != "broad":
+            return None, "reject"
 
         digest = hashlib.sha256(normalized.encode()).hexdigest()[:12]
         return {
@@ -164,11 +171,11 @@ class SiteScraper:
             "empresa": empresa,
             "setor": setor,
             "ticker": ticker,
-            "titulo": title or combined[:120],
-            "noticia": body or combined,
+            "titulo": (title or "").strip(),
+            "noticia": body_text if body_text else combined,
             "fonte": fonte,
             "url": article_url,
-        }
+        }, "ok"
 
     def _extract_date(self, soup, article_url: str, until_date) -> str:
         date_node = soup.select_one("time[datetime], meta[property='article:published_time']")

@@ -22,6 +22,11 @@ if len(sys.argv) > 1 and sys.argv[1] == "filter-corpus":
 
     raise SystemExit(filter_corpus_main(sys.argv[2:]))
 
+if len(sys.argv) > 1 and sys.argv[1] == "collect-matrix":
+    from modules.scrapers.cli.collect_matrix import main as collect_matrix_main
+
+    raise SystemExit(collect_matrix_main(sys.argv[2:]))
+
 from modules.scrapers.cli.main import main
 
 if __name__ == "__main__":

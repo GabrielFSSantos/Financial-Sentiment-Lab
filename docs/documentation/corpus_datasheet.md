@@ -10,10 +10,12 @@ Estudo de sentimento financeiro **orientado à entidade** Sabesp (SBSP3) para o 
 
 | Camada | Artefato | Registros (dez/2026) |
 |--------|-----------|----------------------|
-| Raw strict | `data/water_utilities_corpus/articles_strict_sabesp.csv` | 1.254 |
-| Quality validated | funil `corpus_quality` (DR-022 v2) | ver `population_manifest` |
-| Entity eligible | `annotation_eligibility` v4 | ver `population_manifest` |
-| Amostra anotação | manifesto `OFFICIAL_*_DEFINITIVE` | 120 |
+| Raw strict (histórico) | `data/water_utilities_corpus/articles_strict_sabesp.csv` | 1.254 |
+| Quality evaluable | `python -m modules.datasets layer-funnel` | 1.111 |
+| Entity eligible | idem | 502 |
+| População anotação | `population_manifest_*` + exposure/holdout | 401 (commit) |
+| Corpus oficial (ativo) | `corpus_official_manifest_20261202.json` | pendente recoleta |
+| Amostra anotação | `OFFICIAL_*_DEFINITIVE` | 120 |
 
 SHA-256 strict (campanha): `57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96`.
 

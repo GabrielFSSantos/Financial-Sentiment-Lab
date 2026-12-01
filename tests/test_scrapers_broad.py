@@ -32,7 +32,7 @@ def test_broad_mode_saves_pending_sector_article(project_root, tmp_path: Path) -
     """
 
     with patch("modules.scrapers.sites.base.fetch_text", return_value=html):
-        record = scraper._fetch_article(
+        record, _miss = scraper._fetch_article(
             SearchHit(
                 url="https://valor.globo.com/empresas/noticia/2024/03/01/marco.ghtml",
                 published="2024-03-01",
