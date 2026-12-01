@@ -8,6 +8,11 @@ __pycache__/
 # Segredos e configuração privada
 .env
 .env.*
+**/*.pem
+**/*.key
+**/credentials*.json
+**/token*.json
+**/*client_secret*.json
 configs/sdumont.env
 Info.txt
 VPN Instalacao*.pdf
@@ -28,6 +33,12 @@ outputs/
 # Pesos locais e cache Hugging Face
 model_store/
 .cache/
+
+# Rótulos oficiais e registries locais (avaliação protegida; ver DR-024)
+data/water_utilities_corpus/annotations_long.csv
+data/water_utilities_corpus/manual_labels_*_official*
+data/water_utilities_corpus/**/pre_consolidation/**
+**/exposure_registry.json
 
 # Datasets baixados (mantém só os exemplos versionados)
 data/**

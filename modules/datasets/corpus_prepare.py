@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import UTC, datetime
+from datetime import datetime
+
+from modules.common.time import UTC
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 

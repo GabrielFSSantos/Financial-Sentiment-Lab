@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from modules.experiment.campaign.protocol_lock import (
     build_protocol_lock,
     verify_protocol_lock_integrity,
@@ -12,7 +14,7 @@ from modules.experiment.campaign.protocol_lock import (
 def test_build_protocol_lock(project_root: Path, tmp_path: Path) -> None:
     corpus = project_root / "outputs/corpus_inventory/iti_v2_p02"
     if not (corpus / "corpus_manifest.json").is_file():
-        return
+        pytest.skip("inventário iti_v2_p02 ausente neste clone (artifact local)")
     payload = build_protocol_lock(
         corpus_dir=corpus,
         protocol_path=project_root / "configs/campaigns/iti_v2/protocol.yaml",

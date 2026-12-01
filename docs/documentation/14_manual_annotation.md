@@ -42,6 +42,10 @@ As classificações exploratórias são preservadas separadamente e não são pr
 
 Os registros administrativos dos participantes permanecem fora da documentação operacional pública deste repositório.
 
+### Exposição e holdout (DR-024)
+
+O mapa `exposure_registry` (IDs com `blocks_evaluation` e classes de exposição) é mantido no planejamento da pesquisa, não versionado no repositório público. Para pipelines confirmatórios no clone local, use uma cópia do JSON em path controlado (por exemplo variável de ambiente `FSL_EXPOSURE_REGISTRY`) e chame `load_blocks_evaluation(registry, required=True)` em `modules/datasets/exposure_policy.py`. Ausência do arquivo com `required=True` interrompe a execução (fail-closed).
+
 Importar exportações de planilha para os CSV canônicos preservando colunas por anotador e `annotations_long.csv`.
 
 **Formação ITI-v2:** só atualize `manual_labels_100.csv` e `annotations_long.csv` após **codebook congelado** e registro da versão de protocolo no nome do arquivo ou em `versao_protocolo`. Rótulos de rodadas exploratórias ou piloto pré-G1 permanecem fora do gate FinBERT (DR-006) e fora de métricas confirmatórias; use cópias com sufixo ou diretório de diagnóstico se precisar versionar no disco.
