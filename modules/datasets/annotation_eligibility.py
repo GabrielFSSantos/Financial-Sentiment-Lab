@@ -1,0 +1,365 @@
+"""Elegibilidade de foco Sabesp para anotação humana (regras offline, sem modelo)."""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass
+from typing import Literal
+
+from modules.datasets.corpus_quality import QualityAssessment, assess_text
+
+_SABESP_RE = re.compile(r"\b(sabesp|sbsp3)\b", re.IGNORECASE)
+_TICKER_LINE_RE = re.compile(r"\b[A-Z]{4}[34]\b")
+_WEIGHT_INDEX_RE = re.compile(r"SBSP3\)\s*:\s*[\d,]+%", re.IGNORECASE)
+
+_DIGEST_TITLE = re.compile(
+    r"destaque(s)?\s+nos\s+jornais|newsletter|compilado|agregador",
+    re.IGNORECASE,
+)
+_READ_MORE_RE = re.compile(r"leia\s+(mais|também)\s*[:\-]", re.IGNORECASE)
+_PORTFOLIO_RE = re.compile(
+    r"(um pouco de|pequena (posição|fatia|exposição)|possui).{0,80}\b(sabesp|sbsp3)\b",
+    re.IGNORECASE,
+)
+_EARNINGS_TEASER_RE = re.compile(
+    r"divulga(m|rão|ram)\s+balanç",
+    re.IGNORECASE,
+)
+_COMPARATOR_RE = re.compile(
+    r"(múltiplo|ev/rab|vs\.?|frente a frente|comparador|pares\s*\()",
+    re.IGNORECASE,
+)
+
+# Título centra outra concessionária/empresa (heurística conservadora)
+_OTHER_FOCUS_TITLE = re.compile(
+    r"\b(sanepar|sapr\d+|copel|cople\d+|cogna|cogn\d+|light|ligt\d+|"
+    r"metrô|metro\b|hpv|agronegócio|copasa|csmg\d+|mogi|semae)\b",
+    re.IGNORECASE,
+)
+_TEASER_HEADLINE_RE = re.compile(
+    r"(comprar ou vender|confira por que|saiba por que).{0,120}\b(sabesp|sbsp3)\b",
+    re.IGNORECASE,
+)
+_INDEX_TARIFF_RE = re.compile(
+    r"(índice|indice).{0,80}\b(sabesp|sbsp3)\b.{0,120}(reajuste|tarifa|arsesp)",
+    re.IGNORECASE,
+)
+
+_REASONS = frozenset(
+    {
+        "target_insufficient_evidence",
+        "target_only_related_link",
+        "target_only_comparator",
+        "target_only_news_digest",
+        "target_only_index_component",
+        "target_only_portfolio_mention",
+        "target_only_earnings_teaser",
+        "target_only_incidental_mention",
+        "target_only_author_bio",
+        "body_missing",
+        "title_only",
+        "navigation_contamination",
+        "unrecoverable_content",
+        "duplicate",
+    }
+)
+
+Status = Literal["keep", "replace", "manual_review"]
+
+
+@dataclass(frozen=True)
+class EligibilityVerdict:
+    status: Status
+    reason_code: str
+    evidence_snippet: str
+    flags: tuple[str, ...]
+    quality: QualityAssessment
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "status": self.status,
+            "reason_code": self.reason_code,
+            "evidence_snippet": self.evidence_snippet,
+            "flags": list(self.flags),
+            "quality": self.quality.as_dict(),
+        }
+
+
+def frozen_text_sha256(titulo: str, noticia: str) -> str:
+    payload = f"{titulo}\n---\n{noticia}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _snippet(text: str, needle: str = "sabesp", width: int = 140) -> str:
+    low = text.lower()
+    idx = low.find(needle)
+    if idx < 0:
+        idx = low.find("sbsp3")
+    if idx < 0:
+        return (text[:width] + "…") if len(text) > width else text
+    start = max(0, idx - 50)
+    end = min(len(text), idx + width)
+    chunk = text[start:end].replace("\n", " ")
+    return chunk.strip()
+
+
+def _sabesp_in_title(titulo: str) -> bool:
+    return bool(_SABESP_RE.search(titulo or ""))
+
+
+def _first_sabesp_index(text: str) -> int:
+    m = _SABESP_RE.search(text or "")
+    return m.start() if m else -1
+
+
+def _leia_mais_before_main_fact(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    sab_idx = _first_sabesp_index(body)
+    if sab_idx < 0:
+        return True
+    prefix = body[:sab_idx]
+    if _READ_MORE_RE.search(prefix):
+        return True
+    # Chamada curta após "Leia mais" sem parágrafo substantivo sobre Sabesp
+    after = body[sab_idx : sab_idx + 200]
+    if _READ_MORE_RE.search(body) and len(after.split()) < 35:
+        return True
+    return False
+
+
+def _is_index_component(noticia: str) -> bool:
+    if _WEIGHT_INDEX_RE.search(noticia or ""):
+        tickers = _TICKER_LINE_RE.findall(noticia or "")
+        return len(tickers) >= 5
+    return False
+
+
+def _is_news_digest(titulo: str, noticia: str) -> bool:
+    if _DIGEST_TITLE.search(titulo or ""):
+        return True
+    body = noticia or ""
+    headlines = re.findall(r"–\s*Money Times|–\s*Valor|–\s*Folha", body)
+    if len(headlines) >= 2 and not _sabesp_in_title(titulo):
+        sab_mentions = len(_SABESP_RE.findall(body))
+        if sab_mentions <= 2 and len(body) < 4000:
+            return True
+    return False
+
+
+def _is_comparator(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    if not _OTHER_FOCUS_TITLE.search(titulo or ""):
+        return False
+    body = noticia or ""
+    if not _SABESP_RE.search(body):
+        return False
+    return bool(_COMPARATOR_RE.search(body)) and len(_SABESP_RE.findall(body)) <= 3
+
+
+def _is_portfolio_mention(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    return bool(_PORTFOLIO_RE.search(noticia or ""))
+
+
+def _is_earnings_teaser(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    if not _SABESP_RE.search(body):
+        return False
+    if _EARNINGS_TEASER_RE.search(body) and "resultado" not in body.lower()[:500]:
+        # Sabesp só na lista de quem divulga balanço depois do pregão
+        if re.search(r"sabesp.{0,60}balanç", body, re.IGNORECASE):
+            return True
+        if re.search(
+            r"(porto|sabesp).{0,40}divulgam balanços",
+            body,
+            re.IGNORECASE,
+        ):
+            return True
+    if re.search(
+        r"depois do fechamento.{0,120}resultados?.{0,200}\bsabesp\b",
+        body,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        if not re.search(r"sabesp.{0,200}(lucro|receita|ebitda|prejuízo)", body, re.IGNORECASE):
+            return True
+    if re.search(r"\bsabesp \(sbsp3\), entre outros\b", body, re.IGNORECASE):
+        return True
+    return False
+
+
+def _is_author_bio(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    if re.search(r"(entre\s+\d{4}\s+e\s+\d{4}|de\s+\d{4}\s+a\s+\d{4}).{0,40}sabesp", body, re.IGNORECASE):
+        return True
+    if re.search(r"trabalhou.{0,30}sabesp|ex-ceo.{0,200}sabesp", body, re.IGNORECASE):
+        return True
+    return False
+
+
+def _is_regulatory_index_reference(titulo: str, noticia: str) -> bool:
+    """Reajuste local indexado à Sabesp sem fato sobre a concessionária."""
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    tit_low = (titulo or "").lower()
+    if re.search(r"\b(semae|mogi|conta de água)\b", tit_low):
+        if re.search(
+            r"índice de correção.{0,120}\b(sabesp|sbsp3)\b",
+            body,
+            re.IGNORECASE,
+        ):
+            return True
+    if not _OTHER_FOCUS_TITLE.search(titulo or ""):
+        return False
+    return bool(_INDEX_TARIFF_RE.search(body))
+
+
+def _is_multi_stock_digest_short_mention(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    if len(_SABESP_RE.findall(body)) > 2:
+        return False
+    tickers = _TICKER_LINE_RE.findall(body)
+    if len(tickers) >= 6 and _SABESP_RE.search(body):
+        sab_ctx = _snippet(body)
+        if len(sab_ctx) < 120:
+            return True
+    return False
+
+
+def _is_teaser_headline(titulo: str, noticia: str) -> bool:
+    combined = f"{titulo}\n{noticia}"
+    if _TEASER_HEADLINE_RE.search(combined):
+        return True
+    if re.search(
+        r"privatização vai ajudar a sabesp",
+        combined,
+        re.IGNORECASE,
+    ):
+        return True
+    return False
+
+
+def _is_enumeration_only(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo):
+        return False
+    body = noticia or ""
+    if not _SABESP_RE.search(body):
+        return False
+    if re.search(
+        r"(privatiza(ção|cao)|leilão|projetos futuros).{0,120}sabesp",
+        body,
+        re.IGNORECASE,
+    ):
+        mentions = len(_SABESP_RE.findall(body))
+        if mentions == 1 and len(body) < 3500:
+            return True
+    if re.search(r"greve.{0,80}(metrô|metro|cptm).{0,120}sabesp", body, re.IGNORECASE):
+        if not re.search(r"tarifa|reajuste|concessão|investimento|lucro|receita", body, re.IGNORECASE):
+            return True
+    return False
+
+
+def _map_quality_to_reason(q: QualityAssessment) -> str:
+    if "title_only" in q.flags:
+        return "title_only"
+    if "body_missing" in q.flags:
+        return "body_missing"
+    if "likely_navigation" in q.flags:
+        return "navigation_contamination"
+    return "unrecoverable_content"
+
+
+def assess_annotation_focus(
+    titulo: str,
+    noticia: str,
+    *,
+    fonte: str = "",
+    url: str = "",
+    status_link_acesso: str = "",
+) -> EligibilityVerdict:
+    """Julga se a notícia é avaliável para impacto econômico-financeiro à Sabesp."""
+    q = assess_text(titulo, noticia, fonte=fonte, url=url, status_link_acesso=status_link_acesso)
+    flags: list[str] = list(q.flags)
+    body = noticia or ""
+    tit = titulo or ""
+
+    if not q.evaluable_for_annotation:
+        reason = _map_quality_to_reason(q)
+        return EligibilityVerdict(
+            status="replace",
+            reason_code=reason,
+            evidence_snippet=_snippet(body or tit),
+            flags=tuple(flags),
+            quality=q,
+        )
+
+    checks: list[tuple[str, bool]] = [
+        ("target_only_news_digest", _is_news_digest(tit, body)),
+        ("target_only_related_link", _leia_mais_before_main_fact(tit, body)),
+        ("target_only_index_component", _is_index_component(body)),
+        ("target_only_comparator", _is_comparator(tit, body)),
+        ("target_only_portfolio_mention", _is_portfolio_mention(tit, body)),
+        ("target_only_earnings_teaser", _is_earnings_teaser(tit, body)),
+        ("target_only_author_bio", _is_author_bio(tit, body)),
+        ("target_only_incidental_mention", _is_regulatory_index_reference(tit, body)),
+        ("target_only_incidental_mention", _is_multi_stock_digest_short_mention(tit, body)),
+        ("target_only_news_digest", _is_teaser_headline(tit, body)),
+        ("target_only_incidental_mention", _is_enumeration_only(tit, body)),
+    ]
+
+    for reason, hit in checks:
+        if hit:
+            flags.append(reason)
+            return EligibilityVerdict(
+                status="replace",
+                reason_code=reason,
+                evidence_snippet=_snippet(body),
+                flags=tuple(flags),
+                quality=q,
+            )
+
+    # Título não menciona Sabesp e corpo tem pouca densidade de evidência
+    if not _sabesp_in_title(tit):
+        mentions = len(_SABESP_RE.findall(body))
+        sab_words = sum(1 for w in body.split() if _SABESP_RE.search(w))
+        if mentions <= 1 and sab_words <= 2 and len(body) > 800:
+            flags.append("low_target_density")
+            return EligibilityVerdict(
+                status="manual_review",
+                reason_code="target_insufficient_evidence",
+                evidence_snippet=_snippet(body),
+                flags=tuple(flags),
+                quality=q,
+            )
+
+    return EligibilityVerdict(
+        status="keep",
+        reason_code="keep",
+        evidence_snippet=_snippet(body),
+        flags=tuple(flags),
+        quality=q,
+    )
+
+
+def campaign_status(verdict: EligibilityVerdict) -> Literal["keep", "replace"]:
+    """Status para publicação: manual_review tratado como replace (conservador)."""
+    if verdict.status == "keep":
+        return "keep"
+    return "replace"
+
+
+def is_pool_eligible(titulo: str, noticia: str, **kwargs: object) -> bool:
+    """Candidato a substituição: keep após foco + qualidade."""
+    v = assess_annotation_focus(titulo, noticia, **kwargs)  # type: ignore[arg-type]
+    return campaign_status(v) == "keep"

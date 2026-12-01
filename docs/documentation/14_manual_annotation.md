@@ -50,7 +50,9 @@ Importar exportações de planilha para os CSV canônicos preservando colunas po
 
 **Formação ITI-v2:** só atualize `manual_labels_100.csv` e `annotations_long.csv` após **codebook congelado** e registro da versão de protocolo no nome do arquivo ou em `versao_protocolo`. Rótulos de rodadas exploratórias ou piloto pré-G1 permanecem fora do gate FinBERT (DR-006) e fora de métricas confirmatórias; use cópias com sufixo ou diretório de diagnóstico se precisar versionar no disco.
 
-**Qualidade textual do pacote operacional (100):** heurísticas em `modules/datasets/corpus_quality.py` (DR-022) excluem corpo=título, roundup e paywall Valor offline; a coleta futura aplica o mesmo gate em `build_strict_corpus`. Renovar os 100 itens nas planilhas de rotulação **não** altera sozinho os CSV canônicos até import explícito pós-G1.
+**Qualidade textual do pacote operacional (100):** heurísticas em `modules/datasets/corpus_quality.py` (DR-022) excluem corpo=título, roundup e paywall Valor offline; a coleta futura aplica o mesmo gate em `build_strict_corpus`. Renovar os 100 itens nas planilhas de rotulação **não** altera sozinho os CSV canônicos até import explícito pós-adjudicação.
+
+**Campanha oficial 120 (DR-028):** o sorteio inicial permanece registrado; substituições por foco/elegibilidade geram uma **versão v2** do manifesto sem apagar a anterior. Cada notícia da amostra final passa por auditoria (`annotation_eligibility` + qualidade textual). Os três avaliadores leem o **mesmo texto congelado** exportado do corpus (`text_sha256`), não o site ao vivo. *Inconclusivo* reserva-se a surpresas durante a leitura — não substitui pré-triagem de itens inadequados.
 
 ## Métricas
 
