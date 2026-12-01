@@ -16,8 +16,8 @@ def test_freeze_immutable_without_force(tmp_path: Path) -> None:
     freeze_from_strict(strict, release_dir=tmp_path)
     import pytest
 
-    with pytest.raises(RuntimeError, match="release já congelada"):
-        freeze_from_strict(strict, release_dir=tmp_path, force=False)
+    with pytest.raises(RuntimeError, match="imutável"):
+        freeze_from_strict(strict, release_dir=tmp_path)
 
 
 def test_freeze_corpus_counts(tmp_path: Path) -> None:

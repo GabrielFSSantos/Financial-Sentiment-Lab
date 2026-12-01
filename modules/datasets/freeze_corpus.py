@@ -87,7 +87,6 @@ def freeze_from_strict(
     release_dir: Path,
     exposure_registry: Path | None = None,
     git_head: str = "",
-    force: bool = False,
 ) -> dict[str, Any]:
     rows = read_csv_dicts(strict_csv)
     strict_sha = hashlib.sha256(strict_csv.read_bytes()).hexdigest()
@@ -110,11 +109,11 @@ def freeze_from_strict(
 
     release_dir.mkdir(parents=True, exist_ok=True)
     manifest_out = release_dir / "corpus_official_manifest.json"
-    if manifest_out.is_file() and not force:
+    if manifest_out.is_file():
         existing = json.loads(manifest_out.read_text(encoding="utf-8"))
         if existing.get("status") == "frozen":
             raise RuntimeError(
-                "release já congelada — use --force para candidata nova ou outro --release-dir"
+                "release congelada é imutável — use outro --release-dir (ex.: candidates/<run_id>)"
             )
     csv_out = release_dir / "corpus_official_v1.csv"
     jsonl_out = release_dir / "corpus_official_v1.jsonl"

@@ -50,6 +50,39 @@ def resolve_official_corpus_csv(*, required: bool = True) -> Path:
     return release
 
 
+def verify_official_release(release_dir: Path | None = None) -> dict:
+    release_dir = release_dir or default_release_dir()
+    manifest_path = release_dir / "corpus_official_manifest.json"
+    if not manifest_path.is_file():
+        return {"ok": False, "error": "manifest ausente", "release_dir": str(release_dir)}
+    import hashlib
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    checks: list[str] = []
+    for name, key in (
+        ("corpus_official_v1.csv", "artifact_csv_sha256"),
+        ("corpus_official_v1.jsonl", "artifact_jsonl_sha256"),
+        ("corpus_official_inventory.jsonl", "artifact_inventory_sha256"),
+    ):
+        path = release_dir / name
+        if not path.is_file():
+            checks.append(f"ausente:{name}")
+            continue
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = manifest.get(key)
+        if expected and sha != expected:
+            checks.append(f"hash:{name}")
+    ok = manifest.get("status") == "frozen" and not checks
+    return {
+        "ok": ok,
+        "status": manifest.get("status"),
+        "corpus_official_version": manifest.get("corpus_official_version"),
+        "release_dir": str(release_dir),
+        "checks_failed": checks,
+        "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+    }
+
+
 def load_official_manifest() -> dict:
     manifest = default_release_dir() / "corpus_official_manifest.json"
     if not manifest.is_file():

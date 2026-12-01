@@ -5,12 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 from calendar import monthrange
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.cli.matrix_run import (
+    acquire_run_lock,
+    load_completed_cells,
+    release_run_lock,
+)
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.pipeline.runner import run_scrape
 from modules.scrapers.runtime.playwright_preflight import PlaywrightRuntimeError, run_playwright_smoke
@@ -65,11 +70,25 @@ def main(argv: list[str] | None = None) -> int:
     start = date.fromisoformat(since)
     end = date.fromisoformat(until)
     windows = _month_windows(start, end)
-    reports_dir = PROJECT_ROOT / meta.get("paths", {}).get("scrape_reports", "outputs/scrape") / args.run_id
+    reports_rel = meta.get("paths", {}).get(
+        "scrape_reports", "outputs/campaigns/sabesp_scraper_validation/scrape"
+    )
+    runs_rel = meta.get("paths", {}).get(
+        "runs_root", "data/campaigns/sabesp_scraper_validation/scrapers/runs"
+    )
+    reports_dir = PROJECT_ROOT / reports_rel / args.run_id
     reports_dir.mkdir(parents=True, exist_ok=True)
     scrapers_yaml = PROJECT_ROOT / defaults.get("scrapers_config", "configs/scrapers.yaml")
-    run_root = PROJECT_ROOT / meta.get("paths", {}).get("runs_root", "data/runs") / args.run_id
-    run_root.mkdir(parents=True, exist_ok=True)
+    run_root = PROJECT_ROOT / runs_rel / args.run_id
+    attempts_path = run_root / "attempts.jsonl"
+    summary_path = reports_dir / "matrix_summary.json"
+    if args.dry_run and summary_path.is_file():
+        print("DRY-RUN: matrix_summary existente preservado", summary_path)
+        return 0
+    lock = None
+    if not args.dry_run:
+        lock = acquire_run_lock(run_root, args.run_id)
+    completed = load_completed_cells(attempts_path) if not args.dry_run else set()
     overlay = yaml.safe_load(scrapers_yaml.read_text(encoding="utf-8"))
     overlay.setdefault("defaults", {})
     try:
@@ -91,48 +110,59 @@ def main(argv: list[str] | None = None) -> int:
             playwright_blocked = True
             print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
     log: list[dict] = []
-    for site_key in sites:
-        for w_since, w_until in windows:
-            entry = {"site": site_key, "since": w_since, "until": w_until, "status": "pending"}
-            if args.dry_run:
-                entry["status"] = "dry_run"
+    try:
+        for site_key in sites:
+            for w_since, w_until in windows:
+                cell_key = (site_key, w_since, w_until)
+                entry = {"site": site_key, "since": w_since, "until": w_until, "status": "pending"}
+                if not args.dry_run and cell_key in completed:
+                    entry["status"] = "skipped_resume"
+                    log.append(entry)
+                    continue
+                if args.dry_run:
+                    entry["status"] = "dry_run"
+                    log.append(entry)
+                    continue
+                if playwright_blocked and site_key in playwright_sites:
+                    entry["status"] = "skipped_playwright"
+                    entry["error"] = "playwright_preflight_failed"
+                    log.append(entry)
+                    append_attempt_log(attempts_path, entry)
+                    continue
+                try:
+                    added = run_scrape(
+                        configuration,
+                        since=w_since,
+                        until=w_until,
+                        site_key=site_key,
+                        use_state=False,
+                    )
+                    entry["status"] = "ok"
+                    entry["added_rows"] = added
+                except Exception as exc:
+                    entry["status"] = "error"
+                    entry["error"] = str(exc)
                 log.append(entry)
-                continue
-            if playwright_blocked and site_key in playwright_sites:
-                entry["status"] = "skipped_playwright"
-                entry["error"] = "playwright_preflight_failed"
-                log.append(entry)
-                append_attempt_log(run_root / "attempts.jsonl", entry)
-                continue
-            try:
-                added = run_scrape(
-                    configuration,
-                    since=w_since,
-                    until=w_until,
-                    site_key=site_key,
-                    use_state=False,
+                (reports_dir / f"{site_key}_{w_since}_{w_until}.json").write_text(
+                    json.dumps(entry, indent=2),
+                    encoding="utf-8",
                 )
-                entry["status"] = "ok"
-                entry["added_rows"] = added
-            except Exception as exc:
-                entry["status"] = "error"
-                entry["error"] = str(exc)
-            log.append(entry)
-            (reports_dir / f"{site_key}_{w_since}_{w_until}.json").write_text(
-                json.dumps(entry, indent=2),
-                encoding="utf-8",
-            )
-            append_attempt_log(run_root / "attempts.jsonl", entry)
+                append_attempt_log(attempts_path, entry)
+    finally:
+        if lock is not None:
+            release_run_lock(lock)
     summary = {
         "run_id": args.run_id,
-        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "windows": len(windows),
         "sites": len(sites),
-        "cells": len(log),
+        "cells_planned": len(sites) * len(windows),
+        "cells_logged": len(log),
         "entries": log,
     }
-    (reports_dir / "matrix_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(reports_dir / "matrix_summary.json", "cells=", len(log))
+    if not args.dry_run:
+        summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        print(summary_path, "cells=", len(log))
     return 0
 
 

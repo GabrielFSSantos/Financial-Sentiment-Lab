@@ -177,11 +177,20 @@ _PATTERNS: tuple[tuple[re.Pattern[str], EntityMatch], ...] = tuple(
 )
 
 
-def match_entity(text: str) -> EntityMatch | None:
+def match_entities(text: str) -> tuple[EntityMatch, ...]:
+    """Todas as entidades distintas (por ticker) mencionadas no texto."""
+    haystack = str(text or "")
+    found: dict[str, EntityMatch] = {}
     for pattern, entity in _PATTERNS:
-        if pattern.search(text):
-            return entity
-    return None
+        if pattern.search(haystack):
+            key = entity.ticker or entity.company
+            found.setdefault(key, entity)
+    return tuple(found.values())
+
+
+def match_entity(text: str) -> EntityMatch | None:
+    matches = match_entities(text)
+    return matches[0] if matches else None
 
 
 def matches_sector_keywords(text: str) -> bool:

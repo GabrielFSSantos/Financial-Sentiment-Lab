@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from modules.scrapers.schema.entities import (
     PENDING_COMPANY,
+    match_entities,
     match_entity,
     matches_sector_keywords,
 )
@@ -49,3 +50,10 @@ def test_matches_sector_keywords_without_company() -> None:
 
 def test_pending_company_constant() -> None:
     assert PENDING_COMPANY == "PENDENTE"
+
+
+def test_match_entities_multiple_tickers() -> None:
+    text = "Sabesp (SBSP3) e Copasa (CSMG3) em pauta regulatória."
+    entities = match_entities(text)
+    tickers = {e.ticker for e in entities}
+    assert tickers == {"SBSP3", "CSMG3"}
