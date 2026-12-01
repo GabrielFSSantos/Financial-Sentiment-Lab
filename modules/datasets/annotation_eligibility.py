@@ -22,6 +22,48 @@ _PORTFOLIO_RE = re.compile(
     r"(um pouco de|pequena (posição|fatia|exposição)|possui).{0,80}\b(sabesp|sbsp3)\b",
     re.IGNORECASE,
 )
+_WATCHLIST_MARKERS = re.compile(
+    r"(carteira|portfólio|portfolio|seleção|selecao|"
+    r"novos membros|deixam a seleção|deixam a selecao|"
+    r"retirad[ao].{0,40}seleção|substituíd|substituid|"
+    r"integra(r)?\s+(o\s+)?portfólio|entra\s+na\s+carteira|"
+    r"ações para comprar|recomendad[ao]s?\s+para\s+(compra|venda)|"
+    r"renova recomendações)",
+    re.IGNORECASE,
+)
+_TECHNICAL_TRADE_RE = re.compile(
+    r"(day\s*trade|análise gráfica|analise grafica|analis[te]s?\s+gráficos|"
+    r"força relativa|forca relativa|tendências de curt|metodologia gráfica|"
+    r"papéis sugeridos para venda são de analistas gráficos)",
+    re.IGNORECASE,
+)
+_WATCHLIST_TITLE_RE = re.compile(
+    r"(\d+\s+ações|carteira|day\s*trade|lucrar nesta semana|"
+    r"recomendad[ao]s?\s+para\s+(compra|venda))",
+    re.IGNORECASE,
+)
+_PRICE_MOVE_NEAR_SABESP_RE = re.compile(
+    r"\b(sabesp|sbsp3)\b.{0,120}"
+    r"(avanç|avanc|subiu|subiram|caiu|caiu|recuou|valoriz|desempenho).{0,80}(\d+[,.]?\d*\s*%|nos últimos)",
+    re.IGNORECASE | re.DOTALL,
+)
+_SUBSTANTIVE_SABESP_RE = re.compile(
+    r"\b(lucro|receita|prejuízo|prejuizo|ebitda|tarifa|reajuste|concessão|concessao|"
+    r"dividendo|resultado|arsesp|obras?|"
+    r"arrecada|contrato|agência|agencia|"
+    r"revisão tarifária|ad referendum)\b",
+    re.IGNORECASE,
+)
+_SABESP_CORPORATE_FACT_RE = re.compile(
+    r"\b(sabesp|sbsp3)\b.{0,100}\b(investimento|privatiza(ção|cao)|lucro|receita|"
+    r"reajuste|tarifa|concessão|concessao|resultado)\b",
+    re.IGNORECASE | re.DOTALL,
+)
+_PEER_TAG_SABESP_RE = re.compile(
+    r"(overweight|underweight|consideradas?).{0,160}\b(sabesp|sbsp3)\b|"
+    r"\b(sabesp|sbsp3)\b.{0,100}(overweight|underweight|consideradas?)",
+    re.IGNORECASE | re.DOTALL,
+)
 _EARNINGS_TEASER_RE = re.compile(
     r"divulga(m|rão|ram)\s+balanç",
     re.IGNORECASE,
@@ -54,6 +96,9 @@ _REASONS = frozenset(
         "target_only_news_digest",
         "target_only_index_component",
         "target_only_portfolio_mention",
+        "target_only_watchlist",
+        "target_only_technical_trade",
+        "target_only_price_move",
         "target_only_earnings_teaser",
         "target_only_incidental_mention",
         "target_only_author_bio",
@@ -150,18 +195,151 @@ def _is_news_digest(titulo: str, noticia: str) -> bool:
 
 
 def _is_comparator(titulo: str, noticia: str) -> bool:
-    if _sabesp_in_title(titulo):
-        return False
-    if not _OTHER_FOCUS_TITLE.search(titulo or ""):
+    if _has_substantive_sabesp_fact(titulo, noticia):
         return False
     body = noticia or ""
     if not _SABESP_RE.search(body):
         return False
-    return bool(_COMPARATOR_RE.search(body)) and len(_SABESP_RE.findall(body)) <= 3
+    if _OTHER_FOCUS_TITLE.search(titulo or "") and _COMPARATOR_RE.search(body):
+        if len(_SABESP_RE.findall(body)) <= 3:
+            return True
+    if re.search(
+        r"\b(sabesp|sbsp3)\b.{0,60}(segunda preferência|escolha setorial|lista de)",
+        body,
+        re.IGNORECASE,
+    ):
+        return True
+    if re.search(
+        r"recomenda(ção|coes).{0,200}\b(sabesp|sbsp3)\b",
+        f"{titulo}\n{body}",
+        re.IGNORECASE | re.DOTALL,
+    ):
+        if not _has_substantive_sabesp_fact(titulo, noticia):
+            if _OTHER_FOCUS_TITLE.search(titulo or ""):
+                return True
+    return False
+
+
+_BOILERPLATE_NEAR_SABESP_RE = re.compile(
+    r"todo investimento envolve|não há garantia|analistas gráficos|"
+    r"tendências de curtíssimo prazo",
+    re.IGNORECASE,
+)
+_ANALOGY_SABESP_RE = re.compile(
+    r"(semelhante|similar|parecido).{0,80}\b(sabesp|sbsp3)\b|"
+    r"\b(sabesp|sbsp3)\b.{0,60}(comparação|comparador|referência)",
+    re.IGNORECASE,
+)
+_SECTOR_PICK_LIST_RE = re.compile(
+    r"(top pick|overweight|underweight|elege|recomenda).{0,300}\b(sabesp|sbsp3)\b",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def _sabesp_evidence_windows(body: str, trailing: int = 190) -> list[str]:
+    if not body:
+        return []
+    out: list[str] = []
+    for m in _SABESP_RE.finditer(body):
+        start = max(0, m.start() - 60)
+        end = min(len(body), m.end() + trailing)
+        out.append(body[start:end])
+    return out
+
+
+def _has_substantive_sabesp_fact(titulo: str, noticia: str) -> bool:
+    if _sabesp_in_title(titulo) and not _WATCHLIST_TITLE_RE.search(titulo or ""):
+        windows = [titulo + "\n" + (noticia or "")]
+    else:
+        windows = _sabesp_evidence_windows(noticia or "")
+    if not windows:
+        return False
+    for w in windows:
+        if _ANALOGY_SABESP_RE.search(w):
+            continue
+        if re.search(
+            r"privatiza(ção|cao).{0,30}\b(sabesp|sbsp3)\b",
+            w,
+            re.IGNORECASE,
+        ) and re.search(r"semelhante|similar|modelo", w, re.IGNORECASE):
+            continue
+        if _BOILERPLATE_NEAR_SABESP_RE.search(w) and not _SABESP_CORPORATE_FACT_RE.search(w):
+            continue
+        for sent in re.split(r"[.!?]\s+", w):
+            if not _SABESP_RE.search(sent):
+                continue
+            if _SUBSTANTIVE_SABESP_RE.search(sent) or _SABESP_CORPORATE_FACT_RE.search(sent):
+                return True
+    return False
+
+
+def _is_analogy_or_sector_pick(titulo: str, noticia: str) -> bool:
+    body = noticia or ""
+    if not _SABESP_RE.search(body):
+        return False
+    combined = f"{titulo}\n{body}"
+    if not _sabesp_in_title(titulo) and (
+        _PEER_TAG_SABESP_RE.search(combined) or _SECTOR_PICK_LIST_RE.search(combined)
+    ):
+        return True
+    if _has_substantive_sabesp_fact(titulo, noticia):
+        return False
+    if _ANALOGY_SABESP_RE.search(body):
+        return True
+    if re.search(
+        r"setor\s+(de\s+)?(energia|saneamento).{0,200}\b(sabesp|sbsp3)\b",
+        body,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        if _OTHER_FOCUS_TITLE.search(titulo or ""):
+            return True
+    return False
+
+
+def _is_price_only_highlight(titulo: str, noticia: str) -> bool:
+    if _has_substantive_sabesp_fact(titulo, noticia):
+        return False
+    body = noticia or ""
+    if not _SABESP_RE.search(body):
+        return False
+    if _PRICE_MOVE_NEAR_SABESP_RE.search(body):
+        return True
+    if re.search(
+        r"destaque positivo.{0,80}\b(sabesp|sbsp3)\b",
+        body,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        return True
+    return False
+
+
+def _is_technical_trade(titulo: str, noticia: str) -> bool:
+    combined = f"{titulo}\n{noticia}"
+    if not _SABESP_RE.search(combined):
+        return False
+    if not _TECHNICAL_TRADE_RE.search(combined):
+        return False
+    if _has_substantive_sabesp_fact(titulo, noticia):
+        return False
+    return True
+
+
+def _is_watchlist_portfolio(titulo: str, noticia: str) -> bool:
+    if _has_substantive_sabesp_fact(titulo, noticia):
+        return False
+    body = noticia or ""
+    tit = titulo or ""
+    if not _SABESP_RE.search(body):
+        return False
+    if _WATCHLIST_TITLE_RE.search(tit) or _WATCHLIST_MARKERS.search(body):
+        return True
+    if _is_portfolio_mention(tit, body):
+        return True
+    return False
 
 
 def _is_portfolio_mention(titulo: str, noticia: str) -> bool:
-    if _sabesp_in_title(titulo):
+    if _sabesp_in_title(titulo) and not _WATCHLIST_TITLE_RE.search(titulo or ""):
         return False
     return bool(_PORTFOLIO_RE.search(noticia or ""))
 
@@ -264,8 +442,15 @@ def _is_enumeration_only(titulo: str, noticia: str) -> bool:
         mentions = len(_SABESP_RE.findall(body))
         if mentions == 1 and len(body) < 3500:
             return True
+    if re.search(
+        r"greve.{0,120}\b(sabesp|sbsp3)\b|\b(sabesp|sbsp3)\b.{0,80}greve",
+        body,
+        re.IGNORECASE,
+    ):
+        if not _has_substantive_sabesp_fact(titulo, noticia):
+            return True
     if re.search(r"greve.{0,80}(metrô|metro|cptm).{0,120}sabesp", body, re.IGNORECASE):
-        if not re.search(r"tarifa|reajuste|concessão|investimento|lucro|receita", body, re.IGNORECASE):
+        if not _has_substantive_sabesp_fact(titulo, noticia):
             return True
     return False
 
@@ -308,7 +493,11 @@ def assess_annotation_focus(
         ("target_only_news_digest", _is_news_digest(tit, body)),
         ("target_only_related_link", _leia_mais_before_main_fact(tit, body)),
         ("target_only_index_component", _is_index_component(body)),
+        ("target_only_technical_trade", _is_technical_trade(tit, body)),
+        ("target_only_watchlist", _is_watchlist_portfolio(tit, body)),
+        ("target_only_price_move", _is_price_only_highlight(tit, body)),
         ("target_only_comparator", _is_comparator(tit, body)),
+        ("target_only_comparator", _is_analogy_or_sector_pick(tit, body)),
         ("target_only_portfolio_mention", _is_portfolio_mention(tit, body)),
         ("target_only_earnings_teaser", _is_earnings_teaser(tit, body)),
         ("target_only_author_bio", _is_author_bio(tit, body)),
@@ -329,14 +518,12 @@ def assess_annotation_focus(
                 quality=q,
             )
 
-    # Título não menciona Sabesp e corpo tem pouca densidade de evidência
-    if not _sabesp_in_title(tit):
+    if not _sabesp_in_title(tit) and not _has_substantive_sabesp_fact(tit, body):
         mentions = len(_SABESP_RE.findall(body))
-        sab_words = sum(1 for w in body.split() if _SABESP_RE.search(w))
-        if mentions <= 1 and sab_words <= 2 and len(body) > 800:
+        if mentions <= 2 and len(body) > 600:
             flags.append("low_target_density")
             return EligibilityVerdict(
-                status="manual_review",
+                status="replace",
                 reason_code="target_insufficient_evidence",
                 evidence_snippet=_snippet(body),
                 flags=tuple(flags),

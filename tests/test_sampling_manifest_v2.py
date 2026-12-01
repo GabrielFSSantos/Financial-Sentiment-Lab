@@ -22,8 +22,33 @@ STRICT = Path(__file__).resolve().parents[1] / "data/water_utilities_corpus/arti
 
 
 @pytest.mark.skipif(not MANIFEST_V2.is_file(), reason="manifest v2 ausente")
-def test_manifest_v2_all_ids_keep() -> None:
+def test_manifest_v2_frozen_sample_shape() -> None:
+    """v2 permanece versionado; elegibilidade canônica é validada no manifesto v3."""
     data = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+    ids = data.get("news_ids") or []
+    assert len(ids) == len(set(ids)) == 120
+    assert data.get("version") == "v2_post_eligibility_audit"
+
+
+@pytest.mark.skipif(not MANIFEST_V2.is_file(), reason="manifest v2 ausente")
+def test_manifest_v2_supersedes_v1() -> None:
+    data = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
+    assert data.get("supersedes") == "sampling_manifest_OFFICIAL_20261127.json"
+    assert len(data.get("substitution_log") or []) >= 1
+
+
+MANIFEST_V3 = (
+    Path(_formation_root) / "plans/mestrado_iti/sampling_manifest_OFFICIAL_20261201_v3.json"
+    if _formation_root
+    else Path()
+)
+
+
+@pytest.mark.skipif(not MANIFEST_V3.is_file(), reason="manifest v3 ausente")
+def test_manifest_v3_chain_and_keep() -> None:
+    data = json.loads(MANIFEST_V3.read_text(encoding="utf-8"))
+    assert data.get("supersedes") == "sampling_manifest_OFFICIAL_20261201_v2.json"
+    assert data.get("version") == "v3_eligibility_refinement"
     ids = data.get("news_ids") or []
     assert len(ids) == len(set(ids)) == 120
     by_id = {r["id"]: r for r in read_csv_dicts(STRICT)}
@@ -36,10 +61,3 @@ def test_manifest_v2_all_ids_keep() -> None:
             url=row.get("url", ""),
         )
         assert campaign_status(v) == "keep", f"{nid} {v.reason_code}"
-
-
-@pytest.mark.skipif(not MANIFEST_V2.is_file(), reason="manifest v2 ausente")
-def test_manifest_v2_supersedes_v1() -> None:
-    data = json.loads(MANIFEST_V2.read_text(encoding="utf-8"))
-    assert data.get("supersedes") == "sampling_manifest_OFFICIAL_20261127.json"
-    assert len(data.get("substitution_log") or []) >= 1

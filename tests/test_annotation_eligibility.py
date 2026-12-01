@@ -25,6 +25,21 @@ MANIFEST_V1 = (
     else Path()
 )
 
+REGRESSION_12_V3 = [
+    "money_times_cbbe8e8e7c47",
+    "money_times_490d756f3cb2",
+    "money_times_78c6441facd3",
+    "money_times_47218b7d6361",
+    "money_times_75bd1bb9fa31",
+    "money_times_6e34187219e7",
+    "money_times_42891422cbd0",
+    "money_times_e7834cd40f80",
+    "money_times_dc8f76e678a3",
+    "infomoney_cdab4116520a",
+    "infomoney_edba1df77c5a",
+    "valor_1783c80d115e",
+]
+
 SUSPECT_20 = [
     "g1_economia_b84278289c57",
     "infomoney_461116392126",
@@ -87,6 +102,19 @@ def test_pool_eligible():
         "Sabesp investe R$ 1 bi",
         "A Sabesp anunciou investimentos bilionários em saneamento na Grande SP.",
     )
+
+
+def test_regression_12_v3_campaign_replace():
+  by_id = {r["id"]: r for r in read_csv_dicts(STRICT)}
+  for nid in REGRESSION_12_V3:
+    row = by_id[nid]
+    v = assess_annotation_focus(
+      row["titulo"],
+      row["noticia"],
+      fonte=row.get("fonte", ""),
+      url=row.get("url", ""),
+    )
+    assert campaign_status(v) == "replace", f"{nid} deveria ser replace ({v.reason_code})"
 
 
 @pytest.mark.skipif(not MANIFEST_V1.is_file(), reason="manifest formation ausente")
