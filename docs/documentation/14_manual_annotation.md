@@ -44,7 +44,7 @@ Os registros administrativos dos participantes permanecem fora da documentação
 
 ### Exposição e holdout (DR-024)
 
-O mapa `exposure_registry` (IDs com `blocks_evaluation` e classes de exposição) é mantido no planejamento da pesquisa, não versionado no repositório público. Para pipelines confirmatórios no clone local, use uma cópia do JSON em path controlado (por exemplo variável de ambiente `FSL_EXPOSURE_REGISTRY`) e chame `load_blocks_evaluation(registry, required=True)` em `modules/datasets/exposure_policy.py`. Ausência do arquivo com `required=True` interrompe a execução (fail-closed).
+O mapa `exposure_registry` (IDs com `blocks_evaluation` e classes de exposição) é mantido no planejamento da pesquisa, não versionado no repositório público. O JSON deve incluir `policy_version` (ex.: `2026-11-28`) e o objeto `by_id`. Para pipelines confirmatórios no clone local, use uma cópia em path controlado (por exemplo `FSL_EXPOSURE_REGISTRY`) e chame `load_blocks_evaluation(registry, required=True)` em `modules/datasets/exposure_policy.py`. Ausência, JSON vazio ou estrutura inválida com `required=True` interrompe a execução (fail-closed).
 
 Importar exportações de planilha para os CSV canônicos preservando colunas por anotador e `annotations_long.csv`.
 

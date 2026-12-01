@@ -26,6 +26,7 @@ from modules.experiment.campaign.iti_v2_statistics import (
     compute_horizon_metrics,
     metrics_to_dataframe,
 )
+from modules.experiment.campaign.temporal_reserve_policy import holdout_panel_evaluation_allowed
 from modules.experiment.campaign.iti_v2_evaluate_extras import (
     build_table_corpus,
     build_table_resources,
@@ -331,27 +332,50 @@ def evaluate_run(
                 ].copy()
             else:
                 ho_panel = panel.loc[date_series >= cutoff].copy()
-            for label, subset in (("development", dev_panel), ("holdout", ho_panel)):
-                rows = compute_horizon_metrics(
-                    subset,
-                    signal_column=signal_col,
-                    horizons=(analysis.primary_horizon_weeks,),
-                    plan=analysis,
-                )
-                (out_dir / f"metrics_{label}.json").write_text(
-                    json.dumps({"split": label, "horizons": rows}, indent=2),
+            dev_rows = compute_horizon_metrics(
+                dev_panel,
+                signal_column=signal_col,
+                horizons=(analysis.primary_horizon_weeks,),
+                plan=analysis,
+            )
+            (out_dir / "metrics_development.json").write_text(
+                json.dumps({"split": "development", "horizons": dev_rows}, indent=2),
+                encoding="utf-8",
+            )
+            if holdout_panel_evaluation_allowed(lock):
+                if not ho_panel.empty:
+                    ho_rows = compute_horizon_metrics(
+                        ho_panel,
+                        signal_column=signal_col,
+                        horizons=(analysis.primary_horizon_weeks,),
+                        plan=analysis,
+                    )
+                    (out_dir / "metrics_holdout.json").write_text(
+                        json.dumps({"split": "holdout", "horizons": ho_rows}, indent=2),
+                        encoding="utf-8",
+                    )
+                    holdout_contrasts = evaluate_split_contrasts(
+                        ho_panel,
+                        split_label="holdout_exploratory",
+                        plan=analysis,
+                        contrast_plan_path=contrast_plan_path,
+                    )
+                    ho_path = out_dir / "metrics_holdout_contrasts.json"
+                    ho_path.write_text(json.dumps(holdout_contrasts, indent=2), encoding="utf-8")
+                    paths["metrics_holdout_contrasts"] = ho_path
+            else:
+                note_path = out_dir / "metrics_holdout_blocked.json"
+                note_path.write_text(
+                    json.dumps(
+                        {
+                            "status": "blocked",
+                            "reason": "temporal_reserve_locked",
+                        },
+                        indent=2,
+                    ),
                     encoding="utf-8",
                 )
-            if not ho_panel.empty:
-                holdout_contrasts = evaluate_split_contrasts(
-                    ho_panel,
-                    split_label="holdout_exploratory",
-                    plan=analysis,
-                    contrast_plan_path=contrast_plan_path,
-                )
-                ho_path = out_dir / "metrics_holdout_contrasts.json"
-                ho_path.write_text(json.dumps(holdout_contrasts, indent=2), encoding="utf-8")
-                paths["metrics_holdout_contrasts"] = ho_path
+                paths["metrics_holdout_blocked"] = note_path
     metrics_table = metrics_to_dataframe(horizon_rows)
     metrics_table.to_csv(paths["metrics_table"], index=False)
 

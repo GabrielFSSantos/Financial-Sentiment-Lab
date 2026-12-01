@@ -1,8 +1,9 @@
 """Protocol lock P11."""
 
-from pathlib import Path
+from __future__ import annotations
 
-import pytest
+import json
+from pathlib import Path
 
 from modules.experiment.campaign.protocol_lock import (
     build_protocol_lock,
@@ -11,10 +12,20 @@ from modules.experiment.campaign.protocol_lock import (
 )
 
 
-def test_build_protocol_lock(project_root: Path, tmp_path: Path) -> None:
-    corpus = project_root / "outputs/corpus_inventory/iti_v2_p02"
-    if not (corpus / "corpus_manifest.json").is_file():
-        pytest.skip("inventário iti_v2_p02 ausente neste clone (artifact local)")
+def _seed_minimal_corpus(corpus: Path) -> None:
+    corpus.mkdir(parents=True, exist_ok=True)
+    (corpus / "articles_canonical.csv").write_text(
+        "id,titulo,noticia,data\nn1,t,h,2024-01-01\n", encoding="utf-8"
+    )
+    manifest = {"sha256": "abc", "n_articles": 1}
+    (corpus / "corpus_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    split = {"external_holdout": {"status": "none"}}
+    (corpus / "split_manifest.json").write_text(json.dumps(split), encoding="utf-8")
+
+
+def test_build_protocol_lock_synthetic(project_root: Path, tmp_path: Path) -> None:
+    corpus = tmp_path / "corpus_p02"
+    _seed_minimal_corpus(corpus)
     payload = build_protocol_lock(
         corpus_dir=corpus,
         protocol_path=project_root / "configs/campaigns/iti_v2/protocol.yaml",
@@ -22,16 +33,24 @@ def test_build_protocol_lock(project_root: Path, tmp_path: Path) -> None:
         project_root=project_root,
     )
     assert payload["hashes"]["protocol_sha256"]
-    out = write_protocol_lock(tmp_path / "protocol_lock.json", payload)
-    assert out.is_file()
-    lock_path = corpus / "protocol_lock.json"
-    backup = lock_path.read_bytes() if lock_path.is_file() else None
-    try:
-        write_protocol_lock(lock_path, payload)
-        ok, errors = verify_protocol_lock_integrity(corpus, project_root=project_root)
-        assert ok, errors
-    finally:
-        if backup is None:
-            lock_path.unlink(missing_ok=True)
-        else:
-            lock_path.write_bytes(backup)
+    write_protocol_lock(corpus / "protocol_lock.json", payload)
+    ok, errors = verify_protocol_lock_integrity(corpus, project_root=project_root)
+    assert ok, errors
+
+
+def test_build_protocol_lock_integrity_detects_tamper(
+    project_root: Path, tmp_path: Path
+) -> None:
+    corpus = tmp_path / "corpus_p02"
+    _seed_minimal_corpus(corpus)
+    payload = build_protocol_lock(
+        corpus_dir=corpus,
+        protocol_path=project_root / "configs/campaigns/iti_v2/protocol.yaml",
+        analysis_plan_path=project_root / "configs/campaigns/iti_v2/analysis_plan.yaml",
+        project_root=project_root,
+    )
+    write_protocol_lock(corpus / "protocol_lock.json", payload)
+    (corpus / "articles_canonical.csv").write_text("tampered\n", encoding="utf-8")
+    ok, errors = verify_protocol_lock_integrity(corpus, project_root=project_root)
+    assert not ok
+    assert errors

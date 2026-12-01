@@ -2,26 +2,101 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from pathlib import Path
+from typing import Any
+
+SUPPORTED_POLICY_VERSIONS = frozenset({"2026-11-28", "exposure_registry_1"})
 
 
 class ExposurePolicyError(RuntimeError):
     """Falha ao carregar ou exigir registro de exposição."""
 
 
-def load_blocks_evaluation(registry_path: Path, *, required: bool = False) -> frozenset[str]:
-    """IDs com `blocks_evaluation` no registry.
+def _registry_version(data: dict[str, Any]) -> str | None:
+    raw = data.get("schema_version") or data.get("policy_version")
+    if raw is None:
+        return None
+    return str(raw).strip()
 
-    Se ``required`` e o arquivo não existir, levanta ``ExposurePolicyError`` (fail-closed).
-    """
+
+def _validate_by_id(by_id: Any, *, required: bool) -> dict[str, dict[str, Any]]:
+    if not isinstance(by_id, dict):
+        raise ExposurePolicyError("Campo by_id ausente ou não é objeto")
+    if required and not by_id:
+        raise ExposurePolicyError("Registro de exposição vazio (by_id sem entradas)")
+    valid: dict[str, dict[str, Any]] = {}
+    for nid, meta in by_id.items():
+        if not isinstance(nid, str) or not nid.strip():
+            raise ExposurePolicyError("Chave by_id inválida")
+        if not isinstance(meta, dict):
+            raise ExposurePolicyError(f"Metadados inválidos para {nid}")
+        if "blocks_evaluation" in meta and not isinstance(meta["blocks_evaluation"], bool):
+            raise ExposurePolicyError(f"blocks_evaluation deve ser bool em {nid}")
+        if "exposure_class" in meta and meta["exposure_class"] is not None:
+            if not isinstance(meta["exposure_class"], str):
+                raise ExposurePolicyError(f"exposure_class deve ser str em {nid}")
+        valid[nid] = meta
+    if required and not valid:
+        raise ExposurePolicyError("Nenhum ID válido em by_id")
+    return valid
+
+
+def _verify_manifest_hash(data: dict[str, Any], registry_path: Path) -> None:
+    expected = data.get("manifest_sha256") or data.get("content_sha256")
+    if not expected:
+        return
+    manifest_env = os.environ.get("FSL_OFFICIAL_MANIFEST", "").strip()
+    if not manifest_env:
+        return
+    manifest_path = Path(manifest_env)
+    if not manifest_path.is_file():
+        raise ExposurePolicyError(
+            f"FSL_OFFICIAL_MANIFEST definido mas arquivo ausente: {manifest_path}"
+        )
+    digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    if digest != str(expected).strip().lower():
+        raise ExposurePolicyError(
+            "Hash do manifesto oficial diverge do registrado em exposure_registry"
+        )
+
+
+def load_registry(registry_path: Path, *, required: bool = False) -> dict[str, Any]:
+    """Carrega e valida o JSON de exposição."""
     if not registry_path.is_file():
         if required:
             raise ExposurePolicyError(
                 f"Registro de exposição obrigatório não encontrado: {registry_path}"
             )
+        return {}
+    try:
+        data = json.loads(registry_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ExposurePolicyError(f"JSON inválido em {registry_path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ExposurePolicyError("Registro de exposição deve ser um objeto JSON")
+    if required:
+        version = _registry_version(data)
+        if not version:
+            raise ExposurePolicyError(
+                "schema_version ou policy_version obrigatório quando required=True"
+            )
+        if version not in SUPPORTED_POLICY_VERSIONS:
+            raise ExposurePolicyError(f"Versão de política não suportada: {version}")
+    by_id = data.get("by_id", {})
+    data["by_id"] = _validate_by_id(by_id, required=required)
+    if required:
+        _verify_manifest_hash(data, registry_path)
+    return data
+
+
+def load_blocks_evaluation(registry_path: Path, *, required: bool = False) -> frozenset[str]:
+    """IDs com `blocks_evaluation` no registry."""
+    data = load_registry(registry_path, required=required)
+    if not data:
         return frozenset()
-    data = json.loads(registry_path.read_text(encoding="utf-8"))
     out: set[str] = set()
     for nid, meta in data.get("by_id", {}).items():
         if meta.get("blocks_evaluation"):
@@ -29,14 +104,12 @@ def load_blocks_evaluation(registry_path: Path, *, required: bool = False) -> fr
     return frozenset(out)
 
 
-def load_exposure_class(registry_path: Path, class_name: str, *, required: bool = False) -> frozenset[str]:
-    if not registry_path.is_file():
-        if required:
-            raise ExposurePolicyError(
-                f"Registro de exposição obrigatório não encontrado: {registry_path}"
-            )
+def load_exposure_class(
+    registry_path: Path, class_name: str, *, required: bool = False
+) -> frozenset[str]:
+    data = load_registry(registry_path, required=required)
+    if not data:
         return frozenset()
-    data = json.loads(registry_path.read_text(encoding="utf-8"))
     return frozenset(
         nid
         for nid, meta in data.get("by_id", {}).items()
