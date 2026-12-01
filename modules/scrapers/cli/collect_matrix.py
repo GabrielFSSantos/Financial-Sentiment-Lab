@@ -13,7 +13,16 @@ import yaml
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.pipeline.runner import run_scrape
+from modules.scrapers.runtime.playwright_preflight import PlaywrightRuntimeError, run_playwright_smoke
 from modules.scrapers.schema.outcomes import append_attempt_log
+
+
+def _site_uses_playwright(configuration, site_key: str) -> bool:
+    for site in configuration.sites:
+        if site.key == site_key:
+            strat = str(site.scraping.get("search_strategy", "")).lower()
+            return strat == "playwright"
+    return False
 
 
 def _month_windows(start: date, end: date) -> list[tuple[str, str]]:
@@ -73,6 +82,14 @@ def main(argv: list[str] | None = None) -> int:
     overlay_path = run_root / "scrapers_overlay.yaml"
     overlay_path.write_text(yaml.dump(overlay, allow_unicode=True), encoding="utf-8")
     configuration = load_scrapers_configuration(project_root=PROJECT_ROOT, config_path=overlay_path)
+    playwright_sites = [s for s in sites if _site_uses_playwright(configuration, s)]
+    playwright_blocked = False
+    if playwright_sites and not args.dry_run:
+        try:
+            run_playwright_smoke()
+        except PlaywrightRuntimeError as exc:
+            playwright_blocked = True
+            print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
     log: list[dict] = []
     for site_key in sites:
         for w_since, w_until in windows:
@@ -80,6 +97,12 @@ def main(argv: list[str] | None = None) -> int:
             if args.dry_run:
                 entry["status"] = "dry_run"
                 log.append(entry)
+                continue
+            if playwright_blocked and site_key in playwright_sites:
+                entry["status"] = "skipped_playwright"
+                entry["error"] = "playwright_preflight_failed"
+                log.append(entry)
+                append_attempt_log(run_root / "attempts.jsonl", entry)
                 continue
             try:
                 added = run_scrape(
