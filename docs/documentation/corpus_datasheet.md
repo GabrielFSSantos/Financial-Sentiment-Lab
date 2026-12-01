@@ -1,0 +1,36 @@
+# Ficha técnica do corpus — Sabesp (datasheet)
+
+Versão de referência para a dissertação (inspirada em Gebru et al., 2021; Bender & Friedman, 2018).
+
+## Motivação
+
+Estudo de sentimento financeiro **orientado à entidade** Sabesp (SBSP3) para o ITI, com avaliação humana de 120 notícias (360 julgamentos).
+
+## Composição
+
+| Camada | Artefato | Registros (dez/2026) |
+|--------|-----------|----------------------|
+| Raw strict | `data/water_utilities_corpus/articles_strict_sabesp.csv` | 1.254 |
+| Quality validated | funil `corpus_quality` (DR-022 v2) | ver `population_manifest` |
+| Entity eligible | `annotation_eligibility` v4 | ver `population_manifest` |
+| Amostra anotação | manifesto `OFFICIAL_*_DEFINITIVE` | 120 |
+
+SHA-256 strict (campanha): `57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96`.
+
+## Coleta e processamento
+
+Coleta histórica por scrapers por veículo; merge strict Sabesp; heurísticas offline de qualidade e elegibilidade (sem modelo).
+
+## Limitações conhecidas
+
+- Exame: predominância de corpo igual ao título (quarentena analítica).
+- Hiato nov/dez 2022 no arquivo (possível falha de coleta — não imputar sentimento neutro).
+- Textos integrais: preservação para pesquisa; redistribuição pública sujeita a direitos autorais (Lei 9.610/98).
+
+## Uso pretendido
+
+Classificação, alinhamento humano×modelo, ITI temporal. Não usar para inferência de mercado fora do escopo documentado.
+
+## Manutenção
+
+Bump de `QUALITY_RULES_VERSION` / `ELIGIBILITY_RULES_VERSION` em `modules/datasets/corpus_schema.py`; novo `population_manifest` antes de qualquer re-sorteio.

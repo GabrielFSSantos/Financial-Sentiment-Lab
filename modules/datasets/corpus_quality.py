@@ -74,7 +74,15 @@ def assess_text(
     body_lower = (noticia or "").lower()
     title_lower = (titulo or "").lower()
     combined = f"{title_lower} {body_lower}"
-    if any(m in combined for m in _NAVIGATION_MARKERS):
+    fonte_low = (fonte or "").lower()
+    nav_zone = body_lower
+    if len(body_lower) > 400:
+        cut = max(int(len(body_lower) * 0.55), len(body_lower) - 2500)
+        nav_zone = body_lower[cut:]
+    if "infomoney" in fonte_low or "money times" in fonte_low:
+        if any(m in nav_zone for m in _NAVIGATION_MARKERS):
+            flags.append("likely_navigation")
+    elif any(m in combined for m in _NAVIGATION_MARKERS):
         flags.append("likely_navigation")
     tickers = _TICKER_RE.findall(noticia or "")
     if len(tickers) >= 8 and not _SABESP_RE.search(combined):

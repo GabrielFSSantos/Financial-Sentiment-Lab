@@ -52,7 +52,9 @@ Importar exportações de planilha para os CSV canônicos preservando colunas po
 
 **Qualidade textual do pacote operacional (100):** heurísticas em `modules/datasets/corpus_quality.py` (DR-022) excluem corpo=título, roundup e paywall Valor offline; a coleta futura aplica o mesmo gate em `build_strict_corpus`. Renovar os 100 itens nas planilhas de rotulação **não** altera sozinho os CSV canônicos até import explícito pós-adjudicação.
 
-**Campanha oficial 120 (DR-028):** o sorteio inicial permanece registrado; substituições por foco/elegibilidade geram uma **versão v2** do manifesto sem apagar a anterior. Cada notícia da amostra final passa por auditoria (`annotation_eligibility` + qualidade textual). Os três avaliadores leem o **mesmo texto congelado** exportado do corpus (`text_sha256`), não o site ao vivo. *Inconclusivo* reserva-se a surpresas durante a leitura — não substitui pré-triagem de itens inadequados.
+**Tríade pré-coleta (DR-032):** *inelegível* = não entra na população de sorteio; *inconclusivo* = surpresa na leitura do texto congelado; *neutro* = evidência válida sem direção predominante para a Sabesp.
+
+**Campanha oficial 120 (DR-028 → DEFINITIVE):** manifestos v1–v3 são histórico; o sorteio **DEFINITIVE** é único sobre a população já elegível (sem substituição pós-draw). Cada notícia da amostra final passa por auditoria (`annotation_eligibility` + qualidade textual). Os três avaliadores leem o **mesmo texto congelado** exportado do corpus (`text_sha256`), não o site ao vivo. *Inconclusivo* reserva-se a surpresas durante a leitura — não substitui pré-triagem de itens inadequados.
 
 ## Métricas
 

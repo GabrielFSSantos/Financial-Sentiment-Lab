@@ -104,6 +104,19 @@ def test_pool_eligible():
     )
 
 
+def test_swing_trade_recommendation_replace():
+    by_id = {r["id"]: r for r in read_csv_dicts(STRICT)}
+    row = by_id["money_times_8830de71c2e6"]
+    v = assess_annotation_focus(
+        row["titulo"],
+        row["noticia"],
+        fonte=row.get("fonte", ""),
+        url=row.get("url", ""),
+    )
+    assert campaign_status(v) == "replace"
+    assert v.reason_code in {"target_only_technical_trade", "target_only_swing_trade"}
+
+
 def test_regression_12_v3_campaign_replace():
   by_id = {r["id"]: r for r in read_csv_dicts(STRICT)}
   for nid in REGRESSION_12_V3:

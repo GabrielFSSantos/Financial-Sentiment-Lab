@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from modules.datasets.annotation_eligibility import assess_annotation_focus, campaign_status
 from modules.datasets.corpus_quality import assess_text
 
 
@@ -71,6 +72,38 @@ def eligible_rows(
     return out
 
 
+def entity_eligible_rows(
+    rows: list[dict[str, str]],
+    *,
+    exclude_ids: frozenset[str] | None = None,
+) -> list[dict[str, str]]:
+    """População de sorteio: qualidade textual + foco Sabesp (keep)."""
+    exclude = exclude_ids or frozenset()
+    out: list[dict[str, str]] = []
+    for r in rows:
+        nid = r.get("id", r.get("news_id", ""))
+        if not nid or nid in exclude:
+            continue
+        q = assess_text(
+            r.get("titulo", ""),
+            r.get("noticia", ""),
+            fonte=r.get("fonte", ""),
+            url=r.get("url", ""),
+        )
+        if not q.evaluable_for_annotation:
+            continue
+        v = assess_annotation_focus(
+            r.get("titulo", ""),
+            r.get("noticia", ""),
+            fonte=r.get("fonte", ""),
+            url=r.get("url", ""),
+        )
+        if campaign_status(v) != "keep":
+            continue
+        out.append(r)
+    return out
+
+
 def allocate_strata(
     by_stratum: dict[str, list[dict[str, str]]],
     n_total: int,
@@ -111,9 +144,13 @@ def stratified_draw(
     n_total: int,
     seed: int,
     exclude_ids: frozenset[str] | None = None,
+    use_entity_eligibility: bool = False,
 ) -> dict[str, Any]:
     exclude = exclude_ids or frozenset()
-    pool = eligible_rows(rows, exclude_ids=exclude)
+    if use_entity_eligibility:
+        pool = entity_eligible_rows(rows, exclude_ids=exclude)
+    else:
+        pool = eligible_rows(rows, exclude_ids=exclude)
     by_stratum: dict[str, list[dict[str, str]]] = defaultdict(list)
     for r in pool:
         by_stratum[stratum_key(r.get("fonte", ""), r.get("data", ""))].append(r)

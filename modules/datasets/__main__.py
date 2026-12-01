@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from modules.datasets import PROJECT_ROOT
 from modules.datasets.assets import (
@@ -118,6 +119,17 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output",
         default="data/water_utilities_corpus/corpus_quality_audit.csv",
         help="CSV de saída com flags por id.",
+    )
+
+    integral_parser = subparsers.add_parser(
+        "audit-integral",
+        help="Auditoria estrutural 1.254 + reconciliação triagem opcional.",
+    )
+    integral_parser.add_argument("csv_path", nargs="?", default="data/water_utilities_corpus/articles_strict_sabesp.csv")
+    integral_parser.add_argument("--triagem", type=Path, default=None)
+    integral_parser.add_argument(
+        "--output-dir",
+        default="outputs/corpus_inventory/corpus_integral",
     )
 
     return parser
@@ -250,6 +262,24 @@ def _cmd_prepare_corpus(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_audit_integral(args: argparse.Namespace) -> int:
+    from modules.datasets.corpus_integral_audit import run_integral_audit
+
+    csv_path = Path(args.csv_path)
+    if not csv_path.is_absolute():
+        csv_path = PROJECT_ROOT / csv_path
+    out_dir = Path(args.output_dir)
+    if not out_dir.is_absolute():
+        out_dir = PROJECT_ROOT / out_dir
+    triagem = args.triagem
+    if triagem and not triagem.is_absolute():
+        triagem = PROJECT_ROOT / triagem
+    paths = run_integral_audit(csv_path, triagem_csv=triagem, output_dir=out_dir)
+    for k, v in paths.items():
+        print(f"{k}: {v}")
+    return 0
+
+
 def _cmd_audit_corpus(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -309,6 +339,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_select_holdout(args)
     if args.command == "audit-corpus":
         return _cmd_audit_corpus(args)
+    if args.command == "audit-integral":
+        return _cmd_audit_integral(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

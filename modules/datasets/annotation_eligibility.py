@@ -32,9 +32,11 @@ _WATCHLIST_MARKERS = re.compile(
     re.IGNORECASE,
 )
 _TECHNICAL_TRADE_RE = re.compile(
-    r"(day\s*trade|análise gráfica|analise grafica|analis[te]s?\s+gráficos|"
+    r"(day\s*trade|swing\s*trade|análise gráfica|analise grafica|analis[te]s?\s+gráficos|"
     r"força relativa|forca relativa|tendências de curt|metodologia gráfica|"
-    r"papéis sugeridos para venda são de analistas gráficos)",
+    r"papéis sugeridos para venda são de analistas gráficos|"
+    r"pontos? de entrada|preço[- ]alvo|nível de stop|stop\s*loss|"
+    r"alvo de R\$|expectativa de ganho.{0,40}\%)",
     re.IGNORECASE,
 )
 _WATCHLIST_TITLE_RE = re.compile(
@@ -268,8 +270,19 @@ def _has_substantive_sabesp_fact(titulo: str, noticia: str) -> bool:
         for sent in re.split(r"[.!?]\s+", w):
             if not _SABESP_RE.search(sent):
                 continue
-            if _SUBSTANTIVE_SABESP_RE.search(sent) or _SABESP_CORPORATE_FACT_RE.search(sent):
+            if re.search(r"greve|apoiou a greve", sent, re.IGNORECASE):
+                if not re.search(
+                    r"\b(sabesp|sbsp3)\b.{0,90}\b(lucro|receita|tarifa|reajuste|resultado|ebitda)\b",
+                    sent,
+                    re.IGNORECASE,
+                ):
+                    continue
+            if _SABESP_CORPORATE_FACT_RE.search(sent):
                 return True
+            for m in _SABESP_RE.finditer(sent):
+                tail = sent[m.end() : m.end() + 110]
+                if _SUBSTANTIVE_SABESP_RE.search(tail):
+                    return True
     return False
 
 
