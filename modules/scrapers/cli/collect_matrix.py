@@ -11,9 +11,18 @@ from pathlib import Path
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.campaign.loader import (
+    apply_campaign_to_overlay,
+    assert_resume_compatible,
+    campaign_fingerprint,
+    load_campaign,
+    write_run_manifest,
+)
 from modules.scrapers.cli.matrix_run import (
+    RunLockHandle,
     acquire_run_lock,
     load_completed_cells,
+    merge_matrix_summaries,
     release_run_lock,
 )
 from modules.scrapers.config.loader import load_scrapers_configuration
@@ -52,6 +61,27 @@ def _month_windows(start: date, end: date) -> list[tuple[str, str]]:
     return windows
 
 
+def _load_existing_summary(summary_path: Path) -> dict | None:
+    if not summary_path.is_file():
+        return None
+    try:
+        return json.loads(summary_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
+def _planned_cells(
+    sites: list[str],
+    windows: list[tuple[str, str]],
+    completed: set[tuple[str, str, str]],
+    log: list[dict],
+) -> tuple[int, int]:
+    planned = len(sites) * len(windows)
+    ok_like = {"ok", "skipped_resume", "dry_run"}
+    finished = sum(1 for e in log if e.get("status") in ok_like)
+    return planned, finished
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Recoleta matriz mensal (sem state legado).")
     p.add_argument("--config", default="configs/campaigns/sabesp_scraper_validation/campaign.yaml")
@@ -60,67 +90,96 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args(argv)
     cfg_path = PROJECT_ROOT / args.config
-    meta = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-    defaults = meta.get("run_defaults", {})
-    since = defaults.get("since", "2022-05-02")
-    until = defaults.get("until", "2024-04-30")
-    sites = meta.get("sites") or []
+    campaign = load_campaign(cfg_path)
+    defaults = campaign.run_defaults
+    since = str(defaults.get("since", "2022-05-02"))
+    until = str(defaults.get("until", "2024-04-30"))
+    sites = list(campaign.sites)
     if args.site:
         sites = [args.site]
     start = date.fromisoformat(since)
     end = date.fromisoformat(until)
     windows = _month_windows(start, end)
-    reports_rel = meta.get("paths", {}).get(
+    reports_rel = campaign.paths.get(
         "scrape_reports", "outputs/campaigns/sabesp_scraper_validation/scrape"
     )
-    runs_rel = meta.get("paths", {}).get(
+    runs_rel = campaign.paths.get(
         "runs_root", "data/campaigns/sabesp_scraper_validation/scrapers/runs"
     )
     reports_dir = PROJECT_ROOT / reports_rel / args.run_id
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    scrapers_yaml = PROJECT_ROOT / defaults.get("scrapers_config", "configs/scrapers.yaml")
+    scrapers_yaml = PROJECT_ROOT / str(defaults.get("scrapers_config", "configs/scrapers.yaml"))
     run_root = PROJECT_ROOT / runs_rel / args.run_id
     attempts_path = run_root / "attempts.jsonl"
     summary_path = reports_dir / "matrix_summary.json"
-    if args.dry_run and summary_path.is_file():
-        print("DRY-RUN: matrix_summary existente preservado", summary_path)
+    config_sha = campaign_fingerprint(campaign=campaign, scrapers_config=scrapers_yaml)
+
+    if args.dry_run:
+        completed_preview = load_completed_cells(
+            attempts_path,
+            reports_dir=reports_dir,
+            require_cell_reports=False,
+        )
+        print(
+            f"DRY-RUN run={args.run_id} células={len(sites)*len(windows)} "
+            f"já_ok={len(completed_preview)}"
+        )
         return 0
-    lock = None
-    if not args.dry_run:
-        lock = acquire_run_lock(run_root, args.run_id)
-    completed = load_completed_cells(attempts_path) if not args.dry_run else set()
-    overlay = yaml.safe_load(scrapers_yaml.read_text(encoding="utf-8"))
-    overlay.setdefault("defaults", {})
-    try:
-        rel = run_root.relative_to(PROJECT_ROOT).as_posix()
-    except ValueError:
-        rel = f"data/runs/{args.run_id}"
-    overlay["defaults"]["raw_dir"] = f"{rel}/raw"
-    overlay["defaults"]["state_path"] = f"{rel}/.scrape_state.json"
-    overlay["defaults"]["collection_mode"] = defaults.get("collection_mode", "strict")
-    overlay_path = run_root / "scrapers_overlay.yaml"
-    overlay_path.write_text(yaml.dump(overlay, allow_unicode=True), encoding="utf-8")
-    configuration = load_scrapers_configuration(project_root=PROJECT_ROOT, config_path=overlay_path)
-    playwright_sites = [s for s in sites if _site_uses_playwright(configuration, s)]
-    playwright_blocked = False
-    if playwright_sites and not args.dry_run:
-        try:
-            run_playwright_smoke()
-        except PlaywrightRuntimeError as exc:
-            playwright_blocked = True
-            print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
+
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    assert_resume_compatible(
+        run_root,
+        campaign_id=campaign.campaign_id,
+        config_sha256=config_sha,
+    )
+    lock: RunLockHandle | None = None
+    completed = load_completed_cells(attempts_path, reports_dir=reports_dir)
     log: list[dict] = []
+    exit_code = 0
     try:
+        lock = acquire_run_lock(
+            run_root,
+            args.run_id,
+            campaign_id=campaign.campaign_id,
+            config_sha256=config_sha,
+        )
+        overlay = yaml.safe_load(scrapers_yaml.read_text(encoding="utf-8"))
+        overlay = apply_campaign_to_overlay(overlay, campaign)
+        overlay.setdefault("defaults", {})
+        try:
+            rel = run_root.relative_to(PROJECT_ROOT).as_posix()
+        except ValueError:
+            rel = f"data/runs/{args.run_id}"
+        overlay["defaults"]["raw_dir"] = f"{rel}/raw"
+        overlay["defaults"]["state_path"] = f"{rel}/.scrape_state.json"
+        overlay["defaults"]["collection_mode"] = defaults.get("collection_mode", "strict")
+        overlay_path = run_root / "scrapers_overlay.yaml"
+        overlay_path.write_text(yaml.dump(overlay, allow_unicode=True), encoding="utf-8")
+        configuration = load_scrapers_configuration(
+            project_root=PROJECT_ROOT, config_path=overlay_path
+        )
+        playwright_sites = [s for s in sites if _site_uses_playwright(configuration, s)]
+        playwright_blocked = False
+        if playwright_sites:
+            try:
+                run_playwright_smoke()
+            except PlaywrightRuntimeError as exc:
+                playwright_blocked = True
+                print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
+        write_run_manifest(
+            run_root,
+            campaign=campaign,
+            config_sha256=config_sha,
+            run_id=args.run_id,
+            planned_sites=tuple(campaign.sites),
+            since=since,
+            until=until,
+        )
         for site_key in sites:
             for w_since, w_until in windows:
                 cell_key = (site_key, w_since, w_until)
                 entry = {"site": site_key, "since": w_since, "until": w_until, "status": "pending"}
-                if not args.dry_run and cell_key in completed:
+                if cell_key in completed:
                     entry["status"] = "skipped_resume"
-                    log.append(entry)
-                    continue
-                if args.dry_run:
-                    entry["status"] = "dry_run"
                     log.append(entry)
                     continue
                 if playwright_blocked and site_key in playwright_sites:
@@ -142,6 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                 except Exception as exc:
                     entry["status"] = "error"
                     entry["error"] = str(exc)
+                    exit_code = 1
                 log.append(entry)
                 (reports_dir / f"{site_key}_{w_since}_{w_until}.json").write_text(
                     json.dumps(entry, indent=2),
@@ -149,21 +209,24 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 append_attempt_log(attempts_path, entry)
     finally:
-        if lock is not None:
-            release_run_lock(lock)
-    summary = {
-        "run_id": args.run_id,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "windows": len(windows),
-        "sites": len(sites),
-        "cells_planned": len(sites) * len(windows),
-        "cells_logged": len(log),
-        "entries": log,
-    }
-    if not args.dry_run:
+        partial = {
+            "run_id": args.run_id,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "windows": len(windows),
+            "sites": len(sites),
+            "cells_planned": len(sites) * len(windows),
+            "entries": log,
+        }
+        existing = _load_existing_summary(summary_path)
+        summary = merge_matrix_summaries(existing, partial)
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        print(summary_path, "cells=", len(log))
-    return 0
+        planned, finished = _planned_cells(sites, windows, completed, log)
+        if finished < planned or any(e.get("status") == "error" for e in log):
+            exit_code = 1
+        print(summary_path, "cells=", summary.get("cells_logged"), "exit=", exit_code)
+        release_run_lock(lock)
+
+    return exit_code
 
 
 if __name__ == "__main__":

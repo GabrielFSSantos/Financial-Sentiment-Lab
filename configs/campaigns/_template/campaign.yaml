@@ -1,0 +1,24 @@
+schema_version: "campaign_1"
+campaign_id: example_campaign
+description: "Template mínimo — copiar e ajustar paths antes de executar."
+official_data_immutable: false
+promote_automatically: false
+sector:
+  id: example_sector
+entities_profile:
+  config: configs/entities.yaml
+discovery:
+  queries:
+    - EmpresaA
+    - setor exemplo
+run_defaults:
+  since: "2022-01-01"
+  until: "2022-12-31"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers.yaml
+paths:
+  runs_root: data/campaigns/example_campaign/scrapers/runs
+  candidates_root: data/campaigns/example_campaign/datasets/candidates
+  scrape_reports: outputs/campaigns/example_campaign/scrape
+sites: []

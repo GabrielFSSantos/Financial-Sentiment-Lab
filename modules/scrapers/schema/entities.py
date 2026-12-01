@@ -156,43 +156,99 @@ NAME_ALIASES = (
     _name_aliases_from_config(_CONFIG) if _CONFIG else _name_aliases_from_config({})
 )
 
-_PATTERNS: tuple[tuple[re.Pattern[str], EntityMatch], ...] = tuple(
-    (
-        re.compile(rf"\b{re.escape(entity.company)}\b", re.I),
-        entity,
+def _build_patterns(
+    entities: tuple[EntityMatch, ...],
+    ticker_aliases: tuple[tuple[str, EntityMatch], ...],
+    name_aliases: tuple[tuple[str, EntityMatch], ...],
+) -> tuple[tuple[re.Pattern[str], EntityMatch], ...]:
+    return tuple(
+        (
+            re.compile(rf"\b{re.escape(entity.company)}\b", re.I),
+            entity,
+        )
+        for entity in entities
+    ) + tuple(
+        (
+            re.compile(rf"\b{re.escape(ticker)}\b", re.I),
+            entity,
+        )
+        for ticker, entity in ticker_aliases
+    ) + tuple(
+        (
+            re.compile(rf"\b{re.escape(name)}\b", re.I),
+            entity,
+        )
+        for name, entity in name_aliases
     )
-    for entity in SANITATION_ENTITIES
-) + tuple(
-    (
-        re.compile(rf"\b{re.escape(ticker)}\b", re.I),
-        entity,
-    )
-    for ticker, entity in TICKER_ALIASES
-) + tuple(
-    (
-        re.compile(rf"\b{re.escape(name)}\b", re.I),
-        entity,
-    )
-    for name, entity in NAME_ALIASES
+
+
+_PATTERNS: tuple[tuple[re.Pattern[str], EntityMatch], ...] = _build_patterns(
+    SANITATION_ENTITIES, TICKER_ALIASES, NAME_ALIASES
 )
+
+
+@dataclass(frozen=True)
+class EntityRuntime:
+    patterns: tuple[tuple[re.Pattern[str], EntityMatch], ...]
+    sector_keywords: tuple[str, ...]
+
+    def match_entities(self, text: str) -> tuple[EntityMatch, ...]:
+        haystack = str(text or "")
+        found: dict[str, EntityMatch] = {}
+        for pattern, entity in self.patterns:
+            if pattern.search(haystack):
+                key = entity.ticker or entity.company
+                found.setdefault(key, entity)
+        return tuple(found.values())
+
+    def match_entity(self, text: str) -> EntityMatch | None:
+        matches = self.match_entities(text)
+        return matches[0] if matches else None
+
+    def matches_sector_keywords(self, text: str) -> bool:
+        haystack = str(text or "").lower()
+        return any(keyword in haystack for keyword in self.sector_keywords)
+
+
+_DEFAULT_RUNTIME = EntityRuntime(patterns=_PATTERNS, sector_keywords=SECTOR_KEYWORDS)
+
+
+def runtime_from_config_path(path: Path) -> EntityRuntime:
+    with path.open(encoding="utf-8") as handle:
+        raw = yaml.safe_load(handle)
+    if not isinstance(raw, Mapping):
+        return _DEFAULT_RUNTIME
+    entities = _entities_from_config(raw)
+    sector_keywords = _sector_keywords_from_config(raw)
+    tickers = _aliases_from_config(raw, entities)
+    names = _name_aliases_from_config(raw)
+    return EntityRuntime(
+        patterns=_build_patterns(entities, tickers, names),
+        sector_keywords=sector_keywords,
+    )
+
+
+def resolve_entity_runtime(defaults: Mapping[str, Any] | None) -> EntityRuntime:
+    if not defaults:
+        return _DEFAULT_RUNTIME
+    rel = str(defaults.get("entities_config", "")).strip()
+    if rel:
+        path = Path(rel)
+        if not path.is_absolute():
+            path = CONFIGS_DIR.parent / rel
+        if path.is_file():
+            return runtime_from_config_path(path)
+    return _DEFAULT_RUNTIME
 
 
 def match_entities(text: str) -> tuple[EntityMatch, ...]:
     """Todas as entidades distintas (por ticker) mencionadas no texto."""
-    haystack = str(text or "")
-    found: dict[str, EntityMatch] = {}
-    for pattern, entity in _PATTERNS:
-        if pattern.search(haystack):
-            key = entity.ticker or entity.company
-            found.setdefault(key, entity)
-    return tuple(found.values())
+    return _DEFAULT_RUNTIME.match_entities(text)
 
 
 def match_entity(text: str) -> EntityMatch | None:
-    matches = match_entities(text)
-    return matches[0] if matches else None
+    return _DEFAULT_RUNTIME.match_entity(text)
 
 
 def matches_sector_keywords(text: str) -> bool:
-    haystack = str(text or "").lower()
-    return any(keyword in haystack for keyword in SECTOR_KEYWORDS)
+    return _DEFAULT_RUNTIME.matches_sector_keywords(text)

@@ -12,11 +12,7 @@ from modules.scrapers.core.html import extract_paragraphs, extract_title, parse_
 from modules.scrapers.core.http import fetch_text, sleep
 from modules.scrapers.core.search import SearchHit, discover_links
 from modules.scrapers.pipeline.state import is_url_seen
-from modules.scrapers.schema.entities import (
-    PENDING_COMPANY,
-    match_entity,
-    matches_sector_keywords,
-)
+from modules.scrapers.schema.entities import PENDING_COMPANY, resolve_entity_runtime
 from modules.datasets.corpus_quality import passes_strict_corpus_gate
 from modules.scrapers.schema.csv import normalize_url
 
@@ -33,6 +29,7 @@ class SiteScraper:
         self.site = site
         self.defaults = configuration.defaults
         self.scraping: Mapping[str, Any] = site.scraping
+        self._entity_runtime = resolve_entity_runtime(self.defaults)
 
     def scrape(
         self,
@@ -49,12 +46,9 @@ class SiteScraper:
 
         since_date = datetime.strptime(since, "%Y-%m-%d").date()
         until_date = datetime.strptime(until, "%Y-%m-%d").date()
-        queries = tuple(
-            self.scraping.get(
-                "search_queries",
-                ("Sabesp", "Copasa", "Sanepar", "saneamento"),
-            )
-        )
+        queries = tuple(self.scraping.get("search_queries") or ())
+        if not queries:
+            queries = ("saneamento",)
         strategy = str(self.scraping.get("search_strategy", "html"))
 
         hits = discover_links(
@@ -138,14 +132,17 @@ class SiteScraper:
         if not passes_strict_corpus_gate(title, body, url=article_url):
             return None, "reject"
 
-        entity = match_entity(combined)
-        if entity is None:
-            if collection_mode != "broad" or not matches_sector_keywords(combined):
+        matches = self._entity_runtime.match_entities(combined)
+        if not matches:
+            if collection_mode != "broad" or not self._entity_runtime.matches_sector_keywords(
+                combined
+            ):
                 return None, "reject"
             empresa = PENDING_COMPANY
-            setor = "Saneamento"
+            setor = str(self.defaults.get("sector_id", "Saneamento"))
             ticker = ""
         else:
+            entity = matches[0]
             empresa = entity.company
             setor = entity.sector
             ticker = entity.ticker

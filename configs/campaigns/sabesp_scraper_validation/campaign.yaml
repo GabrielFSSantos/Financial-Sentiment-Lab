@@ -4,6 +4,16 @@ description: "Recoleta histórica isolada — candidatos sem promoção automát
 official_data_immutable: false
 promote_automatically: false
 inherits_period_from: sabesp_mestrado
+sector:
+  id: water_utilities_br
+entities_profile:
+  config: configs/entities.yaml
+discovery:
+  queries:
+    - Sabesp
+    - Copasa
+    - Sanepar
+    - saneamento
 run_defaults:
   since: "2022-05-02"
   until: "2024-04-30"

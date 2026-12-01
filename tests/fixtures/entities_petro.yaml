@@ -1,0 +1,14 @@
+entities:
+- company: Petrobras
+  sector: Energia
+  ticker: PETR4
+name_aliases: []
+schema_version: '1.0'
+sector_keywords:
+- energia
+- "petr\xF3leo"
+ticker_aliases:
+  PETR4:
+    company: Petrobras
+    sector: Energia
+    ticker: PETR4

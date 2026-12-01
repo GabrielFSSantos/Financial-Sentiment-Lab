@@ -1,0 +1,184 @@
+"""Carrega campanha campaign_1 e aplica ao overlay de scrapers."""
+
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Mapping
+
+import yaml
+
+from modules.scrapers import PROJECT_ROOT
+
+
+@dataclass(frozen=True)
+class CampaignSpec:
+    campaign_id: str
+    schema_version: str
+    source_path: Path
+    paths: Mapping[str, str]
+    run_defaults: Mapping[str, Any]
+    sites: tuple[str, ...]
+    entities_config: Path | None
+    discovery_queries: tuple[str, ...]
+    sector_id: str
+
+    @property
+    def runs_root(self) -> Path:
+        rel = self.paths.get("runs_root", "data/campaigns/_unknown/scrapers/runs")
+        return PROJECT_ROOT / rel
+
+
+def load_campaign(path: Path) -> CampaignSpec:
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"Campanha inválida: {path}")
+    schema = str(raw.get("schema_version", "")).strip()
+    if schema != "campaign_1":
+        raise ValueError(f"{path}: schema_version esperado campaign_1, obtido {schema!r}")
+    campaign_id = str(raw.get("campaign_id", "")).strip()
+    if not campaign_id:
+        raise ValueError(f"{path}: campaign_id obrigatório")
+    paths = dict(raw.get("paths") or {})
+    run_defaults = dict(raw.get("run_defaults") or {})
+    sites_raw = raw.get("sites") or []
+    sites = tuple(str(s) for s in sites_raw) if isinstance(sites_raw, list) else ()
+
+    entities_profile = raw.get("entities_profile") or {}
+    entities_path: Path | None = None
+    if isinstance(entities_profile, Mapping):
+        src = str(entities_profile.get("config", "")).strip()
+        if src:
+            entities_path = PROJECT_ROOT / src
+
+    discovery = raw.get("discovery") or {}
+    queries: tuple[str, ...] = ()
+    if isinstance(discovery, Mapping):
+        q = discovery.get("queries")
+        if isinstance(q, list) and q:
+            queries = tuple(str(x) for x in q)
+
+    sector = raw.get("sector") or {}
+    sector_id = "default"
+    if isinstance(sector, Mapping):
+        sector_id = str(sector.get("id", "default"))
+
+    return CampaignSpec(
+        campaign_id=campaign_id,
+        schema_version=schema,
+        source_path=path.resolve(),
+        paths=paths,
+        run_defaults=run_defaults,
+        sites=sites,
+        entities_config=entities_path,
+        discovery_queries=queries,
+        sector_id=sector_id,
+    )
+
+
+def campaign_fingerprint(*, campaign: CampaignSpec, scrapers_config: Path) -> str:
+    parts = [
+        campaign.source_path.read_bytes(),
+        scrapers_config.read_bytes() if scrapers_config.is_file() else b"",
+        campaign.campaign_id.encode(),
+        ",".join(campaign.sites).encode(),
+        ",".join(campaign.discovery_queries).encode(),
+    ]
+    return hashlib.sha256(b"|".join(parts)).hexdigest()
+
+
+def apply_campaign_to_overlay(
+    overlay: dict[str, Any],
+    campaign: CampaignSpec,
+) -> dict[str, Any]:
+    defaults = dict(overlay.get("defaults") or {})
+    if campaign.entities_config is not None:
+        defaults["entities_config"] = str(
+            campaign.entities_config.relative_to(PROJECT_ROOT)
+            if campaign.entities_config.is_relative_to(PROJECT_ROOT)
+            else campaign.entities_config
+        )
+    defaults["campaign_id"] = campaign.campaign_id
+    defaults["sector_id"] = campaign.sector_id
+    overlay["defaults"] = defaults
+
+    if not campaign.discovery_queries:
+        return overlay
+
+    sites = overlay.get("sites")
+    if not isinstance(sites, dict):
+        return overlay
+    for key, site in sites.items():
+        if not isinstance(site, Mapping):
+            continue
+        scraping = dict(site.get("scraping") or {})
+        scraping["search_queries"] = list(campaign.discovery_queries)
+        site = dict(site)
+        site["scraping"] = scraping
+        sites[key] = site
+    overlay["sites"] = sites
+    return overlay
+
+
+def write_run_manifest(
+    run_root: Path,
+    *,
+    campaign: CampaignSpec,
+    config_sha256: str,
+    run_id: str,
+    planned_sites: tuple[str, ...],
+    since: str,
+    until: str,
+) -> Path:
+    import json
+    from datetime import datetime, timezone
+
+    manifest = {
+        "run_id": run_id,
+        "campaign_id": campaign.campaign_id,
+        "config_sha256": config_sha256,
+        "campaign_path": str(campaign.source_path),
+        "planned_sites": list(planned_sites),
+        "since": since,
+        "until": until,
+        "written_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = run_root / "run_manifest.json"
+    if path.is_file():
+        return path
+    path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return path
+
+
+def read_run_manifest(run_root: Path) -> dict[str, Any] | None:
+    import json
+
+    path = run_root / "run_manifest.json"
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def assert_resume_compatible(
+    run_root: Path,
+    *,
+    campaign_id: str,
+    config_sha256: str,
+) -> None:
+    manifest = read_run_manifest(run_root)
+    if manifest is None:
+        return
+    if manifest.get("campaign_id") != campaign_id:
+        raise SystemExit(
+            f"run_manifest campanha {manifest.get('campaign_id')!r} "
+            f"incompatível com {campaign_id!r}"
+        )
+    if manifest.get("config_sha256") != config_sha256:
+        raise SystemExit(
+            "run_manifest config_sha256 não confere com a configuração atual"
+        )

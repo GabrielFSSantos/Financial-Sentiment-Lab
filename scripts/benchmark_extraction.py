@@ -4,21 +4,39 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
-from modules.scrapers.core.html import extract_paragraphs, extract_title, parse_html
+from modules.scrapers.benchmark.editorial import compare_fixture_html, pick_recommended
 
 
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("html_path", type=Path)
-    p.add_argument("--selector", default="article p, .content-text__container p")
+    p.add_argument("--selector", action="append", default=[])
+    p.add_argument("--output", type=Path, default=None)
     args = p.parse_args()
-    html = args.html_path.read_text(encoding="utf-8")
-    soup = parse_html(html)
-    title = extract_title(soup) or ""
-    body = extract_paragraphs(soup, args.selector)
-    print(f"titulo_len={len(title)} body_len={len(body)} title_eq_body={title.strip() == body.strip()}")
+    selectors: list[tuple[str, str]] = [
+        ("default", "article p, .content-text__container p"),
+    ]
+    for raw in args.selector:
+        if ":" in raw:
+            label, sel = raw.split(":", 1)
+            selectors.append((label.strip(), sel.strip()))
+        else:
+            selectors.append((f"custom_{len(selectors)}", raw))
+
+    candidates = compare_fixture_html(args.html_path, selectors)
+    report = {
+        "html_path": str(args.html_path),
+        "candidates": [c.to_dict() for c in candidates],
+        "recommended": pick_recommended(candidates),
+    }
+    text = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(text, encoding="utf-8")
+    print(text)
     return 0
 
 
