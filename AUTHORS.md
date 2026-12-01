@@ -8,10 +8,17 @@ Autor do código, testes, configurações, documentação em `docs/` (exceto cit
 
 Autoria acadêmica do manuscrito: ver `docs/dissertacao_ppgcc/dissertacao_ppgcc.tex` (`\autor{...}`).
 
-## Colaboração sem autoria de código
+## Orientação
 
-- **Michel Carlo Rodrigues Leles** — orientação acadêmica.
-- Anotadores especialistas e consultoria de infraestrutura (HPC) — ver [CONTRIBUTORS.md](CONTRIBUTORS.md) (não implica coautoria do software).
+**Michel Carlo Rodrigues Leles** — orientação acadêmica.
+
+## Colaboração científica e técnica
+
+O desenvolvimento da pesquisa conta com a orientação acadêmica de Michel Carlo Rodrigues Leles e com a colaboração de participantes externos em atividades específicas, incluindo a avaliação humana de notícias e o apoio à preparação da infraestrutura computacional.
+
+As contribuições individuais são reconhecidas em [CONTRIBUTORS.md](CONTRIBUTORS.md), considerando a natureza das atividades efetivamente realizadas.
+
+O reconhecimento como colaborador da pesquisa não estabelece automaticamente autoria do software ou coautoria do manuscrito acadêmico. A atribuição de autoria de futuras publicações deverá considerar as contribuições efetivas, os acordos entre os participantes e os critérios editoriais aplicáveis.
 
 ## Contribuições externas
 

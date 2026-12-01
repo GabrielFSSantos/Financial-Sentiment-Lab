@@ -9,7 +9,9 @@ A pesquisa parte de notícias (datasets versionados ou coletados por scraper), a
 - **Referência técnica (código e fluxos):** [docs/documentation/](docs/documentation/README.md)
 - **Bibliografia:** [docs/references/](docs/references/)
 
-**Ampliar o lab:** [CONTRIBUTING.md](CONTRIBUTING.md) · [AUTHORS.md](AUTHORS.md) · [quickstart pesquisador](docs/documentation/00_quickstart_researcher.md) · [backlog de engenharia](docs/documentation/engineering_backlog.md)
+**Ampliar o lab:** [CONTRIBUTING.md](CONTRIBUTING.md) · [AUTHORS.md](AUTHORS.md) · [CONTRIBUTORS.md](CONTRIBUTORS.md) · [quickstart pesquisador](docs/documentation/00_quickstart_researcher.md) · [backlog de engenharia](docs/documentation/engineering_backlog.md)
+
+**Colaboração científica:** a pesquisa conta com a participação de avaliadores humanos independentes na análise das notícias relacionadas à Sabesp e com contribuições técnicas específicas ao desenvolvimento experimental. As informações sobre os colaboradores e suas respectivas contribuições estão disponíveis em [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ---
 

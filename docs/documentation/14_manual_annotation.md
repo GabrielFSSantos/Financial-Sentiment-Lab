@@ -16,13 +16,31 @@ Controla a **qualidade do sinal** (FinBERT-PT-BR e variantes), não o treino de 
 
 ## Governança (DR-016)
 
+A campanha oficial de avaliação humana da Sabesp utiliza uma amostra comum de 120 notícias, destinada à classificação individual e independente por três colaboradores convidados.
+
+Os participantes possuem trajetórias acadêmicas distintas, incluindo formação e vínculos de pós-graduação pertinentes à pesquisa. Suas contribuições são reconhecidas nominalmente conforme as informações fornecidas e as condições de divulgação autorizadas.
+
+Cada participante recebe os mesmos documentos e instruções, sem acesso aos julgamentos dos demais ou às previsões dos classificadores automáticos.
+
+O desenho prevê 360 julgamentos individuais. A referência humana consolidada será produzida após a realização das avaliações, o cálculo das medidas de concordância e o tratamento documentado das divergências.
+
+As classificações exploratórias são preservadas separadamente e não são promovidas automaticamente à referência independente da campanha oficial.
+
 | Regra | Descrição |
 | --- | --- |
-| Avaliadores | Meta de **≥3** especialistas em economia/finanças, avaliação independente e cega |
+| Participantes | Três avaliadores humanos independentes convidados para a campanha principal |
+| Amostra | As mesmas 120 notícias destinadas aos três participantes |
+| Julgamentos | Até 360 avaliações individuais planejadas |
+| Independência | Sem acesso aos julgamentos de terceiros ou previsões dos modelos |
 | Consenso | Maioria simples; empate 1-1-1 com três classes → adjudicação documentada |
-| Subconjunto IAA | **Campanha 2026:** mesmos 120 `news_id` para os três especialistas (360 julgamentos long); Cohen por pares, Fleiss e α de Krippendorff antes da adjudicação |
+| Concordância | Avaliada antes da adjudicação (Cohen por pares, Fleiss e α de Krippendorff quando aplicável) |
+| Referência humana | Consolidada somente após os julgamentos efetivamente realizados |
+| Material exploratório | Preservado como histórico e desenvolvimento, conforme proveniência |
+| Crédito acadêmico | Reconhecimento nominal em [CONTRIBUTORS.md](../../CONTRIBUTORS.md) |
 | Rodadas do mestrando | Diagnóstico histórico — **não** gold definitivo |
 | LLM juiz | Piloto opcional (DR-007); **não** integra consenso humano |
+
+Os registros administrativos dos participantes permanecem fora da documentação operacional pública deste repositório.
 
 Importar exportações de planilha para os CSV canônicos preservando colunas por anotador e `annotations_long.csv`.
 

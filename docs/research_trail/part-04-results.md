@@ -61,7 +61,7 @@ Ver [Parte 2](#parte-2--protocolo-e-critérios-de-progresso). **Núcleo quantita
 |------|---------|----------|---------|
 | **Exploratório** | set.–out./2026 (anotador único) | `data/water_utilities_corpus/manual_labels_100_exploratorio.csv` | Critério simplificado (`rotulo_manual`); métricas abaixo (48%, κ=0,163) referem-se a **esta** fase — benchmark do fluxo, não referência especialista definitiva. |
 | **Formal histórica (mestrando)** | out./2026 (pós 06/10) | `manual_labels_100.csv` | `impacto_alvo`, tipologia — diagnóstico FinBERT×mestrando; **não** gold especialista. |
-| **Referência especialista** | em andamento | `annotations_long.csv`, `impacto_alvo_2`+ | Meta ≥3 especialistas economia/finanças; consenso DR-016; IAA em subconjunto fixo de ids. |
+| **Referência humana independente** | em andamento | `annotations_long.csv`, `impacto_alvo_2`+ | Campanha 2026: mesmos 120 `news_id` para três avaliadores (360 julgamentos); consenso DR-016; IAA antes da adjudicação. Créditos: [CONTRIBUTORS.md](../../CONTRIBUTORS.md). |
 
 Decisões: [DR-006](decision-register.md), [DR-012](decision-register.md), [DR-016](decision-register.md).
 
@@ -99,7 +99,7 @@ Reanotação completa (n=100) em `manual_labels_100.csv`. Bateria: `classifier_e
 
 F1 macro FinBERT na formal: 0,45. Gate (70% ou κ≥0,40): **não** atingido.
 
-**Piloto LLM-judge:** 20 `news_id`; saída `outputs/campaigns/llm_judge_pilot/` (Mistral-7B-Instruct, `prompt_v1_quali`). Inferência GPU completa pendente; fluxo validado com saída simulada. IAA humano×humano (~30 ids): pendente anotador especialista principal.
+**Piloto LLM-judge:** 20 `news_id`; saída `outputs/campaigns/llm_judge_pilot/` (Mistral-7B-Instruct, `prompt_v1_quali`). Inferência GPU completa pendente; fluxo validado com saída simulada. IAA humano×humano na campanha 120×3: pendente conclusão dos julgamentos independentes.
 
 **Tipologia de erro** (`error_analysis.md`, n=100):
 
