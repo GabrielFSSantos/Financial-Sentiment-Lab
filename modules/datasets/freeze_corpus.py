@@ -87,6 +87,7 @@ def freeze_from_strict(
     release_dir: Path,
     exposure_registry: Path | None = None,
     git_head: str = "",
+    force: bool = False,
 ) -> dict[str, Any]:
     rows = read_csv_dicts(strict_csv)
     strict_sha = hashlib.sha256(strict_csv.read_bytes()).hexdigest()
@@ -108,10 +109,16 @@ def freeze_from_strict(
     layers = build_layer_counts(rows, blocks_only=blocks, holdout=holdout)
 
     release_dir.mkdir(parents=True, exist_ok=True)
+    manifest_out = release_dir / "corpus_official_manifest.json"
+    if manifest_out.is_file() and not force:
+        existing = json.loads(manifest_out.read_text(encoding="utf-8"))
+        if existing.get("status") == "frozen":
+            raise RuntimeError(
+                "release já congelada — use --force para candidata nova ou outro --release-dir"
+            )
     csv_out = release_dir / "corpus_official_v1.csv"
     jsonl_out = release_dir / "corpus_official_v1.jsonl"
     inv_out = release_dir / "corpus_official_inventory.jsonl"
-    manifest_out = release_dir / "corpus_official_manifest.json"
 
     write_csv_dicts(csv_out, official_rows, LEGACY_STRICT_COLUMNS)
 
@@ -155,6 +162,8 @@ def freeze_from_strict(
         "artifact_jsonl": str(jsonl_out.name),
         "artifact_inventory": str(inv_out.name),
         "artifact_csv_sha256": hashlib.sha256(csv_out.read_bytes()).hexdigest(),
+        "artifact_jsonl_sha256": hashlib.sha256(jsonl_out.read_bytes()).hexdigest(),
+        "artifact_inventory_sha256": hashlib.sha256(inv_out.read_bytes()).hexdigest(),
         "n_strict": len(rows),
         "n_official": len(official_rows),
         "n_quarantine": len(rows) - len(official_rows),

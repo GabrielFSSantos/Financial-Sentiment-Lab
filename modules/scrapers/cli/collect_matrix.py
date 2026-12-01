@@ -63,7 +63,10 @@ def main(argv: list[str] | None = None) -> int:
     run_root.mkdir(parents=True, exist_ok=True)
     overlay = yaml.safe_load(scrapers_yaml.read_text(encoding="utf-8"))
     overlay.setdefault("defaults", {})
-    rel = f"data/runs/{args.run_id}"
+    try:
+        rel = run_root.relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        rel = f"data/runs/{args.run_id}"
     overlay["defaults"]["raw_dir"] = f"{rel}/raw"
     overlay["defaults"]["state_path"] = f"{rel}/.scrape_state.json"
     overlay["defaults"]["collection_mode"] = defaults.get("collection_mode", "strict")

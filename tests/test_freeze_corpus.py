@@ -11,6 +11,15 @@ from modules.datasets.freeze_corpus import freeze_from_strict
     not (PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv").is_file(),
     reason="strict csv missing",
 )
+def test_freeze_immutable_without_force(tmp_path: Path) -> None:
+    strict = PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv"
+    freeze_from_strict(strict, release_dir=tmp_path)
+    import pytest
+
+    with pytest.raises(RuntimeError, match="release já congelada"):
+        freeze_from_strict(strict, release_dir=tmp_path, force=False)
+
+
 def test_freeze_corpus_counts(tmp_path: Path) -> None:
     strict = PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv"
     manifest = freeze_from_strict(strict, release_dir=tmp_path)

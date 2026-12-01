@@ -171,6 +171,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default="data/campaigns/sabesp_mestrado/datasets/releases",
     )
     freeze_parser.add_argument("--exposure-registry", type=Path, default=None)
+    freeze_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Sobrescrever release já congelada (candidata nova; não usar no fluxo científico).",
+    )
 
     return parser
 
@@ -394,6 +399,7 @@ def _cmd_freeze_corpus(args: argparse.Namespace) -> int:
         csv_path,
         release_dir=release_dir,
         exposure_registry=args.exposure_registry,
+        force=args.force,
     )
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     return 0
