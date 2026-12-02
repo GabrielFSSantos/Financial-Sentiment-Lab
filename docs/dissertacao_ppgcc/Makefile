@@ -29,7 +29,7 @@ pdf:
 # Regressão de compilação: contagem de páginas, sem '??' no texto; bloco Referências presente.
 BASELINE ?= $(FSL_BASELINE_PDF)
 # Consolidacao corpus/amostra dez/2026 (pacote metodologico); revisar ao alterar o manuscrito.
-EXPECTED_PAGES ?= 79
+EXPECTED_PAGES ?= 80
 
 verify: pdf
 	@PAGES=$$(mutool info '$(PDF)' 2>/dev/null | awk '/^Pages:/ {print $$2}'); \
