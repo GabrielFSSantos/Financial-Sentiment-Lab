@@ -217,6 +217,24 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     candidate_parser.add_argument("--allow-overwrite", action="store_true")
 
+    validate_matrix = subparsers.add_parser(
+        "validate-matrix",
+        help="Valida células, relatórios e matrix_summary da recoleta.",
+    )
+    validate_matrix.add_argument("--campaign", default="sabesp_scraper_validation")
+    validate_matrix.add_argument("--run-id", default="sabesp_validation_20261201")
+
+    recovery = subparsers.add_parser(
+        "directed-recovery",
+        help="Plano/recuperação dirigida (Exame title-only).",
+    )
+    recovery.add_argument("--limit", type=int, default=25)
+    recovery.add_argument("--apply", action="store_true", help="Executa HTTP (rede).")
+    recovery.add_argument(
+        "--output",
+        default="outputs/campaigns/sabesp_scraper_validation/directed_recovery/exame_recovery.json",
+    )
+
     return parser
 
 
@@ -426,6 +444,35 @@ def _cmd_reconcile_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validate_matrix(args: argparse.Namespace) -> int:
+    from modules.datasets.matrix_validation import validate_matrix_run
+
+    report = validate_matrix_run(campaign_id=args.campaign, run_id=args.run_id)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if report.get("matrix_complete") else 1
+
+
+def _cmd_directed_recovery(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.directed_recovery import (
+        apply_recovery_attempts,
+        plan_exame_recovery,
+        write_recovery_manifest,
+    )
+
+    strict = PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv"
+    plan = plan_exame_recovery(strict_csv=strict, limit=args.limit)
+    if args.apply:
+        plan = apply_recovery_attempts(plan)
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = PROJECT_ROOT / out
+    write_recovery_manifest(out, plan)
+    print(json.dumps(plan, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -451,14 +498,25 @@ def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
     run_root = default_run_root(args.campaign, args.run_id)
     recollect_glob = args.recollect_glob or str(run_root / "raw/*.csv")
 
+    recovery_manifest = PROJECT_ROOT / (
+        f"outputs/campaigns/{args.campaign}/directed_recovery/exame_recovery.json"
+    )
+    entity_rel = run_root / "entity_relations.jsonl"
+
     if args.phase == "final":
         try:
-            matrix_report = assert_safe_for_final_build(run_root)
+            matrix_report = assert_safe_for_final_build(
+                run_root,
+                campaign_id=args.campaign,
+                run_id=args.run_id,
+            )
         except RuntimeError as err:
             print(err, file=sys.stderr)
             return 2
     else:
-        matrix_report = {"phase": "partial", "matrix_check": "skipped"}
+        from modules.datasets.matrix_validation import validate_matrix_run
+
+        matrix_report = validate_matrix_run(campaign_id=args.campaign, run_id=args.run_id)
 
     build_id = args.build_id or new_build_id(phase=args.phase)
     out_root = Path(args.out_dir)
@@ -481,9 +539,12 @@ def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
             run_id=args.run_id,
             build_id=build_id,
             allow_overwrite=args.allow_overwrite,
+            matrix_validation=matrix_report,
+            entity_relations_path=entity_rel if entity_rel.is_file() else None,
+            directed_recovery_manifest=recovery_manifest if recovery_manifest.is_file() else None,
         )
     )
-    manifest["matrix"] = matrix_report
+    manifest.setdefault("matrix_validation", matrix_report)
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     return 0
 
@@ -574,6 +635,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_verify_official_corpus(args)
     if args.command == "build-candidate-corpus":
         return _cmd_build_candidate_corpus(args)
+    if args.command == "validate-matrix":
+        return _cmd_validate_matrix(args)
+    if args.command == "directed-recovery":
+        return _cmd_directed_recovery(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

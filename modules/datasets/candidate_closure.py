@@ -7,27 +7,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from modules.datasets.matrix_validation import validate_matrix_run
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.cli.matrix_run import load_completed_cells, pid_alive
+from modules.scrapers.cli.matrix_run import _read_lock_meta, pid_alive
 
 
 def default_run_root(campaign_id: str, run_id: str) -> Path:
     return PROJECT_ROOT / "data/campaigns" / campaign_id / "scrapers/runs" / run_id
 
 
-def read_run_lock_meta(run_root: Path) -> dict[str, Any]:
-    lock = run_root / ".run.lock"
-    if not lock.is_file():
-        return {}
-    try:
-        data = json.loads(lock.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {}
-    return data if isinstance(data, dict) else {}
 
 
 def matrix_is_active(run_root: Path) -> tuple[bool, str]:
-    meta = read_run_lock_meta(run_root)
+    meta = _read_lock_meta(run_root / ".run.lock")
     owner = int(meta.get("pid", 0))
     if owner and pid_alive(owner):
         return True, f"matriz ativa (pid {owner})"
@@ -37,35 +29,31 @@ def matrix_is_active(run_root: Path) -> tuple[bool, str]:
 def assert_safe_for_final_build(
     run_root: Path,
     *,
-    expected_cells: int = 120,
+    campaign_id: str = "sabesp_scraper_validation",
+    run_id: str = "",
     require_matrix_complete: bool = True,
 ) -> dict[str, Any]:
+    if not run_id:
+        run_id = run_root.name
     active, reason = matrix_is_active(run_root)
     if active:
         raise RuntimeError(
             f"build definitivo bloqueado: {reason}. "
             "Use --phase partial ou aguarde o término da coleta."
         )
-    attempts = run_root / "attempts.jsonl"
-    reports = run_root / "reports"
-    completed = load_completed_cells(
-        attempts,
-        reports_dir=reports if reports.is_dir() else None,
-        require_cell_reports=reports.is_dir(),
-    )
-    report: dict[str, Any] = {
-        "run_root": str(run_root),
-        "matrix_active": False,
-        "cells_completed": len(completed),
-        "expected_cells": expected_cells,
-        "matrix_complete": len(completed) >= expected_cells,
-    }
-    if require_matrix_complete and len(completed) < expected_cells:
+    validation = validate_matrix_run(campaign_id=campaign_id, run_id=run_id)
+    if require_matrix_complete and not validation.get("matrix_complete"):
         raise RuntimeError(
-            f"matriz incompleta: {len(completed)}/{expected_cells} células ok — "
-            "build definitivo não autorizado"
+            "matriz inválida para build final: "
+            f"{validation.get('cells_ok')}/{validation.get('expected_cells')} células, "
+            f"faltando {validation.get('missing_cells_count')}, "
+            f"relatórios={validation.get('cells_ok_with_reports')}"
         )
-    return report
+    if not validation.get("matrix_summary_sha256"):
+        raise RuntimeError("matrix_summary.json ausente no diretório de relatórios da campanha")
+    validation["matrix_active"] = False
+    validation["closure_reason"] = reason
+    return validation
 
 
 def new_build_id(*, phase: str) -> str:

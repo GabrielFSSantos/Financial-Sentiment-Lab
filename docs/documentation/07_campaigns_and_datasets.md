@@ -20,7 +20,16 @@ Saída: `data/campaigns/sabesp_scraper_validation/datasets/candidates/<build-id>
 - `dataset/dataset_candidate_v1.jsonl` — esquema canônico para módulos posteriores.
 - `build_manifest.json`, `reconcile_inventory.json`, `decision_ledger.jsonl`, `quarantine.jsonl`.
 
-Build **final** (após matriz encerrada e 120 células): `--phase final` ou `scripts/close_sabesp_scraper_validation.sh`.
+Build **final** (após matriz encerrada e 120 células):
+
+```bash
+./venv/bin/python -m modules.datasets validate-matrix
+./scripts/close_sabesp_scraper_validation.sh
+```
+
+O script executa: `verify-official-corpus`, validação da matriz, benchmarks (sintético + real), recuperação dirigida Exame (amostra), build `--phase final`, verificação final.
+
+Artefatos adicionais no build: `revisions_parallel.jsonl`, `duplicates_content.jsonl`, `entity_relations/` (quando existir no run).
 
 A pasta legada `corpus_candidate_v1/` (693 URL-only) é evidência parcial pré-correção.
 

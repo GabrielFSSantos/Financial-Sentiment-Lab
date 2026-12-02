@@ -11,8 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from modules.datasets.corpus_stats import exame_strict_stats
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.editorial import compare_fixture_html, pick_recommended
+
+STRICT_CSV = PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv"
 
 PORTAL_SELECTORS: dict[str, list[tuple[str, str]]] = {
     "valor": [("valor_mc", ".content-text__container p"), ("article_p", "article p")],
@@ -36,15 +39,11 @@ def main() -> int:
     report: dict = {
         "schema_version": "benchmark_editorial_2",
         "portals": {},
-        "exame_historical_note": {
-            "strict_corpus_title_only_exame_rows": 110,
-            "strict_corpus_exame_rows": 112,
-            "interpretation": (
-                "Corpus histórico strict: 110/112 Exame são título-only; "
-                "benchmark valida seletores com fixture sintética — recuperação "
-                "depende de recoleta dirigida, não de paywall."
-            ),
-        },
+        "layer": "synthetic_fixtures",
+        "exame_historical_stats": exame_strict_stats(STRICT_CSV)
+        if STRICT_CSV.is_file()
+        else {},
+        "real_validation": "scripts/benchmark_editorial_real.py (rede, amostras do strict)",
     }
     missing = 0
     complete = 0

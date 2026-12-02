@@ -159,7 +159,7 @@ sites:
       api_per_page: 100
       api_max_pages: 20
       base_url: https://exame.com
-      body_selector: "article p, .body-content p, .content-body p"
+      body_selector: "article p, .mc-article-body p, .body-content p, .content-body p"
       article_url_pattern: "exame\\.com/.+"
       link_exclude_substrings:
         - /video/

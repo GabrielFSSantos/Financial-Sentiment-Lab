@@ -42,6 +42,9 @@ class CandidateBuildOptions:
     run_id: str = ""
     build_id: str = ""
     allow_overwrite: bool = False
+    matrix_validation: dict[str, Any] | None = None
+    entity_relations_path: Path | None = None
+    directed_recovery_manifest: Path | None = None
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -69,12 +72,25 @@ def _load_recollect_rows(glob_pattern: str) -> list[dict[str, str]]:
     return rows
 
 
-def _pick_best_row(rows: list[dict[str, str]]) -> dict[str, str]:
-    def score(r: dict[str, str]) -> tuple[int, int]:
-        body = str(r.get("noticia", ""))
-        return (len(body.strip()), len(str(r.get("titulo", ""))))
+def _canonical_recollect_row(rows: list[dict[str, str]]) -> dict[str, str]:
+    """Escolha determinística (id/url), sem maximizar comprimento."""
+    return sorted(
+        rows,
+        key=lambda r: (str(r.get("id", "")), normalize_url_key(r.get("url", ""))),
+    )[0]
 
-    return max(rows, key=score)
+
+def _recollect_row_hashes(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    for r in rows:
+        out.append(
+            {
+                "id": r.get("id", ""),
+                "url": r.get("url", ""),
+                "content_sha256": content_fingerprint(r),
+            }
+        )
+    return out
 
 
 def _classify_recollect_row(row: dict[str, str]) -> dict[str, Any]:
@@ -111,7 +127,7 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 def build_candidate_collection(
     *,
     historical_csv: Path,
-    official_csv: Path | None,
+    official_csv: Path,
     recollect_glob: str,
     out_dir: Path,
     phase: Phase = "partial",
@@ -119,9 +135,11 @@ def build_candidate_collection(
     run_id: str = "",
     build_id: str = "",
 ) -> dict[str, Any]:
+    if not official_csv.is_file():
+        raise FileNotFoundError(f"corpus oficial obrigatório: {official_csv}")
     opts = CandidateBuildOptions(
         historical_csv=historical_csv,
-        official_csv=official_csv or historical_csv,
+        official_csv=official_csv,
         recollect_glob=recollect_glob,
         out_dir=out_dir,
         phase=phase,
@@ -161,9 +179,24 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
 
     consolidated: list[dict[str, str]] = []
     seen_consolidated: set[str] = set()
+    seen_content: set[str] = set()
+    revisions_parallel: list[dict[str, Any]] = []
+    duplicates_map: list[dict[str, str]] = []
 
     def add_consolidated(row: dict[str, str], *, provenance: str, decision: str) -> None:
-        key = dedupe_key(row) or content_fingerprint(row) or normalize_url_key(row.get("url", ""))
+        cfp = content_fingerprint(row)
+        if cfp in seen_content:
+            duplicates_map.append(
+                {
+                    "id": row.get("id", ""),
+                    "url": row.get("url", ""),
+                    "content_sha256": cfp,
+                    "reason": "duplicate_content",
+                }
+            )
+            exclusion_counts["dedupe_content"] += 1
+            return
+        key = dedupe_key(row) or cfp or normalize_url_key(row.get("url", ""))
         if key in seen_consolidated:
             exclusion_counts["dedupe_consolidated"] += 1
             ledger.append(
@@ -178,6 +211,7 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
             )
             return
         seen_consolidated.add(key)
+        seen_content.add(cfp)
         consolidated.append(_legacy_row_copy(row))
         ledger.append(
             {
@@ -234,7 +268,8 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
     incremental_meta: list[dict[str, Any]] = []
 
     for url, rows in sorted(rec_by_url.items()):
-        best = _pick_best_row(rows)
+        best = _canonical_recollect_row(rows)
+        row_hashes = _recollect_row_hashes(rows)
         clf = _classify_recollect_row(best)
         hrow = hist_by_url.get(url)
         on_official = url in official_urls
@@ -273,34 +308,60 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
                 not hrow.get("noticia", "").strip()
                 or hrow.get("noticia", "").strip() == hrow.get("titulo", "").strip()
             )
-            if hist_title_only and clf["quality_evaluable"] and not clf["title_only"]:
-                exclusion_counts["incremental_recovered_parallel"] += 1
-                incremental.append(_legacy_row_copy(best))
-                incremental_meta.append(
-                    {
-                        "url": url,
-                        "relation": "same_url_incomplete_hist",
-                        "promote_to_consolidated": False,
-                    }
-                )
-                ledger.append(
-                    {
-                        "id": best.get("id", ""),
-                        "url": url,
-                        "layer": "incremental",
-                        "decision": "include_recovered_parallel",
-                        "provenance": "recollect",
-                        "reason": "does_not_replace_historical_in_consolidated",
-                    }
-                )
+            if hist_title_only:
+                if (
+                    clf["quality_evaluable"]
+                    and not clf["title_only"]
+                    and clf["eligibility_keep"]
+                    and clf["strict_gate"]
+                ):
+                    exclusion_counts["incremental_recovered_parallel"] += 1
+                    incremental.append(_legacy_row_copy(best))
+                    incremental_meta.append(
+                        {
+                            "url": url,
+                            "relation": "same_url_incomplete_hist",
+                            "promote_to_consolidated": False,
+                            "variants": row_hashes,
+                        }
+                    )
+                    ledger.append(
+                        {
+                            "id": best.get("id", ""),
+                            "url": url,
+                            "layer": "incremental",
+                            "decision": "include_recovered_parallel",
+                            "provenance": "recollect",
+                            "reason": "does_not_replace_historical_in_consolidated",
+                        }
+                    )
+                else:
+                    exclusion_counts["incremental_recovered_rejected"] += 1
+                    quarantine.append(
+                        {
+                            **_legacy_row_copy(best),
+                            "quarantine_reason": "recovered_failed_gates",
+                        }
+                    )
                 continue
             exclusion_counts["incremental_historical_changed_no_replace"] += 1
+            revisions_parallel.append(
+                {
+                    "url": url,
+                    "historical_id": hrow.get("id", ""),
+                    "recollect_id": best.get("id", ""),
+                    "content_sha256_historical": hf,
+                    "content_sha256_recollect": rf,
+                    "variants": row_hashes,
+                    "decision": "parallel_revision_no_auto_replace",
+                }
+            )
             ledger.append(
                 {
                     "id": best.get("id", ""),
                     "url": url,
                     "layer": "incremental",
-                    "decision": "manual_review_candidate",
+                    "decision": "parallel_revision",
                     "provenance": "recollect",
                     "reason": "same_url_changed",
                 }
@@ -394,13 +455,25 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
     ds_path = ds_dir / "dataset_candidate_v1.jsonl"
     write_canonical_jsonl(ds_path, canonical)
 
+    recollect_files: dict[str, str] = {}
+    pattern = (
+        str(PROJECT_ROOT / opts.recollect_glob)
+        if not opts.recollect_glob.startswith("/")
+        else opts.recollect_glob
+    )
+    for path_str in sorted(globmod.glob(pattern, recursive=True)):
+        p = Path(path_str)
+        if p.suffix == ".csv" and p.is_file():
+            recollect_files[_relative(p)] = _sha256_file(p)
+
     input_manifest = {
-        "historical_csv": str(opts.historical_csv),
+        "historical_csv": _relative(opts.historical_csv),
         "historical_sha256": _sha256_file(opts.historical_csv),
-        "official_csv": str(opts.official_csv),
+        "official_csv": _relative(opts.official_csv),
         "official_sha256": _sha256_file(opts.official_csv),
         "n_recollect_raw": len(recollect),
         "recollect_glob": opts.recollect_glob,
+        "recollect_csv_sha256": recollect_files,
         "quality_rules_version": QUALITY_RULES_VERSION,
         "eligibility_rules_version": ELIGIBILITY_RULES_VERSION,
     }
@@ -419,6 +492,9 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
         "n_quarantine": len(quarantine),
         "exclusion_counts": dict(sorted(exclusion_counts.items())),
         "incremental_meta": incremental_meta,
+        "n_revisions_parallel": len(revisions_parallel),
+        "n_duplicate_content_skipped": len(duplicates_map),
+        "matrix_validation": opts.matrix_validation or {},
         "inventory_summary": inventory.get("summary", {}),
         "paths": {
             "incremental_csv": _relative(inc_csv),
@@ -450,9 +526,30 @@ def build_candidate_artifacts(opts: CandidateBuildOptions) -> dict[str, Any]:
     )
     _write_jsonl(out_dir / "decision_ledger.jsonl", ledger)
     if quarantine:
-        _write_jsonl(
-            out_dir / "quarantine.jsonl",
-            [dict(r) for r in quarantine],
+        _write_jsonl(out_dir / "quarantine.jsonl", [dict(r) for r in quarantine])
+    if revisions_parallel:
+        _write_jsonl(out_dir / "revisions_parallel.jsonl", revisions_parallel)
+    if duplicates_map:
+        _write_jsonl(out_dir / "duplicates_content.jsonl", duplicates_map)
+
+    rel_src = opts.entity_relations_path
+    if rel_src and rel_src.is_file():
+        rel_dir = out_dir / "entity_relations"
+        rel_dir.mkdir(parents=True, exist_ok=True)
+        rel_dst = rel_dir / "entity_relations.jsonl"
+        rel_dst.write_bytes(rel_src.read_bytes())
+        manifest["hashes"]["entity_relations_sha256"] = _sha256_file(rel_dst)
+        manifest["paths"]["entity_relations"] = _relative(rel_dst)
+
+    if opts.directed_recovery_manifest and opts.directed_recovery_manifest.is_file():
+        manifest["directed_recovery"] = json.loads(
+            opts.directed_recovery_manifest.read_text(encoding="utf-8")
         )
+        manifest["paths"]["directed_recovery"] = _relative(opts.directed_recovery_manifest)
+
+    (out_dir / "build_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     return manifest

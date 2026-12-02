@@ -76,7 +76,12 @@ def test_final_build_blocked_when_matrix_active(monkeypatch: pytest.MonkeyPatch)
         lambda pid: pid == 999999,
     )
     with pytest.raises(RuntimeError, match="build definitivo bloqueado"):
-        assert_safe_for_final_build(run_root, expected_cells=1, require_matrix_complete=False)
+        assert_safe_for_final_build(
+            run_root,
+            campaign_id="sabesp_scraper_validation",
+            run_id="test_run",
+            require_matrix_complete=False,
+        )
     lock.unlink(missing_ok=True)
 
 
