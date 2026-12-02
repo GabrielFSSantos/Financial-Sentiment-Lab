@@ -8,7 +8,9 @@ import os
 from pathlib import Path
 from typing import Any
 
-SUPPORTED_POLICY_VERSIONS = frozenset({"2026-11-28", "exposure_registry_1"})
+SUPPORTED_POLICY_VERSIONS = frozenset(
+    {"2026-11-28", "2026-12-02", "exposure_registry_1"}
+)
 
 
 class ExposurePolicyError(RuntimeError):

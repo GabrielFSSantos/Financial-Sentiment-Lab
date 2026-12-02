@@ -11,12 +11,20 @@ from modules.datasets.corpus_quality import read_csv_dicts
 from modules.datasets.corpus_reconcile import content_fingerprint
 from modules.datasets.corpus_schema import LEGACY_STRICT_COLUMNS
 from modules.datasets.matrix_validation import validate_matrix_run
-from modules.datasets.official_corpus import resolve_official_corpus_csv
+from modules.datasets.official_corpus import default_release_dir, resolve_official_corpus_csv
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.schema.entity_relations import relations_for_record
 
 SCHEMA_VERSION = "candidate_acceptance_2"
+
+
+def _acceptance_baseline_official_csv() -> Path:
+    """Linha de base v1 para aceitação de candidatos (independente do ponteiro ativo v2)."""
+    v1 = default_release_dir() / "corpus_official_v1.csv"
+    if v1.is_file():
+        return v1
+    return resolve_official_corpus_csv()
 
 
 def _sha256_file(path: Path) -> str:
@@ -275,7 +283,7 @@ def audit_candidate_build(
     con_jsonl_rows = _load_jsonl(con_jsonl)
     ds_rows = _load_jsonl(ds_jsonl)
 
-    off_rows = read_csv_dicts(resolve_official_corpus_csv())
+    off_rows = read_csv_dicts(_acceptance_baseline_official_csv())
     n_official = len(off_rows)
 
     duplicates_rows = _load_jsonl(build_dir / "duplicates_content.jsonl")

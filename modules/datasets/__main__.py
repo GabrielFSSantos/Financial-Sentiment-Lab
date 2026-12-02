@@ -179,6 +179,27 @@ def _build_parser() -> argparse.ArgumentParser:
         "--release-dir",
         default="data/campaigns/sabesp_mestrado/datasets/releases",
     )
+    verify_parser.add_argument(
+        "--version",
+        choices=("v1", "v2", "active"),
+        default="active",
+        help="v1/v2 manifest; active = ponteiro campaign (v1 até onda E).",
+    )
+
+    promote_parser = subparsers.add_parser(
+        "promote-official-corpus",
+        help="Promove build candidato aceito → release v2 (não altera campaign.yaml).",
+    )
+    promote_parser.add_argument("--build-id", default="20261202_final_exec")
+    promote_parser.add_argument(
+        "--corpus-version",
+        default="corpus_official_v2_20261202",
+    )
+    promote_parser.add_argument(
+        "--release-dir",
+        default="data/campaigns/sabesp_mestrado/datasets/releases",
+    )
+    promote_parser.add_argument("--dry-run", action="store_true")
 
     candidate_parser = subparsers.add_parser(
         "build-candidate-corpus",
@@ -574,13 +595,30 @@ def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_promote_official_corpus(args: argparse.Namespace) -> int:
+    from modules.datasets.promote_official_corpus import promote_from_candidate
+
+    release_dir = Path(args.release_dir)
+    if not release_dir.is_absolute():
+        release_dir = PROJECT_ROOT / release_dir
+    report = promote_from_candidate(
+        args.build_id,
+        corpus_version=args.corpus_version,
+        release_dir=release_dir,
+        dry_run=args.dry_run,
+    )
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if report.get("ok") or report.get("dry_run") else 1
+
+
 def _cmd_verify_official_corpus(args: argparse.Namespace) -> int:
     from modules.datasets.official_corpus import verify_official_release
 
     release_dir = Path(args.release_dir)
     if not release_dir.is_absolute():
         release_dir = PROJECT_ROOT / release_dir
-    report = verify_official_release(release_dir)
+    version = None if args.version == "active" else args.version
+    report = verify_official_release(release_dir, corpus_version=version)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if report.get("ok") else 1
 
@@ -666,6 +704,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_directed_recovery(args)
     if args.command == "accept-candidate-build":
         return _cmd_accept_candidate_build(args)
+    if args.command == "promote-official-corpus":
+        return _cmd_promote_official_corpus(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

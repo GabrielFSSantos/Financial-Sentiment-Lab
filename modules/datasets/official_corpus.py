@@ -50,20 +50,40 @@ def resolve_official_corpus_csv(*, required: bool = True) -> Path:
     return release
 
 
-def verify_official_release(release_dir: Path | None = None) -> dict:
+def _manifest_path_for_version(release_dir: Path, corpus_version: str | None) -> Path:
+    if corpus_version == "v2":
+        p = release_dir / "corpus_official_manifest_v2.json"
+        if p.is_file():
+            return p
+    if corpus_version == "v1":
+        return release_dir / "corpus_official_manifest.json"
+    # active / default: v1 manifest remains authoritative until campaign switch
+    return release_dir / "corpus_official_manifest.json"
+
+
+def verify_official_release(
+    release_dir: Path | None = None,
+    *,
+    corpus_version: str | None = None,
+) -> dict:
     release_dir = release_dir or default_release_dir()
-    manifest_path = release_dir / "corpus_official_manifest.json"
+    manifest_path = _manifest_path_for_version(release_dir, corpus_version)
     if not manifest_path.is_file():
-        return {"ok": False, "error": "manifest ausente", "release_dir": str(release_dir)}
+        return {
+            "ok": False,
+            "error": f"manifest ausente: {manifest_path.name}",
+            "release_dir": str(release_dir),
+        }
     import hashlib
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     checks: list[str] = []
-    for name, key in (
-        ("corpus_official_v1.csv", "artifact_csv_sha256"),
-        ("corpus_official_v1.jsonl", "artifact_jsonl_sha256"),
-        ("corpus_official_inventory.jsonl", "artifact_inventory_sha256"),
-    ):
+    artifact_triples = (
+        (manifest.get("artifact_csv", "corpus_official_v1.csv"), "artifact_csv_sha256"),
+        (manifest.get("artifact_jsonl", "corpus_official_v1.jsonl"), "artifact_jsonl_sha256"),
+        (manifest.get("artifact_inventory", "corpus_official_inventory.jsonl"), "artifact_inventory_sha256"),
+    )
+    for name, key in artifact_triples:
         path = release_dir / name
         if not path.is_file():
             checks.append(f"ausente:{name}")
@@ -80,11 +100,23 @@ def verify_official_release(release_dir: Path | None = None) -> dict:
         "release_dir": str(release_dir),
         "checks_failed": checks,
         "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        "manifest_file": manifest_path.name,
     }
 
 
-def load_official_manifest() -> dict:
-    manifest = default_release_dir() / "corpus_official_manifest.json"
+def load_official_manifest(*, corpus_version: str | None = None) -> dict:
+    release_dir = default_release_dir()
+    manifest = _manifest_path_for_version(release_dir, corpus_version)
     if not manifest.is_file():
         raise OfficialCorpusError(f"manifesto oficial ausente: {manifest}")
     return json.loads(manifest.read_text(encoding="utf-8"))
+
+
+def resolve_corpus_csv_for_version(corpus_version: str | None = None) -> Path:
+    """CSV da release v1 (ativo) ou v2 (preparada), sem fallback silencioso cruzado."""
+    if corpus_version == "v2":
+        path = default_release_dir() / "corpus_official_v2.csv"
+        if not path.is_file():
+            raise OfficialCorpusError(f"v2 ausente: {path}")
+        return path
+    return resolve_official_corpus_csv()

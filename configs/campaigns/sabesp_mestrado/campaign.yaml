@@ -3,10 +3,19 @@ campaign_id: sabesp_mestrado
 description: "Corpus oficial congelado (mestrado SBSP3) — dados imutáveis para rotulação 120×3."
 official_data_immutable: true
 corpus:
-  version: corpus_official_v1_20261202
-  csv: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv
-  jsonl: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.jsonl
-  manifest: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_manifest.json
+  version: corpus_official_v2_20261202
+  csv: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv
+  jsonl: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.jsonl
+  manifest: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_manifest_v2.json
+  superseded_v1:
+    version: corpus_official_v1_20261202
+    csv: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv
+    manifest: data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_manifest.json
+annotation_sample:
+  manifest: sampling_manifest_OFFICIAL_20261202_DEFINITIVE.json
+  population_manifest: population_manifest_20261202.json
+  n_news: 120
+  design: shared_120_triple_annotators
   source_strict_sha256: 57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96
 modules:
   - datasets
