@@ -78,10 +78,15 @@ def load_campaign(path: Path) -> CampaignSpec:
 
 
 def campaign_fingerprint(*, campaign: CampaignSpec, scrapers_config: Path) -> str:
+    entity_bytes = b""
+    if campaign.entities_config is not None and campaign.entities_config.is_file():
+        entity_bytes = campaign.entities_config.read_bytes()
     parts = [
         campaign.source_path.read_bytes(),
         scrapers_config.read_bytes() if scrapers_config.is_file() else b"",
+        entity_bytes,
         campaign.campaign_id.encode(),
+        campaign.sector_id.encode(),
         ",".join(campaign.sites).encode(),
         ",".join(campaign.discovery_queries).encode(),
     ]

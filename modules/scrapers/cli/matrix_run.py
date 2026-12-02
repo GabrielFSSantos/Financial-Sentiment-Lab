@@ -71,9 +71,20 @@ def acquire_run_lock(
             owner = int(existing.get("pid", 0))
             if owner == os.getpid():
                 return RunLockHandle(path=lock, owner_pid=os.getpid())
+            lock_host = str(existing.get("host", ""))
             if pid_alive(owner):
+                if lock_host and lock_host != _hostname():
+                    raise SystemExit(
+                        f"run-id {run_id} em execução em outro host "
+                        f"({lock_host}, pid {owner})"
+                    )
                 raise SystemExit(
-                    f"run-id {run_id} em execução (pid {owner} em {existing.get('host', '?')})"
+                    f"run-id {run_id} em execução (pid {owner} em {lock_host or '?'})"
+                )
+            if lock_host and lock_host != _hostname():
+                raise SystemExit(
+                    f"run-id {run_id}: lock abandonado em {lock_host}; "
+                    "liberação manual necessária"
                 )
             lock.unlink(missing_ok=True)
             continue
