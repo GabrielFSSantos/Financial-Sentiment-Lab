@@ -467,10 +467,11 @@ def _cmd_accept_candidate_build(args: argparse.Namespace) -> int:
 
     from modules.datasets.candidate_acceptance import build_acceptance_report, write_acceptance_report
 
-    report = build_acceptance_report(build_id=args.build_id)
     out = Path(args.output)
     if not out.is_absolute():
         out = PROJECT_ROOT / out
+    sidecar = out.parent / "acceptance_sidecar"
+    report = build_acceptance_report(build_id=args.build_id, sidecar_dir=sidecar)
     write_acceptance_report(out, report)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if report.get("ok") else 1

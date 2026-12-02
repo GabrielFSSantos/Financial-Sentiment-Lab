@@ -41,7 +41,9 @@ O corpus oficial (`verify-official-corpus`) não é alterado por estes comandos.
 ./venv/bin/python -m modules.datasets accept-candidate-build --build-id 20261202_final_exec
 ```
 
-Gera `outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json` (contagens e hashes apenas).
+Gera `outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json` (contagens, hashes, alinhamento CSV/JSONL/dataset, quarentena, ledger, dedupe).
+
+Schema `candidate_acceptance_2` — sidecar `acceptance_sidecar/entity_relations_from_consolidated.jsonl` (não altera o build).
 
 ### Números científicos (oficial vs candidato)
 
@@ -51,7 +53,8 @@ Gera `outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json` (co
 | Corpus oficial congelado | 502 |
 | População anotação | 401 |
 | Amostra anotação | 120 |
-| Candidato consolidado (build final) | 576 |
+| Candidato consolidado (build final) | 576 (= 502 − 1 dedupe + 75 incrementais) |
+| Crescimento líquido vs oficial | **74** documentos |
 | Candidato incremental | 75 |
 
 Benchmark sintético ≠ validação integral dos portais; ver `benchmark_editorial_real.json`.
