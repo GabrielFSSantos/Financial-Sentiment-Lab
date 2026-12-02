@@ -22,28 +22,73 @@ PORTAL_SELECTORS: dict[str, list[tuple[str, str]]] = {
     "exame": [("article_p", "article p"), ("body", ".mc-article-body p")],
 }
 
+FIXTURE_NAMES = {
+    "valor": "valor_article.html",
+    "g1": "g1_article.html",
+    "infomoney": "infomoney_article.html",
+    "money_times": "money_times_article.html",
+    "exame": "exame_article.html",
+}
+
 
 def main() -> int:
-    fixtures = {
-        "valor": PROJECT_ROOT / "tests/fixtures/valor_article.html",
+    fixture_dir = PROJECT_ROOT / "tests/fixtures"
+    report: dict = {
+        "schema_version": "benchmark_editorial_2",
+        "portals": {},
+        "exame_historical_note": {
+            "strict_corpus_title_only_exame_rows": 110,
+            "strict_corpus_exame_rows": 112,
+            "interpretation": (
+                "Corpus histórico strict: 110/112 Exame são título-only; "
+                "benchmark valida seletores com fixture sintética — recuperação "
+                "depende de recoleta dirigida, não de paywall."
+            ),
+        },
     }
-    report: dict = {"portals": {}}
+    missing = 0
+    complete = 0
     for portal, selectors in PORTAL_SELECTORS.items():
-        path = fixtures.get(portal)
-        if path is None or not path.is_file():
-            report["portals"][portal] = {"status": "fixture_missing", "selectors": selectors}
+        path = fixture_dir / FIXTURE_NAMES[portal]
+        if not path.is_file():
+            missing += 1
+            report["portals"][portal] = {
+                "status": "fixture_missing",
+                "selectors": selectors,
+            }
             continue
         candidates = compare_fixture_html(path, selectors)
-        report["portals"][portal] = {
-            "fixture": str(path),
-            "candidates": [c.to_dict() for c in candidates],
-            "recommended": pick_recommended(candidates),
-        }
+        recommended = pick_recommended(candidates)
+        partial = recommended is None
+        if partial:
+            report["portals"][portal] = {
+                "status": "partial",
+                "fixture": str(path),
+                "candidates": [c.to_dict() for c in candidates],
+                "recommended": recommended,
+            }
+        else:
+            complete += 1
+            report["portals"][portal] = {
+                "status": "ok",
+                "fixture": str(path),
+                "candidates": [c.to_dict() for c in candidates],
+                "recommended": recommended,
+            }
+
+    report["summary"] = {
+        "n_portals": len(PORTAL_SELECTORS),
+        "n_complete": complete,
+        "n_missing": missing,
+        "n_partial": len(PORTAL_SELECTORS) - complete - missing,
+        "ok": missing == 0 and complete == len(PORTAL_SELECTORS),
+    }
+
     out = PROJECT_ROOT / "outputs/campaigns/sabesp_scraper_validation/benchmark_editorial.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(out)
-    return 0
+    return 0 if report["summary"]["ok"] else 1
 
 
 if __name__ == "__main__":

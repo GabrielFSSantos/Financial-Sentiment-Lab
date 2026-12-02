@@ -190,16 +190,32 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     candidate_parser.add_argument(
         "--official",
-        default="data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv",
+        default="",
+        help="CSV oficial (obrigatório); padrão: resolve_official_corpus_csv.",
     )
+    candidate_parser.add_argument("--campaign", default="sabesp_scraper_validation")
+    candidate_parser.add_argument("--run-id", default="sabesp_validation_20261201")
     candidate_parser.add_argument(
         "--recollect-glob",
-        default="data/campaigns/sabesp_scraper_validation/scrapers/runs/sabesp_validation_20261201/raw/*.csv",
+        default="",
+        help="Padrão: raw/*.csv do run-id na campanha.",
     )
     candidate_parser.add_argument(
         "--out-dir",
-        default="data/campaigns/sabesp_scraper_validation/datasets/candidates/corpus_candidate_v1",
+        default="data/campaigns/sabesp_scraper_validation/datasets/candidates",
+        help="Raiz; cada build usa subpasta --build-id.",
     )
+    candidate_parser.add_argument(
+        "--build-id",
+        default="",
+        help="Subpasta de saída; padrão: timestamp UTC + fase.",
+    )
+    candidate_parser.add_argument(
+        "--phase",
+        choices=("partial", "final"),
+        default="partial",
+    )
+    candidate_parser.add_argument("--allow-overwrite", action="store_true")
 
     return parser
 
@@ -413,27 +429,61 @@ def _cmd_reconcile_corpus(args: argparse.Namespace) -> int:
 def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
     from pathlib import Path
 
-    from modules.datasets.candidate_builder import build_candidate_collection
+    from modules.datasets.candidate_builder import CandidateBuildOptions, build_candidate_artifacts
+    from modules.datasets.candidate_closure import (
+        assert_safe_for_final_build,
+        default_run_root,
+        new_build_id,
+        resolve_output_dir,
+    )
     from modules.datasets.official_corpus import resolve_official_corpus_csv
 
     hist = Path(args.historical)
     if not hist.is_absolute():
         hist = PROJECT_ROOT / hist
-    try:
-        official = resolve_official_corpus_csv(required=False)
-    except Exception:
+    if args.official:
         official = Path(args.official)
         if not official.is_absolute():
             official = PROJECT_ROOT / official
-    out = Path(args.out_dir)
-    if not out.is_absolute():
-        out = PROJECT_ROOT / out
-    manifest = build_candidate_collection(
-        historical_csv=hist,
-        official_csv=official if official.is_file() else None,
-        recollect_glob=args.recollect_glob,
-        out_dir=out,
+    else:
+        official = resolve_official_corpus_csv(required=True)
+
+    run_root = default_run_root(args.campaign, args.run_id)
+    recollect_glob = args.recollect_glob or str(run_root / "raw/*.csv")
+
+    if args.phase == "final":
+        try:
+            matrix_report = assert_safe_for_final_build(run_root)
+        except RuntimeError as err:
+            print(err, file=sys.stderr)
+            return 2
+    else:
+        matrix_report = {"phase": "partial", "matrix_check": "skipped"}
+
+    build_id = args.build_id or new_build_id(phase=args.phase)
+    out_root = Path(args.out_dir)
+    if not out_root.is_absolute():
+        out_root = PROJECT_ROOT / out_root
+    try:
+        out_dir = resolve_output_dir(out_root, build_id, allow_overwrite=args.allow_overwrite)
+    except FileExistsError as err:
+        print(err, file=sys.stderr)
+        return 1
+
+    manifest = build_candidate_artifacts(
+        CandidateBuildOptions(
+            historical_csv=hist,
+            official_csv=official,
+            recollect_glob=recollect_glob,
+            out_dir=out_dir,
+            phase=args.phase,
+            campaign_id=args.campaign,
+            run_id=args.run_id,
+            build_id=build_id,
+            allow_overwrite=args.allow_overwrite,
+        )
     )
+    manifest["matrix"] = matrix_report
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     return 0
 

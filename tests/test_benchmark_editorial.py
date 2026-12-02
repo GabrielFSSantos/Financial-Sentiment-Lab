@@ -1,18 +1,24 @@
 from pathlib import Path
 
+from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.editorial import compare_fixture_html, pick_recommended
 
+SELECTORS = [("body", ".mc-article-body p"), ("article_p", "article p")]
 
-def test_valor_fixture_prefers_body_not_title_only() -> None:
-    path = Path("tests/fixtures/valor_article.html")
-    candidates = compare_fixture_html(
-        path,
-        [
-            ("valor_mc", ".content-text__container p"),
-            ("article_p", "article p"),
-        ],
-    )
-    rec = pick_recommended(candidates)
-    assert rec is not None
-    chosen = next(c for c in candidates if c.label == rec)
-    assert not chosen.title_eq_body or chosen.body_len > 80
+
+def test_exame_fixture_prefers_body_selector() -> None:
+    path = PROJECT_ROOT / "tests/fixtures/exame_article.html"
+    cands = compare_fixture_html(path, SELECTORS)
+    assert pick_recommended(cands) == "body"
+
+
+def test_all_portal_fixtures_present() -> None:
+    names = [
+        "valor_article.html",
+        "g1_article.html",
+        "infomoney_article.html",
+        "money_times_article.html",
+        "exame_article.html",
+    ]
+    base = Path(PROJECT_ROOT) / "tests/fixtures"
+    assert all((base / n).is_file() for n in names)

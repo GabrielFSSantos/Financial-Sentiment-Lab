@@ -10,15 +10,19 @@
 
 ```bash
 ./venv/bin/python -m modules.datasets reconcile-corpus
-./venv/bin/python -m modules.datasets build-candidate-corpus
+./venv/bin/python -m modules.datasets build-candidate-corpus --phase partial
 ```
 
-Saída padrão: `data/campaigns/sabesp_scraper_validation/datasets/candidates/corpus_candidate_v1/`
+Saída: `data/campaigns/sabesp_scraper_validation/datasets/candidates/<build-id>/`
 
-- `corpus_candidate_v1.csv` / `.jsonl`
-- `reconcile_inventory.json` (decisões integrais)
-- `candidate_manifest.json`
-- `quarantine.jsonl` (quando aplicável)
+- `incremental/` — notícias novas ou recuperadas (não substitui histórico no consolidado).
+- `consolidated/` — oficial 502 + histórico elegível + novas URLs aceitas.
+- `dataset/dataset_candidate_v1.jsonl` — esquema canônico para módulos posteriores.
+- `build_manifest.json`, `reconcile_inventory.json`, `decision_ledger.jsonl`, `quarantine.jsonl`.
+
+Build **final** (após matriz encerrada e 120 células): `--phase final` ou `scripts/close_sabesp_scraper_validation.sh`.
+
+A pasta legada `corpus_candidate_v1/` (693 URL-only) é evidência parcial pré-correção.
 
 O corpus oficial (`verify-official-corpus`) não é alterado por estes comandos.
 
