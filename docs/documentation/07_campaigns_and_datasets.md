@@ -35,6 +35,27 @@ A pasta legada `corpus_candidate_v1/` (693 URL-only) é evidência parcial pré-
 
 O corpus oficial (`verify-official-corpus`) não é alterado por estes comandos.
 
+## Aceitação final
+
+```bash
+./venv/bin/python -m modules.datasets accept-candidate-build --build-id 20261202_final_exec
+```
+
+Gera `outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json` (contagens e hashes apenas).
+
+### Números científicos (oficial vs candidato)
+
+| Objeto | Qtd |
+|--------|-----|
+| Histórico strict | 1.254 |
+| Corpus oficial congelado | 502 |
+| População anotação | 401 |
+| Amostra anotação | 120 |
+| Candidato consolidado (build final) | 576 |
+| Candidato incremental | 75 |
+
+Benchmark sintético ≠ validação integral dos portais; ver `benchmark_editorial_real.json`.
+
 ## Benchmark editorial
 
 ```bash

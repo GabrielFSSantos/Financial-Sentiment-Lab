@@ -24,10 +24,21 @@ SHA-256 strict (campanha): `57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add
 
 Coleta histórica por scrapers por veículo; merge strict Sabesp; heurísticas offline de qualidade e elegibilidade (sem modelo).
 
+## Campanha de validação do scraper (candidato — não oficial)
+
+| Métrica | Valor (dez/2026) |
+|---------|------------------|
+| Matriz | 120/120 células `sabesp_validation_20261201` |
+| Recoleta bruta (CSVs) | 1.488 linhas (= soma de todas as tentativas; 1.469 na última por célula) |
+| Corpus candidato `20261202_final_exec` | 576 consolidado / 75 incremental |
+| Aceitação | `python -m modules.datasets accept-candidate-build` |
+
+O candidato **não** substitui o corpus oficial nem a população de anotação. Ver `docs/documentation/07_campaigns_and_datasets.md`.
+
 ## Limitações conhecidas
 
-- Exame: predominância de corpo igual ao título (quarentena analítica).
-- Hiato nov/dez 2022 no arquivo (possível falha de coleta — não imputar sentimento neutro).
+- Exame: predominância de corpo igual ao título (quarentena analítica); matriz adicionou 1 registro; recuperação dirigida utilizável = 0.
+- Nov/dez 2022 na recoleta: 140 URLs brutas, 61 utilizáveis pelos critérios atuais.
 - Textos integrais: preservação para pesquisa; redistribuição pública sujeita a direitos autorais (Lei 9.610/98).
 
 ## Uso pretendido

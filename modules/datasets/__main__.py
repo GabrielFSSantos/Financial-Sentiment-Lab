@@ -235,6 +235,16 @@ def _build_parser() -> argparse.ArgumentParser:
         default="outputs/campaigns/sabesp_scraper_validation/directed_recovery/exame_recovery.json",
     )
 
+    accept = subparsers.add_parser(
+        "accept-candidate-build",
+        help="Auditoria sanitizada do build candidato (aceitação).",
+    )
+    accept.add_argument("--build-id", default="20261202_final_exec")
+    accept.add_argument(
+        "--output",
+        default="outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json",
+    )
+
     return parser
 
 
@@ -452,6 +462,20 @@ def _cmd_validate_matrix(args: argparse.Namespace) -> int:
     return 0 if report.get("matrix_complete") else 1
 
 
+def _cmd_accept_candidate_build(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.candidate_acceptance import build_acceptance_report, write_acceptance_report
+
+    report = build_acceptance_report(build_id=args.build_id)
+    out = Path(args.output)
+    if not out.is_absolute():
+        out = PROJECT_ROOT / out
+    write_acceptance_report(out, report)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if report.get("ok") else 1
+
+
 def _cmd_directed_recovery(args: argparse.Namespace) -> int:
     from pathlib import Path
 
@@ -639,6 +663,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_validate_matrix(args)
     if args.command == "directed-recovery":
         return _cmd_directed_recovery(args)
+    if args.command == "accept-candidate-build":
+        return _cmd_accept_candidate_build(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

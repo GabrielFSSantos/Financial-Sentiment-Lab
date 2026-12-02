@@ -80,7 +80,12 @@ def main() -> int:
         "n_complete": complete,
         "n_missing": missing,
         "n_partial": len(PORTAL_SELECTORS) - complete - missing,
+        "synthetic_fixtures_ok": missing == 0 and complete == len(PORTAL_SELECTORS),
         "ok": missing == 0 and complete == len(PORTAL_SELECTORS),
+        "interpretation": (
+            "ok indica apenas regressão de fixtures sintéticas; "
+            "não substitui benchmark real nem cobertura da matriz."
+        ),
     }
 
     out = PROJECT_ROOT / "outputs/campaigns/sabesp_scraper_validation/benchmark_editorial.json"

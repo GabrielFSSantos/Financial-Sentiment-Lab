@@ -28,7 +28,8 @@ pdf:
 
 # Regressão: 56 páginas; sem '??' no texto; bloco Referências presente.
 BASELINE ?= $(FSL_BASELINE_PDF)
-EXPECTED_PAGES ?= 56
+# Baseline atualizado após fechamento infra dados (dez/2026); ver ENCERRAMENTO harness.
+EXPECTED_PAGES ?= 75
 
 verify: pdf
 	@PAGES=$$(mutool info '$(PDF)' 2>/dev/null | awk '/^Pages:/ {print $$2}'); \
