@@ -9,7 +9,7 @@ A análise de sentimentos transforma a orientação de um texto em categorias, g
 
 A literatura de sentimento orientado a entidades investiga essa distinção em diferentes conjuntos de dados financeiros \cite{cortis2017semeval5,yuan2020target,sinha2022sentfin,tang2023finentity}. Para esta pesquisa, o alvo é a Sabesp, e o julgamento humano deve considerar a informação disponível sobre a companhia, não o tom geral da reportagem nem a variação futura de suas ações.
 
-Também se distingue uma notícia \emph{neutra} de uma notícia \emph{não avaliável}. Na primeira, há conteúdo suficiente sobre a empresa, mas não se identifica orientação predominante. Na segunda, a referência ao alvo é insuficiente, tangencial ou ambígua a ponto de impedir julgamento confiável. A categoria não avaliável integra o protocolo de anotação planejado para a próxima rodada; ela não foi registrada sistematicamente na avaliação de cem notícias reportada nesta qualificação (Apêndice~\ref{ap:protocolo}).
+Também se distingue uma notícia \emph{neutra} de uma notícia \emph{não avaliável}. Na primeira, há conteúdo suficiente sobre a empresa, mas não se identifica orientação predominante. Na segunda, a referência ao alvo é insuficiente, tangencial ou ambígua a ponto de impedir julgamento confiável. A condição não avaliável integra o protocolo da campanha principal; ela não foi registrada sistematicamente na avaliação exploratória de cem notícias (Apêndice~\ref{ap:protocolo}).
 
 \section{Modelos BERT e classificação no domínio financeiro}
 
@@ -50,6 +50,17 @@ O Soft é a entrada diária dessa série, sem memória de dias anteriores. Na an
 O ITI acrescenta memória temporal à entrada diária. A cada atualização, conserva uma parcela do valor anterior e combina a parcela restante com o sinal do dia. Esse mecanismo de ponderação exponencial faz com que as contribuições passadas diminuam gradualmente. A meia-vida $H$ expressa, em dias civis, quanto tempo é necessário para reduzir à metade a contribuição remanescente de um estado quando não há novas entradas. A formulação e os parâmetros efetivos são apresentados na Seção~\ref{sec:formulacao-iti}.
 
 A literatura fornece antecedentes para índices de notícias com agregação diária e pesos temporais decrescentes, incluindo \citeonline{shapiro2022fed} e o \emph{Daily News Sentiment Index} \cite{buckman2020dnsi,frbsfNewsSentiment}. Esses trabalhos justificam investigar a persistência de sinais textuais, mas não determinam qual meia-vida seria adequada à Sabesp. Também permanece uma decisão metodológica distinguir dias sem notícia observada de períodos cuja cobertura de coleta é desconhecida.
+
+\section{Corpus, curadoria e população de avaliação}
+\label{sec:fundamentos-corpus}
+
+Um corpus é uma coleção de textos organizada para uma finalidade de pesquisa. Seu tamanho, isoladamente, não informa se os documentos permitem responder à pergunta proposta. Para avaliar sentimento relativo a uma empresa, é necessário distinguir a presença de seu nome da existência de conteúdo que possa ser interpretado em relação a ela.
+
+A curadoria compreende decisões sobre obtenção, organização e adequação dos documentos. A proposta de fichas de dados de \citeonline{gebru2021datasheets} trata essas decisões como parte da descrição do conjunto, incluindo suas transformações e limitações. Já \citeonline{bender2018data} discutem como a caracterização de dados de linguagem ajuda a delimitar a generalização de resultados. Nesta pesquisa, essas contribuições orientam a descrição do material observado, sem fornecer limiares automáticos específicos para excluir notícias.
+
+Também é necessário distinguir a coleção disponível da população de avaliação. A primeira reúne os documentos preservados; a segunda contém aqueles que atendem aos critérios e às condições experimentais do estudo. A amostra é uma seleção dessa população. Um resultado obtido na amostra não descreve automaticamente todas as notícias publicadas sobre a empresa: depende de como a população foi formada e de como cada documento pôde ser selecionado.
+
+Na amostragem estratificada, grupos definidos por características conhecidas antecedem o sorteio. Isso permite distribuir a amostra entre diferentes segmentos do conjunto disponível. A alocação, contudo, precisa ser traduzida em quantidades inteiras, e grupos muito pequenos podem não receber observações. Por isso, a descrição do sorteio deve identificar o procedimento efetivo e seus limites, além de afirmar que a escolha foi aleatória. As equações e a aplicação ao corpus da Sabesp são apresentadas na Seção~\ref{sec:amostragem-humana}.
 
 \section{Referência humana e medidas de avaliação}
 

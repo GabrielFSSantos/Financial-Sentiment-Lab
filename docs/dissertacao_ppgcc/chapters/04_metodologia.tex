@@ -7,73 +7,334 @@ A pesquisa é aplicada, com abordagem quantitativa e desenvolvimento de um proce
 
 O procedimento inicia-se na organização de notícias e na seleção dos trechos que se referem à empresa. O classificador atribui probabilidades às classes de sentimento, que são convertidas em escores e agregadas por dia. A partir dessas médias, calculam-se o ITI, com memória, e as referências sem memória. Em seguida, os indicadores são observados em instantes semanais definidos e relacionados com retornos posteriores da ação. A anotação humana é utilizada para avaliar a classificação textual e não constitui uma entrada de treinamento ou de correção automática do índice nesta campanha.
 
-A Figura~\ref{fig:pipeline} resume o encadeamento. As etapas são implementadas em módulos separados e recebem configurações registradas por execução. Essa separação ajuda a distinguir problemas de seleção de notícias, classificação, agregação e comparação temporal; não substitui, entretanto, a auditoria dos arquivos efetivamente utilizados.
+A Figura~\ref{fig:pipeline} detalha a formação da base e a organização da avaliação humana. As etapas distinguem problemas de coleta, qualidade textual, pertinência e seleção. A descrição a seguir apresenta o encadeamento metodológico e mantém separados os resultados exploratórios já obtidos e os julgamentos ainda necessários à referência independente.
 
 
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-  every node/.style={font=\footnotesize,align=center},
-  caixa/.style={draw,rounded corners=2pt,text width=2.4cm,minimum height=0.9cm,inner sep=3pt},
-  fluxo/.style={-Stealth,thick}]
-\node[caixa] (corpus) at (0,0) {Notícias elegíveis};
-\node[caixa] (contexto) at (3.1,0) {Recorte próximo\\à Sabesp};
-\node[caixa] (modelo) at (6.2,0) {Classificador\\e escores};
-\node[caixa] (media) at (9.3,0) {Média diária};
-\draw[fluxo] (corpus) -- (contexto);
-\draw[fluxo] (contexto) -- (modelo);
-\draw[fluxo] (modelo) -- (media);
-\node[caixa] (agregacoes) at (9.3,-1.65) {Soft, média semanal\\e ITI-H7};
-\node[caixa] (comparacao) at (6.2,-1.65) {Associações\\temporais};
-\node[caixa] (retornos) at (3.1,-1.65) {Retornos futuros\\da SBSP3};
-\draw[fluxo] (media) -- (agregacoes);
-\draw[fluxo] (agregacoes) -- (comparacao);
-\draw[fluxo] (retornos) -- (comparacao);
-\node[caixa] (amostra) at (0,-3.6) {100 notícias:\\texto disponível};
-\node[caixa] (prev) at (3.1,-3.6) {Classes previstas\\preservadas};
-\node[caixa] (diag) at (6.2,-3.6) {Diagnóstico\\de concordância};
-\node[caixa] (autor) at (9.3,-3.6) {Rótulos do autor};
-\draw[fluxo] (amostra) -- (prev);
-\draw[fluxo] (prev) -- (diag);
-\draw[fluxo] (autor) -- (diag);
+ every node/.style={font=\footnotesize,align=center},
+ caixa/.style={draw,rounded corners=2pt,text width=3.4cm,minimum height=1cm,inner sep=4pt},
+ fluxo/.style={-Stealth,thick}]
+\node[caixa] (inicial) at (0,0) {Acervo inicial\\1.254 registros};
+\node[caixa] (criterios) at (4.3,0) {Inspeção e critérios\\qualidade e pertinência};
+\node[caixa] (triagem) at (8.6,0) {Triagem do acervo\\502 registros aprovados};
+\node[caixa] (coleta) at (8.6,-1.9) {Coleta aperfeiçoada\\nova varredura do período};
+\node[caixa] (consolidado) at (4.3,-1.9) {Consolidação e deduplicação\\576 notícias};
+\node[caixa] (populacao) at (0,-1.9) {Restrições experimentais\\475 notícias para sorteio};
+\node[caixa] (amostra) at (0,-3.8) {Sorteio estratificado\\120 notícias};
+\node[caixa] (humano) at (4.3,-3.8) {Leitura independente\\3 avaliadores por notícia};
+\node[caixa] (referencia) at (8.6,-3.8) {Etapa posterior\\concordância e consolidação};
+\draw[fluxo] (inicial) -- (criterios);
+\draw[fluxo] (criterios) -- (triagem);
+\draw[fluxo] (triagem) -- (coleta);
+\draw[fluxo] (coleta) -- (consolidado);
+\draw[fluxo] (consolidado) -- (populacao);
+\draw[fluxo] (populacao) -- (amostra);
+\draw[fluxo] (amostra) -- (humano);
+\draw[fluxo] (humano) -- (referencia);
 \end{tikzpicture}
-\caption{Frentes temporal e textual da avaliação. O diagnóstico das cem notícias considera os títulos e o conteúdo textual disponível; a avaliação independente do recorte contextual utilizado no ITI permanece pendente.}
+\caption{Formação da base documental e organização da avaliação humana.}
 \label{fig:pipeline}
 \par\smallskip
-{\footnotesize\raggedright Fonte: elaboração própria. A anotação humana não alimenta o cálculo do ITI nesta campanha.\par}
+{\footnotesize\raggedright Fonte: elaboração própria. As quantidades correspondem a etapas distintas. A seleção está documentada; a conclusão dos julgamentos e da referência humana constitui etapa posterior. A anotação não alimenta automaticamente o cálculo do ITI.\par}
 \end{figure}
 
-\section{Formação e delimitação do corpus}
 
-O conjunto de notícias foi organizado para incluir matérias em português relacionadas a empresas do setor de saneamento. O estudo de caso utiliza registros vinculados à Sabesp. Foram consideradas diferentes seleções ao longo do desenvolvimento, incluindo a coleção inicialmente obtida e versões delimitadas por relevância ou tipo de matéria. É necessário distinguir essas seleções ao descrever os resultados, pois alterações no conjunto de notícias podem modificar tanto a composição do sinal quanto sua cobertura temporal.
+\section{Formação, curadoria e ampliação do corpus}
+\label{sec:corpus-curadoria}
 
-Uma notícia elegível precisa ter vínculo identificável com a empresa, conteúdo textual aproveitável e referência temporal. A simples menção à Sabesp em uma lista de ações, por exemplo, não significa que o material contenha informação suficiente para atribuir uma orientação econômica à companhia. O procedimento também considera possíveis duplicatas: cópias da mesma notícia não devem multiplicar seu peso, enquanto reportagens independentes sobre um mesmo acontecimento não são necessariamente duplicadas.
+A formação da base de notícias foi conduzida como parte do método de pesquisa. Antes de atribuir sentimento a um documento, foi necessário verificar se o texto recuperado correspondia a uma reportagem, se continha informação suficiente e se essa informação dizia respeito à Sabesp. Uma ocorrência do nome da companhia em uma página não satisfaz, por si só, essas condições: ela pode aparecer no corpo da matéria, mas também em uma lista de ações, em uma chamada para outra reportagem ou em elementos de navegação do portal.
 
-A campanha temporal exploratória de outubro de 2026 partiu de 1.254 registros brutos, entre os quais foi identificada uma duplicata, resultando em 1.253 notícias canônicas. Para essas 1.253 notícias foram reportadas probabilidades válidas na representação contextual. O período informacional abrange aproximadamente maio de 2022 a abril de 2024 e inclui cinco veículos jornalísticos. A composição da coleção e as condições de reprodução estão sintetizadas no Apêndice~\ref{ap:rastreabilidade}.
+O procedimento foi organizado em uma sequência de inspeção, definição de critérios, aplicação ao acervo, aperfeiçoamento da coleta e seleção da amostra humana. A inspeção dos documentos disponíveis permitiu reconhecer problemas recorrentes; esses problemas foram traduzidos em regras verificáveis e aplicados ao conjunto inicial. As mesmas verificações passaram a integrar a preparação das notícias recuperadas em uma nova varredura do período. Somente após a consolidação documental foi delimitada a população da qual se selecionaram as notícias para anotação.
 
-A documentação da coleção segue a preocupação com composição, obtenção e limitações de conjuntos de dados discutida por \citeonline{gebru2021datasheets}. Reproduzir uma campanha exige conhecer os critérios de inclusão, os textos utilizados, suas datas, as regras de deduplicação e as versões dos dados. Em material extraído da internet, também importam os horários de publicação e coleta, além de eventuais atualizações posteriores das páginas. Quando essas informações não foram preservadas, tal ausência deve ser declarada, sem reconstruí-las por suposição.
+Neste trabalho, \emph{corpus} designa a coleção de textos reunidos para a pesquisa. A \emph{população de anotação} é o subconjunto disponível para o sorteio, após as restrições experimentais. A \emph{amostra} contém os documentos efetivamente selecionados para leitura humana. Essa distinção evita tratar uma exclusão por exposição anterior, por exemplo, como se fosse um defeito do conteúdo jornalístico.
 
-O período inventariado delimita os dias em que o índice pode ser calculado. Fora dele, não se presume cobertura informacional. Em dias internos sem notícia observada, o procedimento utiliza entrada diária igual a zero; entretanto, não foi comprovada a coleta bem-sucedida em cada dia civil. Uma falha de captura e uma ausência real de notícias podem, portanto, resultar no mesmo valor observado. Essa distinção é uma limitação da avaliação temporal e não pode ser interpretada como neutralidade comprovada do noticiário.
+\subsection{Acervo inicial, fontes e período}
 
-\section{Amostra e protocolo de anotação humana}
+O ponto de partida foi um acervo de 1.254 registros associados à Sabesp, com datas de publicação entre 2 de maio de 2022 e 30 de abril de 2024. Foram contemplados os veículos G1 Economia, InfoMoney, Money Times, Valor Econômico e Exame. O intervalo compreende 24 meses de calendário, com início parcial em maio de 2022. A unidade documental é a notícia, identificada por título, conteúdo recuperado, fonte, endereço de origem e data de publicação.
 
-O diagnóstico preliminar utiliza cem notícias relacionadas à Sabesp, escolhidas para incluir diferentes classes previstas pelo classificador. A seleção favorece a inspeção de divergências, mas não constitui sorteio aleatório das 1.253 notícias da campanha temporal. Por essa razão, as métricas descrevem a amostra avaliada e não devem ser interpretadas como estimativas diretas do desempenho em todo o conjunto de notícias.
+A seleção dessas fontes delimita o universo observado. Trata-se de uma coleção obtida em portais jornalísticos, e não de um censo de todas as notícias publicadas sobre a Sabesp. A inclusão de diferentes veículos permite observar formas distintas de cobertura, mas não elimina diferenças de disponibilidade, acesso e recuperação textual entre eles. Por esse motivo, a diversidade nominal de fontes deve ser distinguida de uma distribuição equilibrada de notícias.
 
-A pergunta apresentada ao anotador foi: \textbf{considerando o título e o conteúdo da notícia disponível, o acontecimento relatado contém informação favorável, desfavorável ou neutra para a Sabesp?} O julgamento considera a informação efetivamente recuperada e sua orientação para a empresa, sem consultar o retorno posterior da ação. A referência usada nesta qualificação foi anotada pelo próprio autor e corresponde, portanto, a uma avaliação humana provisória, não a um consenso entre avaliadores independentes.
+A Tabela~\ref{tab:acervo-inicial-fontes} apresenta a composição inicial e a quantidade de registros que atenderam conjuntamente às regras textuais e de pertinência, antes da deduplicação da consolidação. As contagens intermediárias dizem respeito a registros examinados, não necessariamente a documentos únicos.
 
-A representação documental foi organizada a partir dos campos de título e conteúdo da notícia. A conferência dos cem registros mostrou que, em 15 deles, o campo de conteúdo apenas reproduz o título, sem oferecer corpo adicional. Nos outros 85, há conteúdo distinto do título. Assim, a quantidade de informação textual disponível não é uniforme entre os exemplos. Essa constatação diz respeito à coleção preservada e não permite reconstruir, por si só, a sequência exata de tokens fornecida ao classificador na inferência original. As métricas existentes permanecem calculadas sobre os mesmos cem pares de rótulos; sua interpretação, contudo, deve reconhecer essa limitação documental.
+\begin{table}[!htbp]
+\centering
+\caption{Composição do acervo inicial e registros aprovados na triagem.}
+\label{tab:acervo-inicial-fontes}
+\begin{tabularx}{\textwidth}{@{}L r r@{}}
+\toprule
+Veículo & Registros iniciais & Aprovados na triagem \\
+\midrule
+G1 Economia & 203 & 150 \\
+InfoMoney & 329 & 131 \\
+Money Times & 360 & 114 \\
+Valor Econômico & 251 & 107 \\
+Exame & 111 & 0 \\
+\midrule
+Total & 1.254 & 502 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Fonte: elaboração própria, mediante aplicação das regras ao acervo inicial. A aprovação reúne qualidade textual e pertinência à empresa; a coluna final antecede a deduplicação e a incorporação de novas notícias.\par}
+\end{table}
 
-A amostra passou por duas rodadas de anotação. Na primeira, foram utilizadas regras mais simples; na segunda, em 7 de outubro de 2026, o protocolo foi orientado explicitamente à Sabesp. Como a definição da tarefa mudou entre as rodadas, suas concordâncias não devem ser comparadas como medida de melhora do classificador. A versão de outubro é utilizada nas tabelas principais desta qualificação.
+A ausência de registros da Exame entre os aprovados nessa triagem descreve as condições do material recuperado, não a qualidade jornalística do veículo nem a inexistência de notícias pertinentes em seu portal. Na coleção inicial, predominavam registros cujo conteúdo reproduzia o título. O aperfeiçoamento da recuperação textual foi, portanto, necessário para distinguir uma limitação de extração de uma ausência efetiva de informação.
 
-Para investigar a influência do tipo de matéria, uma regra heurística separou 74 registros classificados como focais e 26 como agenda ou multiempresa. A divisão utiliza expressões identificadas nos títulos e nas notas, como ``Ibovespa'', ``day trade'' e ``agenda''. A ausência dessas expressões não garante que uma reportagem seja focal; os dois grupos são categorias operacionais, não rótulos independentes sobre o foco de cada notícia.
+A organização documental foi orientada pela proposta de \citeonline{gebru2021datasheets}, que recomenda explicitar motivação, composição, obtenção, preparação e usos de um conjunto de dados. Sua aplicação nesta pesquisa consiste em registrar a origem dos documentos e as decisões de inclusão e exclusão. Complementarmente, \citeonline{bender2018data} relacionam a descrição dos dados aos limites de generalização em processamento de linguagem natural. Aqui, essa preocupação se traduz na identificação do idioma, da empresa, das fontes e do período efetivamente observados.
 
-A continuidade deverá preservar as avaliações individuais de anotadores independentes, a identidade de quem julgou cada notícia, a versão do texto apresentado e as justificativas correspondentes. As representações documental e contextual deverão ser comparadas nos mesmos itens e segundo um protocolo previamente definido. O Apêndice~\ref{ap:protocolo} reúne as categorias e campos propostos, incluindo a possibilidade de classificar uma notícia como não avaliável, opção que não foi registrada sistematicamente nesta amostra inicial.
+\subsection{Da inspeção dos documentos às regras de qualidade}
 
-\subsection{Campanha oficial pós-qualificação (amostra 120)}
+A análise exploratória das notícias revelou dificuldades que não eram resolvidas apenas pela busca do nome da companhia. Entre elas estavam a repetição do título no campo destinado ao corpo, a captura de menus e chamadas laterais, a presença de listas de ativos e as menções à Sabesp sem desenvolvimento de informação sobre a empresa. Essas ocorrências motivaram duas verificações complementares: qualidade textual e pertinência à tarefa.
+
+A qualidade textual responde se existe conteúdo documental aproveitável. A pertinência responde se esse conteúdo oferece informação relativa à Sabesp. Um texto longo sobre outra empresa pode passar pela primeira verificação e ser excluído na segunda. Inversamente, um título que menciona diretamente a Sabesp pode indicar pertinência temática, mas não oferecer o corpo necessário à tarefa de leitura adotada.
+
+Os critérios foram implementados como regras determinísticas, isto é, verificações que produzem o mesmo resultado quando recebem os mesmos campos e configurações. Não foram utilizadas as classes previstas pelo classificador, suas probabilidades ou o retorno posterior da ação para decidir quais registros seriam admitidos. Essa separação impede que a seleção seja orientada a notícias que determinado modelo já classifica com maior facilidade.
+
+Na verificação textual, normalizam-se espaços e diferenças entre letras maiúsculas e minúsculas para comparar título e corpo. Um corpo ausente ou com menos de 40 caracteres normalizados é considerado insuficiente. Também se identifica o caso em que o corpo coincide com o título ou começa por ele e acrescenta menos de 30 caracteres. Esses limiares operacionalizam problemas observados no acervo; não são valores universais prescritos por uma referência bibliográfica.
+
+Corpos com menos de 120 caracteres recebem uma sinalização adicional de extensão reduzida. Essa sinalização, isoladamente, não implica exclusão automática em todas as fontes. Para endereços do Valor Econômico, um corpo ausente, equivalente ao título ou com menos de 120 caracteres também aciona a identificação de possível conteúdo restrito. Essa verificação indica insuficiência do material extraído; não demonstra, sozinha, a causa técnica da restrição.
+
+A contaminação por navegação é investigada por expressões recorrentes, como listas de maiores altas, maiores quedas e ativos mais negociados. Para InfoMoney e Money Times, a implementação examina uma região final do corpo em textos longos, procurando reduzir a interferência de expressões legítimas presentes na reportagem. Nos demais casos, a busca considera título e corpo. Também se verifica a presença de numerosas referências a ações sem menção à empresa-alvo. Essas regras são sinais operacionais de possível contaminação, sujeitos a falsos positivos e falsos negativos.
+
+Por exemplo, uma notícia intitulada ``Sabesp divulga resultado trimestral'', cujo campo de conteúdo apenas repete essa frase, não oferece a mesma informação que uma reportagem com resultados, valores e explicações. Já a expressão ``maiores altas'' pode aparecer tanto em um quadro de navegação quanto em uma matéria legítima. O primeiro caso é diretamente verificável por comparação de campos; o segundo exige reconhecer que a regra automática é uma aproximação da qualidade editorial, e não uma compreensão integral da página.
+
+A preservação do material de origem permite revisar essas decisões. Os registros rejeitados são separados do conjunto analítico, com o motivo de exclusão, sem que isso exija apagar o acervo inicial. A documentação da limpeza e a conservação dos dados anteriores ao processamento são coerentes com a preocupação de rastreabilidade apresentada por \citeonline{gebru2021datasheets}.
+
+\subsection{Pertinência à Sabesp e delimitação da tarefa}
+
+Após a verificação textual, examinou-se se a notícia continha informação suficiente sobre a Sabesp. A tarefa é identificar a orientação econômico-financeira do conteúdo em relação à companhia, considerando aspectos financeiros, operacionais, estratégicos e regulatórios. Não se pretende classificar qualquer página que contenha o nome da empresa, nem estimar sentimento geral do mercado a partir de listas de ativos.
+
+A definição de uma entidade-alvo encontra apoio em \citeonline{yuan2020target}, que relacionam a anotação financeira a entidades e às expressões que descrevem sua situação empresarial, e em \citeonline{sinha2022sentfin}, cujo conjunto contém manchetes com múltiplas entidades e orientações potencialmente distintas. Nesta pesquisa, adapta-se esse princípio à leitura do título e do corpo de notícias em português sobre uma única companhia. A literatura sustenta a necessidade de identificar o alvo; as regras de exclusão e seus limiares foram construídos especificamente para este acervo.
+
+As verificações distinguem informação substantiva de ocorrências em chamadas para outras páginas, composição de índices, listas de carteiras, recomendações de operações de curto prazo, comparações incidentais com outras empresas, biografias de autores e agendas que apenas anunciam uma divulgação futura. Também são separadas matérias nas quais a referência à Sabesp se limita a uma variação de preço, sem desenvolvimento de um acontecimento empresarial. A Tabela~\ref{tab:criterios-pertinencia} resume as principais situações.
+
+\begin{table}[!htbp]
+\centering
+\caption{Situações examinadas na triagem de pertinência à empresa.}
+\label{tab:criterios-pertinencia}
+\begin{tabularx}{\textwidth}{@{}P{0.30\textwidth}L@{}}
+\toprule
+Situação & Interpretação no recorte da pesquisa \\
+\midrule
+Chamada ou link relacionado & A menção pode pertencer a outra reportagem, sem integrar o conteúdo analisado. \\
+Lista de ações ou composição de índice & A presença do código da ação não fornece, por si só, informação sobre a situação da empresa. \\
+Carteira ou operação técnica & Uma indicação isolada de compra, venda ou ponto de entrada não equivale ao relato de um acontecimento corporativo. \\
+Variação de preço isolada & O movimento da ação é distinguido das informações empresariais que se pretende representar textualmente. \\
+Comparação ou menção incidental & A Sabesp pode aparecer apenas como referência para discutir outra organização. \\
+Agenda ou compilação & É necessário distinguir simples anúncio ou chamada de conteúdo efetivo sobre a companhia. \\
+Notícia com várias empresas & A multiplicidade de entidades não é, conceitualmente, motivo suficiente para excluir informação substantiva sobre a Sabesp. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Fonte: elaboração própria. A implementação utiliza padrões textuais e sua ordem de aplicação; os critérios não constituem uma classificação humana infalível do foco documental.\par}
+\end{table}
+
+A identificação automática procura menções a ``Sabesp'' e ``SBSP3'' e padrões relacionados a resultados, receitas, tarifas, concessões e outros fatos empresariais. Em diversas verificações, a presença de informação substantiva impede que uma notícia seja rejeitada apenas por conter termos de carteira ou de negociação. Essa salvaguarda, contudo, não se aplica indistintamente a todas as regras: padrões de compilação e de links relacionados, por exemplo, também participam da ordem de decisão. Por isso, passar pela triagem significa atender ao procedimento implementado, e não receber certificação de pertinência semântica perfeita.
+
+Um exemplo hipotético ajuda a delimitar o objeto. ``SBSP3 integra uma lista de ações recomendadas'' apresenta uma indicação de investimento, mas não necessariamente um acontecimento sobre a situação da companhia. Já ``a Sabesp registrou crescimento de receita em razão do reajuste tarifário'' apresenta informação empresarial identificável. A exclusão do primeiro caso decorre do recorte metodológico; não significa que recomendações sejam desprovidas de interesse financeiro em outros estudos.
+
+A seleção tampouco deve ser confundida com polaridade. Informações desfavoráveis ou contraditórias continuam relevantes quando possuem conteúdo documental suficiente e vínculo com a empresa. Uma notícia difícil de classificar não se torna, por essa razão, uma notícia inadequada. A separação entre dificuldade interpretativa e insuficiência documental é retomada no protocolo de anotação.
+
+\subsection{Aplicação das regras ao acervo inicial}
+
+A aplicação das verificações textuais aos 1.254 registros iniciais resultou em 1.111 registros aprovados e 143 rejeitados nessa primeira dimensão. Entre os aprovados por qualidade, 502 também atenderam aos critérios de pertinência à empresa. Os outros 609 foram separados por não atenderem ao recorte implementado. Assim, 752 registros ficaram fora do conjunto aprovado nessa triagem, pois $143+609=752$.
+
+Essas quantidades descrevem um procedimento sequencial. Um mesmo texto pode apresentar mais de uma dificuldade, mas a contabilização por etapa evita somar o mesmo registro repetidamente. Quando se apresenta um motivo principal de exclusão, ele corresponde à primeira condição decisiva na ordem das regras. Portanto, as frequências de motivos principais não representam a prevalência isolada de todos os problemas possíveis.
+
+Entre os motivos principais, foram identificados 110 registros com corpo equivalente ao título e 33 com indícios de contaminação por navegação. Na pertinência, destacaram-se insuficiência de evidência sobre a empresa, com 187 registros, e menções em carteiras ou listas de recomendações, com 156. Essas frequências caracterizam a aplicação das regras ao acervo inicial; não são estimativas da qualidade de todo o noticiário dos portais.
+
+O resultado da triagem evidencia por que quantidade de registros coletados e quantidade de documentos úteis são medidas diferentes. A redução do conjunto não é interpretada automaticamente como melhora comprovada de um classificador. Ela explicita o material que satisfaz a tarefa documental escolhida e torna examináveis os efeitos da curadoria sobre a composição da base.
+
+\subsection{Aperfeiçoamento da coleta e nova varredura do período}
+\label{subsec:coleta-revisada}
+
+Os problemas identificados no acervo orientaram o aperfeiçoamento do programa de coleta automatizada, denominado \textit{scraper}. O procedimento distingue descoberta de endereços, acesso às páginas, extração do conteúdo, verificação documental e consolidação. Essa separação permite diferenciar uma página não recuperada de uma notícia recuperada e rejeitada por critérios científicos.
+
+A estratégia de descoberta foi configurada conforme a estrutura de cada portal. Para InfoMoney, Money Times e Exame, foram utilizados pontos de acesso do WordPress. Para G1 Economia e Valor Econômico, a busca foi configurada com navegação automatizada por Playwright. Os seletores de conteúdo procuram regiões de artigo e parágrafos jornalísticos; padrões de endereço e exclusões de páginas de busca, vídeos ou outros formatos ajudam a delimitar os candidatos. A configuração também estabelece limites de paginação, intervalos entre requisições e tempos máximos de espera. A existência desses limites impede interpretar a busca como garantia de recuperação exaustiva.
+
+As verificações mínimas de qualidade foram incorporadas à ingestão e à reunião dos registros. A avaliação mais completa de qualidade e pertinência também é aplicada durante a construção do conjunto consolidado. Dessa forma, o controle não depende apenas de excluir problemas já encontrados no acervo antigo: novos candidatos são examinados antes de integrar a base utilizada na pesquisa.
+
+A nova varredura foi organizada por veículo e mês de publicação, cobrindo o intervalo de 2 de maio de 2022 a 30 de abril de 2024. O cruzamento de cinco veículos com 24 meses produziu uma matriz de 120 combinações. Essa quantidade descreve unidades de acompanhamento da coleta, não notícias nem estratos do sorteio. A documentação da execução registra o encerramento das 120 combinações, preservando as ocorrências de captura e extração.
+
+Para cada endereço processado, o registro de tentativa distingue recuperação, falha operacional, extração inadequada, rejeição de pertinência e duplicidade. Uma falha de acesso não é registrada como prova de que a notícia é irrelevante. Do mesmo modo, o encerramento de uma busca sem documentos aprovados não demonstra que o veículo nada publicou naquele mês. A finalidade desse registro é tornar visíveis as condições em que o conjunto observado foi obtido.
+
+A nova coleta foi comparada ao acervo preservado. A reconciliação identifica endereços já conhecidos, conteúdos coincidentes, novos documentos e diferenças entre o texto anterior e o recuperado posteriormente. Uma página pode mudar depois da publicação; por isso, uma diferença entre capturas não deve substituir silenciosamente o material usado em análises anteriores. O procedimento mantém a distinção entre a origem histórica e as novas recuperações.
+
+A deduplicação utiliza a identidade documental e uma assinatura calculada sobre título e corpo normalizados quanto a maiúsculas, minúsculas e espaços nas extremidades. Conteúdos exatamente coincidentes sob essa transformação são identificados antes de serem contados novamente. Esse procedimento não equivale a detectar toda paráfrase, republicação parcialmente modificada ou reportagem sobre o mesmo acontecimento. Reportagens independentes sobre um fato comum podem permanecer como documentos distintos.
+
+A consolidação documentada reuniu 501 documentos provenientes dos registros históricos aprovados e 75 inclusões incrementais, totalizando 576 notícias. O número histórico decorre da retirada de uma duplicata entre os 502 registros aprovados: $502-1=501$. Portanto, o total consolidado é $502-1+75=576$. Essa decomposição evita subtrair a mesma duplicata duas vezes e distingue as inclusões incrementais do crescimento líquido de 74 documentos em relação aos 502 registros anteriores.
+
+\subsection{Do corpus consolidado à população de anotação}
+\label{subsec:populacao-anotacao}
+
+A população destinada ao sorteio não corresponde automaticamente a todas as 576 notícias consolidadas. Além das condições documentais, sua formação considera o histórico de utilização dos itens no desenvolvimento da pesquisa e a delimitação temporal adotada para a avaliação. Essas restrições têm natureza experimental: uma notícia pode ser documentalmente adequada e, ainda assim, não estar disponível para integrar uma avaliação independente.
+
+A separação entre dados empregados em decisões metodológicas e dados destinados à avaliação é motivada pelo risco de estimativas excessivamente favoráveis quando seleção e teste reutilizam informação. \citeonline{varma2006bias} investigam esse problema no contexto de seleção de modelos por validação cruzada. A aplicação aqui é mais específica: registrar quais documentos participaram de atividades capazes de influenciar as decisões e impedir sua admissão automática como evidência independente. Não se afirma que a organização desta campanha reproduza o experimento estatístico daqueles autores.
+
+Representando por $\mathcal{C}$ o conjunto consolidado, por $\mathcal{E}$ os documentos impedidos de integrar a avaliação por exposição metodológica e por $\mathcal{R}$ os documentos sujeitos à restrição temporal, a população é descrita por
+\begin{equation}
+\mathcal{P}=\mathcal{C}\setminus(\mathcal{E}\cup\mathcal{R}).
+\label{eq:populacao-anotacao}
+\end{equation}
+O símbolo $\setminus$ indica retirada de elementos de um conjunto; $\cup$ reúne os documentos das duas restrições. Um item pertencente simultaneamente a $\mathcal{E}$ e $\mathcal{R}$ é retirado uma única vez. A expressão formaliza o recorte e não autoriza somar contagens sobrepostas de exclusões.
+
+A população documentada para o sorteio contém 475 notícias. A diferença em relação às 576 notícias consolidadas é de 101 documentos. Esse total descreve a redução conjunta; não permite, isoladamente, atribuir quantidades separadas à exposição metodológica e à restrição temporal. A amostra selecionada contém 120 notícias, equivalentes a aproximadamente 25,3\% dessa população.
+
+A restrição de um período para uso posterior também não o transforma automaticamente em teste ainda desconhecido. Os resultados temporais exploratórios apresentados nesta dissertação já envolveram inspeções de parte do intervalo histórico. A independência de uma futura avaliação financeira depende do histórico efetivo de utilização dos dados, e não apenas de sua designação como reserva. A definição da população de anotação e a validade de um teste temporal são questões relacionadas, mas distintas.
+
+A Tabela~\ref{tab:campanha-corpus-dimensoes} sintetiza a sequência documental até a anotação. Ela não substitui os números da campanha temporal exploratória, que utilizou outro conjunto e permanece identificada no Capítulo~\ref{cap:resultados}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Formação da base e dimensionamento da anotação humana.}
+\label{tab:campanha-corpus-dimensoes}
+\begin{tabularx}{\textwidth}{@{}L r@{}}
+\toprule
+Conjunto ou operação & Quantidade \\
+\midrule
+Registros do acervo inicial & 1.254 \\
+Registros aprovados por qualidade textual & 1.111 \\
+Registros aprovados também por pertinência & 502 \\
+Documentos históricos após deduplicação & 501 \\
+Inclusões incrementais na consolidação & 75 \\
+Notícias do corpus consolidado & 576 \\
+Notícias disponíveis para o sorteio & 475 \\
+Notícias selecionadas & 120 \\
+Avaliadores previstos para cada notícia & 3 \\
+Julgamentos individuais planejados & 360 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Fonte: elaboração própria, com base na triagem do acervo e nos registros de consolidação e seleção. As linhas descrevem etapas e unidades diferentes; não devem ser somadas. Os 360 julgamentos são planejados, não resultados de concordância já obtidos.\par}
+\end{table}
+
+\section{Seleção da amostra para anotação humana}
+\label{sec:amostragem-humana}
 \label{subsec:campanha-120}
 
-\input{chapters/03_metodologia_amostragem_draft}
-\input{chapters/parts/campanha_2026/campanha_pos_quali}
+\subsection{Estratificação por período e veículo}
+
+O sorteio foi definido para distribuir a leitura humana ao longo da população documental, sem utilizar as previsões de sentimento. Adotou-se amostragem aleatória estratificada, na qual a população é dividida em grupos e se realiza uma seleção aleatória dentro de cada grupo. Neste estudo, cada estrato corresponde à combinação entre trimestre de publicação e veículo jornalístico. Assim, notícias de um mesmo veículo publicadas entre abril e junho de determinado ano pertencem a um estrato distinto das publicadas entre julho e setembro.
+
+O trimestre foi adotado como unidade de organização temporal para reduzir a fragmentação que resultaria do cruzamento por dia ou por mês em uma população relativamente pequena. O veículo distingue origens documentais com frequências e características de cobertura diferentes. Essas são escolhas operacionais do estudo: não se pressupõe que o trimestre seja uma unidade ótima nem que a estratificação garanta equilíbrio entre classes de sentimento.
+
+\citeonline{cortis2017semeval5} descrevem seleção aleatória com organização por objetos e unidades temporais na construção de dados financeiros, além de anotação orientada a empresas. O presente trabalho retém a preocupação com distribuição temporal, mas não reproduz aquele procedimento de amostragem em sucessivos níveis de tempo. O cruzamento entre trimestre e veículo é a adaptação adotada para esta população.
+
+Como base estatística, \citeonline{statisticscanada2010survey} apresentam a alocação proporcional, em que grupos maiores recebem mais observações. Essa alternativa utiliza tamanhos conhecidos dos estratos e não exige estimar previamente a variabilidade dos rótulos. Aqui, evita-se empregar previsões do próprio classificador para estabelecer quantas notícias positivas, negativas ou neutras deverão entrar na avaliação.
+
+\subsection{Alocação inteira e sorteio sem reposição}
+
+Sejam $N$ o total de notícias disponíveis, $n$ o tamanho desejado da amostra e $N_h$ a quantidade de notícias no estrato $h$. A cota proporcional teórica é
+\begin{equation}
+q_h=n\frac{N_h}{N}.
+\label{eq:quota-estrato}
+\end{equation}
+O índice $h$ identifica uma combinação de trimestre e veículo; $q_h$ pode ser fracionário e, portanto, ainda não corresponde a uma quantidade de documentos selecionáveis. Para transformar as cotas em inteiros, utiliza-se o procedimento dos maiores restos implementado no sorteio:
+\begin{equation}
+b_h=\lfloor q_h\rfloor,\qquad r_h=q_h-b_h,\qquad m=n-\sum_{h=1}^{K}b_h.
+\label{eq:maiores-restos}
+\end{equation}
+Nessa expressão, $K$ é o número de estratos não vazios, $\lfloor q_h\rfloor$ é a parte inteira inferior da cota, $b_h$ é a alocação inicial, $r_h$ é sua parte fracionária e $m$ é o número de vagas ainda disponíveis. Acrescenta-se uma vaga aos $m$ estratos com maiores restos. Empates são resolvidos pela ordenação da chave formada por trimestre e fonte. O tamanho final no estrato, denotado por $n_h$, satisfaz $\sum_h n_h=n$ e não pode ultrapassar $N_h$.
+
+Como exemplo exclusivamente didático, considere três estratos com 7, 5 e 3 notícias e uma amostra de 6. As cotas seriam 2,8; 2,0; e 1,2. As partes inteiras somam 5, restando uma vaga, atribuída ao primeiro estrato por apresentar o maior resto, 0,8. A distribuição final seria, portanto, 3, 2 e 1 notícias. Não se arredonda cada cota de modo independente, pois isso poderia produzir um total diferente do desejado.
+
+Dentro de cada estrato, o sorteio ocorre sem reposição: uma notícia não pode ocupar duas posições na mesma amostra. O gerador pseudoaleatório recebe uma semente registrada, permitindo reconstruir a seleção quando também são preservados a população, a ordem dos registros, a sequência dos estratos e a implementação. A semente, isoladamente, não basta: mudar a ordem de entrada pode alterar os identificadores sorteados.
+
+O procedimento selecionou 120 notícias da população de 475. Não se utilizou o sentimento previsto, a confiança do modelo ou a conveniência de reaproveitar classificações anteriores como critério de sorteio. O registro da seleção identifica os documentos, a população de origem e a distribuição obtida, de modo que a amostra possa ser distinguida de qualquer coleção exploratória.
+
+\subsection{Probabilidade de inclusão e limites de representatividade}
+
+Para um estrato com $n_h>0$, a probabilidade de inclusão de cada notícia é
+\begin{equation}
+\pi_{hi}=\frac{n_h}{N_h},\qquad w_{hi}=\frac{1}{\pi_{hi}}=\frac{N_h}{n_h}.
+\label{eq:probabilidade-inclusao}
+\end{equation}
+O índice $i$ identifica uma notícia do estrato $h$; $\pi_{hi}$ é sua chance de seleção e $w_{hi}$ é o peso de expansão correspondente. Por exemplo, selecionar 12 documentos de um estrato com 48 produz probabilidade de 0,25 e peso 4. Esses pesos descrevem o desenho amostral; não são pesos de importância econômica nem os pesos temporais usados no ITI.
+
+O arredondamento das cotas pode produzir frações de seleção diferentes entre estratos. Além disso, a implementação dos maiores restos não impõe uma vaga mínima a todo estrato não vazio. Um grupo pequeno pode receber $n_h=0$; nesse caso, suas notícias têm probabilidade nula de inclusão e a expressão do peso não pode ser aplicada. A presença de grupos nessa condição impede afirmar representatividade probabilística de toda a população apenas porque houve sorteio em outros estratos.
+
+Consequentemente, a interpretação de resultados populacionais exige conferir as alocações efetivas e o suporte observado. A seleção estratificada não garante, por si só, a presença de todos os veículos, de todos os períodos ou de todas as classes. Tampouco corrige notícias que não foram recuperadas na coleta. As métricas calculadas diretamente sobre os 120 itens descrevem a amostra; extrapolações dependem das probabilidades de inclusão, da disponibilidade de rótulos e do estimador utilizado.
+
+\subsection{Dimensionamento e interpretação da precisão}
+
+A meta de 120 notícias combina viabilidade de leitura por três participantes com uma referência de precisão para proporções. O dimensionamento é apresentado como instrumento de planejamento, não como demonstração de que esse tamanho é suficiente para toda análise. \citeonline{statisticscanada2010survey} discutem conjuntamente precisão, tamanho da população, desenho e recursos disponíveis.
+
+Para explicitar a aproximação, considere uma característica binária, como a presença ou ausência de determinada condição documental, cuja proporção populacional seja $p$. Sob amostragem aleatória simples sem reposição, a variância da proporção amostral pode ser escrita como $p(1-p)(N-n)/[n(N-1)]$. Igualando uma margem aproximada $e$ ao quantil normal $z$ multiplicado pelo desvio-padrão e isolando $n$, obtém-se
+\begin{equation}
+n^{\ast}=\frac{N z^2p(1-p)}{e^2(N-1)+z^2p(1-p)}.
+\label{eq:tamanho-amostra-finita}
+\end{equation}
+Aqui, $N$ é o tamanho da população, $n^{\ast}$ é o tamanho teórico antes do arredondamento, $z$ é o quantil associado ao nível de confiança nominal, $p$ é a proporção usada no planejamento e $e$ é a margem em escala de proporção. Nove pontos percentuais correspondem a $e=0{,}09$, não a 9. Na ausência de uma proporção conhecida, $p=0{,}5$ maximiza o produto $p(1-p)$.
+
+Com $N=475$, $z=1{,}96$, $p=0{,}5$ e $e=0{,}09$, o cálculo é
+\begin{equation}
+n^{\ast}=\frac{475\times1{,}96^2\times0{,}25}
+{0{,}09^2\times474+1{,}96^2\times0{,}25}
+\simeq95{,}04.
+\label{eq:tamanho-amostra-exemplo}
+\end{equation}
+O arredondamento para cima produz 96 documentos nessa aproximação. A meta adotada de 120 supera essa referência e permite distribuir as leituras entre os estratos, sem representar garantia de cobertura de todos eles. Para o tamanho efetivamente selecionado, a margem correspondente sob a mesma hipótese simplificada é
+\begin{equation}
+e_{120}=1{,}96\sqrt{\frac{0{,}5(1-0{,}5)}{120}\frac{475-120}{475-1}}
+\simeq0{,}0774.
+\label{eq:margem-planejamento}
+\end{equation}
+O resultado equivale a aproximadamente 7,74 pontos percentuais para uma proporção sob essas condições. Não é um intervalo de confiança já calculado sobre os rótulos, nem uma margem automaticamente válida para a amostra estratificada, sobretudo se houver estratos sem seleção, respostas ausentes ou exclusões posteriores.
+
+Também não se deve transferir esse dimensionamento para o F1, para classes raras ou para coeficientes de concordância. \citeonline{rotondi2012sample} propõem dimensionamento específico para a precisão do kappa com múltiplos avaliadores e categorias, ilustrado em estudos de concordância clínica. A contribuição dessa referência para o presente trabalho é mostrar que a precisão de concordância requer premissas próprias; não foi utilizada para deduzir que três participantes e 120 notícias asseguram determinado valor de kappa.
+
+Os três julgamentos de uma mesma notícia não são três documentos independentes. Portanto, o planejamento contempla 120 unidades documentais e 360 julgamentos, e não uma amostra de 360 notícias. A precisão efetiva dependerá da distribuição dos rótulos, das abstenções e do comportamento dos avaliadores, aspectos a serem examinados após a anotação.
+
+\section{Protocolo de anotação e formação da referência humana}
+\label{sec:protocolo-humano}
+
+\subsection{Relação com a avaliação exploratória}
+
+A avaliação exploratória de cem notícias, utilizada na qualificação, contribuiu para identificar dificuldades de conteúdo, foco e interpretação. Sua seleção considerou classes previstas pelo classificador, e a referência principal foi produzida pelo autor. As métricas dessa etapa permanecem como diagnóstico histórico; não são transferidas para o corpus consolidado nem apresentadas como resultados da amostra de 120 notícias.
+
+As inspeções e as contribuições dos colaboradores ajudaram a formular as regras documentais e as instruções da campanha principal. O julgamento humano independente foi organizado sobre o conjunto sorteado depois da consolidação, sem pré-reservar vagas para itens anteriormente anotados. A referência da campanha principal depende dos novos julgamentos e de sua consolidação, não da reprodução automática de rótulos exploratórios.
+
+\subsection{Pergunta, material de leitura e categorias}
+
+A pergunta orientadora é: \emph{considerando exclusivamente as informações apresentadas na notícia, sua orientação predominante em relação à situação econômica, financeira, operacional, estratégica ou regulatória da Sabesp é favorável, desfavorável ou neutra para a empresa?}
+
+Os participantes devem ler o título e o corpo preservado para a pesquisa e identificar a evidência que sustenta sua resposta. O endereço externo permite reconhecer a origem, mas o objeto comum de julgamento é o texto disponibilizado. Isso evita que alterações posteriores de uma página produzam avaliações de conteúdos diferentes. Uma dificuldade atual de acesso ao endereço deve ser distinguida da suficiência do texto já preservado.
+
+A referência é orientada à companhia. Em um exemplo hipotético, uma tarifa maior pode elevar a despesa dos consumidores e favorecer a receita da concessionária; o julgamento deve considerar o que o documento permite concluir para a Sabesp. Não se deve completar a notícia com fatos posteriores, consultar a variação subsequente da ação ou tomar a própria reação do preço como prova da polaridade correta.
+
+As classes positiva e negativa correspondem à predominância de informações favoráveis e desfavoráveis, respectivamente. A classe neutra exige conteúdo suficiente sobre a empresa, mas sem direção predominante sustentada pelo texto. Quando informações relevantes coexistem em sentidos opostos, o participante deve considerar sua articulação; a presença simultânea de palavras positivas e negativas não impõe automaticamente neutralidade.
+
+A condição inconclusiva, ou não avaliável, é registrada separadamente quando o material não permite um julgamento fundamentado. Ela não funciona como quarta polaridade econômica. Um corpo ausente, uma menção exclusivamente lateral ou uma insuficiência inesperada devem ser descritos como dificuldades de avaliabilidade, em vez de receber um rótulo neutro por conveniência. A triagem anterior ao sorteio busca reduzir essas ocorrências, mas não elimina a possibilidade de identificação humana de problemas residuais.
+
+O vínculo entre entidade e evidência textual aproxima a tarefa das propostas de \citeonline{yuan2020target} e \citeonline{sinha2022sentfin}. A adaptação local acrescenta um alvo fixo, leitura documental mais extensa e separação explícita entre neutralidade e impossibilidade de julgamento. Não se presume equivalência integral entre o protocolo e os conjuntos publicados em outros idiomas ou unidades textuais.
+
+\input{chapters/parts/campanha_2026/d12b_caracterizacao_avaliadores}
+
+\subsection{Julgamentos independentes e concordância}
+
+Os três participantes recebem o mesmo conjunto de 120 notícias e instruções equivalentes. A leitura é individual, sem acesso às respostas dos demais ou às previsões automáticas durante o julgamento. Essa organização produz até 360 avaliações e permite estudar concordância sobre documentos compartilhados. O uso de múltiplos avaliadores tem precedente na anotação financeira de \citeonline{cortis2017semeval5}; a sobreposição integral de todos os itens e a quantidade escolhida são decisões deste estudo.
+
+A concordância será examinada antes da resolução de divergências. Como discutem \citeonline{artstein2008agreement}, a escolha e a interpretação dos coeficientes dependem da tarefa, das categorias e das distribuições observadas. O acordo sobre a avaliabilidade deve ser distinguido do acordo sobre a polaridade: dois participantes podem concordar que um texto é insuficiente sem terem atribuído a ele um sentimento neutro.
+
+Para pares de participantes, o kappa de Cohen considera a concordância observada e aquela esperada a partir das frequências marginais \cite{cohen1960kappa}:
+\begin{equation}
+\kappa=\frac{p_o-p_e}{1-p_e}.
+\label{eq:kappa-anotacao}
+\end{equation}
+Nessa expressão, $p_o$ é a proporção de respostas coincidentes e $p_e$ é o acordo esperado pelo modelo de acaso do coeficiente. Se, em um exemplo ilustrativo, $p_o=0{,}80$ e $p_e=0{,}50$, então $\kappa=0{,}60$. O valor não significa 60\% de acurácia e não estabelece que a interpretação econômica seja verdadeira.
+
+Para o conjunto dos três avaliadores, estão previstas medidas como o kappa de Fleiss e o alfa nominal de Krippendorff, observados os requisitos relativos à quantidade de respostas e aos dados ausentes \cite{fleiss1971nominal,artstein2008agreement}. Serão apresentados os denominadores efetivos, as distribuições de respostas e as abstenções. A existência de três avaliações por notícia não permite presumir concordância elevada antes de calculá-la.
+
+\subsection{Consolidação e uso da referência}
+
+Após a análise dos julgamentos independentes, a consolidação considerará a concordância majoritária entre polaridades válidas. Quando houver duas avaliações concordantes e uma terceira divergente ou inconclusiva, a maioria poderá definir a referência, preservando a ocorrência de desacordo ou abstenção. Casos sem maioria serão examinados por adjudicação, isto é, revisão fundamentada no protocolo e nas passagens indicadas pelos participantes.
+
+As decisões de adjudicação não apagam os julgamentos originais. Serão preservados a resposta de cada participante, a decisão consolidada e sua justificativa. Se a evidência continuar insuficiente, o item não será forçado à classe neutra. As previsões automáticas não serão utilizadas como votos adicionais para formar a referência destinada a avaliar os próprios modelos.
+
+A avaliação posterior deverá informar quantas das 120 notícias receberam referência de polaridade e quantas permaneceram sem classificação consolidada. Essa cobertura é parte do resultado: excluir silenciosamente documentos difíceis pode produzir uma medida de desempenho que descreva apenas a parcela mais simples da amostra. O Apêndice~\ref{ap:protocolo} reúne as instruções de leitura e os exemplos didáticos do procedimento.
+
+A referência humana permitirá avaliar a adequação do sinal textual. Sua construção não demonstra, por si só, associação do índice com retornos futuros, e não modifica automaticamente as probabilidades já utilizadas nos resultados exploratórios. A avaliação textual e a avaliação temporal mantêm finalidades e unidades de análise distintas.
 
 \section{Classificação automática e preparação da entrada}
 \label{sec:classificador-operacional}
@@ -84,7 +345,7 @@ O recorte contextual busca aproximar a entrada textual da empresa-alvo e reduzir
 
 A identificação externa do classificador empregado é \texttt{lucas-leme/FinBERT-PT-BR}. O procedimento de inferência utiliza uma arquitetura BERT de classificação e distingue as três saídas positiva, negativa e neutra, com mapeamento operacional dos índices 0, 1 e 2, respectivamente. A entrada admite até 512 tokens; textos mais extensos podem ser truncados. Para a reprodução exata das probabilidades, além do identificador público, é necessário preservar a versão efetiva dos pesos, a configuração, o tokenizador e sua correspondência com as classes. Um identificador nominal sem registro da versão utilizada não substitui essa verificação.
 
-O diagnóstico reporta acurácia, matriz de confusão, precisão, revocação, F1 por classe, F1 macro e kappa, calculados sobre os mesmos cem pares de rótulos. A coleção documental preservada permite recontar as classes e examinar os desacordos, mas não contém as probabilidades individuais nem a sequência tokenizada das inferências originais. A representação documental possui quantidade variável de contexto, conforme a Seção~4.3. A avaliação independente planejada deverá conservar integralmente as entradas e saídas das duas representações, sem tomar as métricas dessa avaliação como validação direta do recorte contextual utilizado no ITI \cite{artstein2008agreement}.
+O diagnóstico reporta acurácia, matriz de confusão, precisão, revocação, F1 por classe, F1 macro e kappa, calculados sobre os mesmos cem pares de rótulos. A coleção documental preservada permite recontar as classes e examinar os desacordos, mas não contém as probabilidades individuais nem a sequência tokenizada das inferências originais. A representação documental possui quantidade variável de contexto, conforme a Seção~\ref{sec:protocolo-humano}. A avaliação independente planejada deverá conservar integralmente as entradas e saídas das duas representações, sem tomar as métricas dessa avaliação como validação direta do recorte contextual utilizado no ITI \cite{artstein2008agreement}.
 
 \section{Construção do ITI e comparação com o sinal sem memória}
 \label{sec:formulacao-iti}

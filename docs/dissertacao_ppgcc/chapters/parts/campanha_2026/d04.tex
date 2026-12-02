@@ -1,36 +1,29 @@
-% Gerado a partir do pacote D01-D20 (campanha 2026-11)
-A construção de conjuntos anotados de sentimento financeiro envolve decisões relacionadas à seleção dos documentos, à definição da unidade de julgamento, à quantidade de participantes e ao tratamento das divergências. Essas decisões influenciam tanto a consistência dos rótulos produzidos quanto a interpretação dos resultados obtidos pelos classificadores.
+A construção de uma referência humana envolve definir a unidade textual, a entidade avaliada e a relação entre julgamentos individuais e decisão consolidada. Os trabalhos a seguir oferecem antecedentes para essas escolhas, mas não estabelecem uma receita única de tamanho amostral ou de filtragem para notícias em português.
 
-\cite{cortis2017semeval5} utilizaram procedimentos de seleção aleatória na construção dos conjuntos da tarefa SemEval de sentimento financeiro, incluindo organização temporal dos dados e anotação independente por especialistas. A modalidade referente a manchetes e informações jornalísticas resultou em um conjunto consolidado de 1.647 itens. A classificação foi realizada em uma escala contínua direcionada às empresas ou aos ativos mencionados.
+\citeonline{cortis2017semeval5} organizaram uma tarefa de sentimento financeiro com textos de redes sociais e notícias. Na modalidade jornalística, a referência consolidada reuniu 1.647 itens, com sentimento direcionado a empresas em escala contínua entre $-1$ e $+1$. O estudo descreve seleção aleatória organizada temporalmente e participação de especialistas independentes. Sua contribuição para esta pesquisa é o vínculo entre alvo, seleção documental e julgamento humano; a estratificação por trimestre e veículo e a adoção de três polaridades são adaptações locais.
 
-\cite{yuan2020target} investigaram a anotação de sentimento financeiro orientado a entidades em notícias chinesas. O trabalho resultou em 6.336 parágrafos contendo 8.314 instâncias de anotação direcionadas a alvos específicos. Além da polaridade, a metodologia considera informações textuais associadas ao julgamento, contribuindo para a interpretação das classificações atribuídas.
+\citeonline{yuan2020target} produziram 8.314 anotações dirigidas a alvos em 6.336 parágrafos de notícias financeiras chinesas. O protocolo considera expressões relacionadas à situação empresarial da entidade. Esse desenho sustenta a necessidade de vincular a classificação a uma evidência textual, em vez de interpretar o documento apenas por seu tom geral.
 
-\cite{sinha2022sentfin} disponibilizaram um conjunto de 10.753 manchetes financeiras anotadas em relação às entidades mencionadas. Desse total, 2.847 manchetes apresentam múltiplas entidades, demonstrando a relevância de mecanismos capazes de distinguir orientações específicas em um mesmo documento.
+\citeonline{sinha2022sentfin} disponibilizaram um conjunto de 10.753 manchetes financeiras, das quais 2.847 contêm múltiplas entidades, por vezes com sentimentos conflitantes. A presença de mais de uma empresa, portanto, não torna o texto automaticamente inadequado: exige identificar a qual entidade cada informação se refere. No estudo da Sabesp, esse princípio orienta a leitura da notícia, embora as regras automáticas de triagem permaneçam aproximações sujeitas a erro.
 
-\cite{alhamzeh2025targetllm} compararam abordagens tradicionais de classificação e modelos de linguagem de grande porte em uma tarefa de sentimento financeiro direcionado a empresas. O estudo utilizou 1.476 manchetes e estabeleceu uma etapa inicial em que três participantes avaliaram individualmente um subconjunto comum de 150 documentos. A concordância nesse subconjunto foi examinada mediante o coeficiente alfa de Krippendorff. Após essa etapa, as manchetes restantes foram distribuídas entre os participantes.
+\citeonline{muhammad2025targetllm} estudaram classificação dirigida a empresas em 1.476 manchetes financeiras e compararam abordagens automáticas sobre uma referência anotada. Esse trabalho oferece um exemplo recente de avaliação do sentimento por alvo, sem estabelecer que o mesmo protocolo, idioma ou tamanho de conjunto deva ser reproduzido nesta dissertação.
 
-Em relação a esses trabalhos, a presente pesquisa adota como unidade de análise a relação entre a notícia e a Sabesp, considerando o título e o conteúdo textual disponibilizado. Diferentemente de abordagens que utilizam uma etapa de sobreposição parcial entre participantes, os três rotuladores avaliarão integralmente a mesma amostra principal. Essa configuração permite examinar a concordância entre todos os participantes sobre o mesmo conjunto de documentos.
-
-Outra diferença refere-se ao tratamento das informações ambíguas ou insuficientes. Enquanto determinadas metodologias admitem situações de incerteza na categoria neutra, o protocolo adotado neste trabalho distingue a ausência de orientação predominante da impossibilidade de realizar uma classificação fundamentada.
-
-Essas escolhas constituem adaptações metodológicas ao objetivo da pesquisa. Não se pretende reproduzir integralmente um conjunto de anotação existente, mas utilizar procedimentos documentados na literatura para construir uma referência adequada às características das notícias corporativas em português e à análise informacional da Sabesp.
+Em relação a esses antecedentes, a presente pesquisa utiliza título e corpo preservados, uma empresa-alvo fixa e três participantes sobre toda a amostra de 120 notícias. A tarefa distingue polaridade de insuficiência documental. Essas escolhas permitem analisar o acordo sobre os mesmos itens, mas não garantem precisão por classe ou ausência de subjetividade.
 
 \begin{table}[!htbp]
 \centering
-\caption{Comparação entre protocolos de anotação de sentimento financeiro orientado a entidades.}
+\caption{Antecedentes e adaptações na construção da referência humana.}
 \label{tab:protocolos-anotacao-entidade}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}P{0.14\textwidth}P{0.18\textwidth}P{0.12\textwidth}L@{}}
+\begin{tabularx}{\textwidth}{@{}P{0.26\textwidth}P{0.30\textwidth}L@{}}
 \toprule
-Trabalho & Unidade textual & Alvo & Característica da anotação \\
+Referência & Contribuição ao desenho & Adaptação nesta pesquisa \\
 \midrule
-\cite{cortis2017semeval5} & Manchetes e informações jornalísticas & Empresas e ativos & Polaridade contínua e avaliação independente \\
-\cite{yuan2020target} & Parágrafos de notícias & Entidades financeiras & Polaridade direcionada e evidências textuais \\
-\cite{sinha2022sentfin} & Manchetes financeiras & Entidades mencionadas & Múltiplas entidades no mesmo documento \\
-\cite{alhamzeh2025targetllm} & Manchetes financeiras & Empresas selecionadas & Três anotadores em subconjunto comum \\
-Presente trabalho & Título e corpo das notícias & Sabesp & Três anotadores em toda a amostra de 120 notícias \\
+\citeonline{cortis2017semeval5} & Seleção de textos financeiros e julgamento por alvo & Sorteio por trimestre e veículo; três polaridades. \\
+\citeonline{yuan2020target} & Relação entre entidade e evidência textual & Sabesp como alvo fixo e justificativa documental. \\
+\citeonline{sinha2022sentfin} & Distinção entre sentimentos de entidades no mesmo texto & Leitura da informação referente à companhia em matérias com várias empresas. \\
+\citeonline{muhammad2025targetllm} & Avaliação de classificadores em manchetes dirigidas a empresas & Referência humana para examinar o sinal textual, separadamente da avaliação temporal. \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize Fonte: elaboração do autor com base nos trabalhos citados. Não constitui comparação direta de desempenho entre corpora, idiomas ou escalas distintas.\par}
+{\footnotesize\raggedright Fonte: elaboração própria. As correspondências são metodológicas e não constituem comparação de desempenho entre conjuntos diferentes.\par}
 \end{table}
