@@ -12,7 +12,7 @@ from modules.scrapers.pipeline.state import (
     update_site_state,
 )
 from modules.scrapers.schema.csv import append_records
-from modules.scrapers.schema.entity_relations import append_entity_relations
+from modules.scrapers.schema.entity_relations import upsert_entity_relations
 
 
 def import_scraper(adapter: str):
@@ -49,7 +49,7 @@ def run_scrape(
             total_rows, added_rows = append_records(output_path, records)
             if records:
                 rel_path = configuration.raw_dir / f"{Path(site.output_file).stem}_entities.jsonl"
-                append_entity_relations(
+                upsert_entity_relations(
                     rel_path,
                     records,
                     defaults=configuration.defaults,
