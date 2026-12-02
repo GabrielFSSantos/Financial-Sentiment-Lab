@@ -1,6 +1,11 @@
 from pathlib import Path
 
-from modules.scrapers.schema.entity_relations import relations_for_record, upsert_entity_relations
+from modules.scrapers.schema.csv import append_records, write_csv
+from modules.scrapers.schema.entity_relations import (
+    correlate_persisted_records,
+    relations_for_record,
+    upsert_entity_relations,
+)
 
 
 def test_upsert_idempotent(tmp_path: Path) -> None:
@@ -15,6 +20,17 @@ def test_upsert_idempotent(tmp_path: Path) -> None:
     assert upsert_entity_relations(path, [record], defaults=None) == 1
     assert upsert_entity_relations(path, [record], defaults=None) == 0
     assert path.read_text(encoding="utf-8").count("\n") == 1
+
+
+def test_correlate_skips_non_persisted_batch(tmp_path: Path) -> None:
+    csv_path = tmp_path / "site.csv"
+    write_csv(csv_path, [])
+    batch = [{"id": "x", "url": "https://example.com/a", "titulo": "t", "noticia": "b"}]
+    append_records(csv_path, batch)
+    ghost = [{"id": "y", "url": "https://example.com/b", "titulo": "t2", "noticia": "b2"}]
+    correlated = correlate_persisted_records(csv_path, [*batch, *ghost])
+    assert len(correlated) == 1
+    assert correlated[0]["id"] == "x"
 
 
 def test_upsert_revision_updates(tmp_path: Path) -> None:

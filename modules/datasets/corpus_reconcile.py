@@ -14,6 +14,10 @@ from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.schema.csv import dedupe_key, normalize_url
 
 
+def normalize_url_key(url: str) -> str:
+    return normalize_url(url)
+
+
 class DocumentRelation(str, Enum):
     HISTORICAL_ONLY = "historical_only"
     RECOLLECT_ONLY = "recollect_only"
@@ -159,6 +163,80 @@ def reconcile_documents(
     return summary
 
 
+def build_reconcile_inventory(
+    historical: list[dict[str, str]],
+    recollect: list[dict[str, str]],
+    *,
+    official_urls: set[str] | None = None,
+) -> dict[str, Any]:
+    """Inventário integral de decisões (id + relação + hashes)."""
+    official_urls = official_urls or set()
+    hist_by_url: dict[str, dict[str, str]] = {}
+    for row in historical:
+        u = normalize_url(row.get("url", ""))
+        if u:
+            hist_by_url.setdefault(u, row)
+
+    rec_by_url: dict[str, list[dict[str, str]]] = {}
+    for row in recollect:
+        u = normalize_url(row.get("url", ""))
+        if u:
+            rec_by_url.setdefault(u, []).append(row)
+
+    decisions: list[dict[str, Any]] = []
+    all_urls = set(hist_by_url) | set(rec_by_url)
+    for url in sorted(all_urls):
+        hrow = hist_by_url.get(url)
+        rrows = rec_by_url.get(url) or []
+        if hrow and not rrows:
+            decisions.append(
+                {
+                    "url": url,
+                    "relation": DocumentRelation.HISTORICAL_ONLY.value,
+                    "historical_id": hrow.get("id", ""),
+                    "content_sha256_historical": content_fingerprint(hrow),
+                }
+            )
+            continue
+        if rrows and not hrow:
+            for r in rrows:
+                rel = DocumentRelation.NEW_URL_CANDIDATE.value
+                if url in official_urls:
+                    rel = "new_url_not_in_official_scope"
+                decisions.append(
+                    {
+                        "url": url,
+                        "relation": rel,
+                        "recollect_id": r.get("id", ""),
+                        "content_sha256": content_fingerprint(r),
+                    }
+                )
+            continue
+        assert hrow is not None
+        hf = content_fingerprint(hrow)
+        for r in rrows:
+            rf = content_fingerprint(r)
+            if hf == rf:
+                relation = DocumentRelation.SAME_URL_SAME_BODY.value
+            elif _title_only_body(hrow) and not _title_only_body(r):
+                relation = DocumentRelation.SAME_URL_INCOMPLETE_HIST.value
+            else:
+                relation = DocumentRelation.SAME_URL_CHANGED.value
+            decisions.append(
+                {
+                    "url": url,
+                    "relation": relation,
+                    "historical_id": hrow.get("id", ""),
+                    "recollect_id": r.get("id", ""),
+                    "content_sha256_historical": hf,
+                    "content_sha256_recollect": rf,
+                }
+            )
+
+    summary = reconcile_documents(historical, recollect).to_dict()
+    return {"summary": summary, "decisions": decisions, "n_decisions": len(decisions)}
+
+
 def write_reconcile_report(
     *,
     historical_csv: Path,
@@ -172,11 +250,13 @@ def write_reconcile_report(
             rec_rows.extend(read_csv_dicts(p))
     url_summary = compare_url_sets(hist, rec_rows)
     doc_summary = reconcile_documents(hist, rec_rows)
+    inventory = build_reconcile_inventory(hist, rec_rows)
     report = {
         "historical_csv": str(historical_csv),
         "historical_sha256": hashlib.sha256(historical_csv.read_bytes()).hexdigest(),
         **url_summary.to_dict(),
         "documents": doc_summary.to_dict(),
+        "inventory_n_decisions": inventory["n_decisions"],
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")

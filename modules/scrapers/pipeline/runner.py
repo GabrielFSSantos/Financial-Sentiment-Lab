@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import sys
+from pathlib import Path
 
 from modules.scrapers.config.loader import ScrapersConfiguration
 from modules.scrapers.pipeline.state import (
@@ -12,7 +13,10 @@ from modules.scrapers.pipeline.state import (
     update_site_state,
 )
 from modules.scrapers.schema.csv import append_records
-from modules.scrapers.schema.entity_relations import upsert_entity_relations
+from modules.scrapers.schema.entity_relations import (
+    correlate_persisted_records,
+    upsert_entity_relations,
+)
 
 
 def import_scraper(adapter: str):
@@ -47,11 +51,12 @@ def run_scrape(
             )
             output_path = configuration.raw_dir / site.output_file
             total_rows, added_rows = append_records(output_path, records)
-            if records:
+            persisted = correlate_persisted_records(output_path, records)
+            if persisted:
                 rel_path = configuration.raw_dir / f"{Path(site.output_file).stem}_entities.jsonl"
                 upsert_entity_relations(
                     rel_path,
-                    records,
+                    persisted,
                     defaults=configuration.defaults,
                 )
             print(

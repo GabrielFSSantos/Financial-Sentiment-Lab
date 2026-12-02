@@ -1,5 +1,6 @@
 from modules.datasets.corpus_reconcile import (
     DocumentRelation,
+    build_reconcile_inventory,
     compare_url_sets,
     content_fingerprint,
     reconcile_documents,
@@ -35,6 +36,13 @@ def test_compare_url_sets_counts() -> None:
     s = compare_url_sets(h, r)
     assert s.n_url_intersection == 1
     assert s.n_recollect_only == 1
+
+
+def test_inventory_lists_all_urls() -> None:
+    hist = [{"url": "https://exemplo.com/a", "titulo": "T", "noticia": "Corpo", "id": "h1"}]
+    rec = [{"url": "https://exemplo.com/b", "titulo": "T2", "noticia": "Corpo2", "id": "r1"}]
+    inv = build_reconcile_inventory(hist, rec)
+    assert inv["n_decisions"] == 2
 
 
 def test_content_fingerprint_stable() -> None:

@@ -180,6 +180,27 @@ def _build_parser() -> argparse.ArgumentParser:
         default="data/campaigns/sabesp_mestrado/datasets/releases",
     )
 
+    candidate_parser = subparsers.add_parser(
+        "build-candidate-corpus",
+        help="Reconcilia recoleta e gera corpus candidato (sem promoção).",
+    )
+    candidate_parser.add_argument(
+        "--historical",
+        default="data/water_utilities_corpus/articles_strict_sabesp.csv",
+    )
+    candidate_parser.add_argument(
+        "--official",
+        default="data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v1.csv",
+    )
+    candidate_parser.add_argument(
+        "--recollect-glob",
+        default="data/campaigns/sabesp_scraper_validation/scrapers/runs/sabesp_validation_20261201/raw/*.csv",
+    )
+    candidate_parser.add_argument(
+        "--out-dir",
+        default="data/campaigns/sabesp_scraper_validation/datasets/candidates/corpus_candidate_v1",
+    )
+
     return parser
 
 
@@ -389,6 +410,34 @@ def _cmd_reconcile_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_build_candidate_corpus(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from modules.datasets.candidate_builder import build_candidate_collection
+    from modules.datasets.official_corpus import resolve_official_corpus_csv
+
+    hist = Path(args.historical)
+    if not hist.is_absolute():
+        hist = PROJECT_ROOT / hist
+    try:
+        official = resolve_official_corpus_csv(required=False)
+    except Exception:
+        official = Path(args.official)
+        if not official.is_absolute():
+            official = PROJECT_ROOT / official
+    out = Path(args.out_dir)
+    if not out.is_absolute():
+        out = PROJECT_ROOT / out
+    manifest = build_candidate_collection(
+        historical_csv=hist,
+        official_csv=official if official.is_file() else None,
+        recollect_glob=args.recollect_glob,
+        out_dir=out,
+    )
+    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_verify_official_corpus(args: argparse.Namespace) -> int:
     from modules.datasets.official_corpus import verify_official_release
 
@@ -473,6 +522,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_freeze_corpus(args)
     if args.command == "verify-official-corpus":
         return _cmd_verify_official_corpus(args)
+    if args.command == "build-candidate-corpus":
+        return _cmd_build_candidate_corpus(args)
 
     parser.error(f"Comando desconhecido: {args.command}")
     return 1

@@ -86,6 +86,28 @@ def upsert_entity_relations(
     return changed
 
 
+def correlate_persisted_records(
+    csv_path: Path,
+    batch: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    """Somente linhas efetivamente presentes no CSV após append (fonte de verdade)."""
+    if not batch:
+        return []
+    by_key = {dedupe_key(row): row for row in read_csv(csv_path) if dedupe_key(row)}
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for record in batch:
+        key = dedupe_key(record)
+        if not key or key in seen:
+            continue
+        stored = by_key.get(key)
+        if stored is None:
+            continue
+        seen.add(key)
+        out.append(dict(stored))
+    return out
+
+
 def new_records_for_csv(
     csv_path: Path,
     records: list[dict[str, str]],
