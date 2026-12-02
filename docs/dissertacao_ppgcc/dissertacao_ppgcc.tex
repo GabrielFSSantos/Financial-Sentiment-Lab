@@ -15,7 +15,8 @@
 \usepackage{lastpage}
 \usepackage{indentfirst}
 \usepackage{amsmath}
-\usepackage{acronym}
+% Lista estática de siglas sem \ac{} no corpo: hyperlinks do acronym geravam acro:* indefinidos.
+\usepackage[nohyperlinks]{acronym}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{longtable}

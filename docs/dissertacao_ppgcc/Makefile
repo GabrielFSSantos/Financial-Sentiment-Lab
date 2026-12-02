@@ -26,10 +26,10 @@ pdf:
 	fi
 	@cp -f $(BUILD)/$(BASENAME).pdf $(PDF)
 
-# Regressão: 56 páginas; sem '??' no texto; bloco Referências presente.
+# Regressão de compilação: contagem de páginas, sem '??' no texto; bloco Referências presente.
 BASELINE ?= $(FSL_BASELINE_PDF)
-# Baseline atualizado após fechamento infra dados (dez/2026); ver ENCERRAMENTO harness.
-EXPECTED_PAGES ?= 75
+# Consolidacao corpus/amostra dez/2026 (pacote metodologico); revisar ao alterar o manuscrito.
+EXPECTED_PAGES ?= 79
 
 verify: pdf
 	@PAGES=$$(mutool info '$(PDF)' 2>/dev/null | awk '/^Pages:/ {print $$2}'); \
@@ -37,7 +37,7 @@ verify: pdf
 		echo "ERRO: esperado $(EXPECTED_PAGES) páginas, obtido $$PAGES" >&2; exit 1; \
 	fi
 	@mutool convert -F txt -o /tmp/dissertacao_ppgcc-verify.txt '$(PDF)'
-	@if grep -qE '\?\?(\)|\?)' /tmp/dissertacao_ppgcc-verify.txt; then \
+	@if grep -qF '??' /tmp/dissertacao_ppgcc-verify.txt; then \
 		echo "ERRO: citações quebradas (??) no PDF." >&2; exit 1; \
 	fi
 	@if ! grep -q 'Referências' /tmp/dissertacao_ppgcc-verify.txt; then \
@@ -45,7 +45,7 @@ verify: pdf
 	fi
 	@if [ -n "$(BASELINE)" ] && [ -f "$(BASELINE)" ]; then \
 		mutool convert -F txt -o /tmp/dissertacao_ppgcc-baseline.txt "$(BASELINE)"; \
-		if grep -qE '\?\?(\)|\?)' /tmp/dissertacao_ppgcc-baseline.txt; then \
+		if grep -qF '??' /tmp/dissertacao_ppgcc-baseline.txt; then \
 			echo "AVISO: baseline também contém ?? — diff pode ser ruidoso." >&2; \
 		fi; \
 	fi

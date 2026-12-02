@@ -45,17 +45,18 @@ Gera `outputs/campaigns/sabesp_scraper_validation/candidate_acceptance.json` (co
 
 Schema `candidate_acceptance_2` — sidecar `acceptance_sidecar/entity_relations_from_consolidated.jsonl` (não altera o build).
 
-### Números científicos (oficial vs candidato)
+### Números científicos (estado atual — dez/2026)
 
 | Objeto | Qtd |
 |--------|-----|
 | Histórico strict | 1.254 |
-| Corpus oficial congelado | 502 |
-| População anotação | 401 |
-| Amostra anotação | 120 |
-| Candidato consolidado (build final) | 576 (= 502 − 1 dedupe + 75 incrementais) |
-| Crescimento líquido vs oficial | **74** documentos |
-| Candidato incremental | 75 |
+| **Corpus oficial v2** (release ativa) | **576** (`corpus_official_v2.csv`; manifesto `corpus_official_manifest_v2.json`) |
+| População de anotação | **475** (`population_manifest_20261202.json`) |
+| Amostra anotação | **120** (`sampling_manifest_OFFICIAL_20261202_DEFINITIVE.json`) |
+| Incrementais no build final | 75 |
+| Deduplicação de conteúdo na promoção | 1 (ex.: `infomoney_21b448deba36`) |
+
+**Referência histórica (v1 / pré-promoção v2):** corpus oficial congelado **502**; população **401**; candidato consolidado do build final **576** antes da troca de release.
 
 Benchmark sintético ≠ validação integral dos portais; ver `benchmark_editorial_real.json`.
 
