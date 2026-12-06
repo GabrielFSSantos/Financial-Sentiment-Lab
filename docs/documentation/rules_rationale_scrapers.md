@@ -61,7 +61,9 @@ Registro engenharia-local — metas do plano P5/P6, não prescrição bibliográ
 | Gate `frozen_any` | Congelado ≠ aprovado cientificamente | Estados explícitos; métricas+independência obrigatórios | `manifest_gates.py`, `validate_benchmark_manifest --scientific-only` |
 | CSV dirigido mistura rejeitados | Denominador inflado | Só `miss=="ok"` no núcleo; ledger `directed_attempts.jsonl` | `run_journalistic_directed_benchmark.py` |
 | Stubs Exame no strict | F1=0 não prova falha de extração live | `not_evaluable` se referência &lt;120 chars | relatório assistido protegido 20261211 |
-| P8 só planejamento | Candidata deve existir em disco | `materialize_expansion_p8_partial.py`; `p8_state: partial_materialized` | `p8_partial_materialization_manifest_20261211.json` |
+| P8 só planejamento | Candidata deve existir em disco | `materialize_expansion_p8.py` → `dataset.jsonl` + gate | `p8_provisional_materialization_manifest_20261211.json` |
+| Export intersecta manifesto | Regeneração reintroduz protegidos | Universo integral (oficial+holdout+classes); validação independente harness | `scientific_protection_v2`, 319 IDs dev |
+| InfoMoney liveblog | Página agregada ≠ artigo único | Rejeição `min_chars`/corpo; política: quarentena até timestamps por entrada | ledger dirigido protegido |
 
 Limiares de caracteres (40/120) são **engenharia de triagem**, não achados da literatura.
 
