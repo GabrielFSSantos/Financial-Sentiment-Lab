@@ -32,4 +32,16 @@ Registro engenharia-local — metas do plano P5/P6, não prescrição bibliográ
 |----------|-----------|---------------|-----------|
 | Exit 0 com zero documentos | Ausência de evidência ≠ aprovação | `operational` em `matrix_summary` distingue células executadas, descoberta incompleta e aceitas | CETESB `coverage_status: discovery_incomplete` |
 
+## Inventário e benchmark (expansão 2026)
+
+| Problema | Princípio | Decisão local | Evidência |
+|----------|-----------|---------------|-----------|
+| `complete_csv` por comprimento | Completude editorial ≠ tamanho do campo | Dimensões separadas: `structural_extraction`, `editorial_completeness`, `pertinence_state`, `exposure` | `benchmark_inventory_individual_v2`, `tests/test_benchmark_inventory.py` |
+| Inventário só de CSV | Proveniência incompleta | Manifesto `inventory_sources.yaml`; sidecars/meta por run; ligação CVM↔`cvm_pdf_revalidation` | `benchmark_inventory_individual_20261209.json` |
+| Espelho CVM–RI | Um evento informacional ≠ N canais | `family_id` + relação `document_mirror_text_exact`; datas por canal preservadas | `cvm_ri_document_families_20261209.json` |
+| 53 Exame como aceitação | Independência experimental exige evidência | `exposure: retrospective_validation`; manifesto v2; registro complementar de exposição | `benchmark_exposure_expansion_20261209.json` |
+| 151/152 auto_pass Exame | Heurística URL+corpo não é gold editorial | Triagem com `high_risk_assisted_review`; pacote humano separado | `exame_editorial_audit_20261209.json`, `human_review_package_20261209.json` |
+
+Limiares de caracteres (40/120) são **engenharia de triagem**, não achados da literatura.
+
 Bibliografia de princípios (sem limiares): Gebru et al. 2021; Bender & Friedman 2018; Barbaresi 2021 — ver plano §18 e DR-038.

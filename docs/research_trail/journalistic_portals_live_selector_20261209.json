@@ -1,0 +1,52 @@
+{
+  "schema_version": "journalistic_portals_live_selector_v1",
+  "generated_at": "2026-12-06T19:05:00-03:00",
+  "method": "assisted_selector_comparison",
+  "reference": "HTML atual da página pública (não captura histórica congelada)",
+  "tool": "modules/scrapers/scripts/benchmark_editorial_real.py",
+  "corpus_sample_source": "data/water_utilities_corpus/articles_strict_sabesp.csv",
+  "summary": {
+    "portals_tested": 5,
+    "selector_ok": 4,
+    "blocked_or_no_sample": 1
+  },
+  "portals": {
+    "g1_economia": {
+      "live_selector_status": "ok",
+      "sample_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/22/privatizacao-da-sabesp-avanca-na-alesp-e-vai-ao-plenario.ghtml",
+      "recommended": "article_tag_p",
+      "expansion_csv": false,
+      "readiness": "tecnicamente_amostra_ok_aguardando_coleta_expansao_e_revisao_editorial"
+    },
+    "infomoney": {
+      "live_selector_status": "ok",
+      "sample_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-comecara-a-ser-discutida-em-plenario-na-segunda-feira/",
+      "recommended": "article_tag_p",
+      "expansion_csv": false,
+      "readiness": "tecnicamente_amostra_ok_aguardando_coleta_expansao_e_revisao_editorial"
+    },
+    "money_times": {
+      "live_selector_status": "ok",
+      "sample_url": "https://www.moneytimes.com.br/greve-em-sao-paulo-confira-as-ultimas-atualizacoes-sobre-funcionamento-do-metro-e-cptm/",
+      "recommended": "article_tag_p",
+      "expansion_csv": false,
+      "readiness": "tecnicamente_amostra_ok_aguardando_coleta_expansao_e_revisao_editorial"
+    },
+    "valor": {
+      "live_selector_status": "no_sample_url",
+      "note": "Nenhuma linha no strict com corpo ≥120 chars e URL valor.globo no critério do script — requer caso dirigido (manual_labels ou sentinela)",
+      "expansion_csv": false,
+      "readiness": "aguardando_caso_representativo_e_coleta_expansao"
+    },
+    "exame": {
+      "live_selector_status": "ok",
+      "note": "Amostra live complementar; triagem retrospectiva 152 em exame_editorial_audit_20261209.json",
+      "expansion_csv": true
+    }
+  },
+  "limitations": [
+    "Não substitui revisão humana de completude/pertinência",
+    "Paywall e WAF contam como acesso restrito",
+    "Strict histórico pode sobrepor amostra oficial — não usado para ajuste da campanha 120×3"
+  ]
+}

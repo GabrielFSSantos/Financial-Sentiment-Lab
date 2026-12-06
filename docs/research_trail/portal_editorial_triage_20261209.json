@@ -2,21 +2,28 @@
   "schema_version": "portal_editorial_triage_v1",
   "generated_at": "2026-12-09T19:00:00-03:00",
   "g1_economia": {
-    "status": "no_expansion_csv",
-    "impediment": "Ausência de run CSV sabesp_expansao_2026 para G1 — revalidação exige coleta dirigida ou sentinelas",
-    "next": "Casos a partir de sentinels.yaml + piloto mensal isolado"
+    "status": "live_selector_ok_no_expansion_csv",
+    "expansion_csv": false,
+    "live_validation": "docs/research_trail/journalistic_portals_live_selector_20261209.json",
+    "impediment": "Sem CSV de benchmark expansão; triagem editorial linha a linha pendente",
+    "next": "Coleta dirigida expansão + pacote humano"
   },
   "infomoney": {
-    "status": "no_expansion_csv",
-    "impediment": "Idem G1"
+    "status": "live_selector_ok_no_expansion_csv",
+    "expansion_csv": false,
+    "live_validation": "docs/research_trail/journalistic_portals_live_selector_20261209.json"
   },
   "money_times": {
-    "status": "no_expansion_csv",
-    "impediment": "Idem G1"
+    "status": "live_selector_ok_no_expansion_csv",
+    "expansion_csv": false,
+    "live_validation": "docs/research_trail/journalistic_portals_live_selector_20261209.json"
   },
   "valor": {
-    "status": "no_expansion_csv",
-    "impediment": "Idem G1 — cobertura histórica em pilot_july2024_p4 parcial para outras fontes"
+    "status": "no_strict_sample_ge_120",
+    "expansion_csv": false,
+    "live_validation": "docs/research_trail/journalistic_portals_live_selector_20261209.json",
+    "impediment": "Amostra automática do strict falhou critério de corpo; URL Valor exige seleção dirigida",
+    "next": "Sentinela/caso manual_labels + fetch live"
   },
   "exame": {
     "status": "triage_complete_152",
