@@ -29,10 +29,21 @@ class InstitutionalPublicScraper(SiteScraper):
         article_url = hit.url.strip()
         if _PDF_URL.search(article_url):
             return self._fetch_pdf_article(hit, article_url=article_url, **kwargs)
-        record, kind = super()._fetch_article(hit, **kwargs)
-        if record is not None or kind != "operational":
-            return record, kind
-        return self._sniff_binary_article(hit, article_url=article_url, **kwargs)
+        timeout = float(kwargs.get("timeout", 30.0))
+        try:
+            payload, content_type = fetch_binary(article_url, timeout=timeout)
+            if is_pdf_bytes(payload) or "pdf" in content_type.lower():
+                extracted = extract_pdf_text(payload)
+                return self._finalize_pdf_record(
+                    hit,
+                    article_url=article_url,
+                    extracted=extracted,
+                    raw=payload,
+                    **kwargs,
+                )
+        except Exception:
+            pass
+        return super()._fetch_article(hit, **kwargs)
 
     def _sniff_binary_article(self, hit: SearchHit, *, article_url: str, **kwargs):
         timeout = float(kwargs.get("timeout", 30.0))
@@ -152,7 +163,17 @@ class InstitutionalPublicScraper(SiteScraper):
             _log(ScrapeOutcome.PARTIAL_BODY, f"min_chars={min_chars}")
             return None, "reject"
 
+        from modules.scrapers.core.search import _date_from_article_url
+
         parsed_date = (hit.published or "")[:10]
+        if not parsed_date:
+            url_date = _date_from_article_url(article_url)
+            if url_date is not None:
+                parsed_date = url_date.isoformat()
+        if not parsed_date:
+            year_match = re.search(r"(20\d{2})", Path(article_url).name)
+            if year_match:
+                parsed_date = f"{year_match.group(1)}-12-31"
         if not parsed_date:
             _log(ScrapeOutcome.DATE_UNRESOLVED, "pdf_no_date")
             return None, "reject"

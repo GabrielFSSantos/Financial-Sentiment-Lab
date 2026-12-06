@@ -1,0 +1,139 @@
+{
+  "run_id": "wave_b_public_cetesb_20261206",
+  "operational": null,
+  "diagnosis": [
+    {
+      "since": "2024-01-01",
+      "until": "2024-01-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-02-01",
+      "until": "2024-02-29",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-03-01",
+      "until": "2024-03-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-04-01",
+      "until": "2024-04-30",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-05-01",
+      "until": "2024-05-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-06-01",
+      "until": "2024-06-30",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-07-01",
+      "until": "2024-07-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-08-01",
+      "until": "2024-08-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-09-01",
+      "until": "2024-09-30",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-10-01",
+      "until": "2024-10-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-11-01",
+      "until": "2024-11-30",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    },
+    {
+      "since": "2024-12-01",
+      "until": "2024-12-31",
+      "status": "ok",
+      "added_rows": 0,
+      "coverage": "discovery_incomplete",
+      "urls_found": 0,
+      "query_pages_n": 0,
+      "query_pages": [],
+      "stop_reason": "playwright_search"
+    }
+  ],
+  "cause_hint": "zero_hits_stage_A"
+}

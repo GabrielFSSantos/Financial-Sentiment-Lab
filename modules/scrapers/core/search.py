@@ -119,11 +119,22 @@ def discover_links_with_report(
         report.stop_reason = "rss_feed_current_window"
         report.urls_found = len(hits)
         return hits, report
+    if normalized == "route_listing":
+        hits, report = _route_listing(
+            scraping=scraping_with_dates,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+        )
+        report.urls_found = len(hits)
+        return hits, report
     if normalized == "playwright":
-        hits = _playwright_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
-        report.routes.append("playwright_search")
-        report.routes_exhausted = False
-        report.stop_reason = "playwright_search"
+        hits, report = _playwright_search_report(
+            scraping=scraping_with_dates,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+        )
         report.urls_found = len(hits)
         return hits, report
     hits = _html_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
@@ -245,13 +256,22 @@ def _link_in_date_window(
     return True
 
 
-def _build_paginated_search_url(template: str, query: str, page: int) -> str:
+def _build_paginated_search_url(
+    template: str,
+    query: str,
+    page: int,
+    *,
+    page_param: str = "page",
+) -> str:
     base = template.format(query=quote_plus(str(query)))
     if page <= 1:
         return base
     parsed = urlparse(base)
-    params = parse_qsl(parsed.query, keep_blank_values=True)
-    params.append(("page", str(page)))
+    if page_param.startswith("/"):
+        suffix = page_param.replace("{page}", str(page))
+        return urljoin(base, suffix.lstrip("/"))
+    params = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True) if key != page_param]
+    params.append((page_param, str(page)))
     return urlunparse(parsed._replace(query=urlencode(params)))
 
 
@@ -287,6 +307,139 @@ class _PlaywrightLinkSets:
     hits: list[SearchHit]
 
 
+def _route_listing(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    report: DiscoveryReport,
+) -> tuple[list[SearchHit], DiscoveryReport]:
+    routes_raw = scraping.get("route_listings") or scraping.get("listing_urls") or []
+    if isinstance(routes_raw, str):
+        routes_raw = [routes_raw]
+    link_selector = str(scraping.get("link_selector", "a[href]"))
+    base_url = str(scraping.get("base_url", "")).strip()
+    exclude = tuple(str(item) for item in scraping.get("link_exclude_substrings") or ())
+    article_pattern = scraping.get("article_url_pattern")
+    pattern = re.compile(str(article_pattern)) if article_pattern else None
+    since_date = _parse_iso_date(str(scraping.get("listing_since", ""))[:10])
+    until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    use_playwright = bool(scraping.get("route_listing_playwright"))
+    report.routes.append("route_listing")
+    for route in routes_raw:
+        route_url = str(route).strip()
+        if not route_url:
+            continue
+        if use_playwright:
+            pseudo = dict(scraping)
+            pseudo["playwright_listing_urls"] = [route_url]
+            pseudo.pop("search_url", None)
+            link_sets = _playwright_collect_query(
+                scraping=pseudo,
+                query="",
+                timeout=timeout,
+            )
+            report.query_pages.append(
+                {
+                    "route": route_url,
+                    "raw_links": len(link_sets.raw),
+                    "filtered": len(link_sets.filtered),
+                    "in_window": len(link_sets.in_window),
+                    "hits": len(link_sets.hits),
+                }
+            )
+            for hit in link_sets.hits:
+                if hit.url in seen:
+                    continue
+                seen.add(hit.url)
+                hits.append(hit)
+            continue
+        try:
+            listing_html = fetch_text(route_url, timeout=timeout)
+        except Exception as exc:
+            report.record_page(url=route_url, route="route_listing", status="error", error=str(exc))
+            continue
+        before = len(hits)
+        _html_listing_collect_from_html(
+            listing_html,
+            base_url=base_url or route_url,
+            link_selector=link_selector,
+            exclude=exclude,
+            pattern=pattern,
+            query_terms=tuple(str(q).lower() for q in queries if str(q).strip()),
+            match_in_url_only=bool(scraping.get("listing_match_url_only")),
+            since_date=since_date,
+            until_date=until_date,
+            seen=seen,
+            hits=hits,
+        )
+        added = len(hits) - before
+        report.record_page(url=route_url, route="route_listing", status="ok", urls_added=added)
+        report.query_pages.append({"route": route_url, "added": added})
+    report.routes_exhausted = False
+    report.stop_reason = "route_listing_pass"
+    return hits, report
+
+
+def _playwright_search_report(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    report: DiscoveryReport,
+) -> tuple[list[SearchHit], DiscoveryReport]:
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    report.routes.append("playwright_search")
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        report.discovery_failed = True
+        report.stop_reason = "playwright_missing"
+        raise RuntimeError(
+            "Playwright não instalado. Instale com: "
+            "pip install -r requirements-scrapers.txt && playwright install chromium"
+        ) from exc
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            page = browser.new_page()
+            page.set_default_timeout(int(timeout * 1000))
+            for query in queries:
+                link_sets = _playwright_collect_query(
+                    scraping=scraping,
+                    query=str(query),
+                    timeout=timeout,
+                    page=page,
+                    browser=browser,
+                )
+                report.query_pages.append(
+                    {
+                        "query": str(query),
+                        "raw_links": len(link_sets.raw),
+                        "filtered": len(link_sets.filtered),
+                        "in_window": len(link_sets.in_window),
+                        "hits": len(link_sets.hits),
+                    }
+                )
+                for hit in link_sets.hits:
+                    if hit.url in seen:
+                        continue
+                    seen.add(hit.url)
+                    hits.append(hit)
+        finally:
+            browser.close()
+    if not hits:
+        report.stop_reason = "playwright_no_hits"
+    else:
+        report.stop_reason = "playwright_search"
+    report.routes_exhausted = False
+    return hits, report
+
+
 def _playwright_collect_query(
     *,
     scraping: Mapping[str, Any],
@@ -304,7 +457,11 @@ def _playwright_collect_query(
         ) from exc
 
     search_url_template = str(scraping.get("search_url", "")).strip()
-    if not search_url_template:
+    listing_urls = scraping.get("playwright_listing_urls") or []
+    if isinstance(listing_urls, str):
+        listing_urls = [listing_urls]
+    page_param = str(scraping.get("playwright_page_param", "page")).strip() or "page"
+    if not search_url_template and not listing_urls:
         return _PlaywrightLinkSets([], [], [], [])
 
     link_selector = str(scraping.get("link_selector", "a[href]"))
@@ -319,6 +476,12 @@ def _playwright_collect_query(
     since_date = _parse_iso_date(str(scraping.get("playwright_since", "")))
     until_date = _parse_iso_date(str(scraping.get("playwright_until", "")))
     wait_selector = link_selector.split(",")[0].strip()
+    query_terms = tuple(
+        str(q).strip().lower()
+        for q in (scraping.get("playwright_filter_queries") or scraping.get("search_queries") or ())
+        if str(q).strip()
+    )
+    require_query_in_link = bool(scraping.get("playwright_require_query_in_link")) and bool(listing_urls)
 
     raw: list[str] = []
     filtered: list[str] = []
@@ -345,46 +508,69 @@ def _playwright_collect_query(
                 continue
             if pattern is not None and not pattern.search(link):
                 continue
+            title = (anchor.inner_text() or "").strip()
+            if require_query_in_link and query_terms:
+                blob = f"{link} {title}".lower()
+                if not any(term in blob for term in query_terms):
+                    continue
             filtered.append(link)
             if not _link_in_date_window(link, since_date=since_date, until_date=until_date):
                 continue
             in_window.append(link)
             item_date = _date_from_article_url(link)
             published = item_date.isoformat() if item_date else ""
-            title = (anchor.inner_text() or "").strip()
             hits.append(SearchHit(url=link, title=title, published=published))
             added += 1
         return added
 
     def run_on_page(active_page) -> None:
-        for page_num in range(1, max_pages + 1):
-            search_url = _build_paginated_search_url(search_url_template, query, page_num)
-            try:
-                try:
-                    active_page.goto(
-                        search_url,
-                        wait_until=wait_until,
-                        timeout=int(timeout * 1000),
+        url_sources: list[str] = []
+        if listing_urls:
+            url_sources.extend(str(item).strip() for item in listing_urls if str(item).strip())
+        elif search_url_template:
+            url_sources.append(search_url_template)
+        for source_template in url_sources or [""]:
+            for page_num in range(1, max_pages + 1):
+                if source_template and not listing_urls:
+                    search_url = _build_paginated_search_url(
+                        source_template, query, page_num, page_param=page_param
                     )
-                except Exception:
-                    active_page.goto(
-                        search_url,
-                        wait_until="domcontentloaded",
-                        timeout=int(timeout * 1000),
+                elif source_template:
+                    search_url = (
+                        source_template
+                        if page_num <= 1
+                        else _build_paginated_search_url(
+                            source_template, "", page_num, page_param=page_param
+                        )
                     )
-                if page_num == 1 and "globo.com" in search_url:
-                    _apply_globo_date_filter(active_page, since_date, until_date)
+                else:
+                    break
                 try:
-                    active_page.wait_for_selector(wait_selector, timeout=wait_ms)
-                except Exception:
-                    active_page.wait_for_timeout(wait_ms)
-                _playwright_scroll(active_page, scroll_steps)
-                added = collect_from_page(active_page)
-            except Exception as exc:
-                logger.warning("Falha na busca Playwright %s: %s", search_url, exc)
-                break
-            if page_num > 1 and added == 0:
-                break
+                    try:
+                        active_page.goto(
+                            search_url,
+                            wait_until=wait_until,
+                            timeout=int(timeout * 1000),
+                        )
+                    except Exception:
+                        active_page.goto(
+                            search_url,
+                            wait_until="domcontentloaded",
+                            timeout=int(timeout * 1000),
+                        )
+                    if page_num == 1 and "globo.com" in search_url:
+                        _apply_globo_date_filter(active_page, since_date, until_date)
+                    try:
+                        active_page.wait_for_selector(wait_selector, timeout=wait_ms)
+                    except Exception:
+                        active_page.wait_for_timeout(wait_ms)
+                    _playwright_scroll(active_page, scroll_steps)
+                    added = collect_from_page(active_page)
+                except Exception as exc:
+                    logger.warning("Falha na busca Playwright %s: %s", search_url, exc)
+                    break
+                if page_num > 1 and added == 0:
+                    break
 
     if page is not None:
         run_on_page(page)
@@ -513,11 +699,11 @@ def _sitemap_query(
             url_date = _date_from_article_url(loc)
             lastmod_iso = _parse_rss_date(lastmod_raw) if lastmod_raw else ""
             lastmod_date = _parse_iso_date(lastmod_iso) if lastmod_iso else None
-            filter_date = url_date or lastmod_date
-            if filter_date and since_date and filter_date < since_date:
-                continue
-            if filter_date and until_date and filter_date > until_date:
-                continue
+            if url_date is not None:
+                if since_date and url_date < since_date:
+                    continue
+                if until_date and url_date > until_date:
+                    continue
             seen.add(loc)
             published_iso = url_date.isoformat() if url_date else ""
             hits.append(SearchHit(url=loc, published=published_iso))

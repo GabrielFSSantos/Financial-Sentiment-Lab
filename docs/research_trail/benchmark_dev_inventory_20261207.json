@@ -1,0 +1,20 @@
+{
+  "schema_version": "benchmark_dev_inventory_v1",
+  "source_manifest": "configs/campaigns/sabesp_expansao_2026/benchmark/acceptance_manifest.yaml",
+  "development_counts_claimed": {
+    "cvm_ipe": 37,
+    "sabesp_ri": 6,
+    "midia_ninja": 15,
+    "agencia_publica": 4,
+    "exame": 1,
+    "agencia_brasil": 1,
+    "total_nominal": 64
+  },
+  "acceptance_independent_filled": 0,
+  "reconciliation_notes": [
+    "Exame: 99+53 linhas de pilotos ≠ URLs únicas — ver exame_pilot_overlap_audit_20261207.json",
+    "CVM: 35 PDF COMPLETE + 2 partial — métrica estrutural ≠ editorial",
+    "RI: 6 URLs reconciliadas em wave_b_ri_identity_revalidated_20261206.json"
+  ],
+  "frozen_at": null
+}

@@ -320,11 +320,19 @@ sites:
     output_file: arsesp.csv
     scraping:
       fonte: Arsesp
-      search_strategy: playwright
+      search_strategy: route_listing
       base_url: https://www.arsesp.sp.gov.br
+      route_listing_playwright: true
+      route_listings:
+        - https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx
+        - https://www.arsesp.sp.gov.br/Paginas/saneamento/tarifas-saneamento.aspx
+        - https://www.arsesp.sp.gov.br/Paginas/saneamento/incidentes-interrupcoes-saneamento.aspx
       search_url: "https://www.arsesp.sp.gov.br/Paginas/Busca.aspx?k={query}"
-      link_selector: "a[href*='Paginas'], a[href*='.pdf']"
-      playwright_max_pages: 15
+      link_selector: "a[href*='.pdf'], a[href*='deliber'], a[href*='Delib']"
+      article_url_pattern: "\\.(pdf|aspx)"
+      playwright_require_query_in_link: true
+      playwright_max_pages: 5
+      playwright_wait_ms: 4000
       body_selector: "article p, .ms-rtestate-field p"
       search_queries:
         - Sabesp
@@ -338,11 +346,22 @@ sites:
     output_file: cetesb.csv
     scraping:
       fonte: CETESB
-      search_strategy: playwright
+      search_strategy: route_listing
       base_url: https://cetesb.sp.gov.br
+      route_listing_playwright: true
+      route_listings:
+        - https://cetesb.sp.gov.br/?s=Sabesp
+        - https://repositorio.cetesb.sp.gov.br/pages/repositorio
       search_url: "https://cetesb.sp.gov.br/?s={query}"
-      link_selector: "a[href*='cetesb.sp.gov.br']"
-      playwright_max_pages: 15
+      link_selector: "a[href]"
+      link_exclude_substrings:
+        - /wp-content/themes/
+        - /feed/
+        - #
+      article_url_pattern: "(cetesb\\.sp\\.gov\\.br|autenticidade\\.cetesb)"
+      playwright_max_pages: 3
+      playwright_page_param: paged
+      playwright_wait_ms: 4000
       body_selector: "article p, .entry-content p"
       search_queries:
         - Sabesp
@@ -355,11 +374,16 @@ sites:
     output_file: mp_sp.csv
     scraping:
       fonte: MPSP
-      search_strategy: playwright
+      search_strategy: route_listing
       base_url: https://www.mpsp.mp.br
+      route_listing_playwright: true
+      route_listings:
+        - https://www.mpsp.mp.br/busca?q=Sabesp
       search_url: "https://www.mpsp.mp.br/busca?q={query}"
-      link_selector: "a[href*='/noticia'], a[href*='/imprensa']"
-      playwright_max_pages: 15
+      link_selector: "a[href]"
+      playwright_wait_ms: 8000
+      article_url_pattern: "(mpsp\\.mp\\.br/(noticia|imprensa|documents))"
+      playwright_max_pages: 5
       body_selector: "article p, .conteudo p"
       search_queries:
         - Sabesp

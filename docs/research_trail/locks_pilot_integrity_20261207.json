@@ -1,0 +1,54 @@
+{
+  "schema_version": "locks_pilot_integrity_v1",
+  "recorded_at": "2026-12-07",
+  "hostname_local": "WSL",
+  "runs": {
+    "wave_b_public_arsesp_20261206": {
+      "host_owner": "Afrodite",
+      "local_lock_at_audit": false,
+      "cells_on_disk": 12,
+      "matrix_summary_present": true,
+      "discovery": "playwright_search_zero_hits_all_cells",
+      "wsl_blocked_attempt": {
+        "cells_executed": 0,
+        "cause": "lock_remote_afrodite",
+        "artifact_risk": "old_finally_could_corrupt_summary",
+        "summary_integrity": "owner_run_complete_26k_summary_ok"
+      }
+    },
+    "wave_b_public_cetesb_20261206": {
+      "host_owner": "Afrodite",
+      "cells": 12,
+      "csv_rows": 0,
+      "diagnosis": "docs/research_trail/cetesb_pilot_diagnosis_20261206.json",
+      "stage": "A_playwright_search_zero_urls",
+      "route_listing_retest": {
+        "wp_search_sabesp": "0 links",
+        "repositorio": "collection_pages_only_not_pdf_sentinels",
+        "sentinel_direct_pdf": "COMPLETE 8241 chars Sabesp mention"
+      }
+    },
+    "wave_b_public_mp_sp_20261206": {
+      "host_owner": "Afrodite",
+      "cell_reports_on_disk": 8,
+      "matrix_summary_corrupted": {
+        "cells_executed_this_run": 12,
+        "entries": 0,
+        "cells_logged": 0,
+        "generated_at": "2026-12-06T21:13:46Z",
+        "cause": "blocked_wsl_attempt_wrote_empty_summary_via_old_finally"
+      },
+      "rebuild_hint": "merge from mp_sp_2024-*.json cell reports; do not overwrite Afrodite owner lock folder without isolation"
+    }
+  },
+  "lock_fixes": [
+    "host checked before pid_alive",
+    "lock_token on release",
+    "acquire failure does not write matrix_summary",
+    "lock_blocked.jsonl for denied attempts"
+  ],
+  "new_pilots": {
+    "wave_b_arsesp_routes_v1": "route_listing 1 cell jun/2024 discovery=2 recovery=0",
+    "wave_b_arsesp_routes_v2": "route_listing 2023 matrix 12 cells 1 CSV row persisted"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "expansion_checkpoint_v2",
+  "previous": "docs/research_trail/expansion_execution_checkpoint_20261206.json",
+  "updated_at": "2026-12-07",
+  "P0_P10": {
+    "locks": "corrigidos e testados",
+    "cetesb_2024_pilot": "diagnosticado etapa A; sentinela PDF direto OK",
+    "arsesp": "route_listing validado; 1 doc em wave_b_arsesp_routes_v2",
+    "mp_sp": "busca ainda 0 links — limitação documentada",
+    "benchmark_dev": "manifesto 64 slots nomeados; aceitação independente pendente",
+    "exame_audit": "docs/research_trail/exame_pilot_overlap_audit_20261207.json"
+  },
+  "resume_commands": [
+    "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_arsesp_routes_v3 --site arsesp --since 2024-01-01 --until 2024-03-31",
+    "PYTHONPYCACHEPREFIX=/tmp/fsl-pyc ./venv/bin/python modules/scrapers/scripts/diagnose_matrix_run.py outputs/campaigns/sabesp_expansao_2026/scrape/<run>/matrix_summary.json --out docs/research_trail/<diag>.json"
+  ],
+  "promote_automatically": false
+}

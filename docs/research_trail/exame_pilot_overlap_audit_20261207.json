@@ -1,0 +1,12 @@
+{
+  "schema_version": "exame_pilot_audit_v1",
+  "runs": {
+    "pilot_6m_2024h1": 99,
+    "pilot_spread_6m": 53,
+    "prior": 0
+  },
+  "rows_total_summed": 152,
+  "unique_urls": 152,
+  "overlap_between_first_two_runs": 0,
+  "note": "152 somados ≠ documentos únicos; validar corpo e paywall por URL"
+}
