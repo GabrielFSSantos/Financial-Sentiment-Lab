@@ -16,7 +16,11 @@ from modules.scrapers.schema.csv import normalize_url
 
 def _read_csv(path: Path) -> tuple[list[dict[str, str]], str | None]:
     if not path.is_file():
-        return [], f"missing:{path}"
+        try:
+            rel = path.relative_to(PROJECT_ROOT)
+        except ValueError:
+            rel = path
+        return [], f"missing:{rel}"
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle)), None
 
