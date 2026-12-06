@@ -64,4 +64,6 @@ computed_dev_metrics:
     method: assistido_reconcile_script
     extraction_complete_rate: 1.0
     denominator: 6
-notes: acceptance_sets vazio exceto reserva CVM; métricas humanas pendentes para HTML portais
+inventory_individual: docs/research_trail/benchmark_inventory_individual_20261208.json
+exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261208.json
+notes: acceptance_sets parcial (Exame spread 53 candidatos); métricas humanas pendentes para HTML portais

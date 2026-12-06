@@ -1,0 +1,19 @@
+{
+  "schema_version": "expansion_checkpoint_v3",
+  "previous": "docs/research_trail/expansion_execution_checkpoint_20261207.json",
+  "generated_at": "2026-12-08T18:45:00-03:00",
+  "note_on_dates": "checkpoint_20261207 usava data de planejamento; commits L2 anteriores em 2026-12-06 UTC",
+  "critical_fixes": [
+    "temporal_precision_institutional_no_artificial_12_31",
+    "lock_held_until_matrix_summary_atomic_write",
+    "operational_recomputed_from_merged_entries",
+    "lock_token_required_on_release_when_present"
+  ],
+  "benchmark": {
+    "inventory": "docs/research_trail/benchmark_inventory_individual_20261208.json",
+    "exame_editorial": "docs/research_trail/exame_editorial_audit_20261208.json",
+    "development_total_rows": 161,
+    "exame_acceptance_candidates": 53
+  },
+  "promote_automatically": false
+}

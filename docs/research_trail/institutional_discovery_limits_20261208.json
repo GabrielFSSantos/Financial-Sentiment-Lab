@@ -1,0 +1,24 @@
+{
+  "schema_version": "institutional_discovery_limits_v1",
+  "generated_at": "2026-12-08T00:00:00-03:00",
+  "cetesb": {
+    "status": "discovery_limited",
+    "direct_pdf_sentinel": "autenticidade.cetesb.sp.gov.br — COMPLETE recuperação direta",
+    "wp_search_sabesp": "0 links renderizados (etapa A confirmada em cetesb_pilot_diagnosis_20261206.json)",
+    "repositorio_route": "coleções/navegação — sem PDF na janela sem percorrer metadados públicos",
+    "next_step": "mapear fluxo coleção→item→PDF; piloto curto por sentinela conhecida"
+  },
+  "mp_sp": {
+    "status": "discovery_limited",
+    "matrix_summary": "12 entradas reconciliadas (run wave_b_public_mp_sp_20261206)",
+    "busca_generica": "0 links brutos Playwright em testes route_listing",
+    "sentinelas": "URLs /documents/20122/ — recuperação direta pendente nesta rodada",
+    "next_step": "rota documental além de /busca?q=Sabesp; teste direto PDF pauta"
+  },
+  "arsesp": {
+    "status": "development_validating",
+    "route_listing": "hits em listagens SharePoint",
+    "persisted_doc": "arsesp_document_validation_20261208.json",
+    "blocker_removed": "data artificial 31/12"
+  }
+}

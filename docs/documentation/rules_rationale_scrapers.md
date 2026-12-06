@@ -23,6 +23,7 @@ Registro engenharia-local — metas do plano P5/P6, não prescrição bibliográ
 |----------|-----------|---------------|-----------|
 | `page=N` genérico em buscas | Estratégia por portal documentada | `route_listing`, `playwright_page_param`, `query_pages` no relatório | CETESB piloto 20261206 = etapa A; Arsesp `route_listing` com hits |
 | `lastmod` exclui URL sem data de publicação | Data de publicação ≠ data de atualização do sitemap | Filtro temporal no sitemap só com data embutida na URL | `test_sitemap_lastmod_filter.py` |
+| Ano só no nome do PDF | Não inventar dia/mês de publicação | Precisão `year`/`month` → quarentena temporal; núcleo só com `day` comprovado | `test_institutional_temporal.py`, `arsesp_document_validation_20261208.json` |
 | HTML/PDF sem extensão | Identificar recurso antes de `seen_urls` | Sniff PDF por bytes antes do extrator HTML | `institutional_public.py` |
 
 ## Sucesso operacional vs cobertura

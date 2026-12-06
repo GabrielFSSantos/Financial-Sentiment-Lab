@@ -1,0 +1,20 @@
+{
+  "schema_version": "arsesp_document_validation_v1",
+  "generated_at": "2026-12-08T00:00:00-03:00",
+  "run_id": "wave_b_arsesp_routes_v2",
+  "record_id": "arsesp_997cbb35e1b2",
+  "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf",
+  "csv_data_field": "2023-12-31",
+  "date_origin_audit": {
+    "finding": "artificial_end_of_year",
+    "mechanism": "filename_year_only_mapped_to_12-31_in_institutional_public_before_20261208",
+    "evidence": "filename contains 2023 only; no hit.published or URL day segment",
+    "corrective_action": "removed_12_31_rule; precision year -> quarantine temporal"
+  },
+  "document_type": "relatorio_incidentes_interrupcoes",
+  "reference_period": 2023,
+  "extraction": "was COMPLETE in CSV row",
+  "pertinence": "Sabesp entity match in body (operational incidents report)",
+  "eligibility_after_fix": "quarantine_temporal_precision_insufficient_until_publication_confirmed",
+  "discovery": "route_listing deliberações/incidentes pages jun/2023 cell"
+}
