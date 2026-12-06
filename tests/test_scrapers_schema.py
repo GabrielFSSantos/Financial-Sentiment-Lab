@@ -61,6 +61,16 @@ def test_normalize_url_strips_query_and_trailing_slash() -> None:
     assert normalize_url("HTTPS://Valor.Globo.com/foo/?utm=1#x") == "https://valor.globo.com/foo"
 
 
+def test_dedupe_key_preserves_cvm_rad_query() -> None:
+    a = {
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?numProtocolo=1",
+    }
+    b = {
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?numProtocolo=2",
+    }
+    assert dedupe_key(a) != dedupe_key(b)
+
+
 def test_dedupe_records_by_normalized_url() -> None:
     records = [
         {"id": "a", "url": "https://valor.globo.com/foo/"},

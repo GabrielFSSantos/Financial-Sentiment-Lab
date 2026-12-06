@@ -1,0 +1,373 @@
+{
+  "window": {
+    "since": "2024-01-01",
+    "until": "2024-03-31"
+  },
+  "documents": [
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_821910fd83d3",
+      "data": "2024-03-20",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração do Controle Acionário - 24ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1209724&numSequencia=734450&numVersao=1",
+      "text_sha256": "c9b685e02011842b40ee9e8c0ae5a691b8d9026e318e7d578faa9116a4cbd3e8",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_e3d2e16f7831",
+      "data": "2024-03-20",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração de Controle Acionário - 26ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1209728&numSequencia=734454&numVersao=1",
+      "text_sha256": "7ec2e7a604a458b5e501aa8757ec2718a76fe83b4a75637ec52ccbc116d1c9dd",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_3d42324a5edd",
+      "data": "2024-03-21",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração de Controle Acionário - 29ª Emissão de Debentures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210280&numSequencia=735006&numVersao=2",
+      "text_sha256": "eb60d8ecb3b44dd3b71434a31dcef7c18d8469698f35d72c6db9332403a14ede",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_9ab4138443df",
+      "data": "2024-03-20",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração de Controle Acionário - 24ª Emissão",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1209726&numSequencia=734452&numVersao=1",
+      "text_sha256": "32b725574f1b3e7fa54f5beca4b15743702b92844b41439b23b014046dafeb4b",
+      "text_norm_prefix": "sabesp 1 companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sab"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_b689903aeb88",
+      "data": "2024-03-20",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração de Controle Acionário - 26ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1209729&numSequencia=734455&numVersao=1",
+      "text_sha256": "c23adf6f767c961691c61f959c3a00b14e3b8a58e7187c6bf8a4a098e3e0a1bb",
+      "text_norm_prefix": "sabesp 1 companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sab"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_35bb4708212d",
+      "data": "2024-03-21",
+      "titulo": "Assembleia — Consentimento Prévio para Alteração de Controle Acionário - 29ª Emissão de Debentures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210276&numSequencia=735002&numVersao=1",
+      "text_sha256": "606357a88cbe770f7185aa3d3de012076ef11de5577995fe0a5f0faebfd071ee",
+      "text_norm_prefix": "sabesp 1 companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo – sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sab"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_4ce91f920ba0",
+      "data": "2024-03-22",
+      "titulo": "Assembleia — AGE",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211463&numSequencia=736189&numVersao=1",
+      "text_sha256": "ccab365517b1c4944664371796ef417101c2c30055d1d51b371aa60cfd8981ea",
+      "text_norm_prefix": "data da atualização das informações: 22/03/2024 boletim de voto a distância age - cia saneamento basico est sao paulo de 25/04/2024 nome do acionista cnpj ou cpf do acionista e-mail orientações de preenchimento este boletim de voto a distân"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_ea6026c2f097",
+      "data": "2024-03-22",
+      "titulo": "Assembleia — Deliberar sobre o enquadramento de membros independentes do Conselho de Administração||Destinação dos Resultados||Eleger os membros do Comitê de Elegibilidade||Eleição de Membros dos Conselhos de Administração e Fiscal||Fixar a remuneração global anual dos administradores||Fixar o número de membros que irão compor o Conselho de Administração||Fixar o número de membros que irão compor o Conselho Fiscal||Indicar membros para o Comitê de Auditoria||Reforma Estatutária||Tomada de Contas-Votação do Relatório da Administração e das Demonstrações Financeiras",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211454&numSequencia=736180&numVersao=1",
+      "text_sha256": "64f5e05c00cda00f70968f8dce96cc964e3958370f10171abd89161c596fa6a5",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo - sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo – sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_f18b31fc749c",
+      "data": "2024-03-22",
+      "titulo": "Assembleia — AGO/E",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211455&numSequencia=736181&numVersao=1",
+      "text_sha256": "d3e8ab20bc74ad2c53c3859860e81dc1268231af40a0d389f4f841f13cf12173",
+      "text_norm_prefix": "manual para participação assembleia geral ordinária e extraordinária 25 de abril de 2024 2 apresentação ficam convocados os senhores acionistas da companhia de saneamento básico do estado de são paulo - sabesp (“companhia”), nos termos do d"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_b0d1c6eae1e7",
+      "data": "2024-01-12",
+      "titulo": "Aviso aos Acionistas — Data prevista para Assembleia Geral Ordinária",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1183235&numSequencia=707961&numVersao=1",
+      "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo – sabesp companhia aberta cnpj n.º 43.776.517/0001-80 nire nº 35.3000.1683-1 aviso aos acionistas a companhia de saneamento básico do estado de são paulo – sabesp (“companhia” ou “sabesp"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_93a13fff09d8",
+      "data": "2024-02-15",
+      "titulo": "Carta Anual de Governança Corporativa — Carta consolidada de políticas públicas e governança corporativa (Decreto Federal 8.945/16)",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1195217&numSequencia=719943&numVersao=1",
+      "text_sha256": "5ab0a0b329ec3cef779e8520873be95da0c01714b0b4c4528996e280a04a2483",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo - sabesp companhia aberta cnpj 43.776.517/0001-80 nire nº 35.3000.1683-1 carta anual de políticas públicas e governança corporativa em conformidade com o art. 8º, incisos i e viii, da le"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_71551959494c",
+      "data": "2024-01-29",
+      "titulo": "Comunicado ao Mercado — Apresentação de Resultados 3T23",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187318&numSequencia=712044&numVersao=1",
+      "text_sha256": "53034c8e699d890bdbc19b1d4fe2422b0aadb7accac83b62e963380e62a1181e",
+      "text_norm_prefix": "resultados 3t23 esta apresentação pode conter considerações futuras referentes às perspectivas do negócio, estimativas de resultados operacionais e financeiros, e às perspectivas de crescimento da sabesp. estas são apenas projeções e, como "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_36149bea1fc0",
+      "data": "2024-03-22",
+      "titulo": "Comunicado ao Mercado — Apresentação - conferência de resultados 2023",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211341&numSequencia=736067&numVersao=2",
+      "text_sha256": "d17f4deb0584dce679e8a2f9fdeb9ce3f1295e56a3725845c058d9bae83961c8",
+      "text_norm_prefix": "conferência 4t23 aviso legal esta apresentação pode conter considerações futuras referentes às perspectivas do negócio, estimativas de resultados operacionais e financeiros, e às perspectivas de crescimento da sabesp. estas são apenas proje"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_96a004b5157e",
+      "data": "2024-03-12",
+      "titulo": "Comunicado ao Mercado — Renúncia de membro do Conselho de Administração",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1206529&numSequencia=731255&numVersao=1",
+      "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo – sabesp companhia aberta cnpj n.º 43.776.517/0001-80 nire 35.3000.1683-1 comunicado ao mercado renúncia de membro do conselho de administração a companhia de saneamento básico do estado"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_a5040e7af9e2",
+      "data": "2024-03-21",
+      "titulo": "Dados Econômico-Financeiros — Demonstrações Financeiras Anuais Completas",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210737&numSequencia=735463&numVersao=1",
+      "text_sha256": "e5ae0157f3107015fd765735fb9c9f53d457149a822a613ceca465a9645d7eb0",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo - sabesp demonstrações financeiras em 31 de dezembro de 2023 e 2022 tel.: + 55 11 3848 5880 fax: + 55 11 3045 7363 www.bdo.com.br rua major quedinho, 90 consolação – são paulo, sp brasil"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_f101f1e21a13",
+      "data": "2024-03-21",
+      "titulo": "Dados Econômico-Financeiros — Press Release de Resultados - 2023",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210838&numSequencia=735564&numVersao=1",
+      "text_sha256": "25418b011c17f9a92df7d9334490ca66f9e062768b96473fb9deed53c9626da6",
+      "text_norm_prefix": "release de resultados 4t23 videoconferência 22 de março, sexta-feira 11h (brasília) / 10h (nova york) tradução simultânea clique aqui para acessar o replay ri.sabesp.com.br release de resultados 4t23 página 2 3.523,5 9.634,3 13.808,0 25.568"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_c84fb59f9499",
+      "data": "2024-01-29",
+      "titulo": "Dados Econômico-Financeiros — Relatório de Agência de Rating - Fitch Ratings",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187368&numSequencia=712094&numVersao=1",
+      "text_sha256": "5a3fd823522821bc6b3509d15b5ad24dc7bb37881c6a2df1dd548c7c114b6123",
+      "text_norm_prefix": "29/01/2024, 15:38 fitch assigns ‘aaa(bra)’ to sabesp`s 31st debentures issuance https://www.fitchratings.com/research/pt/corporate-finance/fitch-assigns-aaa-bra-to-sabesp-s-31st-debentures-issuance-29-01-2024 1/14 rating action commentary f"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_537d87ff5df9",
+      "data": "2024-03-06",
+      "titulo": "Documentos de Oferta de Distribuição Pública — Anúncio de Encerramento da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1203807&numSequencia=728533&numVersao=1",
+      "text_sha256": "af031386754d2c230ac59c6152d70d5545c40b531627ee796737ed6dcf80b666",
+      "text_norm_prefix": "debêntures sustentáveis e azuis este anúncio é de caráter exclusivamente informativo, não se tratando de oferta de venda de valores mobiliários. anúncio de encerramento da oferta pública de distribuição da 31ª (trigésima primeira) emissão d"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_32dbf2a7e3cb",
+      "data": "2024-03-04",
+      "titulo": "Documentos de Oferta de Distribuição Pública — Anúncio de Início da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1202721&numSequencia=727447&numVersao=1",
+      "text_sha256": "f352f93c6c39c2568ada2e9b354d997556f89a0e8daf36dfaae98a4b4f2cd3bc",
+      "text_norm_prefix": "debêntures sustentáveis e azuis anúncio de início da oferta pública de distribuição da 3 1ª (trigésima primeira) emissão de debêntures simples, não conversíveis em ações, da espécie quirografária, em 03 (três) séries, sob o rito de registro"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_da7659d58112",
+      "data": "2024-01-29",
+      "titulo": "Documentos de Oferta de Distribuição Pública — Aviso ao Mercado da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187369&numSequencia=712095&numVersao=1",
+      "text_sha256": "e39cccd8270a2688be9f33d408e8d617115d85e4424180e3654b1966eb91d651",
+      "text_norm_prefix": "aviso ao mercado da oferta pública de distribuição da 3 1ª (t rigésima primeira ) emissão de debêntures simples, não conversíveis em ações, da espécie quirografária, em até 03 (três) séries, sob o rito de registro automático, da companhia d"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_486e512fcd8c",
+      "data": "2024-02-29",
+      "titulo": "Documentos de Oferta de Distribuição Pública — Comunicado referente ao Resultado do Procedimento de Bookbuilding no âmbito da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1201287&numSequencia=726013&numVersao=1",
+      "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+      "text_norm_prefix": "1 comunicado ao mercado da oferta pública de distribuição da 31ª (trigésima primeira) emissão de debêntures simples, não conversíveis em ações, da espécie quirografária, em 03 (três) séries, sob o rito de registro automático, da companhia d"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_ee629d05dbfc",
+      "data": "2024-01-29",
+      "titulo": "Escrituras e aditamentos de debêntures — Escritura da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187367&numSequencia=712093&numVersao=1",
+      "text_sha256": "c2b5e2f16fedf291d13e32d4f32be8709ee3b494f037af74988ca467decc01ca",
+      "text_norm_prefix": "instrumento particular de escritura da 31ª emissão de debêntures simples, não conversíveis em ações, da espécie quirografária, em até três séries, para distribuição pública, sob o rito de registro automático de distribuição, destinada a inv"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_f84b023f385b",
+      "data": "2024-03-04",
+      "titulo": "Escrituras e aditamentos de debêntures — Primeiro Aditamento ao Instrumento Particular de Escritura da 31ª Emissão de Debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1202720&numSequencia=727446&numVersao=1",
+      "text_sha256": "0407250c2ad1079e3516a578bf7d718fdeb783d03333a5f6f20f041e908e931b",
+      "text_norm_prefix": "primeiro aditamento ao instrumento particular de escritura da 31ª emissão de debêntures simples, não conversíveis em ações, da espécie quirografária, em até três séries, para distribuição pública, sob o rito de registro automático de distri"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_574c2e9c3cbf",
+      "data": "2024-01-29",
+      "titulo": "Fato Relevante — Aprovação da realização da 31ª emissão de debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187366&numSequencia=712092&numVersao=1",
+      "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo - sabesp companhia aberta cnpj nº 43.776.517/0001-80 nire nº 35.3000.1683-1 fato relevante a companhia de saneamento básico do estado de são paulo – sabesp (“ companhia”), em atendimento"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_2c8beb5a7c70",
+      "data": "2024-02-15",
+      "titulo": "Fato Relevante — Consulta Pública Sobre Desestatização",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1194817&numSequencia=719543&numVersao=1",
+      "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo - sabesp companhia aberta cnpj nº 43.776.517/0001-80 nire nº 35.3000.1683-1 fato relevante a companhia de saneamento básico do estado de são paulo – sabesp (“companhia”), em atendimento "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_259972325fcd",
+      "data": "2024-01-02",
+      "titulo": "Política de Gerenciamento de Riscos",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1179350&numSequencia=704076&numVersao=1",
+      "text_sha256": "4ed7a6a43e0533640e4ce5230d73af4e8c132823b2ba6757cc8a0e3323918120",
+      "text_norm_prefix": "instrumento organizacional tipo: fase: política institucional vigente título: número e versão: gerenciamento de riscos financeiros pi0038 – v.1 área emitente: aprovador: vigência da 1ª versão: vigência desta versão: ff virginia tavares ribe"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_e8d5e52b7851",
+      "data": "2024-03-22",
+      "titulo": "Política de Remuneração",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211468&numSequencia=736194&numVersao=1",
+      "text_sha256": "c4b86ba7cabe6069daa63827d94f1a1c04219590d7540b015b23b08a96b1b9b9",
+      "text_norm_prefix": "instrumento organizacional tipo: fase: política institucional vigente título: número e versão: remuneração dos administradores e membros do consel ho fiscal e dos comitês estatutários pi0034 – v.5 área emitente: aprovador: vigência da 1ª ve"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_9a8f067cc0c7",
+      "data": "2024-03-21",
+      "titulo": "Reunião da Administração — Comitê de Auditoria",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210787&numSequencia=735513&numVersao=1",
+      "text_sha256": "be5e66c49deb65eac3e81b8ad037dd9dcc2bc1c3d2cd10b071e60503b2843bbd",
+      "text_norm_prefix": "relatório anual resumido do comitê de auditoria estatutário - 2023 1/5 aos conselheiros de administração da companhia de saneamento básico do estado de são paulo 1. apresentação o comitê de auditoria estatutário (comitê) da companhia de san"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_7a43a5e569d5",
+      "data": "2024-03-22",
+      "titulo": "Reunião da Administração — Análise de indicados para Conselho de Administração, Conselho Fiscal e Comitê de Auditoria",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211457&numSequencia=736183&numVersao=1",
+      "text_sha256": "bfc5f6032954811b500a326c2c97706bbf0bbcc8efe33305daef9c7b1a3bccd9",
+      "text_norm_prefix": "1 ata da 36ª reunião do comitê de elegibilidade da companhia de saneamento básico do estado de são paulo – sabesp aos 15 dias do mês de março de 2024, às 11:30 horas, realizou-se a 36ª reunião do comitê de elegibilidade da companhia de sane"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_8a59bcd250a4",
+      "data": "2024-03-22",
+      "titulo": "Reunião da Administração — Análise de indicados para Conselho de administração, Conselho Fiscal e comitê de Auditoria",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211458&numSequencia=736184&numVersao=1",
+      "text_sha256": "c2688b323298cde2e1cac7310f2809acbfed30394bb0c23ec3510ed5577388fc",
+      "text_norm_prefix": "1 ata da reunião da comissão interna, transitória e não estatutária da companhia de saneamento básico do estado de são paulo – sabesp aos 22 dias do mês de março de 2024, às 13 horas, realizou-se a reunião da comissã o interna, transitória "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_697fa0e1f17d",
+      "data": "2024-01-02",
+      "titulo": "Reunião da Administração — Aprovação Política de Gerenciamento de Riscos Financeiros",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1179362&numSequencia=704088&numVersao=1",
+      "text_sha256": "48834c45e786211b065744937770f80af0492aa48e70c1f84d0ee6849a95bbda",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo - sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo - sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_043ce3c0f1d3",
+      "data": "2024-01-29",
+      "titulo": "Reunião da Administração — Aprovação das condições aplicáveis à 31ª emissão de debêntures",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187365&numSequencia=712091&numVersao=1",
+      "text_sha256": "6cd2bc030f4963dfc7b6ef20a8fcc013f0ea82defd85f9da175a6750533a3db6",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo - sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo - sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_785ca2b82d75",
+      "data": "2024-03-22",
+      "titulo": "Reunião da Administração — Aprovação da Política de Remuneração - v5",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1211467&numSequencia=736193&numVersao=1",
+      "text_sha256": "eccbf4d587a094235d26fd93816dfd9124bcc1ddcd9eb0b9e56974eee35640c8",
+      "text_norm_prefix": "sabesp companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo - sp tel. (11) 3388-8000 www.sabesp.com.br companhia de saneamento básico do estado de são paulo - sabes"
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_36aed6a48a04",
+      "data": "2024-03-21",
+      "titulo": "Reunião da Administração — Conselho Fiscal",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1210786&numSequencia=735512&numVersao=1",
+      "text_sha256": "ce8b6190414c5c986a64d03aee75b29157d5fe2ee680713e12dd99b2e15a7585",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo presidência r. costa carvalho, 300 – pinheiros – cep 05429-900 – são paulo - sp tel. (11) 3388-8000 www.sabesp.com.br sabesp parecer do conselho fiscal o conselho fiscal da companhia de "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_49ecfeb4c5f7",
+      "data": "2024-01-10",
+      "titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1182406&numSequencia=707132&numVersao=1",
+      "text_sha256": "53c42c0b53a04bedd9d79b2f5a9231bd7af98d872f0c886296cc3147805a914e",
+      "text_norm_prefix": "formulário consolidado negociação de administradores e pessoas ligadas em 12/2023 ( ) ocorreram somente as seguintes operações com valores mobiliários e derivativos. (x) não foram realizadas operações com valores mobiliários e derivativos, "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_151203243b79",
+      "data": "2024-02-08",
+      "titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1191620&numSequencia=716346&numVersao=1",
+      "text_sha256": "69b6036c2eec5da1c593715c25f33dea6876247d53e03be8533d2a86f36ae50a",
+      "text_norm_prefix": "formulário consolidado negociação de administradores e pessoas ligadas em 01/2024 ( ) ocorreram somente as seguintes operações com valores mobiliários e derivativos. (x) não foram realizadas operações com valores mobiliários e derivativos, "
+    },
+    {
+      "source": "cvm_ipe",
+      "id": "cvm_ipe_d7137d4657dc",
+      "data": "2024-03-06",
+      "titulo": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1203811&numSequencia=728537&numVersao=1",
+      "text_sha256": "745162f352af994e335ff71d4cdfe761af2a8fff65a5c548fc07cff39be29c0c",
+      "text_norm_prefix": "formulário consolidado negociação de administradores e pessoas ligadas em 02/2024 ( ) ocorreram somente as seguintes operações com valores mobiliários e derivativos. (x) não foram realizadas operações com valores mobiliários e derivativos, "
+    },
+    {
+      "source": "sabesp_ri",
+      "id": "sabesp_ri_8c4d43879425",
+      "data": "2024-03-31",
+      "titulo": "cvm-comunicado-ao-mercado — Comunicado ao Mercado - Renúncia de membro do Conselho de Administração",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e733c17c-4713-cf96-e581-b72d86978fc1?origin=2",
+      "text_sha256": "4adb9e47771b88d2bb8f094d80618e516184cee75bd4213ddfa442fe9387f281",
+      "text_norm_prefix": "companhia de saneamento básico do estado de são paulo – sabesp companhia aberta cnpj n.º 43.776.517/0001-80 nire 35.3000.1683-1 comunicado ao mercado renúncia de membro do conselho de administração a companhia de saneamento básico do estado"
+    }
+  ],
+  "families": [
+    {
+      "match": "norm_prefix",
+      "cvm": {
+        "source": "cvm_ipe",
+        "id": "cvm_ipe_96a004b5157e",
+        "data": "2024-03-12",
+        "titulo": "Comunicado ao Mercado — Renúncia de membro do Conselho de Administração",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1206529&numSequencia=731255&numVersao=1",
+        "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+        "text_norm_prefix": "companhia de saneamento básico do estado de são paulo – sabesp companhia aberta cnpj n.º 43.776.517/0001-80 nire 35.3000.1683-1 comunicado ao mercado renúncia de membro do conselho de administração a companhia de saneamento básico do estado"
+      },
+      "ri": {
+        "source": "sabesp_ri",
+        "id": "sabesp_ri_8c4d43879425",
+        "data": "2024-03-31",
+        "titulo": "cvm-comunicado-ao-mercado — Comunicado ao Mercado - Renúncia de membro do Conselho de Administração",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e733c17c-4713-cf96-e581-b72d86978fc1?origin=2",
+        "text_sha256": "4adb9e47771b88d2bb8f094d80618e516184cee75bd4213ddfa442fe9387f281",
+        "text_norm_prefix": "companhia de saneamento básico do estado de são paulo – sabesp companhia aberta cnpj n.º 43.776.517/0001-80 nire 35.3000.1683-1 comunicado ao mercado renúncia de membro do conselho de administração a companhia de saneamento básico do estado"
+      }
+    }
+  ]
+}

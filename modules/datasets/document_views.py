@@ -30,6 +30,7 @@ def classify_document_view(
     genre_hint: str = "",
     eligibility_quarantine: bool = False,
     extraction_failed: bool = False,
+    doc_type_hint: str = "",
 ) -> DocumentView:
     if extraction_failed or eligibility_quarantine:
         return DocumentView.QUARANTINE
@@ -38,9 +39,16 @@ def classify_document_view(
     f = (fonte or "").lower()
     if any(m in genre for m in _OPINION_MARKERS):
         return DocumentView.CONTEXTUAL_OPINION
-    if "cvm" in u or "dados.cvm.gov.br" in u:
+    dtype = (doc_type_hint or "").lower()
+    if dtype in {"cvm_ipe", "sabesp_ri", "institutional_corporate"}:
         return DocumentView.INSTITUTIONAL_CORPORATE
-    if "ri.sabesp" in u or "sabesp.com.br" in u:
+    if "rad.cvm.gov.br" in u or "dados.cvm.gov.br" in u:
+        return DocumentView.INSTITUTIONAL_CORPORATE
+    if "mziq.com" in u or "api.mziq.com" in u:
+        return DocumentView.INSTITUTIONAL_CORPORATE
+    if "ri.sabesp" in u or "sabesp.com.br/ri" in u:
+        return DocumentView.INSTITUTIONAL_CORPORATE
+    if "cvm" in f and "ipe" in f:
         return DocumentView.INSTITUTIONAL_CORPORATE
     if any(
         k in f or k in u

@@ -235,7 +235,7 @@ class SiteScraper:
             setor = entity.sector
             ticker = entity.ticker
 
-        parsed_date = hit.published or self._extract_date(soup, article_url, until_date)
+        parsed_date = self._extract_date(soup, article_url, until_date) or hit.published or ""
         if not parsed_date:
             _log(ScrapeOutcome.DATE_UNRESOLVED, "date_missing")
             return None, "reject"

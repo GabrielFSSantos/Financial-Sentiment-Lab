@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-06T17:25:00-03:00",
+  "wave": "B_partial",
+  "wave_a_complement": {
+    "pdf_extraction": "status_per_page + html_wrapper/encrypted/corrupt/partial",
+    "cvm_cache": "atomic_zip_write + sha256 meta + column validation",
+    "cvm_ri_sidecar": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/*_document_meta.jsonl",
+    "raw_versioning": "persist_raw_bytes versions.jsonl per stable_id",
+    "mziq_errors": "MziqQueryError distinguishes api vs empty",
+    "coverage_limits": "routes_exhausted=false on article cap; discovered vs processed",
+    "cvm_ri_families": "docs/research_trail/cvm_ri_families_sample.json (38 docs, 1 cross-family)",
+    "csv_dedupe_fix": "rad.cvm.gov.br query preserved in dedupe_key",
+    "pipeline_proof": {
+      "run_id": "wave_b_cvm_pipeline_20261206b",
+      "window": "2024-01-01..2024-03-31",
+      "cells": 3,
+      "rows_persisted": 37,
+      "matrix_summary": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_cvm_pipeline_20261206b/matrix_summary.json"
+    }
+  },
+  "discovery_live": {
+    "cvm_ipe_q1_2024": { "eligible": 37, "discovered": 37 },
+    "sabesp_ri_q1_2024": { "eligible": 1, "discovered": 6, "note": "5 refs shared file_id or failed min_chars/pdf" },
+    "midia_ninja_2023": { "hits": 15, "route": "wordpress_api" },
+    "agencia_publica_2023": { "hits": 4, "route": "wordpress_api" },
+    "agencia_brasil_2026_08": {
+      "hits": 0,
+      "sentinel_natural": false,
+      "limitation": "drupal editoria search confirma última página mas não indexa sentinela; sitemap sem termo na URL"
+    }
+  },
+  "pytest_offline": { "passed": 322, "marker": "not network" }
+}

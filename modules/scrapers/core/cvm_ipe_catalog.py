@@ -3,19 +3,30 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
 import zipfile
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, Sequence
+
 from modules.scrapers.core.http import fetch_get
 
 _CVM_PACKAGE = "cia_aberta-doc-ipe"
 _CKAN = f"https://dados.cvm.gov.br/api/3/action/package_show?id={_CVM_PACKAGE}"
 _YEAR_IN_URL = re.compile(r"ipe_cia_aberta_(\d{4})\.zip", re.I)
+_IPE_REQUIRED_COLUMNS = (
+    "CNPJ_Companhia",
+    "Data_Entrega",
+    "Link_Download",
+    "Protocolo_Entrega",
+    "Versao",
+    "Categoria",
+    "Assunto",
+)
 
 
 @dataclass(frozen=True)
@@ -33,8 +44,10 @@ class IpeDocumentRef:
     reference_date: str
     category: str
     doc_type: str
+    species: str
     subject: str
     delivery_date: str
+    presentation_type: str
     protocol: str
     version: str
     download_url: str
@@ -47,7 +60,18 @@ class IpeDocumentRef:
         return f"ipe_{proto}_{ver}"
 
 
-def list_ipe_zip_resources(*, timeout: float = 60.0) -> list[IpeZipResource]:
+def list_ipe_zip_resources(*, timeout: float = 60.0, cache_dir: Path | None = None) -> list[IpeZipResource]:
+    if cache_dir is not None:
+        manifest = cache_dir / "ckan_catalog.json"
+        if manifest.is_file():
+            try:
+                cached = json.loads(manifest.read_text(encoding="utf-8"))
+                return [
+                    IpeZipResource(year=int(item["year"]), url=item["url"], name=item.get("name", ""))
+                    for item in cached.get("resources", [])
+                ]
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+                pass
     payload = json.loads(fetch_get(_CKAN, timeout=timeout).text)
     result = payload.get("result") if isinstance(payload, dict) else None
     resources: list[IpeZipResource] = []
@@ -64,21 +88,73 @@ def list_ipe_zip_resources(*, timeout: float = 60.0) -> list[IpeZipResource]:
             continue
         year = int(match.group(1))
         resources.append(IpeZipResource(year=year, url=url, name=str(item.get("name", ""))))
-    return sorted(resources, key=lambda r: r.year)
+    resources = sorted(resources, key=lambda r: r.year)
+    if cache_dir is not None:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(
+            json.dumps(
+                {
+                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                    "resources": [{"year": r.year, "url": r.url, "name": r.name} for r in resources],
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    return resources
 
 
 def _normalize_cnpj(value: str) -> str:
     return re.sub(r"\D", "", value or "")
 
 
+def _atomic_write(path: Path, payload: bytes) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(payload)
+    tmp.replace(path)
+
+
 def _cache_zip(cache_dir: Path, resource: IpeZipResource, *, timeout: float) -> Path:
     cache_dir.mkdir(parents=True, exist_ok=True)
     target = cache_dir / f"ipe_cia_aberta_{resource.year}.zip"
-    if target.is_file() and target.stat().st_size > 0:
+    meta_path = cache_dir / f"ipe_cia_aberta_{resource.year}.zip.meta.json"
+    if target.is_file() and target.stat().st_size > 0 and meta_path.is_file():
         return target
     response = fetch_get(resource.url, timeout=timeout)
-    target.write_bytes(response.content)
+    payload = bytes(response.content)
+    digest = hashlib.sha256(payload).hexdigest()
+    _atomic_write(target, payload)
+    meta_path.write_text(
+        json.dumps(
+            {
+                "url": resource.url,
+                "sha256": digest,
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+                "size": len(payload),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     return target
+
+
+def _read_ipe_csv(zip_path: Path) -> csv.DictReader | None:
+    with zipfile.ZipFile(zip_path) as archive:
+        csv_names = [n for n in archive.namelist() if n.lower().endswith(".csv")]
+        if not csv_names:
+            return None
+        csv_name = sorted(csv_names, key=len)[0]
+        raw = archive.read(csv_name).decode("latin-1", errors="replace")
+    reader = csv.DictReader(io.StringIO(raw), delimiter=";")
+    if not reader.fieldnames:
+        return None
+    missing = [c for c in _IPE_REQUIRED_COLUMNS if c not in reader.fieldnames]
+    if missing:
+        raise ValueError(f"colunas IPE ausentes: {missing}")
+    return reader
 
 
 def iter_ipe_documents(
@@ -89,24 +165,23 @@ def iter_ipe_documents(
     cache_dir: Path,
     timeout: float = 120.0,
     years: Sequence[int] | None = None,
+    zip_resources: Sequence[IpeZipResource] | None = None,
 ) -> Iterator[IpeDocumentRef]:
     target_cnpj = _normalize_cnpj(cnpj)
-    for resource in list_ipe_zip_resources(timeout=timeout):
-        if years and resource.year not in years:
-            if resource.year < since.year or resource.year > until.year:
-                continue
-        if resource.year < since.year - 1 or resource.year > until.year + 1:
+    resources = list(zip_resources or list_ipe_zip_resources(timeout=timeout, cache_dir=cache_dir))
+    needed_years = set(range(since.year - 1, until.year + 2))
+    if years is not None:
+        needed_years &= set(years)
+    for resource in resources:
+        if resource.year not in needed_years:
             continue
         zip_path = _cache_zip(cache_dir, resource, timeout=timeout)
-        with zipfile.ZipFile(zip_path) as archive:
-            csv_name = next(
-                (n for n in archive.namelist() if n.lower().endswith(".csv")),
-                "",
-            )
-            if not csv_name:
-                continue
-            raw = archive.read(csv_name).decode("latin-1", errors="replace")
-        reader = csv.DictReader(io.StringIO(raw), delimiter=";")
+        try:
+            reader = _read_ipe_csv(zip_path)
+        except (zipfile.BadZipFile, ValueError) as exc:
+            raise RuntimeError(f"zip IPE inválido {resource.year}: {exc}") from exc
+        if reader is None:
+            continue
         for row in reader:
             row_cnpj = _normalize_cnpj(row.get("CNPJ_Companhia", ""))
             if row_cnpj != target_cnpj:
@@ -130,8 +205,10 @@ def iter_ipe_documents(
                 reference_date=str(row.get("Data_Referencia", ""))[:10],
                 category=str(row.get("Categoria", "")),
                 doc_type=str(row.get("Tipo", "")),
+                species=str(row.get("Especie", "")),
                 subject=str(row.get("Assunto", "")),
                 delivery_date=delivery,
+                presentation_type=str(row.get("Tipo_Apresentacao", "")),
                 protocol=str(row.get("Protocolo_Entrega", "")),
                 version=str(row.get("Versao", "")),
                 download_url=link,
@@ -139,16 +216,61 @@ def iter_ipe_documents(
             )
 
 
+@dataclass(frozen=True)
+class PersistRawResult:
+    path: Path
+    raw_sha256: str
+    version_suffix: str
+
+
 def persist_raw_bytes(
     cache_dir: Path,
     *,
     stable_id: str,
     payload: bytes,
-) -> Path:
+    source_url: str = "",
+) -> PersistRawResult:
     folder = cache_dir / "pdfs"
     folder.mkdir(parents=True, exist_ok=True)
-    name = re.sub(r"[^\w.-]+", "_", stable_id)[:120]
-    path = folder / f"{name}.pdf"
-    if not path.is_file():
-        path.write_bytes(payload)
-    return path
+    safe = re.sub(r"[^\w.-]+", "_", stable_id)[:96]
+    digest = hashlib.sha256(payload).hexdigest()
+    base = folder / safe
+    base.mkdir(parents=True, exist_ok=True)
+    index_path = base / "versions.jsonl"
+    existing_version = ""
+    if index_path.is_file():
+        for line in index_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if row.get("sha256") == digest:
+                existing_version = str(row.get("file", ""))
+                break
+    if existing_version:
+        return PersistRawResult(
+            path=base / existing_version,
+            raw_sha256=digest,
+            version_suffix="",
+        )
+    suffix = digest[:12]
+    filename = f"{suffix}.pdf"
+    target = base / filename
+    if not target.is_file():
+        _atomic_write(target, payload)
+    with index_path.open("a", encoding="utf-8") as handle:
+        handle.write(
+            json.dumps(
+                {
+                    "sha256": digest,
+                    "file": filename,
+                    "source_url": source_url[:500],
+                    "stored_at": datetime.now(timezone.utc).isoformat(),
+                },
+                ensure_ascii=False,
+            )
+            + "\n"
+        )
+    return PersistRawResult(path=target, raw_sha256=digest, version_suffix=suffix)

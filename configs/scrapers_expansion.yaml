@@ -218,8 +218,8 @@ sites:
       sitemap_supplement: true
       sitemap_index_url: https://agenciabrasil.ebc.com.br/sitemap.xml
       sitemap_paginated_index: true
-      sitemap_max_pages: 16
-      sitemap_require_term_in_url: true
+      sitemap_max_pages: 24
+      sitemap_require_term_in_url: false
       link_selector: "a[href*='/noticia/']"
       body_selector: ".region-content p, main .field-item p"
       article_url_pattern: "/noticia/"
@@ -313,10 +313,10 @@ sites:
         - Sabesp
 
   arsesp:
-    enabled: false
+    enabled: true
     order: 40
     display_name: Arsesp
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     output_file: arsesp.csv
     scraping:
       fonte: Arsesp
@@ -331,10 +331,10 @@ sites:
         - saneamento
 
   cetesb:
-    enabled: false
+    enabled: true
     order: 41
     display_name: CETESB
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     output_file: cetesb.csv
     scraping:
       fonte: CETESB
@@ -348,10 +348,10 @@ sites:
         - Sabesp
 
   mp_sp:
-    enabled: false
+    enabled: true
     order: 42
     display_name: Ministério Público SP
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     output_file: mp_sp.csv
     scraping:
       fonte: MPSP

@@ -3,12 +3,31 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from enum import Enum
 from typing import Any, Sequence
+from zoneinfo import ZoneInfo
 
 from modules.scrapers.core.http import fetch_post_json
 
 _BASE = "https://api.mziq.com/mzfilemanager"
+_SP = ZoneInfo("America/Sao_Paulo")
+
+
+class MziqErrorKind(str, Enum):
+    NETWORK = "network"
+    INVALID_RESPONSE = "invalid_response"
+    API_FAILURE = "api_failure"
+    EMPTY_LEGITIMATE = "empty_legitimate"
+
+
+@dataclass(frozen=True)
+class MziqQueryError(Exception):
+    kind: MziqErrorKind
+    detail: str
+
+    def __str__(self) -> str:
+        return f"{self.kind.value}: {self.detail}"
 
 
 @dataclass(frozen=True)
@@ -16,6 +35,7 @@ class RiDocumentRef:
     title: str
     category_internal: str
     published: date
+    published_at_utc: str
     download_url: str
     file_id: str
     year: int
@@ -25,19 +45,23 @@ class RiDocumentRef:
         return f"ri_{self.file_id}"
 
 
-def _parse_published(raw: str) -> date | None:
+def _parse_published(raw: str) -> tuple[date | None, str]:
     text = str(raw or "").strip()
     if not text:
-        return None
+        return None, ""
     if "T" in text:
         try:
-            return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+            dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            local = dt.astimezone(_SP)
+            return local.date(), dt.isoformat()
         except ValueError:
-            return None
+            return None, ""
     try:
-        return date.fromisoformat(text[:10])
+        return date.fromisoformat(text[:10]), text[:10]
     except ValueError:
-        return None
+        return None, ""
 
 
 def _file_id_from_url(url: str) -> str:
@@ -48,6 +72,16 @@ def _file_id_from_url(url: str) -> str:
     return url
 
 
+def _post_json_or_raise(url: str, payload: dict, *, timeout: float) -> dict:
+    try:
+        data = fetch_post_json(url, payload=payload, timeout=timeout)
+    except Exception as exc:
+        raise MziqQueryError(MziqErrorKind.NETWORK, str(exc)[:200]) from exc
+    if not isinstance(data, dict):
+        raise MziqQueryError(MziqErrorKind.INVALID_RESPONSE, "corpo não é objeto")
+    return data
+
+
 def list_category_years(
     company_id: str,
     categories: Sequence[str],
@@ -56,14 +90,16 @@ def list_category_years(
     timeout: float = 60.0,
 ) -> list[int]:
     url = f"{_BASE}/company/{company_id}/categoryInternalName/document/language/years"
-    payload = fetch_post_json(
+    payload = _post_json_or_raise(
         url,
-        payload={"categoryInternalNames": list(categories), "language_code": language},
+        {"categoryInternalNames": list(categories), "language_code": language},
         timeout=timeout,
     )
     inner = payload.get("data")
+    if inner is None:
+        raise MziqQueryError(MziqErrorKind.API_FAILURE, str(payload)[:200])
     if not isinstance(inner, list):
-        return []
+        raise MziqQueryError(MziqErrorKind.INVALID_RESPONSE, "years não é lista")
     years: list[int] = []
     for item in inner:
         try:
@@ -82,9 +118,9 @@ def fetch_documents_for_year(
     timeout: float = 60.0,
 ) -> list[RiDocumentRef]:
     url = f"{_BASE}/company/{company_id}/filter/categories/year/meta"
-    payload = fetch_post_json(
+    payload = _post_json_or_raise(
         url,
-        payload={
+        {
             "year": year,
             "categories": list(categories),
             "language": language,
@@ -92,9 +128,13 @@ def fetch_documents_for_year(
         },
         timeout=timeout,
     )
-    if not payload.get("success"):
+    if payload.get("success") is False:
+        raise MziqQueryError(MziqErrorKind.API_FAILURE, str(payload)[:200])
+    if payload.get("success") is not True:
+        raise MziqQueryError(MziqErrorKind.INVALID_RESPONSE, "success ausente")
+    data = payload.get("data")
+    if not isinstance(data, dict):
         return []
-    data = payload.get("data") or {}
     metas: list[Any] = data.get("document_metas") or []
     docs: list[RiDocumentRef] = []
     for meta in metas:
@@ -103,7 +143,7 @@ def fetch_documents_for_year(
         link = str(meta.get("link_url") or meta.get("permalink") or "").strip()
         if not link:
             continue
-        published = _parse_published(str(meta.get("file_published_date", "")))
+        published, published_utc = _parse_published(str(meta.get("file_published_date", "")))
         if published is None:
             continue
         category = str(
@@ -114,6 +154,7 @@ def fetch_documents_for_year(
                 title=str(meta.get("file_title", "")).strip(),
                 category_internal=category,
                 published=published,
+                published_at_utc=published_utc,
                 download_url=link,
                 file_id=_file_id_from_url(link),
                 year=year,

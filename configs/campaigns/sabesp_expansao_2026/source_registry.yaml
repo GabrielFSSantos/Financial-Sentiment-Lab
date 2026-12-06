@@ -76,34 +76,34 @@ sources:
     group: institutional_corporate
     adapter: modules.scrapers.sites.sabesp_portal.SabespRiScraper
     scrapers_key: sabesp_ri
-    status: stub_pending
-    discovery_routes: [ri_listing_pending]
+    status: implemented_smoke
+    discovery_routes: [mziq_filemanager]
   - source_id: arsesp
     display_name: Arsesp
     group: institutional_public
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: arsesp
-    status: disabled_pending
-    discovery_routes: [portal_pending]
+    status: enabled_pilot
+    discovery_routes: [playwright_search]
   - source_id: cetesb
     display_name: CETESB
     group: institutional_public
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: cetesb
-    status: disabled_pending
-    discovery_routes: [portal_pending]
+    status: enabled_pilot
+    discovery_routes: [playwright_search]
   - source_id: mp_sp
     display_name: Ministério Público de São Paulo
     group: institutional_public
-    adapter: modules.scrapers.sites.base.SiteScraper
+    adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: mp_sp
-    status: disabled_pending
-    discovery_routes: [portal_pending]
+    status: enabled_pilot
+    discovery_routes: [playwright_search]
   - source_id: cvm_ipe
     display_name: CVM/IPE
     group: regulated_distribution
     adapter: modules.scrapers.sites.cvm_ipe.CvmIpeScraper
     scrapers_key: cvm_ipe
     issuer_cnpj: "43.776.517/0001-80"
-    status: stub_pending
-    discovery_routes: [cvm_open_data_catalog]
+    status: implemented_smoke
+    discovery_routes: [cvm_ipe_catalog]

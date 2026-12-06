@@ -59,7 +59,7 @@ def test_iter_ipe_documents_filters_cnpj_and_window(tmp_path, monkeypatch):
 
     monkeypatch.setattr(
         "modules.scrapers.core.cvm_ipe_catalog.list_ipe_zip_resources",
-        lambda timeout=60.0: [FakeResource()],
+        lambda timeout=60.0, cache_dir=None: [FakeResource()],
     )
 
     def fake_cache(cache_dir: Path, resource, timeout=120.0):

@@ -1,18 +1,22 @@
 {
-  "generated_at": "2026-12-06T19:50:00-03:00",
+  "generated_at": "2026-12-06T17:30:00-03:00",
   "branch": "main",
   "corpus_official_v2": { "rows": 576, "sha256_prefix": "1ecc6d7f05f62f2e" },
-  "pytest_offline": "318+ passed",
+  "pytest_offline": "322 passed",
   "phases": {
     "P0_P1": "done",
     "P2_P4": "pilots + DR-039/040 + main integrated",
-    "P4_validation": "drupal pagination fix; recovery_incomplete; sentinels manifest",
-    "P5_P6": "partial dev sets; wave A institutional smoke",
-    "P7": "blocked until benchmark + remaining sources",
+    "P4_validation": "drupal pagination; recovery_incomplete; sentinels",
+    "P5_P6": "wave A complement + wave B partial; benchmark still sparse",
+    "P7": "blocked until acceptance sets + AB historical discovery",
     "P8_P10": "not_started"
   },
   "wave_a": "expansion_wave_a_20261206.json",
+  "wave_b": "expansion_wave_b_20261206.json",
   "scripts_architecture": "docs/documentation/scripts_architecture.md",
-  "live_runs": ["pilot_validate_20261206_v2", "sentinel_validate_20261206"],
-  "resume_command": "./venv/bin/python -m modules.scrapers.cli.collect_matrix --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id candidato_2026_v1"
+  "live_runs": [
+    "wave_b_cvm_pipeline_20261206b",
+    "cvm_ri_families_sample.json"
+  ],
+  "resume_command": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_continue --since 2024-01-01 --until 2024-03-31 --site sabesp_ri"
 }

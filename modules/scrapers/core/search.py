@@ -510,14 +510,16 @@ def _sitemap_query(
                 or url_node.findtext("lastmod")
                 or ""
             )
-            published = _parse_rss_date(lastmod_raw) if lastmod_raw else ""
-            item_date = _date_from_article_url(loc) or _parse_iso_date(published)
-            if item_date and since_date and item_date < since_date:
+            url_date = _date_from_article_url(loc)
+            lastmod_iso = _parse_rss_date(lastmod_raw) if lastmod_raw else ""
+            lastmod_date = _parse_iso_date(lastmod_iso) if lastmod_iso else None
+            filter_date = url_date or lastmod_date
+            if filter_date and since_date and filter_date < since_date:
                 continue
-            if item_date and until_date and item_date > until_date:
+            if filter_date and until_date and filter_date > until_date:
                 continue
             seen.add(loc)
-            published_iso = item_date.isoformat() if item_date else ""
+            published_iso = url_date.isoformat() if url_date else ""
             hits.append(SearchHit(url=loc, published=published_iso))
     return hits
 

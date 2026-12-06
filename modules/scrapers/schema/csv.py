@@ -40,9 +40,18 @@ def normalize_title(title: str) -> str:
 
 
 def dedupe_key(record: Mapping[str, str]) -> str:
-    url_key = normalize_url(str(record.get("url", "")))
-    if url_key:
-        return f"url:{url_key}"
+    url_raw = str(record.get("url", "")).strip()
+    if url_raw:
+        parsed = urlparse(url_raw)
+        netloc = parsed.netloc.lower()
+        if netloc.endswith("rad.cvm.gov.br") and parsed.query:
+            scheme = parsed.scheme.lower() or "https"
+            path = parsed.path.rstrip("/") or "/"
+            url_key = urlunparse((scheme, netloc, path, "", parsed.query, ""))
+            return f"url:{url_key}"
+        url_key = normalize_url(url_raw)
+        if url_key:
+            return f"url:{url_key}"
 
     record_id = str(record.get("id", "")).strip()
     if record_id:
