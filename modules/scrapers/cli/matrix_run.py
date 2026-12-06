@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from modules.scrapers.campaign.coverage_status import is_cell_coverage_terminal
+
 
 def pid_alive(pid: int) -> bool:
     if pid <= 0:
@@ -114,7 +116,12 @@ def _cell_report_ok(reports_dir: Path, site: str, since: str, until: str) -> boo
         return False
     if data.get("status") != "ok":
         return False
-    return "added_rows" in data
+    if "added_rows" not in data:
+        return False
+    cov = data.get("coverage_status")
+    if cov is None or cov == "":
+        return True
+    return is_cell_coverage_terminal(str(cov))
 
 
 def load_completed_cells(
@@ -170,11 +177,24 @@ def merge_matrix_summaries(
         if not isinstance(entry, dict):
             continue
         key = (entry.get("site"), entry.get("since"), entry.get("until"))
-        if all(key):
-            merged[(str(key[0]), str(key[1]), str(key[2]))] = dict(entry)
+        if not all(key):
+            continue
+        cell = (str(key[0]), str(key[1]), str(key[2]))
+        incoming = dict(entry)
+        if incoming.get("status") == "skipped_resume" and cell in merged:
+            prev = merged[cell]
+            if prev.get("status") != "skipped_resume":
+                continue
+        merged[cell] = incoming
     entries = [merged[k] for k in sorted(merged)]
+    cells_planned = partial.get("cells_planned")
+    if existing and existing.get("cells_planned"):
+        cells_planned = max(int(existing.get("cells_planned") or 0), int(cells_planned or 0))
+    matrix_scope = partial.get("matrix_scope") or (existing or {}).get("matrix_scope")
     return {
         **partial,
         "entries": entries,
         "cells_logged": len(entries),
+        "cells_planned": cells_planned,
+        "matrix_scope": matrix_scope,
     }

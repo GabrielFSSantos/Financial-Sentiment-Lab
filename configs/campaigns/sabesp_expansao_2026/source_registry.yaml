@@ -1,63 +1,109 @@
-schema_version: source_registry_v1
+schema_version: source_registry_v2
 campaign_id: sabesp_expansao_2026
 planned_window:
   since: "2022-05-02"
   planned_end: "2026-12-31"
-  effective_end_note: Atualizar until em campaign.yaml conforme data de execução (fuso America/Sao_Paulo).
 sources:
   - source_id: g1_economia
+    display_name: G1 Economia
     group: journalistic_existing
     adapter: modules.scrapers.sites.base.SiteScraper
-    status: enabled
-    legacy_id_alias: G1 Economia
-    discovery_routes: [site_search, editorial_paths]
-    risks: [editoria_mista, medidas_redirect]
-  - source_id: exame
-    group: journalistic_existing
-    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: g1_economia
     status: enabled_revalidate
+    discovery_routes: [site_search, editorial_paths]
+  - source_id: infomoney
+    display_name: InfoMoney
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: infomoney
+    status: enabled_revalidate
+    discovery_routes: [site_search]
+  - source_id: money_times
+    display_name: Money Times
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: money_times
+    status: enabled_revalidate
+    discovery_routes: [site_search]
+  - source_id: valor
+    display_name: Valor Econômico
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: valor
+    status: enabled_revalidate
+    discovery_routes: [site_search, paywall_risk]
+  - source_id: exame
+    display_name: Exame
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.exame.ExameScraper
+    scrapers_key: exame
+    status: enabled_revalidate
+    discovery_routes: [wordpress_api, html_fallback, insight_sentinel]
     sentinel_urls:
       - https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
-    risks: [wp_api_incompleto, rotas_insight, paywall]
   - source_id: agencia_brasil
+    display_name: Agência Brasil
     group: journalistic_new
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: agencia_brasil
     status: enabled_limited
-    discovery: listing_crawl
-    entry: https://agenciabrasil.ebc.com.br/
-    limitation: capa de editorias sem arquivo paginado; sitemap desatualizado
+    discovery_routes: [listing_crawl, sitemap_supplement, historical_search_pending]
+    sentinel_urls:
+      - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
   - source_id: midia_ninja
+    display_name: Mídia NINJA
     group: journalistic_new
-    status: enabled
-    discovery: rss_search_feed
-    entry: https://midianinja.org/search/sabesp/feed/rss2/
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: midia_ninja
+    status: enabled_limited
+    discovery_routes: [rss_search_feed, wp_search_pending]
   - source_id: agencia_publica
+    display_name: Agência Pública
     group: journalistic_new
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: agencia_publica
     status: enabled
-    discovery: wordpress_api_search
-    entry: https://apublica.org/
-  - source_id: exame
-    group: journalistic_existing
-    status: enabled_revalidate
-    adapter: modules.scrapers.sites.exame.ExameScraper
+    discovery_routes: [wordpress_api_search]
   - source_id: sabesp_noticias
+    display_name: Sabesp Notícias e Utilidade Pública
     group: institutional_corporate
     adapter: modules.scrapers.sites.sabesp_portal.SabespPortalScraper
-    status: disabled_pending_p4
+    scrapers_key: sabesp_noticias
+    status: enabled_limited
+    discovery_routes: [playwright_listing]
   - source_id: sabesp_ri
+    display_name: Sabesp RI
     group: institutional_corporate
     adapter: modules.scrapers.sites.sabesp_portal.SabespRiScraper
-    status: disabled_pending_p4
+    scrapers_key: sabesp_ri
+    status: stub_pending
+    discovery_routes: [ri_listing_pending]
   - source_id: arsesp
+    display_name: Arsesp
     group: institutional_public
-    status: disabled_pending_p2
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: arsesp
+    status: disabled_pending
+    discovery_routes: [portal_pending]
   - source_id: cetesb
+    display_name: CETESB
     group: institutional_public
-    status: disabled_pending_p2
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: cetesb
+    status: disabled_pending
+    discovery_routes: [portal_pending]
   - source_id: mp_sp
+    display_name: Ministério Público de São Paulo
     group: institutional_public
-    status: disabled_pending_p2
+    adapter: modules.scrapers.sites.base.SiteScraper
+    scrapers_key: mp_sp
+    status: disabled_pending
+    discovery_routes: [portal_pending]
   - source_id: cvm_ipe
+    display_name: CVM/IPE
     group: regulated_distribution
     adapter: modules.scrapers.sites.cvm_ipe.CvmIpeScraper
+    scrapers_key: cvm_ipe
     issuer_cnpj: "43.776.517/0001-80"
-    status: disabled_pending_p4
+    status: stub_pending
+    discovery_routes: [cvm_open_data_catalog]

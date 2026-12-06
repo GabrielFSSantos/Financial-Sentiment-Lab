@@ -22,8 +22,9 @@ discovery:
     - greve Sabesp
 run_defaults:
   since: "2022-05-02"
-  until: "2026-12-04"
+  until: "2026-12-06"
   planned_end: "2026-12-31"
+  effective_end_note: Dezembro/2026 é mês parcial até a data de corte executada (America/Sao_Paulo).
   collection_mode: strict
   use_state: false
   scrapers_config: configs/scrapers_expansion.yaml

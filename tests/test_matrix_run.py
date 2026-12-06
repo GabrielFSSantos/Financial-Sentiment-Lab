@@ -26,11 +26,70 @@ def test_load_completed_cells_requires_report(tmp_path: Path) -> None:
     without = load_completed_cells(attempts, reports_dir=reports, require_cell_reports=True)
     assert without == set()
     (reports / "a_2022-01-01_2022-01-31.json").write_text(
-        json.dumps({"status": "ok", "added_rows": 1}),
+        json.dumps(
+            {
+                "status": "ok",
+                "added_rows": 1,
+                "coverage_status": "complete_for_defined_routes",
+            }
+        ),
         encoding="utf-8",
     )
     with_report = load_completed_cells(attempts, reports_dir=reports, require_cell_reports=True)
     assert with_report == {("a", "2022-01-01", "2022-01-31")}
+
+
+def test_partial_coverage_not_completed(tmp_path: Path) -> None:
+    run = tmp_path / "run"
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    run.mkdir()
+    attempts = run / "attempts.jsonl"
+    attempts.write_text(
+        json.dumps({"site": "a", "since": "2022-01-01", "until": "2022-01-31", "status": "ok"})
+        + "\n",
+        encoding="utf-8",
+    )
+    (reports / "a_2022-01-01_2022-01-31.json").write_text(
+        json.dumps(
+            {
+                "status": "ok",
+                "added_rows": 0,
+                "coverage_status": "no_candidates_found",
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert load_completed_cells(attempts, reports_dir=reports) == set()
+
+
+def test_merge_skipped_resume_does_not_wipe_detail() -> None:
+    existing = {
+        "entries": [
+            {
+                "site": "ab",
+                "since": "2024-01-01",
+                "until": "2024-01-31",
+                "status": "ok",
+                "added_rows": 0,
+                "discovery": {"routes_exhausted": False},
+            }
+        ]
+    }
+    partial = {
+        "entries": [
+            {
+                "site": "ab",
+                "since": "2024-01-01",
+                "until": "2024-01-31",
+                "status": "skipped_resume",
+            }
+        ]
+    }
+    merged = merge_matrix_summaries(existing, partial)
+    row = merged["entries"][0]
+    assert row.get("discovery")
+    assert row["status"] == "ok"
 
 
 def test_merge_matrix_summaries_keeps_other_sites() -> None:

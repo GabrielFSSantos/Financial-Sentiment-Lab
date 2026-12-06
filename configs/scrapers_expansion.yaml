@@ -240,6 +240,7 @@ sites:
         - /tv/
       search_queries:
         - sabesp
+      preserve_site_queries_only: true
 
   agencia_publica:
     enabled: true

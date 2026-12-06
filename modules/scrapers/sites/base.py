@@ -10,7 +10,7 @@ from typing import Any, Mapping
 from modules.scrapers.config.loader import ScrapersConfiguration, SiteConfiguration
 from modules.scrapers.core.html import extract_paragraphs, extract_title, parse_date, parse_html
 from modules.scrapers.core.http import fetch_text, sleep
-from modules.scrapers.core.search import SearchHit, discover_links
+from modules.scrapers.core.search import SearchHit, discover_links_with_report
 from modules.scrapers.pipeline.state import is_url_seen
 from modules.scrapers.schema.entities import PENDING_COMPANY, resolve_entity_runtime
 from modules.scrapers.schema.outcomes import ScrapeAttempt, ScrapeOutcome, ScrapeRunMeta
@@ -43,7 +43,10 @@ class SiteScraper:
         max_articles = int(self.defaults.get("max_articles_per_site", 50))
         delay = float(self.defaults.get("delay_seconds", 2.0))
         timeout = float(self.defaults.get("request_timeout", 30.0))
-        min_chars = int(self.defaults.get("min_article_chars", 40))
+        min_chars = int(
+            self.scraping.get("min_article_chars")
+            or self.defaults.get("min_article_chars", 40)
+        )
         collection_mode = str(self.defaults.get("collection_mode", "strict")).strip().lower()
 
         since_date = datetime.strptime(since, "%Y-%m-%d").date()
@@ -53,7 +56,7 @@ class SiteScraper:
             queries = ("saneamento",)
         strategy = str(self.scraping.get("search_strategy", "html"))
 
-        hits = discover_links(
+        hits, discovery_report = discover_links_with_report(
             strategy=strategy,
             scraping=self.scraping,
             queries=queries,
@@ -61,6 +64,7 @@ class SiteScraper:
             since=since,
             until=until,
         )
+        discovery_dict = discovery_report.to_dict()
 
         records: list[dict[str, str]] = []
         url_attempts: list[ScrapeAttempt] = []
@@ -70,6 +74,7 @@ class SiteScraper:
         hits_seen = 0
         stop_outcome = ScrapeOutcome.ELIGIBLE
         stop_detail = "completed"
+        search_query_label = " | ".join(queries) if queries else ""
         for hit in hits:
             hits_seen += 1
             if len(records) >= max_articles:
@@ -87,6 +92,7 @@ class SiteScraper:
                 state=state,
                 collection_mode=collection_mode,
                 url_attempts=url_attempts,
+                search_query_label=search_query_label,
             )
             if record is not None:
                 records.append(record)
@@ -104,6 +110,7 @@ class SiteScraper:
             detail=stop_detail,
             hits_seen=hits_seen,
             records_eligible=len(records),
+            discovery=discovery_dict,
         )
         attempts_log = self.defaults.get("url_attempts_log")
         if attempts_log and url_attempts:
@@ -127,6 +134,7 @@ class SiteScraper:
         collection_mode: str,
         url_attempts: list[ScrapeAttempt] | None = None,
         prefetched_html: str | None = None,
+        search_query_label: str = "",
     ) -> tuple[dict[str, str] | None, str]:
         article_url = hit.url.strip()
         normalized = normalize_url(article_url)
@@ -139,7 +147,7 @@ class SiteScraper:
                     site_key=self.site.key,
                     outcome=outcome,
                     record_id=record_id,
-                    query=hit.title or None,
+                    query=search_query_label or None,
                     detail=detail,
                 )
             )

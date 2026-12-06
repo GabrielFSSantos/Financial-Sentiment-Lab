@@ -106,6 +106,19 @@ def main(argv: list[str] | None = None) -> int:
     start = date.fromisoformat(since)
     end = date.fromisoformat(until)
     windows = _month_windows(start, end)
+    matrix_since = str(defaults.get("since", since))
+    matrix_until = str(defaults.get("planned_end") or defaults.get("until", until))
+    matrix_end_date = date.fromisoformat(matrix_until[:10])
+    today = date.today()
+    if matrix_end_date > today:
+        matrix_until = today.isoformat()
+        matrix_end_date = today
+    matrix_windows = _month_windows(
+        date.fromisoformat(matrix_since[:10]),
+        matrix_end_date,
+    )
+    matrix_sites = list(campaign.sites)
+    matrix_cells_planned = len(matrix_sites) * len(matrix_windows)
     reports_rel = campaign.paths.get(
         "scrape_reports", "outputs/campaigns/sabesp_scraper_validation/scrape"
     )
@@ -139,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     lock: RunLockHandle | None = None
     completed = load_completed_cells(attempts_path, reports_dir=reports_dir)
+    existing_summary = _load_existing_summary(summary_path)
     log: list[dict] = []
     exit_code = 0
     try:
@@ -176,17 +190,35 @@ def main(argv: list[str] | None = None) -> int:
             campaign=campaign,
             config_sha256=config_sha,
             run_id=args.run_id,
-            planned_sites=tuple(campaign.sites),
+            planned_sites=tuple(sites),
             since=since,
             until=until,
+            matrix_sites=tuple(matrix_sites),
+            matrix_since=matrix_since,
+            matrix_until=matrix_until,
+            matrix_cells_planned=matrix_cells_planned,
         )
         for site_key in sites:
             for w_since, w_until in windows:
                 cell_key = (site_key, w_since, w_until)
                 entry = {"site": site_key, "since": w_since, "until": w_until, "status": "pending"}
                 if cell_key in completed:
-                    entry["status"] = "skipped_resume"
-                    log.append(entry)
+                    resumed = None
+                    if existing_summary:
+                        for prev in existing_summary.get("entries") or []:
+                            if (
+                                prev.get("site") == site_key
+                                and prev.get("since") == w_since
+                                and prev.get("until") == w_until
+                            ):
+                                resumed = dict(prev)
+                                break
+                    if resumed is not None:
+                        resumed["status"] = "skipped_resume"
+                        log.append(resumed)
+                    else:
+                        entry["status"] = "skipped_resume"
+                        log.append(entry)
                     continue
                 if not configuration.enabled_sites(site_key=site_key):
                     entry["status"] = "skipped_disabled"
@@ -234,11 +266,16 @@ def main(argv: list[str] | None = None) -> int:
                     entry["added_rows"] = added
                     if meta_sink:
                         entry["run_meta"] = meta_sink[-1].to_json()
+                    meta = meta_sink[-1] if meta_sink else None
+                    disc = meta.discovery if meta else None
                     entry["coverage_status"] = matrix_coverage_status(
-                        run_meta=meta_sink[-1] if meta_sink else None,
+                        run_meta=meta,
                         cell_error=None,
                         playwright_skipped=False,
+                        discovery=disc,
                     )
+                    if meta and meta.discovery:
+                        entry["discovery"] = dict(meta.discovery)
                 except Exception as exc:
                     entry["status"] = "error"
                     entry["error"] = str(exc)
@@ -260,7 +297,14 @@ def main(argv: list[str] | None = None) -> int:
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "windows": len(windows),
             "sites": len(sites),
-            "cells_planned": len(sites) * len(windows),
+            "cells_planned": matrix_cells_planned,
+            "cells_executed_this_run": len(sites) * len(windows),
+            "matrix_scope": {
+                "since": matrix_since,
+                "until": matrix_until,
+                "sites": matrix_sites,
+                "windows": len(matrix_windows),
+            },
             "entries": log,
         }
         existing = _load_existing_summary(summary_path)

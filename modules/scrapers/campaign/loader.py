@@ -118,7 +118,16 @@ def apply_campaign_to_overlay(
         if not isinstance(site, Mapping):
             continue
         scraping = dict(site.get("scraping") or {})
-        scraping["search_queries"] = list(campaign.discovery_queries)
+        site_queries = list(scraping.get("search_queries") or [])
+        if scraping.get("preserve_site_queries_only"):
+            merged_queries = site_queries or list(campaign.discovery_queries)
+        elif site_queries:
+            merged_queries = list(
+                dict.fromkeys(site_queries + [q for q in campaign.discovery_queries if q not in site_queries])
+            )
+        else:
+            merged_queries = list(campaign.discovery_queries)
+        scraping["search_queries"] = merged_queries
         site = dict(site)
         site["scraping"] = scraping
         sites[key] = site
@@ -135,6 +144,10 @@ def write_run_manifest(
     planned_sites: tuple[str, ...],
     since: str,
     until: str,
+    matrix_sites: tuple[str, ...] | None = None,
+    matrix_since: str | None = None,
+    matrix_until: str | None = None,
+    matrix_cells_planned: int | None = None,
 ) -> Path:
     import json
     from datetime import datetime, timezone
@@ -147,11 +160,22 @@ def write_run_manifest(
         "planned_sites": list(planned_sites),
         "since": since,
         "until": until,
+        "matrix_sites": list(matrix_sites or planned_sites),
+        "matrix_since": matrix_since or since,
+        "matrix_until": matrix_until or until,
+        "matrix_cells_planned": matrix_cells_planned,
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
     path = run_root / "run_manifest.json"
     if path.is_file():
-        return path
+        try:
+            prev = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(prev, dict):
+                for key in ("matrix_sites", "matrix_since", "matrix_until", "matrix_cells_planned"):
+                    if manifest.get(key) is None and prev.get(key) is not None:
+                        manifest[key] = prev[key]
+        except json.JSONDecodeError:
+            pass
     path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return path
 

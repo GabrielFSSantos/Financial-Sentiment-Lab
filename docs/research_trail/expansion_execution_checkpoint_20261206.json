@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-06T19:15:00-03:00",
+  "branch": "feat/sabesp-expansao-2026",
+  "corpus_official_v2": { "rows": 576, "sha256_prefix": "1ecc6d7f05f62f2e" },
+  "pilots_preserved": [
+    "pilot_6m_2024h1",
+    "pilot_spread_6m",
+    "pilot_july2024_p4",
+    "pilot_sabesp_dec2026"
+  ],
+  "phases": {
+    "P0_P1": "done",
+    "P2_P4_pilots": "done",
+    "P4_coverage_contract": "in_progress_dr039",
+    "P5_P6_benchmark": "not_started",
+    "P7_full_matrix": "blocked_until_P6",
+    "P8_P10_candidate": "not_started"
+  },
+  "pytest_offline": "308 passed",
+  "resume_command_example": "./venv/bin/python -m modules.scrapers.cli.collect_matrix --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id candidato_2026_v1"
+}

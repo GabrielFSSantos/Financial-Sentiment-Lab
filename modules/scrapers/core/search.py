@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 
 from modules.scrapers.core.html import extract_links, parse_html
 from modules.scrapers.core.http import fetch_text
+from modules.scrapers.schema.discovery import DiscoveryReport, finalize_discovery_report
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +41,7 @@ class QueryDebugStats:
     samples: tuple[tuple[str, str], ...]
 
 
-def discover_links(
+def discover_links_with_report(
     *,
     strategy: str,
     queries: Iterable[str],
@@ -48,8 +49,10 @@ def discover_links(
     timeout: float,
     since: str = "",
     until: str = "",
-) -> list[SearchHit]:
+) -> tuple[list[SearchHit], DiscoveryReport]:
     normalized = str(strategy or "html").strip().lower()
+    query_tuple = tuple(str(q) for q in queries if str(q).strip())
+    report = DiscoveryReport(strategy=normalized, queries=query_tuple)
     scraping_with_dates = dict(scraping)
     if since:
         scraping_with_dates.setdefault("api_after", f"{since}T00:00:00")
@@ -65,18 +68,78 @@ def discover_links(
         scraping_with_dates.setdefault("listing_until", until)
 
     if normalized == "wordpress_api":
-        return _wordpress_api(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits = _wordpress_api(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        report.routes.append("wordpress_api")
+        report.routes_exhausted = True
+        report.stop_reason = "wordpress_api_single_pass"
+        report.urls_found = len(hits)
+        return hits, report
     if normalized in {"sitemap_query", "sitemap"}:
-        return _sitemap_query(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits = _sitemap_query(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        report.routes.append("sitemap")
+        max_p = int(scraping_with_dates.get("sitemap_max_pages", 1))
+        if max_p > 1:
+            report.limits_hit.append(f"sitemap_max_pages={max_p}")
+            report.routes_exhausted = False
+            report.stop_reason = "sitemap_page_cap"
+        else:
+            report.routes_exhausted = True
+            report.stop_reason = "sitemap_pass"
+        report.urls_found = len(hits)
+        return hits, report
     if normalized in {"listing_crawl", "html_listing"}:
-        return _html_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits, listing_report = _html_listing(
+            scraping=scraping_with_dates, queries=queries, timeout=timeout
+        )
+        return hits, listing_report
     if normalized == "playwright_listing":
-        return _playwright_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits = _playwright_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        report.routes.append("playwright_listing")
+        report.limits_hit.append("playwright_listing")
+        report.routes_exhausted = False
+        report.stop_reason = "playwright_listing_cap"
+        report.urls_found = len(hits)
+        return hits, report
     if normalized == "rss":
-        return _rss_feed(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits = _rss_feed(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        report.routes.append(scraping_with_dates.get("rss_url") or "rss")
+        report.routes_exhausted = False
+        report.stop_reason = "rss_feed_current_window"
+        report.urls_found = len(hits)
+        return hits, report
     if normalized == "playwright":
-        return _playwright_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
-    return _html_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        hits = _playwright_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+        report.routes.append("playwright_search")
+        report.routes_exhausted = False
+        report.stop_reason = "playwright_search"
+        report.urls_found = len(hits)
+        return hits, report
+    hits = _html_search(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+    report.routes.append("html_search")
+    report.routes_exhausted = False
+    report.stop_reason = "html_search"
+    report.urls_found = len(hits)
+    return hits, report
+
+
+def discover_links(
+    *,
+    strategy: str,
+    queries: Iterable[str],
+    scraping: Mapping[str, Any],
+    timeout: float,
+    since: str = "",
+    until: str = "",
+) -> list[SearchHit]:
+    hits, _report = discover_links_with_report(
+        strategy=strategy,
+        queries=queries,
+        scraping=scraping,
+        timeout=timeout,
+        since=since,
+        until=until,
+    )
+    return hits
 
 
 def debug_discover_links(
@@ -568,7 +631,9 @@ def _html_listing(
     scraping: Mapping[str, Any],
     queries: Iterable[str],
     timeout: float,
-) -> list[SearchHit]:
+) -> tuple[list[SearchHit], DiscoveryReport]:
+    query_tuple = tuple(str(q) for q in queries if str(q).strip())
+    report = DiscoveryReport(strategy="listing_crawl", queries=query_tuple)
     list_urls = scraping.get("listing_urls") or scraping.get("list_urls") or []
     if isinstance(list_urls, str):
         list_urls = [list_urls]
@@ -588,12 +653,16 @@ def _html_listing(
 
     hits: list[SearchHit] = []
     seen: set[str] = set()
+    pages_fetched = 0
+    stopped_no_progress = False
     for list_url in list_urls:
-        if not str(list_url).strip():
+        route = str(list_url).strip()
+        if not route:
             continue
+        report.routes.append(route)
         page_urls: list[str] = []
         for page_idx in range(1, listing_max_pages + 1):
-            root = str(list_url).strip()
+            root = route
             if page_idx == 1:
                 page_urls.append(root)
             else:
@@ -602,24 +671,41 @@ def _html_listing(
         for page_idx, listing_page_url in enumerate(page_urls, start=1):
             try:
                 listing_html = fetch_text(listing_page_url, timeout=timeout)
+                pages_fetched += 1
+                hits_before = len(hits)
+                _html_listing_collect_from_html(
+                    listing_html,
+                    base_url=base_url or route,
+                    link_selector=link_selector,
+                    exclude=exclude,
+                    pattern=pattern,
+                    query_terms=query_terms,
+                    match_in_url_only=match_in_url_only,
+                    since_date=since_date,
+                    until_date=until_date,
+                    seen=seen,
+                    hits=hits,
+                )
+                added = len(hits) - hits_before
+                report.record_page(
+                    url=listing_page_url,
+                    route=route,
+                    status="ok",
+                    urls_added=added,
+                )
             except Exception as exc:
                 logger.warning("Falha ao listar %s: %s", listing_page_url, exc)
+                pages_fetched += 1
+                report.record_page(
+                    url=listing_page_url,
+                    route=route,
+                    status="error",
+                    urls_added=0,
+                    error=str(exc),
+                )
                 continue
-            hits_before = len(hits)
-            _html_listing_collect_from_html(
-                listing_html,
-                base_url=base_url or str(list_url).strip(),
-                link_selector=link_selector,
-                exclude=exclude,
-                pattern=pattern,
-                query_terms=query_terms,
-                match_in_url_only=match_in_url_only,
-                since_date=since_date,
-                until_date=until_date,
-                seen=seen,
-                hits=hits,
-            )
             if page_idx > 1 and len(hits) == hits_before:
+                stopped_no_progress = True
                 break
     if scraping.get("sitemap_supplement"):
         extra = _sitemap_query(scraping=scraping, queries=queries, timeout=timeout)
@@ -633,7 +719,15 @@ def _html_listing(
                 continue
             seen.add(hit.url)
             hits.append(hit)
-    return hits
+        report.routes.append("sitemap_supplement")
+    finalize_discovery_report(
+        report,
+        hits,
+        listing_max_pages=listing_max_pages if listing_max_pages > 1 else None,
+        pages_fetched=pages_fetched,
+        stopped_no_progress=stopped_no_progress,
+    )
+    return hits, report
 
 
 def _html_listing_collect_from_html(

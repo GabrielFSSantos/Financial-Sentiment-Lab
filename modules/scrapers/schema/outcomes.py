@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any
+from typing import Any, Mapping
 
 
 class ScrapeOutcome(str, Enum):
@@ -39,15 +39,19 @@ class ScrapeRunMeta:
     detail: str
     hits_seen: int = 0
     records_eligible: int = 0
+    discovery: Mapping[str, Any] | None = None
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "site_key": self.site_key,
             "outcome": self.outcome.value,
             "detail": self.detail,
             "hits_seen": self.hits_seen,
             "records_eligible": self.records_eligible,
         }
+        if self.discovery:
+            payload["discovery"] = dict(self.discovery)
+        return payload
 
 
 @dataclass
