@@ -72,6 +72,43 @@ def _dev_hash_sets(payload: dict[str, Any]) -> tuple[frozenset[str], frozenset[s
     return rid, url, text, fam
 
 
+def verify_protection_source_freshness(
+    manifest: ProtectionManifest,
+    *,
+    sampling_manifest: Path | None = None,
+    exposure_registry: Path | None = None,
+    holdout_csv: Path | None = None,
+    strict_corpus: Path | None = None,
+) -> list[str]:
+    """Retorna divergências entre hashes declarados e arquivos atuais (vazio = OK)."""
+    raw = manifest.raw
+    checks = [
+        ("official_sampling_manifest_sha256", sampling_manifest),
+        ("exposure_registry_sha256", exposure_registry),
+        ("holdout_news_ids_sha256", holdout_csv),
+        ("strict_corpus_sha256", strict_corpus),
+    ]
+    errors: list[str] = []
+    for field, path in checks:
+        expected = str(raw.get(field) or "").strip().lower()
+        if not expected:
+            continue
+        if path is None or not path.is_file():
+            errors.append(f"fonte ausente para verificação: {field}")
+            continue
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            errors.append(f"manifesto desatualizado: {field}")
+    declared_universe = int(raw.get("universe_dev_excluded_distinct_ids") or 0)
+    cat_universe = int((raw.get("counts_by_category") or {}).get("universe_dev_excluded_distinct_ids") or 0)
+    if declared_universe and cat_universe and declared_universe != cat_universe:
+        errors.append("inconsistência universe_dev_excluded_distinct_ids vs counts_by_category")
+    rid, url, text, fam = _dev_hash_sets(raw)
+    if not rid:
+        errors.append("universo dev record_id vazio")
+    return errors
+
+
 def load_protection_manifest(path: Path, *, required: bool = True) -> ProtectionManifest:
     if not path.is_file():
         if required:
