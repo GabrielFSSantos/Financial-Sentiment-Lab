@@ -1,4 +1,4 @@
-"""Famílias documentais CVM–RI por evidência de hash textual."""
+"""Famílias documentais — geração dinâmica + regressões CVM–RI."""
 
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ from modules.scrapers import PROJECT_ROOT
 _CVM_RUN = "wave_b_cvm_pipeline_20261206b"
 _RI_RUN = "wave_b_ri_identity_revalidated_20261206"
 
-# Pares reportados pela auditoria externa (pré-verificação).
 _AUDIT_PAIRS: list[tuple[str, str]] = [
     ("cvm_ipe_b0d1c6eae1e7", "sabesp_ri_15f99fde925e"),
     ("cvm_ipe_574c2e9c3cbf", "sabesp_ri_6fd8e3acc1f8"),
@@ -47,77 +46,93 @@ def _text_hash(row: dict[str, str]) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest() if body else ""
 
 
-def reconcile_cvm_ri_families() -> dict[str, Any]:
+def _stable_family_id(member_ids: list[str]) -> str:
+    anchor = sorted(member_ids)[0]
+    digest = hashlib.sha256(anchor.encode("utf-8")).hexdigest()[:16]
+    return f"fam_txt_{digest}"
+
+
+def _relation_for_members(members: list[dict[str, str]]) -> str:
+    sources = {m["source"] for m in members}
+    if len(members) == 2 and sources == {"cvm_ipe", "sabesp_ri"}:
+        return "document_mirror_text_exact"
+    if len(sources) == 1:
+        return "duplicate_text_within_source"
+    return "text_hash_group_cross_source"
+
+
+def reconcile_cvm_ri_families(
+    *,
+    extra_records: dict[str, dict[str, str]] | None = None,
+) -> dict[str, Any]:
     cvm = _load_rows(_CVM_RUN, "cvm_ipe.csv")
     ri = _load_rows(_RI_RUN, "sabesp_ri.csv")
-    families: list[dict[str, Any]] = []
-    verified_pairs: list[dict[str, Any]] = []
+    all_rows: dict[str, dict[str, str]] = {**cvm, **ri}
+    if extra_records:
+        all_rows.update(extra_records)
 
-    for idx, (cvm_id, ri_id) in enumerate(_AUDIT_PAIRS, start=1):
+    verified_pairs: list[dict[str, Any]] = []
+    for cvm_id, ri_id in _AUDIT_PAIRS:
         c_row = cvm.get(cvm_id)
         r_row = ri.get(ri_id)
         c_hash = _text_hash(c_row) if c_row else ""
         r_hash = _text_hash(r_row) if r_row else ""
-        same_text = bool(c_hash and c_hash == r_hash)
-        relation = "document_mirror_text_exact" if same_text else "family_candidate_unconfirmed"
-        family_id = f"fam_cvm_ri_{idx:02d}"
-        entry = {
-            "family_id": family_id,
-            "relation": relation,
-            "members": [
-                {
-                    "id": cvm_id,
-                    "source": "cvm_ipe",
-                    "url": (c_row or {}).get("url", ""),
-                    "csv_data": (c_row or {}).get("data", ""),
-                    "text_sha256": c_hash,
-                },
-                {
-                    "id": ri_id,
-                    "source": "sabesp_ri",
-                    "url": (r_row or {}).get("url", ""),
-                    "csv_data": (r_row or {}).get("data", ""),
-                    "text_sha256": r_hash,
-                },
-            ],
-            "temporal_note": (
-                "csv_data pode divergir entre canais; usar delivery_date/protocolo CVM e metadados RI"
-            ),
-        }
-        families.append(entry)
         verified_pairs.append(
             {
                 "cvm_id": cvm_id,
                 "ri_id": ri_id,
-                "text_hash_equal": same_text,
+                "text_hash_equal": bool(c_hash and c_hash == r_hash),
                 "cvm_data": (c_row or {}).get("data"),
                 "ri_data": (r_row or {}).get("data"),
             }
         )
 
     text_index: dict[str, list[dict[str, str]]] = {}
-    for rid, row in cvm.items():
+    for rid, row in all_rows.items():
+        source = "cvm_ipe" if rid in cvm else "sabesp_ri" if rid in ri else str(row.get("fonte", "unknown"))
+        if rid in cvm:
+            source = "cvm_ipe"
+        elif rid in ri:
+            source = "sabesp_ri"
         h = _text_hash(row)
-        if h:
-            text_index.setdefault(h, []).append({"id": rid, "source": "cvm_ipe"})
-    for rid, row in ri.items():
-        h = _text_hash(row)
-        if h:
-            text_index.setdefault(h, []).append({"id": rid, "source": "sabesp_ri"})
+        if not h:
+            continue
+        text_index.setdefault(h, []).append({"id": rid, "source": source, "url": row.get("url", "")})
+
+    families: list[dict[str, Any]] = []
+    for text_hash, members in sorted(text_index.items(), key=lambda x: x[0]):
+        if len(members) < 2:
+            continue
+        member_ids = [m["id"] for m in members]
+        family_id = _stable_family_id(member_ids)
+        families.append(
+            {
+                "family_id": family_id,
+                "text_sha256": text_hash,
+                "relation": _relation_for_members(members),
+                "members": members,
+                "temporal_note": (
+                    "Datas por canal podem divergir; não usar csv_data como evento único"
+                ),
+            }
+        )
 
     cross_channel_dupes = [
         {"text_sha256": h, "members": members}
         for h, members in text_index.items()
-        if len(members) > 1
-        and len({m["source"] for m in members}) > 1
+        if len(members) > 1 and len({m["source"] for m in members}) > 1
     ]
 
     return {
-        "schema_version": "cvm_ri_document_families_v1",
+        "schema_version": "cvm_ri_document_families_v2",
         "cvm_run": _CVM_RUN,
         "ri_run": _RI_RUN,
         "physical_records": len(cvm) + len(ri),
         "distinct_text_hashes": len(text_index),
+        "preliminary_distinct_after_partial_and_mirrors_note": (
+            "43 físicos; 38 hashes textuais; 2 CVM parciais fora das 5 famílias espelho; "
+            "36 textos potencialmente aproveitáveis condicionados a completude"
+        ),
         "verified_audit_pairs": verified_pairs,
         "families": families,
         "cross_channel_text_duplicates": cross_channel_dupes,

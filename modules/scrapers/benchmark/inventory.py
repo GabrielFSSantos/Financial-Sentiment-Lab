@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import re
 import sys
 from dataclasses import dataclass
 from datetime import datetime
@@ -16,10 +15,14 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.benchmark.cvm_identity import (
+    link_csv_row_to_revalidation,
+    load_revalidation_index,
+    structural_status_from_revalidation,
+)
 from modules.scrapers.schema.csv import normalize_url
 
 _CAMPAIGN = "sabesp_expansao_2026"
-_CVM_PROTO = re.compile(r"numProtocolo=(\d+)", re.I)
 
 
 @dataclass(frozen=True)
@@ -119,61 +122,41 @@ def _load_sidecar_index(path: Path) -> dict[str, dict[str, Any]]:
     return index
 
 
-def _load_cvm_structural(path: Path | None) -> tuple[dict[str, dict[str, Any]], dict[tuple[str, int], dict[str, Any]]]:
-    by_protocol: dict[str, dict[str, Any]] = {}
-    by_date_len: dict[tuple[str, int], dict[str, Any]] = {}
-    if path is None or not path.is_file():
-        return by_protocol, by_date_len
-    data = json.loads(path.read_text(encoding="utf-8"))
-    for doc in data.get("documents") or []:
-        proto = str(doc.get("protocol", "")).replace("-", "")
-        digits = re.sub(r"\D", "", proto)
-        if digits:
-            by_protocol[digits] = doc
-        delivery = str(doc.get("delivery_date", ""))[:10]
-        doc_len = int(doc.get("documental_len") or 0)
-        if delivery and doc_len:
-            by_date_len[(delivery, doc_len)] = doc
-    return by_protocol, by_date_len
-
-
 def _structural_state(
     *,
     source: str,
     row_id: str,
     url: str,
     sidecar: dict[str, Any] | None,
-    cvm_by_protocol: dict[str, dict[str, Any]],
-    cvm_by_date_len: dict[tuple[str, int], dict[str, Any]],
-    body_len: int,
-    csv_data: str,
+    cvm_by_stable: dict[str, dict[str, Any]],
+    cvm_by_record_id: dict[str, dict[str, Any]],
 ) -> str:
     if source == "cvm_ipe":
-        doc = None
-        match = _CVM_PROTO.search(url or "")
-        if match:
-            doc = cvm_by_protocol.get(match.group(1))
-        if doc is None and csv_data and body_len:
-            doc = cvm_by_date_len.get((csv_data[:10], body_len))
-            if doc is None:
-                for (delivery, doc_len), candidate in cvm_by_date_len.items():
-                    if delivery == csv_data[:10] and abs(doc_len - body_len) <= 120:
-                        doc = candidate
-                        break
-        if doc:
-            st = str(doc.get("status", ""))
-            if st == "complete":
-                return "pdf_complete_revalidation"
-            if st == "partial":
-                return "pdf_partial_revalidation"
-            return f"pdf_{st or 'unknown'}"
-        return "pdf_revalidation_unlinked"
+        doc, _method = link_csv_row_to_revalidation(
+            row_id=row_id,
+            url=url,
+            by_record_id=cvm_by_record_id,
+            by_stable=cvm_by_stable,
+        )
+        return structural_status_from_revalidation(doc)
     extraction = (sidecar or {}).get("extraction") or {}
     if isinstance(extraction, dict):
-        st = str(extraction.get("status", ""))
+        st = str(extraction.get("status") or extraction.get("extraction_status") or "")
         if st:
             return f"sidecar_{st.lower()}"
     return "pending_structural_review"
+
+
+def _access_state(*, source: str, sidecar: dict[str, Any] | None, text_present: bool) -> str:
+    if not text_present:
+        return "no_persisted_text"
+    if sidecar and sidecar.get("quarantine"):
+        return "quarantined_capture"
+    if sidecar and (sidecar.get("raw_sha256") or sidecar.get("text_sha256")):
+        return "capture_metadata_present"
+    if source in {"cvm_ipe", "sabesp_ri"}:
+        return "pdf_pipeline_text_persisted"
+    return "text_persisted_access_unverified"
 
 
 def _build_record(
@@ -181,8 +164,8 @@ def _build_record(
     spec: SourceSpec,
     row: dict[str, str],
     sidecar_index: dict[str, dict[str, Any]],
-    cvm_by_protocol: dict[str, dict[str, Any]],
-    cvm_by_date_len: dict[tuple[str, int], dict[str, Any]],
+    cvm_by_stable: dict[str, dict[str, Any]],
+    cvm_by_record_id: dict[str, dict[str, Any]],
     exame_audit: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     body = (row.get("noticia") or "").strip()
@@ -195,10 +178,8 @@ def _build_record(
         row_id=rid,
         url=url,
         sidecar=sidecar,
-        cvm_by_protocol=cvm_by_protocol,
-        cvm_by_date_len=cvm_by_date_len,
-        body_len=len(body),
-        csv_data=(row.get("data") or "")[:10],
+        cvm_by_stable=cvm_by_stable,
+        cvm_by_record_id=cvm_by_record_id,
     )
     editorial = exame_audit.get(rid) or {}
     return {
@@ -214,7 +195,9 @@ def _build_record(
         "body_len": len(body),
         "text_present": bool(body),
         "record_persisted": True,
-        "access_state": "csv_open_text",
+        "access_state": _access_state(
+            source=spec.key, sidecar=sidecar, text_present=bool(body)
+        ),
         "structural_extraction": structural,
         "editorial_completeness": editorial.get("triage_status", "pending_human_or_assisted"),
         "pertinence_state": editorial.get("pertinence_triage", "pending"),
@@ -264,7 +247,10 @@ def build_inventory(
         if spec.structural_evidence and spec.key == "cvm_ipe":
             cvm_evidence = spec.structural_evidence
             break
-    cvm_by_protocol, cvm_by_date_len = _load_cvm_structural(cvm_evidence)
+    cvm_by_stable: dict[str, dict[str, Any]] = {}
+    cvm_by_record_id: dict[str, dict[str, Any]] = {}
+    if cvm_evidence and cvm_evidence.is_file():
+        cvm_by_stable, cvm_by_record_id = load_revalidation_index(cvm_evidence)
 
     input_reports: list[dict[str, Any]] = []
     development: list[dict[str, Any]] = []
@@ -295,8 +281,8 @@ def build_inventory(
                 spec=spec,
                 row=row,
                 sidecar_index=sidecar_index,
-                cvm_by_protocol=cvm_by_protocol,
-                cvm_by_date_len=cvm_by_date_len,
+                cvm_by_stable=cvm_by_stable,
+                cvm_by_record_id=cvm_by_record_id,
                 exame_audit=exame_by_id,
             )
             rec["family_id"] = families_by_member.get(rec["id"])

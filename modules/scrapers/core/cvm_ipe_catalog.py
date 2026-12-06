@@ -60,10 +60,26 @@ class IpeDocumentRef:
         return f"ipe_{proto}_{ver}"
 
 
-def list_ipe_zip_resources(*, timeout: float = 60.0, cache_dir: Path | None = None) -> list[IpeZipResource]:
+def list_ipe_zip_resources(
+    *,
+    timeout: float = 60.0,
+    cache_dir: Path | None = None,
+    catalog_fetch_mode: str = "refresh",
+) -> list[IpeZipResource]:
+    """catalog_fetch_mode: replay (só manifesto local) ou refresh (consulta CKAN)."""
     if cache_dir is not None:
         manifest = cache_dir / "ckan_catalog.json"
-        if manifest.is_file():
+        if catalog_fetch_mode == "replay":
+            if not manifest.is_file():
+                raise FileNotFoundError(
+                    f"replay exige {manifest.relative_to(cache_dir.parent) if cache_dir else manifest}"
+                )
+            cached = json.loads(manifest.read_text(encoding="utf-8"))
+            return [
+                IpeZipResource(year=int(item["year"]), url=item["url"], name=item.get("name", ""))
+                for item in cached.get("resources", [])
+            ]
+        if manifest.is_file() and catalog_fetch_mode != "refresh":
             try:
                 cached = json.loads(manifest.read_text(encoding="utf-8"))
                 return [

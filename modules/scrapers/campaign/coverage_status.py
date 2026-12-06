@@ -70,8 +70,14 @@ def _classify_zero_eligible(
     url_outcomes: Mapping[str, int],
     recovery_summary: Mapping[str, Any] | None = None,
 ) -> str:
+    total_attempts_early = sum(int(v) for v in url_outcomes.values())
+    if recovery_summary is None and hits > 0 and total_attempts_early < hits:
+        return COVERAGE_RECOVERY_INCOMPLETE
     recovery = dict(recovery_summary or {})
-    unresolved = int(recovery.get("urls_unresolved", 0))
+    unresolved_raw = recovery.get("urls_unresolved")
+    if unresolved_raw is None and recovery_summary is not None:
+        unresolved_raw = 0
+    unresolved = int(unresolved_raw or 0)
     if unresolved > 0:
         return COVERAGE_RECOVERY_INCOMPLETE
     total_attempts = sum(int(v) for v in url_outcomes.values())
@@ -83,6 +89,8 @@ def _classify_zero_eligible(
     blocked = int(url_outcomes.get(ScrapeOutcome.ACCESS_RESTRICTED.value, 0))
     extr = sum(int(url_outcomes.get(k, 0)) for k in EXTRACTION_OUTCOMES)
     pert = sum(int(url_outcomes.get(k, 0)) for k in PERTINENCE_OUTCOMES)
+    if ops > 0 and pert > 0 and ops + pert >= hits:
+        return COVERAGE_RECOVERY_INCOMPLETE
     if ops > 0 and pert > 0 and (ops + pert) < hits:
         return COVERAGE_RECOVERY_INCOMPLETE
     if ops >= hits and blocked >= ops:

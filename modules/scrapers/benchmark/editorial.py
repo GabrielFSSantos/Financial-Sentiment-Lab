@@ -81,6 +81,14 @@ def pick_recommended(candidates: list[ExtractionCandidate]) -> str | None:
         return None
     ranked = sorted(candidates, key=lambda c: c.editorial_score(), reverse=True)
     best = ranked[0]
+    if best.body_len < 80:
+        return None
     if best.title_eq_body and best.body_len < 80:
+        return None
+    if best.paragraph_count <= 1 and best.body_len < 200:
+        second = ranked[1] if len(ranked) > 1 else None
+        if second and second.body_len > best.body_len and second.paragraph_count > 1:
+            best = second
+    if best.body_len < 80:
         return None
     return best.label

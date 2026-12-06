@@ -1,4 +1,4 @@
-"""Valida consistência entre acceptance_manifest.yaml e inventário."""
+"""Valida manifesto do benchmark — gate de integridade e gate científico."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.benchmark.manifest_gates import run_integrity_gate, run_scientific_gate
 
 
 def main() -> int:
@@ -19,37 +20,33 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument("--inventory", required=True, type=Path)
+    parser.add_argument("--scientific-only", action="store_true")
+    parser.add_argument("--integrity-only", action="store_true")
     args = parser.parse_args()
 
-    manifest = yaml.safe_load((PROJECT_ROOT / args.manifest).read_text(encoding="utf-8"))
+    manifest_path = args.manifest
     inv = json.loads((PROJECT_ROOT / args.inventory).read_text(encoding="utf-8"))
-    counts = inv.get("counts") or {}
-    dev_by_src = counts.get("development_by_source") or {}
+    manifest = yaml.safe_load((PROJECT_ROOT / manifest_path).read_text(encoding="utf-8"))
 
-    errors: list[str] = []
-    for key, block in (manifest.get("development_sets") or {}).items():
-        claimed = int(block.get("n_available") or 0)
-        actual = int(dev_by_src.get(key, 0))
-        if key in dev_by_src and claimed != actual:
-            errors.append(f"development_sets.{key}: manifest={claimed} inventory={actual}")
-
-    exame_acc = int(counts.get("acceptance_candidates") or 0)
-    acc_block = (manifest.get("acceptance_sets") or {}).get("exame")
-    if acc_block is not None:
-        if int(acc_block.get("n_available") or 0) != exame_acc:
-            errors.append(
-                f"acceptance_sets.exame: manifest={acc_block.get('n_available')} inventory={exame_acc}"
-            )
-    elif exame_acc > 0:
-        errors.append("acceptance_sets.exame ausente no manifesto")
+    integrity = run_integrity_gate(
+        manifest_path=manifest_path.as_posix(),
+        inventory=inv,
+    )
+    scientific = run_scientific_gate(manifest=manifest, inventory=inv)
 
     payload = {
-        "ok": not errors,
-        "errors": errors,
-        "inventory_counts": counts,
+        "integrity": integrity,
+        "scientific": scientific,
+        "ok_integrity": integrity["ok"],
+        "ok_scientific": scientific["ok"],
     }
-    print(json.dumps(payload, indent=2))
-    return 0 if not errors else 1
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+
+    if args.scientific_only:
+        return 0 if scientific["ok"] else 1
+    if args.integrity_only:
+        return 0 if integrity["ok"] else 1
+    return 0 if integrity["ok"] else 1
 
 
 if __name__ == "__main__":

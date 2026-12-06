@@ -158,6 +158,28 @@ def test_classify_zero_eligible_unresolved_recovery_summary() -> None:
     )
 
 
+def test_classify_missing_recovery_summary_not_zero_unresolved() -> None:
+    from modules.scrapers.campaign.coverage_status import _classify_zero_eligible
+
+    assert (
+        _classify_zero_eligible(10, {"access_restricted": 5, "entity_not_found": 5}, None)
+        == COVERAGE_RECOVERY_INCOMPLETE
+    )
+
+
+def test_classify_mixed_ops_and_pertinence_not_none_eligible() -> None:
+    from modules.scrapers.campaign.coverage_status import _classify_zero_eligible
+
+    assert (
+        _classify_zero_eligible(
+            10,
+            {"access_restricted": 5, "entity_not_found": 5},
+            {"urls_unresolved": 0},
+        )
+        == COVERAGE_RECOVERY_INCOMPLETE
+    )
+
+
 def test_no_discovery_report_eligible_partial_incomplete():
     meta = ScrapeRunMeta(
         site_key="legacy",
