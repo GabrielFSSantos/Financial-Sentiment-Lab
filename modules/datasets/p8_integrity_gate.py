@@ -14,16 +14,31 @@ def _sha_file(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _load_jsonl_ids(path: Path) -> set[str]:
+    ids: set[str] = set()
+    if not path.is_file():
+        return ids
+    for line in path.open(encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        rid = str(row.get("id") or "")
+        if rid:
+            ids.add(rid)
+    return ids
+
+
 def run_p8_integrity_gate(
     *,
     build_dir: Path,
     manifest: dict[str, Any],
-    require_official_v2_comparison: bool = True,
 ) -> dict[str, Any]:
     errors: list[str] = []
     required_artifacts = [
         "inventory.jsonl",
         "dataset.jsonl",
+        "eligible_dataset.jsonl",
         "deduplicated_view.jsonl",
         "families.json",
         "inclusion_ledger.jsonl",
@@ -37,25 +52,49 @@ def run_p8_integrity_gate(
         if not (build_dir / name).is_file():
             errors.append(f"artefato ausente: {name}")
 
+    if manifest.get("promote_automatically") is True:
+        errors.append("promote_automatically deve ser false")
+
     inv_n = 0
     inv_path = build_dir / "inventory.jsonl"
     if inv_path.is_file():
         inv_n = sum(1 for _ in inv_path.open(encoding="utf-8"))
-    declared_phys = int((manifest.get("counts") or {}).get("physical_records", -1))
-    if inv_n != declared_phys:
-        errors.append(f"inventory.jsonl linhas={inv_n} != manifest physical_records={declared_phys}")
 
+    ds_n = 0
+    ds_path = build_dir / "dataset.jsonl"
+    if ds_path.is_file():
+        ds_n = sum(1 for _ in ds_path.open(encoding="utf-8"))
+
+    counts = manifest.get("counts") or {}
+    declared_eligible = int(counts.get("eligible_physical_records") or counts.get("physical_records") or -1)
+    declared_inv = int(counts.get("inventory_physical_records") or -1)
+
+    if declared_inv >= 0 and inv_n != declared_inv:
+        errors.append(f"inventory.jsonl linhas={inv_n} != manifest inventory_physical_records={declared_inv}")
+    if declared_eligible >= 0 and ds_n != declared_eligible:
+        errors.append(f"dataset.jsonl linhas={ds_n} != manifest eligible_physical_records={declared_eligible}")
+
+    quarantine_ids = _load_jsonl_ids(build_dir / "quarantine.jsonl")
+    dataset_ids = _load_jsonl_ids(ds_path)
+    overlap_q = quarantine_ids & dataset_ids
+    if overlap_q:
+        errors.append(f"dataset contém {len(overlap_q)} IDs em quarentena")
+
+    contract = manifest.get("build_contract") or {}
+    require_cmp = bool(contract.get("require_official_v2_comparison", False))
     cmp_state = (manifest.get("comparison_official_v2") or {}).get("state")
-    if require_official_v2_comparison and cmp_state == "comparison_not_performed":
-        errors.append("comparação v2 não executada mas exigida")
+    if require_cmp and cmp_state != "performed":
+        errors.append("comparação v2 exigida pelo contrato mas não executada")
     if cmp_state == "performed" and (manifest.get("comparison_official_v2") or {}).get("skipped_reason"):
         errors.append("comparação v2 marcada performed com skipped_reason")
 
-    if manifest.get("p8_state") == "dataset_materialized" and inv_n == 0:
-        errors.append("build vazio declarado materializado")
+    if manifest.get("p8_state") == "dataset_materialized" and ds_n == 0:
+        errors.append("build elegível vazio declarado materializado")
 
     stored_hashes = manifest.get("artifact_sha256") or {}
     for rel, expected in stored_hashes.items():
+        if rel == "manifest.json":
+            continue
         actual = _sha_file(build_dir / rel)
         if actual != expected:
             errors.append(f"hash divergente: {rel}")
@@ -65,4 +104,5 @@ def run_p8_integrity_gate(
         "ok": not errors,
         "errors": errors,
         "inventory_lines": inv_n,
+        "eligible_lines": ds_n,
     }

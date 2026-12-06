@@ -25,14 +25,12 @@ def stable_id_from_record_id(record_id: str) -> str | None:
     return None  # one-way from stable_id; reverse only via index
 
 
-def load_revalidation_index(path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Índices por stable_id e por record_id esperado."""
+def _index_revalidation_documents(
+    documents: list[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     by_stable: dict[str, dict[str, Any]] = {}
     by_record_id: dict[str, dict[str, Any]] = {}
-    if not path.is_file():
-        return by_stable, by_record_id
-    data = json.loads(path.read_text(encoding="utf-8"))
-    for doc in data.get("documents") or []:
+    for doc in documents:
         sid = str(doc.get("stable_id") or "").strip()
         if not sid:
             continue
@@ -40,6 +38,66 @@ def load_revalidation_index(path: Path) -> tuple[dict[str, dict[str, Any]], dict
         enriched["expected_record_id"] = record_id_from_stable_id(sid)
         by_stable[sid] = enriched
         by_record_id[enriched["expected_record_id"]] = enriched
+    return by_stable, by_record_id
+
+
+def load_revalidation_index(path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Índices por stable_id e por record_id esperado."""
+    if not path.is_file():
+        return {}, {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return _index_revalidation_documents(list(data.get("documents") or []))
+
+
+def _collection_row_to_revalidation_doc(row: dict[str, Any]) -> dict[str, Any]:
+    struct = str(row.get("structural_revalidation") or "")
+    if "complete" in struct:
+        status = "complete"
+    elif "partial" in struct:
+        status = "partial"
+    else:
+        status = "unknown"
+    return {
+        "stable_id": row.get("stable_id"),
+        "protocol": row.get("protocol"),
+        "delivery_date": row.get("delivery_date") or row.get("csv_data"),
+        "status": status,
+        "documental_len": row.get("documental_len"),
+        "provenance": "cvm_revalidated_collection",
+    }
+
+
+def load_merged_revalidation_index(
+    *paths: Path,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Mescla revalidação PDF histórica com coleções vinculadas por record_id."""
+    merged_docs: dict[str, dict[str, Any]] = {}
+    for path in paths:
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        schema = str(data.get("schema_version") or "")
+        if "cvm_revalidated_collection" in schema:
+            for row in data.get("documents") or []:
+                rid = str(row.get("id") or "").strip()
+                if not rid:
+                    continue
+                doc = _collection_row_to_revalidation_doc(row)
+                merged_docs[rid] = doc
+            continue
+        for doc in data.get("documents") or []:
+            sid = str(doc.get("stable_id") or "").strip()
+            if not sid:
+                continue
+            enriched = dict(doc)
+            enriched["expected_record_id"] = record_id_from_stable_id(sid)
+            merged_docs[enriched["expected_record_id"]] = enriched
+    by_stable: dict[str, dict[str, Any]] = {}
+    by_record_id: dict[str, dict[str, Any]] = {}
+    for rid, doc in merged_docs.items():
+        if doc.get("stable_id"):
+            by_stable[str(doc["stable_id"])] = doc
+        by_record_id[rid] = doc
     return by_stable, by_record_id
 
 
