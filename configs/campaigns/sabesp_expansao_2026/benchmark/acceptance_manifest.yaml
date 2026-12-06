@@ -3,10 +3,13 @@ campaign_id: sabesp_expansao_2026
 frozen_at: null
 sentinel_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml
 inventory_sources: configs/campaigns/sabesp_expansao_2026/benchmark/inventory_sources.yaml
-inventory_individual: docs/research_trail/benchmark_inventory_individual_20261209.json
+inventory_individual: docs/research_trail/benchmark_inventory_individual_20261210.json
 exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261209.json
-cvm_revalidated_collection: docs/research_trail/cvm_revalidated_collection_20261209.json
-cvm_ri_families: docs/research_trail/cvm_ri_document_families_20261209.json
+cvm_revalidated_collection: docs/research_trail/cvm_revalidated_collection_20261210.json
+cvm_ri_families: docs/research_trail/cvm_ri_document_families_20261210.json
+journalistic_dev_urls: configs/campaigns/sabesp_expansao_2026/benchmark/journalistic_dev_urls.yaml
+journalistic_editorial_assisted: docs/research_trail/journalistic_editorial_assisted_20261210.json
+independent_freeze_cvm: docs/research_trail/benchmark_independent_freeze_cvm_20261210.json
 benchmark_exposure: docs/research_trail/benchmark_exposure_expansion_20261209.json
 development_sets:
   cvm_ipe:
@@ -44,10 +47,15 @@ development_sets:
     note: CSV piloto vazio — sentinela única no manifesto anterior
 acceptance_sets:
   cvm_ipe:
-    status: reserved
+    status: frozen_independent_provisional
+    frozen: true
     n_target: 30
-    n_available: 0
-    note: reservado — não reutilizar os 37 de desenvolvimento
+    n_available: 30
+    run_id: wave_b_provisional_cvm_q2_20261210
+    reference_artifact: docs/research_trail/benchmark_independent_freeze_cvm_20261210.json
+    independence_evidence: temporal_partition_dev_q1_pilot_vs_acceptance_q2_provisional
+    independence_proven: provisional_partition_not_human_signed
+    note: congelado antes de feedback de scraper sobre este conjunto
   exame:
     status: prospective_not_independent
     n_target: 30
