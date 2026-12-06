@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
 
-_INSTRUMENT_VERSION = "human_review_instrument_v2"
+_INSTRUMENT_VERSION = "human_review_instrument_v3"
 _PROTOCOL_VERSION = "benchmark_human_review_protocol_v1"
 
 
@@ -22,8 +22,18 @@ def _text_sha256(text: str) -> str:
     return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
 
 
-def _load_capture_index() -> dict[str, dict[str, str]]:
-    """Índice por chave composta id|run|text_sha; evita última ocorrência arbitrária."""
+def _load_inventory_by_id(path: Path) -> dict[str, dict]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for row in (data.get("development") or []) + (data.get("acceptance_candidates") or []):
+        rid = row.get("id")
+        if rid:
+            out[str(rid)] = row
+    return out
+
+
+def _load_capture_index(*, allowed_runs: set[str]) -> dict[str, dict[str, str]]:
+    """Índice por chave exata id|run|text_sha — sem fallback por ID."""
     index: dict[str, dict[str, str]] = {}
     base = PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/scrapers/runs"
     try:
@@ -32,6 +42,8 @@ def _load_capture_index() -> dict[str, dict[str, str]]:
         csv.field_size_limit(10_000_000)
     for csv_path in base.glob("*/raw/*.csv"):
         run_id = csv_path.parts[-3]
+        if run_id not in allowed_runs:
+            continue
         with csv_path.open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 rid = row.get("id")
@@ -45,7 +57,6 @@ def _load_capture_index() -> dict[str, dict[str, str]]:
                 row["_text_sha256"] = tsha
                 key = f"{rid}|{run_id}|{tsha}"
                 index[key] = row
-                index.setdefault(rid, row)
     return index
 
 
@@ -57,13 +68,10 @@ def _resolve_row(task: dict, index: dict[str, dict[str, str]]) -> tuple[dict | N
         row = index.get(f"{rid}|{run_id}|{ref_sha}")
         if row:
             return row, "exact"
-    if run_id:
+    if run_id and not ref_sha:
         for key, row in index.items():
-            if "|" in key and key.startswith(f"{rid}|{run_id}|"):
-                return row, "run_match"
-    row = index.get(rid)
-    if row:
-        return row, "id_only_fallback"
+            if key.startswith(f"{rid}|{run_id}|"):
+                return row, "run_hash_unspecified"
     return None, "missing_capture"
 
 
@@ -136,46 +144,59 @@ def _render_task(task: dict, row: dict | None, bind_note: str) -> str:
     """
 
 
+_PARTIAL_CVM = ("cvm_ipe_71551959494c", "cvm_ipe_36149bea1fc0")
+
+
 def _extra_batches() -> dict[str, list[dict]]:
     """Lotes opcionais a partir de artefatos de família / freeze (sem sentimento)."""
     batches: dict[str, list[dict]] = {
         "lote_3_cvm_ri_familias": [],
-        "lote_4_cvm_parciais_reserva": [],
+        "lote_4_cvm_pdf_parcial": [],
+        "lote_5_cvm_reserva_aceitacao": [],
     }
     families_path = PROJECT_ROOT / "docs/research_trail/cvm_ri_document_families_20261209.json"
     if families_path.is_file():
         data = json.loads(families_path.read_text(encoding="utf-8"))
-        for fam in (data.get("families") or [])[:5]:
+        for fam in (data.get("verified_audit_pairs") or [])[:5]:
             batches["lote_3_cvm_ri_familias"].append(
                 {
-                    "id": fam.get("family_id", "family_unknown"),
+                    "id": f"family_pair_{fam.get('cvm_id')}_{fam.get('ri_id')}",
+                    "task_kind": "cvm_ri_family_pair",
                     "source": "cvm_ri_family",
                     "batch": "lote_3_cvm_ri_familias",
-                    "url": fam.get("cvm_url") or "",
-                    "run_id": "wave_b_ri_identity_revalidated_20261206",
+                    "cvm_id": fam.get("cvm_id"),
+                    "ri_id": fam.get("ri_id"),
+                    "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+                    "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+                }
+            )
+    cvm_rev = PROJECT_ROOT / "docs/research_trail/cvm_revalidated_collection_20261210.json"
+    if cvm_rev.is_file():
+        docs = {d["id"]: d for d in json.loads(cvm_rev.read_text(encoding="utf-8")).get("documents") or []}
+        for pid in _PARTIAL_CVM:
+            doc = docs.get(pid) or {}
+            batches["lote_4_cvm_pdf_parcial"].append(
+                {
+                    "id": pid,
+                    "source": "cvm_ipe",
+                    "batch": "lote_4_cvm_pdf_parcial",
+                    "url": doc.get("url") or "",
+                    "run_id": "wave_b_provisional_cvm_q1_20261209",
+                    "text_sha256": None,
+                    "task_kind": "cvm_pdf_partial",
                 }
             )
     freeze_path = PROJECT_ROOT / "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json"
     if freeze_path.is_file():
         freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
-        for doc in (freeze.get("documents") or [])[:2]:
-            batches["lote_4_cvm_parciais_reserva"].append(
-                {
-                    "id": doc.get("id", ""),
-                    "source": "cvm_reserved_panel",
-                    "batch": "lote_4_cvm_parciais_reserva",
-                    "url": doc.get("url") or "",
-                    "run_id": doc.get("run_id"),
-                }
-            )
-        for doc in (freeze.get("documents") or [])[2:32]:
-            batches["lote_4_cvm_parciais_reserva"].append(
+        for doc in (freeze.get("documents") or []):
+            batches["lote_5_cvm_reserva_aceitacao"].append(
                 {
                     "id": doc.get("id", ""),
                     "source": "cvm_reserved_acceptance",
-                    "batch": "lote_4_cvm_parciais_reserva",
+                    "batch": "lote_5_cvm_reserva_aceitacao",
                     "url": doc.get("url") or "",
-                    "run_id": doc.get("run_id"),
+                    "run_id": "wave_b_provisional_cvm_q2_20261210",
                 }
             )
     return batches
@@ -194,13 +215,18 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument(
-        "--out-dir",
-        default="outputs/human_review/instrument_20261211",
+        "--inventory",
+        default="docs/research_trail/benchmark_inventory_individual_20261210.json",
         type=Path,
     )
     parser.add_argument(
         "--manifest-out",
-        default="docs/research_trail/human_review_instrument_manifest_20261211.json",
+        default="docs/research_trail/human_review_instrument_manifest_20261212.json",
+        type=Path,
+    )
+    parser.add_argument(
+        "--out-dir",
+        default="outputs/human_review/instrument_20261212",
         type=Path,
     )
     args = parser.parse_args()
@@ -208,7 +234,17 @@ def main() -> int:
     pkg = json.loads((PROJECT_ROOT / args.package).read_text(encoding="utf-8"))
     exame = json.loads((PROJECT_ROOT / args.exame_audit).read_text(encoding="utf-8"))
     exame_by_id = {r["id"]: r for r in exame.get("records") or []}
-    csv_index = _load_capture_index()
+    inv_by_id = _load_inventory_by_id(PROJECT_ROOT / args.inventory)
+    allowed_runs = {str(r.get("run_id")) for r in inv_by_id.values() if r.get("run_id")}
+    allowed_runs.update(
+        {
+            "wave_b_ninja_ap_2023",
+            "wave_b_provisional_cvm_q1_20261209",
+            "wave_b_ri_identity_revalidated_20261206",
+            "wave_b_provisional_cvm_q2_20261210",
+        }
+    )
+    csv_index = _load_capture_index(allowed_runs=allowed_runs)
 
     batches: dict[str, list[dict]] = {
         "lote_1_prioridade": [],
@@ -217,6 +253,11 @@ def main() -> int:
     for task in pkg.get("tasks") or []:
         tid = task["id"]
         enriched = dict(task)
+        inv = inv_by_id.get(tid) or {}
+        if inv.get("run_id"):
+            enriched["run_id"] = inv["run_id"]
+        if inv.get("text_sha256"):
+            enriched["text_sha256"] = inv["text_sha256"]
         if tid in exame_by_id:
             enriched["batch"] = (
                 "lote_1_prioridade"
@@ -239,13 +280,43 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     sections = []
     bind_stats: dict[str, int] = {}
+    ready = 0
+    blocked = 0
     for batch_name, tasks in batches.items():
         if not tasks:
             continue
         sections.append(f"<h1>{batch_name}</h1>")
         for task in tasks:
+            if task.get("task_kind") == "cvm_ri_family_pair":
+                c_row, c_note = _resolve_row(
+                    {"id": task["cvm_id"], "run_id": task.get("cvm_run_id")},
+                    csv_index,
+                )
+                r_row, r_note = _resolve_row(
+                    {"id": task["ri_id"], "run_id": task.get("ri_run_id")},
+                    csv_index,
+                )
+                note = "exact" if c_note == "exact" and r_note == "exact" else "family_member_missing"
+                bind_stats[note] = bind_stats.get(note, 0) + 1
+                sections.append(
+                    f"<section><h2>Família {html.escape(task['id'])}</h2>"
+                    f"<p>Vínculo: {html.escape(note)}</p>"
+                    f"<h3>CVM {html.escape(str(task.get('cvm_id')))}</h3>"
+                    f"<pre>{html.escape(((c_row or {}).get('noticia') or '')[:2000])}</pre>"
+                    f"<h3>RI {html.escape(str(task.get('ri_id')))}</h3>"
+                    f"<pre>{html.escape(((r_row or {}).get('noticia') or '')[:2000])}</pre></section>"
+                )
+                if note == "exact":
+                    ready += 1
+                else:
+                    blocked += 1
+                continue
             row, note = _resolve_row(task, csv_index)
             bind_stats[note] = bind_stats.get(note, 0) + 1
+            if note == "exact":
+                ready += 1
+            else:
+                blocked += 1
             sections.append(_render_task(task, row, note))
 
     storage_key = f"fsl_human_review_{_INSTRUMENT_VERSION}"
@@ -336,13 +407,15 @@ def main() -> int:
     index_path.write_text(page, encoding="utf-8")
 
     manifest = {
-        "schema_version": "human_review_instrument_manifest_v2",
+        "schema_version": "human_review_instrument_manifest_v3",
         "instrument_version": _INSTRUMENT_VERSION,
         "protocol_version": _PROTOCOL_VERSION,
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "instrument_path": index_path.relative_to(PROJECT_ROOT).as_posix(),
         "open_command": f"xdg-open {index_path}",
         "batches": {k: len(v) for k, v in batches.items() if v},
+        "tasks_ready_exact_binding": ready,
+        "tasks_blocked": blocked,
         "binding_stats": bind_stats,
         "package_sha256": hashlib.sha256((PROJECT_ROOT / args.package).read_bytes()).hexdigest(),
         "export": "Exportar JSON com protocol e instrument version; reimportar restaura rascunho",

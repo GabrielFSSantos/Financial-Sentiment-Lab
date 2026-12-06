@@ -1,0 +1,25 @@
+{
+  "schema_version": "human_review_instrument_manifest_v3",
+  "instrument_version": "human_review_instrument_v3",
+  "protocol_version": "benchmark_human_review_protocol_v1",
+  "generated_at": "2026-12-06T20:26:53.748803-03:00",
+  "instrument_path": "outputs/human_review/instrument_20261212/index.html",
+  "open_command": "xdg-open /home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/outputs/human_review/instrument_20261212/index.html",
+  "batches": {
+    "lote_1_prioridade": 57,
+    "lote_2_exame_baixo_risco": 114,
+    "lote_3_cvm_ri_familias": 5,
+    "lote_4_cvm_pdf_parcial": 2,
+    "lote_5_cvm_reserva_aceitacao": 30
+  },
+  "tasks_ready_exact_binding": 171,
+  "tasks_blocked": 37,
+  "binding_stats": {
+    "exact": 171,
+    "family_member_missing": 5,
+    "missing_capture": 2,
+    "run_hash_unspecified": 30
+  },
+  "package_sha256": "0f98b948b535f38b7e32a9c12dfcf2ea3b14f3d0c08cbf39662814a0cdc551df",
+  "export": "Exportar JSON com protocol e instrument version; reimportar restaura rascunho"
+}
