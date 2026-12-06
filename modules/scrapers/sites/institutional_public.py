@@ -169,8 +169,15 @@ class InstitutionalPublicScraper(SiteScraper):
             since_date=since_date,
             until_date=until_date,
         )
-        if temporal.precision != "day" or not temporal.publication_iso:
-            _log(ScrapeOutcome.DATE_UNRESOLVED, f"temporal_{temporal.precision}")
+        if (
+            temporal.precision != "day"
+            or not temporal.publication_iso
+            or temporal.confidence == "low"
+        ):
+            _log(
+                ScrapeOutcome.DATE_UNRESOLVED,
+                f"temporal_{temporal.precision}_{temporal.confidence}",
+            )
             append_document_meta(
                 sidecar,
                 f"quarantine_{stable}",

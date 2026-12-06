@@ -14,6 +14,8 @@ from modules.scrapers.core.search import _date_from_article_url
 class TemporalResolution:
     publication_iso: str | None
     precision: str  # day | month | year | unknown
+    date_type: str  # publication | url_segment | unknown
+    confidence: str  # high | medium | low
     reference_year: int | None
     reference_month: int | None
     evidence: str
@@ -38,9 +40,11 @@ def resolve_institutional_publication(
             return TemporalResolution(
                 publication_iso=pub.isoformat(),
                 precision="day",
+                date_type="publication",
+                confidence="medium",
                 reference_year=pub.year,
                 reference_month=pub.month,
-                evidence="hit_published",
+                evidence="hit_published_unverified_semantics",
                 in_analysis_window=since_date <= pub <= until_date,
             )
         except ValueError:
@@ -51,9 +55,11 @@ def resolve_institutional_publication(
         return TemporalResolution(
             publication_iso=url_date.isoformat(),
             precision="day",
+            date_type="url_segment",
+            confidence="low",
             reference_year=url_date.year,
             reference_month=url_date.month,
-            evidence="url_path_date",
+            evidence="url_path_date_not_publication_proof",
             in_analysis_window=since_date <= url_date <= until_date,
         )
 
@@ -64,6 +70,8 @@ def resolve_institutional_publication(
         return TemporalResolution(
             publication_iso=None,
             precision="month",
+            date_type="reference",
+            confidence="low",
             reference_year=year,
             reference_month=month,
             evidence="filename_year_month",
@@ -76,6 +84,8 @@ def resolve_institutional_publication(
         return TemporalResolution(
             publication_iso=None,
             precision="year",
+            date_type="reference",
+            confidence="low",
             reference_year=year,
             reference_month=None,
             evidence="filename_year_only",
@@ -85,6 +95,8 @@ def resolve_institutional_publication(
     return TemporalResolution(
         publication_iso=None,
         precision="unknown",
+        date_type="unknown",
+        confidence="none",
         reference_year=None,
         reference_month=None,
         evidence="none",

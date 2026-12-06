@@ -68,7 +68,12 @@ def _cell_period_still_open(cell_until: str | None) -> bool:
 def _classify_zero_eligible(
     hits: int,
     url_outcomes: Mapping[str, int],
+    recovery_summary: Mapping[str, Any] | None = None,
 ) -> str:
+    recovery = dict(recovery_summary or {})
+    unresolved = int(recovery.get("urls_unresolved", 0))
+    if unresolved > 0:
+        return COVERAGE_RECOVERY_INCOMPLETE
     total_attempts = sum(int(v) for v in url_outcomes.values())
     if total_attempts <= 0:
         if hits > 0:
@@ -76,12 +81,14 @@ def _classify_zero_eligible(
         return COVERAGE_NONE_ELIGIBLE
     ops = sum(int(url_outcomes.get(k, 0)) for k in OPERATIONAL_OUTCOMES)
     blocked = int(url_outcomes.get(ScrapeOutcome.ACCESS_RESTRICTED.value, 0))
+    extr = sum(int(url_outcomes.get(k, 0)) for k in EXTRACTION_OUTCOMES)
+    pert = sum(int(url_outcomes.get(k, 0)) for k in PERTINENCE_OUTCOMES)
+    if ops > 0 and pert > 0 and (ops + pert) < hits:
+        return COVERAGE_RECOVERY_INCOMPLETE
     if ops >= hits and blocked >= ops:
         return COVERAGE_ALL_INACCESSIBLE
     if ops >= hits:
         return COVERAGE_ALL_EXTRACTION_FAILED
-    extr = sum(int(url_outcomes.get(k, 0)) for k in EXTRACTION_OUTCOMES)
-    pert = sum(int(url_outcomes.get(k, 0)) for k in PERTINENCE_OUTCOMES)
     if extr >= hits:
         return COVERAGE_ALL_EXTRACTION_FAILED
     if pert >= hits - ops:
@@ -137,9 +144,13 @@ def matrix_coverage_status(
     if eligible == 0:
         if not routes_exhausted:
             if hits > 0 and sum(int(v) for v in url_outcomes.values()) > 0:
-                return _classify_zero_eligible(hits, url_outcomes)
+                return _classify_zero_eligible(
+                    hits, url_outcomes, run_meta.recovery_summary if run_meta else None
+                )
             return COVERAGE_DISCOVERY_INCOMPLETE
-        return _classify_zero_eligible(hits, url_outcomes)
+        return _classify_zero_eligible(
+            hits, url_outcomes, run_meta.recovery_summary if run_meta else None
+        )
 
     if not routes_exhausted:
         if _cell_period_still_open(cell_until):

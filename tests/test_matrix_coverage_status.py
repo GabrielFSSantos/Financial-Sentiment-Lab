@@ -149,6 +149,15 @@ def test_open_calendar_period_partial():
     )
 
 
+def test_classify_zero_eligible_unresolved_recovery_summary() -> None:
+    from modules.scrapers.campaign.coverage_status import _classify_zero_eligible
+
+    assert (
+        _classify_zero_eligible(3, {"fetch_error": 1}, {"urls_unresolved": 2})
+        == "recovery_incomplete"
+    )
+
+
 def test_no_discovery_report_eligible_partial_incomplete():
     meta = ScrapeRunMeta(
         site_key="legacy",
