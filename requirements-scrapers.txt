@@ -11,3 +11,6 @@
 #   ./venv/bin/playwright install-deps chromium
 
 playwright>=1.40,<2.0
+
+# PDF institucional (CVM / RI)
+pypdf>=5.0,<7.0

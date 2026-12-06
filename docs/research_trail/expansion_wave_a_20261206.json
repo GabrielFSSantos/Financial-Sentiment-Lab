@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-06T20:15:00-03:00",
+  "wave": "A",
+  "live_smoke": {
+    "window": ["2024-01-01", "2024-03-31"],
+    "cvm_ipe": {
+      "eligible": 37,
+      "pdfs_extracted": 37,
+      "detail": "hits=37 pdf_ok=37 errors=0",
+      "sample": {
+        "data": "2024-03-20",
+        "titulo_prefix": "Assembleia — Consentimento Prévio",
+        "body_chars": 13584
+      }
+    },
+    "sabesp_ri": {
+      "eligible": 1,
+      "pdfs_extracted": 1,
+      "api": "api.mziq.com/mzfilemanager",
+      "sample": {
+        "data": "2024-03-12",
+        "category": "cvm-comunicado-ao-mercado",
+        "body_chars": 760
+      }
+    }
+  },
+  "artifacts": {
+    "pdf_module": "modules/scrapers/core/pdf.py",
+    "cvm_catalog": "modules/scrapers/core/cvm_ipe_catalog.py",
+    "ri_client": "modules/scrapers/core/mziq_ri.py"
+  }
+}

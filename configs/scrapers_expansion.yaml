@@ -294,18 +294,23 @@ sites:
         - Sabesp
 
   sabesp_ri:
-    enabled: false
+    enabled: true
     order: 31
     display_name: Sabesp RI
     adapter: modules.scrapers.sites.sabesp_portal.SabespRiScraper
     output_file: sabesp_ri.csv
     scraping:
       fonte: Sabesp RI
-      search_strategy: ri_listing
-      list_url: https://ri.sabesp.com.br/
+      search_strategy: mziq_filemanager
+      mziq_company_id: "9e47ee51-f833-4a23-af98-2bac9e54e0b3"
+      ri_categories:
+        - cvm-fatos-relevantes
+        - cvm-comunicado-ao-mercado
+        - cvm-avisos-aos-acionistas
+      min_article_chars: 200
+      ri_listing_url: https://ri.sabesp.com.br/informacoes-financeiras/avisos-comunicados-fatos/
       search_queries:
-        - comunicado
-        - fato relevante
+        - Sabesp
 
   arsesp:
     enabled: false
@@ -368,6 +373,7 @@ sites:
     scraping:
       fonte: CVM IPE
       search_strategy: cvm_catalog
+      min_article_chars: 200
       issuer_cnpj: "43.776.517/0001-80"
       issuer_name: COMPANHIA DE SANEAMENTO BÁSICO DO ESTADO DE SÃO PAULO - SABESP
       dataset_url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe

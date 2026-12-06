@@ -50,16 +50,115 @@ class SabespPortalScraper(SiteScraper):
 
 
 class SabespRiScraper(SiteScraper):
-    """RI: implementação incremental — permanece stub até mapear listagens públicas."""
+    """RI — MZIQ filemanager (fatos relevantes e comunicados)."""
+
+    _DEFAULT_CATEGORIES = (
+        "cvm-fatos-relevantes",
+        "cvm-comunicado-ao-mercado",
+        "cvm-avisos-aos-acionistas",
+        "cvm-aviso-aos-debenturistas",
+    )
 
     def scrape(self, *, since: str, until: str, state=None):
+        from datetime import date
+        import hashlib
+        from pathlib import Path
+
+        from modules.scrapers import PROJECT_ROOT
+        from modules.scrapers.core.cvm_ipe_catalog import persist_raw_bytes
+        from modules.scrapers.core.mziq_ri import fetch_documents_for_year, list_category_years
+        from modules.scrapers.core.pdf import fetch_and_extract_pdf
+        from modules.scrapers.schema.discovery import DiscoveryReport
         from modules.scrapers.schema.outcomes import ScrapeOutcome, ScrapeRunMeta
 
+        since_d = date.fromisoformat(since[:10])
+        until_d = date.fromisoformat(until[:10])
+        company_id = str(self.scraping.get("mziq_company_id", "")).strip()
+        categories = tuple(
+            self.scraping.get("ri_categories") or self._DEFAULT_CATEGORIES
+        )
+        timeout = float(self.defaults.get("request_timeout", 60.0))
+        min_chars = int(self.scraping.get("min_article_chars", 200))
+        max_articles = int(self.defaults.get("max_articles_per_site", 50))
+        fonte = str(self.scraping.get("fonte") or self.site.display_name)
+        cache_dir = PROJECT_ROOT / str(
+            self.scraping.get(
+                "cache_dir",
+                "outputs/campaigns/sabesp_expansao_2026/cache/sabesp_ri",
+            )
+        )
+
+        report = DiscoveryReport(strategy="mziq_filemanager", queries=("Sabesp",))
+        report.routes.append(f"mziq://{company_id}")
+
+        years = list_category_years(company_id, categories, timeout=timeout)
+        report.query_pages.append({"years_available": years, "categories": list(categories)})
+
+        records: list[dict[str, str]] = []
+        seen_ids: set[str] = set()
+        hits = 0
+        pdfs_ok = 0
+        errors = 0
+
+        for year in years:
+            if year < since_d.year - 1 or year > until_d.year + 1:
+                continue
+            docs = fetch_documents_for_year(
+                company_id,
+                year=year,
+                categories=categories,
+                timeout=timeout,
+            )
+            for doc in docs:
+                if len(records) >= max_articles:
+                    break
+                if doc.published < since_d or doc.published > until_d:
+                    continue
+                if doc.stable_id in seen_ids:
+                    continue
+                seen_ids.add(doc.stable_id)
+                hits += 1
+                try:
+                    extracted, raw = fetch_and_extract_pdf(doc.download_url, timeout=timeout)
+                    persist_raw_bytes(cache_dir, stable_id=doc.stable_id, payload=raw)
+                except Exception:
+                    errors += 1
+                    continue
+                if len(extracted.text) < min_chars:
+                    errors += 1
+                    continue
+                pdfs_ok += 1
+                record_id = f"sabesp_ri_{hashlib.sha256(doc.stable_id.encode()).hexdigest()[:12]}"
+                records.append(
+                    {
+                        "id": record_id,
+                        "data": doc.published.isoformat(),
+                        "empresa": "Sabesp",
+                        "setor": "Saneamento",
+                        "ticker": "SBSP3",
+                        "titulo": f"{doc.category_internal} — {doc.title}",
+                        "noticia": extracted.text,
+                        "fonte": fonte,
+                        "url": doc.download_url,
+                    }
+                )
+
+        report.urls_found = hits
+        report.routes_exhausted = True
+        report.stop_reason = "mziq_years_scanned"
+        outcome = ScrapeOutcome.ELIGIBLE if records else ScrapeOutcome.SHELL_NO_CONTENT
         self.last_run_meta = ScrapeRunMeta(
             site_key=self.site.key,
-            outcome=ScrapeOutcome.SHELL_NO_CONTENT,
-            detail="ri_listing_not_implemented",
-            hits_seen=0,
-            records_eligible=0,
+            outcome=outcome,
+            detail=f"hits={hits} pdf_ok={pdfs_ok} errors={errors} eligible={len(records)}",
+            hits_seen=hits,
+            records_eligible=len(records),
+            discovery=report.to_dict(),
+            recovery_summary={
+                "urls_discovered": hits,
+                "urls_eligible": len(records),
+                "urls_unresolved": max(0, hits - len(records)),
+                "pdfs_extracted": pdfs_ok,
+            },
         )
-        return []
+        return records

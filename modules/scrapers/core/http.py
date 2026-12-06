@@ -40,6 +40,26 @@ def fetch_text(
     return fetch_get(url, timeout=timeout, headers=headers).text
 
 
+def fetch_post_json(
+    url: str,
+    *,
+    payload: Mapping[str, object],
+    timeout: float,
+    headers: Mapping[str, str] | None = None,
+) -> dict:
+    response = requests.post(
+        url,
+        json=dict(payload),
+        timeout=timeout,
+        headers={**DEFAULT_HEADERS, "Content-Type": "application/json", **(headers or {})},
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict):
+        raise ValueError("resposta JSON inválida")
+    return data
+
+
 def sleep(delay_seconds: float) -> None:
     if delay_seconds > 0:
         time.sleep(delay_seconds)
