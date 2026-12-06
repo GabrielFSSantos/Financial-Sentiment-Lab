@@ -3509,7 +3509,7 @@
     }
   },
   "missing_inputs": [
-    "prior:missing:/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/data/campaigns/sabesp_expansao_2026/scrapers/runs/prior/raw/exame.csv"
+    "prior:missing:data/campaigns/sabesp_expansao_2026/scrapers/runs/prior/raw/exame.csv"
   ],
   "note": "auto_pass_heuristic ≠ aprovação editorial humana"
 }
