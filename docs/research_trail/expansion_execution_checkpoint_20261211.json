@@ -1,0 +1,40 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v2",
+  "generated_at": "2026-12-06T19:40:00-03:00",
+  "l2_head_note": "Atualizar após push com git rev-parse HEAD",
+  "scientific_protection": {
+    "manifest": "configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json",
+    "journalistic_dev_urls_regenerated": true,
+    "historical_snapshot": "docs/research_trail/journalistic_dev_urls_20261210_pre_protection_snapshot.yaml",
+    "harness_incident_report": "JOURNALISTIC_EXPOSURE_INCIDENT_20261210.json (harness privado)"
+  },
+  "benchmark_gates": {
+    "integrity_ok": true,
+    "scientific_approved": false,
+    "global_state": "frozen_pending_evaluation",
+    "cvm_acceptance": "reserved_panel_30_not_independently_certified"
+  },
+  "p8": {
+    "state": "partial_materialized",
+    "build_id": "p8_partial_20261210",
+    "manifest": "docs/research_trail/p8_partial_materialization_manifest_20261211.json",
+    "physical_records": 194,
+    "distinct_text_sha256": 162
+  },
+  "journalistic_directed": {
+    "run_id": "wave_b_journalistic_directed_20261211",
+    "contract": "eligible_csv_only",
+    "summary": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_b_journalistic_directed_20261211/journalistic_directed_summary.json",
+    "assisted_report": "docs/research_trail/journalistic_editorial_assisted_20261211_protected.json"
+  },
+  "human_review_instrument": {
+    "path": "outputs/human_review/instrument_20261211/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_20261211.json",
+    "open": "xdg-open outputs/human_review/instrument_20261211/index.html"
+  },
+  "new_collection": {
+    "cvm_2024q3": "wave_b_provisional_cvm_2024q3_20261211",
+    "ri_2024q3": "wave_b_provisional_ri_2024q3_20261211"
+  },
+  "resume_cvm_q4": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_provisional_cvm_2024q4_YYYYMMDD --site cvm_ipe --since 2024-10-01 --until 2024-12-31"
+}

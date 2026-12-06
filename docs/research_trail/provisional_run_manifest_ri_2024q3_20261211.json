@@ -1,0 +1,31 @@
+{
+  "schema_version": "provisional_run_manifest_v1",
+  "generated_at": "2026-12-06T19:41:43.985353-03:00",
+  "run_id": "wave_b_provisional_ri_2024q3_20261211",
+  "campaign": "sabesp_expansao_2026",
+  "matrix_summary_sha256": "71a4ef1144ba2d753e001002dafe2e621fe2a8aef457073a87b5d2a340ad66ef",
+  "matrix_summary_exists": true,
+  "artifacts": [
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_2024q3_20261211/attempts.jsonl",
+      "sha256": "2f2229d8970d8b2b325eca807dc1ad3a60e0bd69b01346e2851fb5ef38128afa",
+      "bytes": 4881
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_2024q3_20261211/raw/sabesp_ri.csv",
+      "sha256": "19badf571b14469ff9e6203641588bc1ca980141257845461d861699cf484054",
+      "bytes": 52648
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_2024q3_20261211/raw/sabesp_ri_entities.jsonl",
+      "sha256": "4fb38aed7a9f1d093f8106b1e39dd6ddd7af4d040cd1890fde00f7a6997fe399",
+      "bytes": 4920
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_2024q3_20261211/run_manifest.json",
+      "sha256": "091110f83d163a3f63cd109e08ff108a9927a5112ec51e1b5e68f350ae8fda4f",
+      "bytes": 815
+    }
+  ],
+  "promote_automatically": false
+}

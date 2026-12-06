@@ -1,0 +1,46 @@
+{
+  "schema_version": "expansion_p8_partial_v1",
+  "build_id": "p8_partial_20261210",
+  "generated_at": "2026-12-06T19:34:25.479755-03:00",
+  "promote_automatically": false,
+  "p8_state": "partial_materialized",
+  "input_runs": [
+    {
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "csv": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q1_20261209/raw/cvm_ipe.csv",
+      "rows": 35
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "csv": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/raw/cvm_ipe.csv",
+      "rows": 124
+    },
+    {
+      "run_id": "wave_b_ri_identity_revalidated_20261206",
+      "csv": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_ri_identity_revalidated_20261206/raw/sabesp_ri.csv",
+      "rows": 6
+    },
+    {
+      "run_id": "wave_b_provisional_ri_q2_20261210",
+      "csv": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_q2_20261210/raw/sabesp_ri.csv",
+      "rows": 29
+    }
+  ],
+  "counts": {
+    "physical_records": 194,
+    "distinct_ids": 194,
+    "distinct_text_sha256": 162,
+    "text_duplicate_groups": 32
+  },
+  "layers": {
+    "institutional_corporate": 194
+  },
+  "comparison_official_v2": {
+    "overlap_id": 0,
+    "overlap_url_canonical": 0,
+    "new_ids": 194,
+    "note": "Escopo institucional parcial — não substitui v2 jornalístico"
+  },
+  "family_registry_sha256": "de97544f0c57f2dc5d0ba09d8aef7acf7aa94108901c8b7737bf23512c118010",
+  "inventory_path": "data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_partial_20261210/inventory.jsonl"
+}
