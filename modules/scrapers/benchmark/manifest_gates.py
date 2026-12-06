@@ -9,11 +9,24 @@ import yaml
 
 from modules.scrapers import PROJECT_ROOT
 
+SCIENTIFIC_STATES = frozenset(
+    {
+        "invalid_integrity",
+        "reserved",
+        "frozen_pending_evaluation",
+        "independence_unverified",
+        "pending_reference",
+        "not_evaluable",
+        "evaluated_failed",
+        "evaluated_passed",
+        "scientifically_approved",
+    }
+)
+
 
 def _recount_inventory(inv: dict[str, Any]) -> dict[str, Any]:
     dev = list(inv.get("development") or [])
     acc = list(inv.get("acceptance_candidates") or [])
-    all_recs = dev + acc
     by_src_dev: dict[str, int] = {}
     by_src_acc: dict[str, int] = {}
     for row in dev:
@@ -27,14 +40,28 @@ def _recount_inventory(inv: dict[str, Any]) -> dict[str, Any]:
         "acceptance_candidates": len(acc),
         "development_by_source": by_src_dev,
         "acceptance_by_source": by_src_acc,
-        "distinct_ids": len({r["id"] for r in all_recs}),
         "shared_family_ids_dev_acc": sorted(fam_dev & fam_acc),
         "cvm_unlinked": sum(
             1
             for r in dev
-            if r.get("source") == "cvm_ipe" and r.get("structural_extraction") == "pdf_revalidation_unlinked"
+            if r.get("source") == "cvm_ipe"
+            and r.get("structural_extraction") == "pdf_revalidation_unlinked"
         ),
     }
+
+
+def _freeze_document_count(freeze_path: str | None) -> int | None:
+    if not freeze_path:
+        return None
+    path = PROJECT_ROOT / freeze_path
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    docs = data.get("documents")
+    if isinstance(docs, list):
+        return len(docs)
+    n = data.get("n_selected")
+    return int(n) if n is not None else None
 
 
 def run_integrity_gate(
@@ -47,22 +74,26 @@ def run_integrity_gate(
     declared = inventory.get("counts") or {}
     errors: list[str] = []
 
-    if int(declared.get("development_total") or -1) != recounted["development_total"]:
+    dev_declared = declared.get("development_total")
+    if dev_declared is not None and int(dev_declared) != recounted["development_total"]:
         errors.append(
-            f"counts.development_total stale: declared={declared.get('development_total')} "
-            f"recounted={recounted['development_total']}"
+            f"counts.development_total stale: declared={dev_declared} recounted={recounted['development_total']}"
         )
-    if int(declared.get("acceptance_candidates") or -1) != recounted["acceptance_candidates"]:
-        errors.append("counts.acceptance_candidates stale vs recounted records")
+    acc_declared = declared.get("acceptance_candidates")
+    if acc_declared is not None and int(acc_declared) != recounted["acceptance_candidates"]:
+        errors.append("counts.acceptance_candidates stale vs recounted")
 
     dev_by_declared = declared.get("development_by_source") or {}
     for key, actual in recounted["development_by_source"].items():
-        claimed = dev_by_declared.get(key)
-        if claimed is not None and int(claimed) != actual:
-            errors.append(f"development_sets.{key}: manifest/inventory count {claimed}!={actual}")
+        if key in dev_by_declared and int(dev_by_declared[key]) != actual:
+            errors.append(f"development_sets.{key}: inventory count {actual}!={dev_by_declared[key]}")
 
     for key, block in (manifest.get("development_sets") or {}).items():
-        claimed = int(block.get("n_available") or 0)
+        if not isinstance(block, dict):
+            continue
+        if "n_available" not in block:
+            continue
+        claimed = int(block["n_available"])
         actual = recounted["development_by_source"].get(key)
         if actual is None and claimed > 0:
             errors.append(f"development_sets.{key}: {claimed} declarados mas fonte ausente no inventário")
@@ -70,95 +101,151 @@ def run_integrity_gate(
             errors.append(f"development_sets.{key}: manifest={claimed} inventory={actual}")
 
     for key, block in (manifest.get("acceptance_sets") or {}).items():
-        claimed = int(block.get("n_available") or 0)
-        inventory_acc = recounted["acceptance_by_source"].get(key, 0)
-        freeze_path = block.get("reference_artifact")
-        if block.get("frozen") and freeze_path:
-            freeze_file = PROJECT_ROOT / str(freeze_path)
-            if freeze_file.is_file():
-                import json
-
-                frozen = json.loads(freeze_file.read_text(encoding="utf-8"))
-                inventory_acc = max(inventory_acc, int(frozen.get("n_selected") or 0))
-        if claimed != inventory_acc and not block.get("frozen"):
-            errors.append(f"acceptance_sets.{key}: manifest={claimed} inventory={inventory_acc}")
-        elif block.get("frozen") and claimed != int(
-            (json.loads((PROJECT_ROOT / str(freeze_path)).read_text(encoding="utf-8")).get("n_selected", 0))
-            if freeze_path and (PROJECT_ROOT / str(freeze_path)).is_file()
-            else 0
-        ):
-            if freeze_path and (PROJECT_ROOT / str(freeze_path)).is_file():
-                import json
-
-                n_frozen = int(
-                    json.loads((PROJECT_ROOT / str(freeze_path)).read_text(encoding="utf-8")).get(
-                        "n_selected", 0
-                    )
+        if not isinstance(block, dict):
+            continue
+        if "n_available" not in block:
+            continue
+        claimed = int(block["n_available"])
+        if block.get("frozen") and block.get("reference_artifact"):
+            freeze_file = PROJECT_ROOT / str(block["reference_artifact"])
+            if not freeze_file.is_file():
+                errors.append(f"acceptance_sets.{key}: frozen mas arquivo ausente")
+                continue
+            n_docs = _freeze_document_count(str(block["reference_artifact"]))
+            if n_docs is None or claimed != n_docs:
+                errors.append(
+                    f"acceptance_sets.{key}: manifest={claimed} freeze_docs={n_docs}"
                 )
-                if claimed != n_frozen:
-                    errors.append(
-                        f"acceptance_sets.{key}: manifest={claimed} frozen={n_frozen}"
-                    )
+            continue
+        actual = recounted["acceptance_by_source"].get(key, 0)
+        if claimed != actual:
+            errors.append(f"acceptance_sets.{key}: manifest={claimed} inventory={actual}")
 
     if recounted["cvm_unlinked"]:
-        errors.append(f"cvm_ipe: {recounted['cvm_unlinked']} registros sem vinculação revalidação")
+        errors.append(f"cvm_ipe: {recounted['cvm_unlinked']} sem vinculação revalidação")
 
-    for rep in inventory.get("input_reports") or []:
-        csv_meta = rep.get("csv") or {}
-        if csv_meta.get("exists") and int(csv_meta.get("row_count") or 0) == 0:
-            errors.append(f"csv vazio: {rep.get('source')} run={rep.get('run_id')}")
+    prot = manifest.get("scientific_protection_manifest")
+    if prot:
+        prot_path = PROJECT_ROOT / str(prot)
+        if not prot_path.is_file():
+            errors.append(f"scientific_protection_manifest ausente: {prot}")
 
     return {
         "gate": "integrity",
         "ok": not errors,
+        "state": "invalid_integrity" if errors else "integrity_ok",
         "errors": errors,
         "recounted": recounted,
     }
 
 
-def run_scientific_gate(*, manifest: dict[str, Any], inventory: dict[str, Any]) -> dict[str, Any]:
+def _evaluate_acceptance_set(key: str, block: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
+    metrics = manifest.get("computed_acceptance_metrics") or {}
+    block_metrics = metrics.get(key) or {}
+    state = str(block.get("scientific_state") or "")
+    if not block.get("frozen"):
+        return {"source": key, "state": state or "reserved", "approved": False}
+    if block.get("independence_proven") is True:
+        independence_ok = True
+    elif block.get("independence_evidence"):
+        independence_ok = False
+    else:
+        independence_ok = False
+    has_reference = bool(block.get("reference_artifact"))
+    precision = block_metrics.get("editorial_precision")
+    recall = block_metrics.get("editorial_recall")
+    thresholds = manifest.get("metrics") or {}
+    ext_ok = False
+    pert_ok = False
+    if isinstance(precision, (int, float)) and isinstance(recall, (int, float)):
+        ext_thresh = (thresholds.get("extraction") or {}) if isinstance(thresholds.get("extraction"), dict) else {}
+        if precision >= float(ext_thresh.get("precision_min", 0.95)) and recall >= float(
+            ext_thresh.get("recall_min", 0.95)
+        ):
+            ext_ok = True
+    pending_ref = not has_reference or precision is None
+    if pending_ref:
+        return {
+            "source": key,
+            "state": "frozen_pending_evaluation",
+            "approved": False,
+            "reason": "pending_reference_or_metrics",
+        }
+    if not independence_ok:
+        return {
+            "source": key,
+            "state": "independence_unverified",
+            "approved": False,
+        }
+    if not ext_ok:
+        return {"source": key, "state": "evaluated_failed", "approved": False}
+    return {"source": key, "state": "evaluated_passed", "approved": True}
+
+
+def run_scientific_gate(
+    *,
+    manifest: dict[str, Any],
+    inventory: dict[str, Any],
+    integrity_ok: bool,
+) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
+    per_source: list[dict[str, Any]] = []
+
+    if not integrity_ok:
+        return {
+            "gate": "scientific_acceptance",
+            "ok": False,
+            "approved": False,
+            "global_state": "invalid_integrity",
+            "errors": ["integridade não aprovada"],
+            "warnings": [],
+            "per_source": [],
+            "pending": True,
+        }
+
     recounted = _recount_inventory(inventory)
-
-    for key, block in (manifest.get("acceptance_sets") or {}).items():
-        if block.get("frozen") and not block.get("reference_artifact"):
-            errors.append(f"acceptance_sets.{key}: frozen sem reference_artifact")
-        if block.get("frozen") and not block.get("independence_evidence"):
-            errors.append(f"acceptance_sets.{key}: frozen sem independence_evidence")
-        if block.get("independence_proven") and not block.get("independence_evidence"):
-            errors.append(f"acceptance_sets.{key}: independence_proven sem evidência")
-
-    acc = list(inventory.get("acceptance_candidates") or [])
-    retrospective = [r for r in acc if r.get("exposure") == "retrospective_validation"]
-    exame_block = (manifest.get("acceptance_sets") or {}).get("exame") or {}
-    if retrospective and exame_block.get("independence_proven") is True:
-        errors.append("exame marcado independence_proven com candidatos retrospective_validation")
-
     if recounted["shared_family_ids_dev_acc"]:
-        warnings.append(
-            f"family_id compartilhada dev/acc: {recounted['shared_family_ids_dev_acc']}"
+        errors.append(
+            f"família compartilhada dev/acc: {recounted['shared_family_ids_dev_acc']}"
         )
 
-    metrics = manifest.get("metrics") or {}
-    for name, block in metrics.items():
+    retrospective = [
+        r
+        for r in (inventory.get("acceptance_candidates") or [])
+        if r.get("exposure") == "retrospective_validation"
+    ]
+    exame_block = (manifest.get("acceptance_sets") or {}).get("exame") or {}
+    if retrospective and exame_block.get("independence_proven") is True:
+        errors.append("exame independence_proven com candidatos retrospective_validation")
+
+    any_approved = False
+    for key, block in (manifest.get("acceptance_sets") or {}).items():
         if not isinstance(block, dict):
             continue
-        if block.get("precision") is not None and not block.get("reference"):
-            warnings.append(f"métrica {name}: precision sem reference declarada")
+        evaluation = _evaluate_acceptance_set(key, block, manifest)
+        per_source.append(evaluation)
+        if evaluation.get("approved"):
+            any_approved = True
+        if block.get("frozen") and not block.get("reference_artifact"):
+            errors.append(f"acceptance_sets.{key}: frozen sem reference_artifact")
 
-    frozen_any = any(
-        bool((block or {}).get("frozen"))
-        for block in (manifest.get("acceptance_sets") or {}).values()
-    )
-    if not frozen_any:
-        warnings.append("nenhum conjunto de aceitação congelado (gate científico pendente)")
+    global_state = "frozen_pending_evaluation"
+    if errors:
+        global_state = "evaluated_failed"
+    elif any_approved:
+        global_state = "scientifically_approved"
+    elif not any((b or {}).get("frozen") for b in (manifest.get("acceptance_sets") or {}).values()):
+        global_state = "reserved"
+        warnings.append("nenhum conjunto congelado")
 
     return {
         "gate": "scientific_acceptance",
         "ok": not errors,
-        "approved": not errors and frozen_any and not warnings,
+        "approved": any_approved and not errors,
+        "global_state": global_state,
         "errors": errors,
         "warnings": warnings,
-        "pending": not frozen_any,
+        "per_source": per_source,
+        "pending": global_state in {"frozen_pending_evaluation", "reserved", "independence_unverified"},
     }

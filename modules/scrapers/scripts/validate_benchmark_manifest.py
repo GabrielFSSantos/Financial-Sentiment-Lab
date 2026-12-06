@@ -32,18 +32,23 @@ def main() -> int:
         manifest_path=manifest_path.as_posix(),
         inventory=inv,
     )
-    scientific = run_scientific_gate(manifest=manifest, inventory=inv)
+    scientific = run_scientific_gate(
+        manifest=manifest,
+        inventory=inv,
+        integrity_ok=bool(integrity["ok"]),
+    )
 
     payload = {
         "integrity": integrity,
         "scientific": scientific,
         "ok_integrity": integrity["ok"],
         "ok_scientific": scientific["ok"],
+        "approved_scientific": scientific["approved"],
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
 
     if args.scientific_only:
-        return 0 if scientific["ok"] else 1
+        return 0 if scientific["approved"] else 1
     if args.integrity_only:
         return 0 if integrity["ok"] else 1
     return 0 if integrity["ok"] else 1
