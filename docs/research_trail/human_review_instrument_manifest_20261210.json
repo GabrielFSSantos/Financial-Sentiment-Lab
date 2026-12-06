@@ -1,0 +1,12 @@
+{
+  "schema_version": "human_review_instrument_manifest_v1",
+  "generated_at": "2026-12-06T19:22:30.006901-03:00",
+  "instrument_path": "outputs/human_review/instrument_20261210/index.html",
+  "open_command": "xdg-open /home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/outputs/human_review/instrument_20261210/index.html",
+  "batches": {
+    "lote_1_prioridade": 57,
+    "lote_2_exame_baixo_risco": 114
+  },
+  "package_sha256": "0f98b948b535f38b7e32a9c12dfcf2ea3b14f3d0c08cbf39662814a0cdc551df",
+  "export": "Botão na página → human_review_responses.json"
+}

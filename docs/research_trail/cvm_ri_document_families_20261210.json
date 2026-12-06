@@ -1,0 +1,214 @@
+{
+  "schema_version": "cvm_ri_document_families_v2",
+  "cvm_run": "wave_b_cvm_pipeline_20261206b",
+  "ri_run": "wave_b_ri_identity_revalidated_20261206",
+  "physical_records": 43,
+  "distinct_text_hashes": 38,
+  "preliminary_distinct_after_partial_and_mirrors_note": "43 físicos; 38 hashes textuais; 2 CVM parciais fora das 5 famílias espelho; 36 textos potencialmente aproveitáveis condicionados a completude",
+  "verified_audit_pairs": [
+    {
+      "cvm_id": "cvm_ipe_b0d1c6eae1e7",
+      "ri_id": "sabesp_ri_15f99fde925e",
+      "text_hash_equal": true,
+      "cvm_data": "2024-01-12",
+      "ri_data": "2024-01-11"
+    },
+    {
+      "cvm_id": "cvm_ipe_574c2e9c3cbf",
+      "ri_id": "sabesp_ri_6fd8e3acc1f8",
+      "text_hash_equal": true,
+      "cvm_data": "2024-01-29",
+      "ri_data": "2024-01-28"
+    },
+    {
+      "cvm_id": "cvm_ipe_486e512fcd8c",
+      "ri_id": "sabesp_ri_2cfddb844583",
+      "text_hash_equal": true,
+      "cvm_data": "2024-02-29",
+      "ri_data": "2024-02-28"
+    },
+    {
+      "cvm_id": "cvm_ipe_2c8beb5a7c70",
+      "ri_id": "sabesp_ri_16503f3ceb81",
+      "text_hash_equal": true,
+      "cvm_data": "2024-02-15",
+      "ri_data": "2024-02-14"
+    },
+    {
+      "cvm_id": "cvm_ipe_96a004b5157e",
+      "ri_id": "sabesp_ri_07a900d213fb",
+      "text_hash_equal": true,
+      "cvm_data": "2024-03-12",
+      "ri_data": "2024-03-11"
+    }
+  ],
+  "families": [
+    {
+      "family_id": "fam_txt_6c325422d746dd85",
+      "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+      "relation": "document_mirror_text_exact",
+      "members": [
+        {
+          "id": "cvm_ipe_574c2e9c3cbf",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187366&numSequencia=712092&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_6fd8e3acc1f8",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/c07a3897-a984-f1df-a9c4-62ea42e7ad1e?origin=2"
+        }
+      ],
+      "temporal_note": "Datas por canal podem divergir; não usar csv_data como evento único"
+    },
+    {
+      "family_id": "fam_txt_214d2817d3e3eaa0",
+      "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+      "relation": "document_mirror_text_exact",
+      "members": [
+        {
+          "id": "cvm_ipe_486e512fcd8c",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1201287&numSequencia=726013&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_2cfddb844583",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/84c80843-5269-37ac-9d6a-8a5112b76289?origin=2"
+        }
+      ],
+      "temporal_note": "Datas por canal podem divergir; não usar csv_data como evento único"
+    },
+    {
+      "family_id": "fam_txt_270a762742bc7902",
+      "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+      "relation": "document_mirror_text_exact",
+      "members": [
+        {
+          "id": "cvm_ipe_2c8beb5a7c70",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1194817&numSequencia=719543&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_16503f3ceb81",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e9837ea1-5514-1e7f-bfca-553da6f9eee3?origin=2"
+        }
+      ],
+      "temporal_note": "Datas por canal podem divergir; não usar csv_data como evento único"
+    },
+    {
+      "family_id": "fam_txt_ed534e13904ce5dc",
+      "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+      "relation": "document_mirror_text_exact",
+      "members": [
+        {
+          "id": "cvm_ipe_b0d1c6eae1e7",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1183235&numSequencia=707961&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_15f99fde925e",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/a900b028-0ae2-dc66-f28a-27f91db11c1e?origin=2"
+        }
+      ],
+      "temporal_note": "Datas por canal podem divergir; não usar csv_data como evento único"
+    },
+    {
+      "family_id": "fam_txt_2340cb19f4b641d6",
+      "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+      "relation": "document_mirror_text_exact",
+      "members": [
+        {
+          "id": "cvm_ipe_96a004b5157e",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1206529&numSequencia=731255&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_07a900d213fb",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/5bab186c-ddd4-aafd-f6a7-3389a96b2ca7?origin=2"
+        }
+      ],
+      "temporal_note": "Datas por canal podem divergir; não usar csv_data como evento único"
+    }
+  ],
+  "cross_channel_text_duplicates": [
+    {
+      "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+      "members": [
+        {
+          "id": "cvm_ipe_b0d1c6eae1e7",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1183235&numSequencia=707961&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_15f99fde925e",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/a900b028-0ae2-dc66-f28a-27f91db11c1e?origin=2"
+        }
+      ]
+    },
+    {
+      "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+      "members": [
+        {
+          "id": "cvm_ipe_574c2e9c3cbf",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1187366&numSequencia=712092&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_6fd8e3acc1f8",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/c07a3897-a984-f1df-a9c4-62ea42e7ad1e?origin=2"
+        }
+      ]
+    },
+    {
+      "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+      "members": [
+        {
+          "id": "cvm_ipe_486e512fcd8c",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1201287&numSequencia=726013&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_2cfddb844583",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/84c80843-5269-37ac-9d6a-8a5112b76289?origin=2"
+        }
+      ]
+    },
+    {
+      "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+      "members": [
+        {
+          "id": "cvm_ipe_2c8beb5a7c70",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1194817&numSequencia=719543&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_16503f3ceb81",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e9837ea1-5514-1e7f-bfca-553da6f9eee3?origin=2"
+        }
+      ]
+    },
+    {
+      "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+      "members": [
+        {
+          "id": "cvm_ipe_96a004b5157e",
+          "source": "cvm_ipe",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1206529&numSequencia=731255&numVersao=1"
+        },
+        {
+          "id": "sabesp_ri_07a900d213fb",
+          "source": "sabesp_ri",
+          "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/5bab186c-ddd4-aafd-f6a7-3389a96b2ca7?origin=2"
+        }
+      ]
+    }
+  ]
+}

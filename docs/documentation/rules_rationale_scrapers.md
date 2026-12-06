@@ -42,6 +42,22 @@ Registro engenharia-local — metas do plano P5/P6, não prescrição bibliográ
 | 53 Exame como aceitação | Independência experimental exige evidência | `exposure: retrospective_validation`; manifesto v2; registro complementar de exposição | `benchmark_exposure_expansion_20261209.json` |
 | 151/152 auto_pass Exame | Heurística URL+corpo não é gold editorial | Triagem com `high_risk_assisted_review`; pacote humano separado | `exame_editorial_audit_20261209.json`, `human_review_package_20261209.json` |
 
+## Identidade CVM (IPE)
+
+| Problema | Princípio | Decisão local | Evidência |
+|----------|-----------|---------------|-----------|
+| Ligação data+comprimento | Identidade ≠ proximidade textual | `record_id = cvm_ipe_{sha256(stable_id)[:12]}` | `cvm_identity.py`, 37/37 em `cvm_revalidated_collection_20261210.json` |
+| RAD vs protocolo IPE | Canais distintos, mesma evidência documental | `rad_protocol_hint_unconfirmed` só como pista; vínculo oficial por stable_id | testes `test_cvm_identity_linking.py` |
+| Cache CKAN/ZIP | Replay ≠ nova coleta | `catalog_fetch_mode`: `replay` exige manifesto; `refresh` consulta CKAN | `cvm_ipe_catalog.py` |
+
+## Aceitação independente e métricas
+
+| Problema | Princípio | Decisão local | Evidência |
+|----------|-----------|---------------|-----------|
+| 53 Exame retrospectivos | Independência exige evidência, não run diferente | Mantidos em `retrospective_validation` | `benchmark_exposure_expansion_20261209.json` |
+| Partição temporal CVM | Desenvolvimento Q1 piloto vs aceitação Q2 provisória | `benchmark_independent_freeze_cvm_20261210.json` (30 docs) | `freeze_independent_acceptance.py` |
+| F1 token | Baseline assistido, não gold | `editorial_metrics.token_prf` + natureza explícita no JSON | `journalistic_editorial_assisted_20261210.json` |
+
 Limiares de caracteres (40/120) são **engenharia de triagem**, não achados da literatura.
 
 Bibliografia de princípios (sem limiares): Gebru et al. 2021; Bender & Friedman 2018; Barbaresi 2021 — ver plano §18 e DR-038.

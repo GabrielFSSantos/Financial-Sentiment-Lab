@@ -1,0 +1,37 @@
+{
+  "schema_version": "expansion_checkpoint_v2",
+  "generated_at_local": "2026-12-06T19:26:00-03:00",
+  "promote_automatically": false,
+  "P0_integrity": {
+    "cvm_link": "37/37 record_id stable_id",
+    "cvm_revalidated": "docs/research_trail/cvm_revalidated_collection_20261210.json",
+    "ri_sidecar": "sidecar_complete x6",
+    "families": "docs/research_trail/cvm_ri_document_families_20261210.json"
+  },
+  "P1_editorial": {
+    "journalistic_urls": "configs/campaigns/sabesp_expansao_2026/benchmark/journalistic_dev_urls.yaml",
+    "directed_run": "wave_b_journalistic_directed_20261210",
+    "assisted_metrics": "docs/research_trail/journalistic_editorial_assisted_20261210.json"
+  },
+  "P2_independent": {
+    "cvm_freeze": "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json",
+    "exame_53": "retrospective_validation unchanged"
+  },
+  "P3_human_review": {
+    "instrument": "outputs/human_review/instrument_20261210/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_20261210.json"
+  },
+  "P7_provisional": {
+    "cvm_q2_run": "wave_b_provisional_cvm_q2_20261210",
+    "cvm_q2_docs": 124,
+    "ri_q2_run": "wave_b_provisional_ri_q2_20261210",
+    "ri_q2_docs": 29,
+    "manifest_q2": "docs/research_trail/provisional_run_manifest_cvm_q2_20261210.json"
+  },
+  "gates": {
+    "pytest_offline": 345,
+    "audit_project": "146 OK 2026-12-06",
+    "benchmark_integrity": "ok_integrity true"
+  },
+  "resume": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_provisional_cvm_h2_20261210 --site cvm_ipe --since 2024-07-01 --until 2024-09-30"
+}

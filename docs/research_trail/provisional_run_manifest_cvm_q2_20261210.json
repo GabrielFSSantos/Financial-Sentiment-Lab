@@ -1,0 +1,31 @@
+{
+  "schema_version": "provisional_run_manifest_v1",
+  "generated_at": "2026-12-06T19:19:46.161595-03:00",
+  "run_id": "wave_b_provisional_cvm_q2_20261210",
+  "campaign": "sabesp_expansao_2026",
+  "matrix_summary_sha256": "d1d29d3444aeb2153de25784b86ef397625cd82399afee1c4540d621cbc6c739",
+  "matrix_summary_exists": true,
+  "artifacts": [
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/attempts.jsonl",
+      "sha256": "e7428c640e5f1461072fb3383a732f9eba119dd6126c4677e540d3203492e2cd",
+      "bytes": 7020
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/raw/cvm_ipe.csv",
+      "sha256": "64585db507718bac1bc12dae9f67f96f4ee2b5ba0769664c89af411946812685",
+      "bytes": 7858930
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/raw/cvm_ipe_entities.jsonl",
+      "sha256": "e27a1820c4d06f99f9efdb4a87ace3cce98637897307a9c62d8f5e3b82dd95bc",
+      "bytes": 53897
+    },
+    {
+      "path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/run_manifest.json",
+      "sha256": "6e56fe9de02607cfd7186d7bce56061e9eb48bd07c3f7733dfec648d4094b768",
+      "bytes": 810
+    }
+  ],
+  "promote_automatically": false
+}

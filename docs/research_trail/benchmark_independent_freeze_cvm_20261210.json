@@ -1,0 +1,228 @@
+{
+  "schema_version": "benchmark_independent_freeze_v1",
+  "generated_at": "2026-12-06T19:19:46.095662-03:00",
+  "source": "cvm_ipe",
+  "dev_run": "wave_b_cvm_pipeline_20261206b",
+  "acceptance_run": "wave_b_provisional_cvm_q2_20261210",
+  "selection_criteria": [
+    "id not in development run",
+    "text_sha256 not in development",
+    "body_len >= 200",
+    "collected before evaluator feedback on acceptance set"
+  ],
+  "independence_evidence": "temporal_partition_dev_q1_pilot_vs_acceptance_q2_provisional",
+  "frozen": true,
+  "n_selected": 30,
+  "documents": [
+    {
+      "id": "cvm_ipe_dc98cd36ae3d",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1220774&numSequencia=745500&numVersao=1",
+      "csv_data": "2024-04-10",
+      "text_sha256": "a861ba69aff5c72f1f792bcdef590892472306926efefc72b42d88ead012ab65",
+      "titulo": "Assembleia — Termo de Não Instalação em 1ª Convocação da Assembleia Geral de Debenturistas da 24ª Emissão de Debêntures "
+    },
+    {
+      "id": "cvm_ipe_1a685d6e223f",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1221144&numSequencia=745870&numVersao=1",
+      "csv_data": "2024-04-11",
+      "text_sha256": "49620ec5a64535266dc8ccd31c44353782e7fa2ec54e26797bca515919b8e3be",
+      "titulo": "Assembleia — Termo de Não Instalação em 1ª Convocação da Assembleia Geral de Debenturistas da 26ª Emissão de Debêntures "
+    },
+    {
+      "id": "cvm_ipe_8f455b3c4230",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1221145&numSequencia=745871&numVersao=1",
+      "csv_data": "2024-04-11",
+      "text_sha256": "5e0696ad82fb8db0bd968f9ffc1d153e22bebe97bb252d683915c99f0cd265d0",
+      "titulo": "Assembleia — Termo de Não Instalação em 1ª Convocação da Assembleia Geral de Debenturistas da 29ª Emissão de Debêntures "
+    },
+    {
+      "id": "cvm_ipe_37a328177e9b",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1225387&numSequencia=750113&numVersao=1",
+      "csv_data": "2024-04-24",
+      "text_sha256": "324f26df2f1372f4ee0f94912fefddfaae14c0cc6ea40943d439e7baf33641d6",
+      "titulo": "Assembleia — Termo de Não Instalação em 1ª Convocação da Assembleia Geral de Debenturistas da 2ª Série emitida no âmbito"
+    },
+    {
+      "id": "cvm_ipe_22f43e0bfa26",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226373&numSequencia=751099&numVersao=1",
+      "csv_data": "2024-04-25",
+      "text_sha256": "80ad4dfd3adff299214b4c10da2cd1c6fc866caf8bd154390bf41f4546d0d2e1",
+      "titulo": "Assembleia — Ata da Assembleia Geral de Debenturistas da 28ª Emissão de Debêntures Simples"
+    },
+    {
+      "id": "cvm_ipe_83eadaff7d82",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226374&numSequencia=751100&numVersao=1",
+      "csv_data": "2024-04-25",
+      "text_sha256": "55a36b80896a749786ee1eec76c046293d0c0262849805188c88378fc9cd75ef",
+      "titulo": "Assembleia — Termo de Não Instalação em 1ª Convocação da Assembleia Geral de Debenturistas da 3ª Série emitida no âmbito"
+    },
+    {
+      "id": "cvm_ipe_007eb54a6932",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1227426&numSequencia=752152&numVersao=1",
+      "csv_data": "2024-04-26",
+      "text_sha256": "f69f8c6e346b61b26cdf32e3ac1a4261964aa7e3ec1b6e6db063d11a1725e5be",
+      "titulo": "Assembleia — Ata da Assembleia Geral de Debenturistas da 30ª Emissão de Debêntures Simples"
+    },
+    {
+      "id": "cvm_ipe_144d05bc48ca",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1228596&numSequencia=753322&numVersao=1",
+      "csv_data": "2024-04-29",
+      "text_sha256": "3358d9303b19fd826cd90b7a4b309ce36cc3cbce50de4f03081ea09d59ff9fb4",
+      "titulo": "Assembleia — Ata da Assembleia Geral de Debenturistas da 27ª Emissão de Debêntures Simples"
+    },
+    {
+      "id": "cvm_ipe_d22aad1911f2",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216676&numSequencia=741402&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "51408891e65b264cee640a279f187bf8d2167304108110f9c977c4bafac5c17f",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia"
+    },
+    {
+      "id": "cvm_ipe_8f1dc1f28609",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216689&numSequencia=741415&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "f7fa50e7e08c03fb8a4598b57c7adb6e93eefc4971cffcbc447a012b5a7e8f47",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 28ª Emissão de Debêntures"
+    },
+    {
+      "id": "cvm_ipe_3952ff5cc802",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216693&numSequencia=741419&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "3e2985056d76c75d5f71a694bb2639b7803ee10804e920b1e4f6adf51544bf0a",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 30ª Emissão de Debêntures"
+    },
+    {
+      "id": "cvm_ipe_27a0599d33ca",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1217998&numSequencia=742724&numVersao=1",
+      "csv_data": "2024-04-04",
+      "text_sha256": "2d611826d9f5e106b49819c03978486a01b749658f434bb4dc4bfe23d5973ed1",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 22ª Emissão"
+    },
+    {
+      "id": "cvm_ipe_62ea3c847a27",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1218000&numSequencia=742726&numVersao=1",
+      "csv_data": "2024-04-04",
+      "text_sha256": "0374a8068a8921482a2096f1706d5a37824e0cbc80be92b5b78899a1bf19a353",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 27ª Emissão"
+    },
+    {
+      "id": "cvm_ipe_4752d4be19e3",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1227835&numSequencia=752561&numVersao=1",
+      "csv_data": "2024-04-29",
+      "text_sha256": "8a88db7d494d7b7685aa27ba59e2ea0b9d4e64e1fd17de4ca2b81261ae419b0d",
+      "titulo": "Assembleia — 2ª Convocação - Consentimento Prévio para Alteração do Controle Acionário"
+    },
+    {
+      "id": "cvm_ipe_0b3e12dc2915",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216677&numSequencia=741403&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "00cb69202813af74138278786293c0f7a9347c91d25fd766a9c32a4a82b8ea9f",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia"
+    },
+    {
+      "id": "cvm_ipe_627a8f51ce7a",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216690&numSequencia=741416&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "5324b5d52669f7c4ce36d92864bbe2199841e5755d05d128dcb54d99ca68ef84",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 28ª Emissão de Debêntures"
+    },
+    {
+      "id": "cvm_ipe_1cbc6ae11a78",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1216694&numSequencia=741420&numVersao=1",
+      "csv_data": "2024-04-02",
+      "text_sha256": "c6c370e012f6bf017736530b913aa396e3b042512d0bfacc5b45929938548856",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 30ª Emissão de Debêntures"
+    },
+    {
+      "id": "cvm_ipe_1c189c751b1e",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1217999&numSequencia=742725&numVersao=1",
+      "csv_data": "2024-04-04",
+      "text_sha256": "11a0ac26209ba6215fd2032ff8dd0f0feccf50d74c95312896a290a17dfd3b0d",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 22ª Emissão"
+    },
+    {
+      "id": "cvm_ipe_76a380f996e6",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1218001&numSequencia=742727&numVersao=1",
+      "csv_data": "2024-04-04",
+      "text_sha256": "1fc5875beaa6df555c98824516f5e0ae38ae1ec864a94cdd13168e8985756ef3",
+      "titulo": "Assembleia — Consentimento prévio para a alteração do controle acionário da Companhia - 27ª Emissão"
+    },
+    {
+      "id": "cvm_ipe_0e653bf70db0",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1227836&numSequencia=752562&numVersao=1",
+      "csv_data": "2024-04-29",
+      "text_sha256": "98685d9bc938900a0b7e3f1cb29957466f71bd22fdf8bf2796a919994b836cf2",
+      "titulo": "Assembleia — 2ª Convocação - Consentimento Prévio para Alteração do Controle Acionário"
+    },
+    {
+      "id": "cvm_ipe_503769f7d6a5",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226790&numSequencia=751516&numVersao=1",
+      "csv_data": "2024-04-26",
+      "text_sha256": "8ecf72e762f7d47a9d3c59fa55eb46a99c27b9c344c2890fe699d802bb2d62a2",
+      "titulo": "Assembleia — AGE"
+    },
+    {
+      "id": "cvm_ipe_3ece8eb15fa8",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226777&numSequencia=751503&numVersao=1",
+      "csv_data": "2024-04-26",
+      "text_sha256": "57c1e3cb0540512ded61e4839c5f6c71ecf8aacd91461196247c1c6b07b645b5",
+      "titulo": "Assembleia — Reforma Estatutária||Substituição de membro efetivo do Conselho Fiscal"
+    },
+    {
+      "id": "cvm_ipe_8d99b5d41cc7",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226782&numSequencia=751508&numVersao=1",
+      "csv_data": "2024-04-26",
+      "text_sha256": "751bd75e5db72b001ac447920409258a0384cb6148e0892818334bf370d4be36",
+      "titulo": "Assembleia — AGE"
+    },
+    {
+      "id": "cvm_ipe_044ec6d95cbf",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226783&numSequencia=751509&numVersao=1",
+      "csv_data": "2024-04-26",
+      "text_sha256": "0f158e9baa17605e01dd27486b245f6b4919362e5111f06b3ba9576a2466746d",
+      "titulo": "Assembleia — Reforma Estatutária||substituição de membro efetivo do Conselho Fisca"
+    },
+    {
+      "id": "cvm_ipe_a025cb9485af",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1217173&numSequencia=741899&numVersao=4",
+      "csv_data": "2024-04-02",
+      "text_sha256": "cbe57ea2d6dba608b3567e2ee4552808476bb076e62b586a63f0843ad3af6a6d",
+      "titulo": "Assembleia — AGO"
+    },
+    {
+      "id": "cvm_ipe_099dd32650d7",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226017&numSequencia=750743&numVersao=2",
+      "csv_data": "2024-04-25",
+      "text_sha256": "c34a93e7349c45d5b439a17cc25d7374ca4e0f58cd0b20b86f0891444bb07503",
+      "titulo": "Assembleia — Deliberar sobre o enquadramento de membros independentes do Conselho de Administração||Destinação dos Resul"
+    },
+    {
+      "id": "cvm_ipe_fba7ed0af9f8",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1225762&numSequencia=750488&numVersao=2",
+      "csv_data": "2024-04-25",
+      "text_sha256": "bd0c12ad969b5238179237b2d0074b39b56c3f6f35c3567a79bbc1cc3c347855",
+      "titulo": "Assembleia — Mapa consolidado"
+    },
+    {
+      "id": "cvm_ipe_2ab4d00759ce",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1224469&numSequencia=749195&numVersao=1",
+      "csv_data": "2024-04-22",
+      "text_sha256": "4a4c2951e263dae91b687357d07c7741199837043cf21c7ea99d2214f204f441",
+      "titulo": "Assembleia — Mapa sintético do escriturador"
+    },
+    {
+      "id": "cvm_ipe_0298b54e415a",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226372&numSequencia=751098&numVersao=1",
+      "csv_data": "2024-04-25",
+      "text_sha256": "ff359bdf00cfaba2b176573145d06ec3c9286414409e97c7f9bb41a68e05cdd9",
+      "titulo": "Assembleia — Mapa final detalhado"
+    },
+    {
+      "id": "cvm_ipe_ed435942cf78",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1226371&numSequencia=751097&numVersao=1",
+      "csv_data": "2024-04-25",
+      "text_sha256": "52f5ac4240f59529dd01fa92bb198837d9a72c7b7157c12c3911679eb730977d",
+      "titulo": "Assembleia — Mapa final sintético"
+    }
+  ]
+}
