@@ -88,6 +88,7 @@ def main() -> int:
             record_id=str(rid),
             url=url,
             text_sha256=text_h,
+            family_id="",
         ):
             continue
         by_portal[portal].append(row)
