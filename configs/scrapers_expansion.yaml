@@ -1,0 +1,366 @@
+# Coleta expandida — campanha sabesp_expansao_2026 (não substitui configs/scrapers.yaml legado).
+#
+# Portais com search_strategy: playwright exigem:
+#   pip install -r requirements-scrapers.txt && playwright install chromium
+
+schema_version: "1.1"
+
+defaults:
+  collection_mode: strict
+  max_articles_per_site: 5000
+  max_fetch_misses: 50
+  default_since: "2020-01-01"
+  delay_seconds: 2.0
+  request_timeout: 30.0
+  min_article_chars: 40
+  raw_dir: data/water_utilities_corpus/raw
+  corpus_path: data/water_utilities_corpus/articles.csv
+  pending_corpus_path: data/water_utilities_corpus/articles_pending.csv
+  state_path: data/water_utilities_corpus/.scrape_state.json
+
+# Queries compartilhadas — copiar em cada site (YAML sem âncoras)
+_shared_queries: &shared_queries
+  - Sabesp
+  - SBSP3
+  - Copasa
+  - CSMG3
+  - Sanepar
+  - SAPR4
+  - SAPR3
+  - saneamento
+  - privatização Sabesp
+  - Marco do saneamento
+
+_playwright_queries: &playwright_queries
+  - Sabesp
+  - privatização Sabesp
+  - saneamento
+
+sites:
+  valor:
+    enabled: true
+    order: 1
+    display_name: Valor Econômico
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: valor.csv
+    scraping:
+      fonte: Valor Econômico
+      search_strategy: playwright
+      base_url: https://valor.globo.com
+      search_url: "https://valor.globo.com/busca/?q={query}"
+      link_selector: "a[href*='measures.globo.com'], a[href*='/noticia/']"
+      playwright_wait_ms: 8000
+      playwright_wait_until: networkidle
+      playwright_scroll_steps: 4
+      playwright_max_pages: 5
+      body_selector: "article p, .content-text__container p, .mc-article-body p"
+      article_url_pattern: "valor\\.globo\\.com/.+/noticia/\\d{4}/\\d{2}/\\d{2}/"
+      link_exclude_substrings:
+        - /busca/
+        - /video/
+        - /podcast/
+        - /patrocinado/
+        - /conteudo-de-marca/
+      search_queries: *playwright_queries
+
+  infomoney:
+    enabled: true
+    order: 2
+    display_name: InfoMoney
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: infomoney.csv
+    scraping:
+      fonte: InfoMoney
+      search_strategy: wordpress_api
+      api_url: https://www.infomoney.com.br/wp-json/wp/v2/posts
+      api_per_page: 100
+      api_max_pages: 20
+      base_url: https://www.infomoney.com.br
+      body_selector: "article p, .article-content p, .post-content p"
+      search_queries: *shared_queries
+
+  estadao:
+    enabled: false
+    order: 3
+    display_name: Estadão
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: estadao.csv
+    scraping:
+      fonte: Estadão E-Investidor
+      # Busca WP não indexa histórico; resultados são páginas de marketing.
+      # Cobertura do Estadão via Exame + InfoMoney.
+      search_strategy: playwright
+      search_url: "https://www.estadao.com.br/einvestidor/?s={query}"
+      base_url: https://einvestidor.estadao.com.br
+      link_selector: "a[href*='einvestidor.estadao.com.br/'][href*='-']"
+      playwright_wait_ms: 8000
+      playwright_scroll_steps: 4
+      playwright_max_pages: 5
+      body_selector: "article p, .entry-content p, .post-content p, .content-body p"
+      article_url_pattern: "einvestidor\\.estadao\\.com\\.br/.+"
+      link_exclude_substrings:
+        - /error/
+        - /podcast/
+        - /calculadora
+        - /converter
+        - /cotacoes
+        - /simulador
+      search_queries: *playwright_queries
+
+  g1_economia:
+    enabled: true
+    order: 4
+    display_name: G1 Economia
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: g1.csv
+    scraping:
+      fonte: G1 Economia
+      search_strategy: playwright
+      base_url: https://g1.globo.com
+      search_url: "https://g1.globo.com/busca/?q={query}"
+      link_selector: "a[href*='measures.globo.com'], a[href*='/noticia/20']"
+      playwright_wait_ms: 8000
+      playwright_wait_until: networkidle
+      playwright_scroll_steps: 4
+      playwright_max_pages: 5
+      body_selector: "article p, .content-text__container p, .mc-article-body p"
+      article_url_pattern: "g1\\.globo\\.com/.+/noticia/\\d{4}/\\d{2}/\\d{2}/"
+      link_exclude_substrings:
+        - /video/
+        - /podcasts/
+      search_queries: *playwright_queries
+
+  money_times:
+    enabled: true
+    order: 5
+    display_name: Money Times
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: money_times.csv
+    scraping:
+      fonte: Money Times
+      search_strategy: wordpress_api
+      api_url: https://www.moneytimes.com.br/wp-json/wp/v2/posts
+      api_per_page: 100
+      api_max_pages: 20
+      base_url: https://www.moneytimes.com.br
+      body_selector: "article p, .entry-content p, .post-content p"
+      search_queries: *shared_queries
+
+  exame:
+    enabled: true
+    order: 6
+    display_name: Exame
+    adapter: modules.scrapers.sites.exame.ExameScraper
+    output_file: exame.csv
+    scraping:
+      fonte: Exame
+      search_strategy: wordpress_api
+      api_url: https://exame.com/wp-json/wp/v2/posts
+      api_per_page: 100
+      api_max_pages: 20
+      base_url: https://exame.com
+      body_selector: "article p, .mc-article-body p, .body-content p, .content-body p"
+      article_url_pattern: "exame\\.com/.+"
+      link_exclude_substrings:
+        - /video/
+        - /podcast/
+      search_queries: *shared_queries
+
+  folha:
+    enabled: false
+    order: 7
+    display_name: Folha de S.Paulo (Mercado)
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: folha.csv
+    scraping:
+      fonte: Folha de S.Paulo
+      # Busca institucional costuma exigir login/paywall; o SiteScraper atual
+      # cobre o padrão playwright, mas a cobertura é instável. Manter desligado
+      # até um smoke live confiável — sem adapter novo neste plano.
+      search_strategy: playwright
+      base_url: https://www1.folha.uol.com.br
+      search_url: "https://search.folha.uol.com.br/search?q={query}"
+      link_selector: "a[href*='folha.uol.com.br']"
+      playwright_wait_ms: 8000
+      playwright_scroll_steps: 4
+      playwright_max_pages: 5
+      body_selector: "article p, .c-news__body p, .content-text p"
+      article_url_pattern: "folha\\.uol\\.com.br/.+"
+      link_exclude_substrings:
+        - /busca
+        - /search
+        - /podcast
+        - /video
+      search_queries: *playwright_queries
+
+  agencia_brasil:
+    enabled: true
+    order: 20
+    display_name: Agência Brasil
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: agencia_brasil.csv
+    scraping:
+      fonte: Agência Brasil
+      search_strategy: listing_crawl
+      base_url: https://agenciabrasil.ebc.com.br
+      listing_ignore_queries: true
+      listing_urls:
+        - https://agenciabrasil.ebc.com.br/meio-ambiente
+        - https://agenciabrasil.ebc.com.br/economia
+        - https://agenciabrasil.ebc.com.br/saude
+      listing_max_pages: 8
+      listing_page_param: pagina
+      sitemap_supplement: true
+      sitemap_index_url: https://agenciabrasil.ebc.com.br/sitemap.xml
+      sitemap_paginated_index: true
+      sitemap_max_pages: 16
+      sitemap_require_term_in_url: true
+      link_selector: "a[href*='/noticia/']"
+      body_selector: ".region-content p, main .field-item p"
+      article_url_pattern: "/noticia/"
+      link_exclude_substrings:
+        - /foto/
+        - /video/
+      search_queries: *playwright_queries
+
+  midia_ninja:
+    enabled: true
+    order: 21
+    display_name: Mídia NINJA
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: midia_ninja.csv
+    scraping:
+      fonte: Mídia NINJA
+      search_strategy: rss
+      rss_url: https://midianinja.org/search/sabesp/feed/rss2/
+      base_url: https://midianinja.org
+      body_selector: "article p, .entry-content p, .post-content p"
+      link_exclude_substrings:
+        - /opiniao/
+        - /tv/
+      search_queries:
+        - sabesp
+
+  agencia_publica:
+    enabled: true
+    order: 22
+    display_name: Agência Pública
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: agencia_publica.csv
+    scraping:
+      fonte: Agência Pública
+      search_strategy: wordpress_api
+      api_url: https://apublica.org/wp-json/wp/v2/posts
+      api_per_page: 100
+      api_max_pages: 30
+      base_url: https://apublica.org
+      body_selector: ".entry-content p"
+      article_url_pattern: "apublica\\.org/20\\d{2}/"
+      link_exclude_substrings:
+        - /podcast/
+      search_queries:
+        - sabesp
+
+  sabesp_noticias:
+    enabled: true
+    order: 30
+    display_name: Sabesp Central de Notícias
+    adapter: modules.scrapers.sites.sabesp_portal.SabespPortalScraper
+    output_file: sabesp_noticias.csv
+    scraping:
+      fonte: Sabesp
+      search_strategy: playwright_listing
+      playwright_fetch: true
+      playwright_wait_ms: 2500
+      base_url: https://www.sabesp.com.br
+      listing_urls:
+        - https://www.sabesp.com.br/a-sabesp/central-noticias/noticias
+        - https://www.sabesp.com.br/a-sabesp/central-noticias/utilidade-publica
+      link_selector: 'a[href*="/central-noticias/"]'
+      article_url_pattern: "central-noticias/(noticias|utilidade-publica)/.+-\\d{2}-\\d{2}-\\d{4}"
+      listing_ignore_queries: true
+      body_selector: "main .content p, main p"
+      min_article_chars: 20
+      search_queries:
+        - Sabesp
+
+  sabesp_ri:
+    enabled: false
+    order: 31
+    display_name: Sabesp RI
+    adapter: modules.scrapers.sites.sabesp_portal.SabespRiScraper
+    output_file: sabesp_ri.csv
+    scraping:
+      fonte: Sabesp RI
+      search_strategy: ri_listing
+      list_url: https://ri.sabesp.com.br/
+      search_queries:
+        - comunicado
+        - fato relevante
+
+  arsesp:
+    enabled: false
+    order: 40
+    display_name: Arsesp
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: arsesp.csv
+    scraping:
+      fonte: Arsesp
+      search_strategy: playwright
+      base_url: https://www.arsesp.sp.gov.br
+      search_url: "https://www.arsesp.sp.gov.br/Paginas/Busca.aspx?k={query}"
+      link_selector: "a[href*='Paginas'], a[href*='.pdf']"
+      playwright_max_pages: 15
+      body_selector: "article p, .ms-rtestate-field p"
+      search_queries:
+        - Sabesp
+        - saneamento
+
+  cetesb:
+    enabled: false
+    order: 41
+    display_name: CETESB
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: cetesb.csv
+    scraping:
+      fonte: CETESB
+      search_strategy: playwright
+      base_url: https://cetesb.sp.gov.br
+      search_url: "https://cetesb.sp.gov.br/?s={query}"
+      link_selector: "a[href*='cetesb.sp.gov.br']"
+      playwright_max_pages: 15
+      body_selector: "article p, .entry-content p"
+      search_queries:
+        - Sabesp
+
+  mp_sp:
+    enabled: false
+    order: 42
+    display_name: Ministério Público SP
+    adapter: modules.scrapers.sites.base.SiteScraper
+    output_file: mp_sp.csv
+    scraping:
+      fonte: MPSP
+      search_strategy: playwright
+      base_url: https://www.mpsp.mp.br
+      search_url: "https://www.mpsp.mp.br/busca?q={query}"
+      link_selector: "a[href*='/noticia'], a[href*='/imprensa']"
+      playwright_max_pages: 15
+      body_selector: "article p, .conteudo p"
+      search_queries:
+        - Sabesp
+
+  cvm_ipe:
+    enabled: false
+    order: 50
+    display_name: CVM IPE
+    adapter: modules.scrapers.sites.cvm_ipe.CvmIpeScraper
+    output_file: cvm_ipe.csv
+    scraping:
+      fonte: CVM IPE
+      search_strategy: cvm_catalog
+      issuer_cnpj: "43.776.517/0001-80"
+      issuer_name: COMPANHIA DE SANEAMENTO BÁSICO DO ESTADO DE SÃO PAULO - SABESP
+      dataset_url: https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe
+      search_queries:
+        - Sabesp

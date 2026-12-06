@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-06T18:00:00+00:00",
+  "l2_head": "10e6c87d305ccf43d11111f78949256135210da7",
+  "phase": "P0",
+  "official_corpus_v2": {
+    "documents": 576,
+    "population_annotation": 475,
+    "sample_draw": 120,
+    "strata_population": 32,
+    "strata_with_draw": 29,
+    "strata_empty_draw": [
+      "2022-Q3|InfoMoney",
+      "2024-Q1|Money Times",
+      "2024-Q1|Valor Econômico"
+    ]
+  },
+  "validation_campaign": {
+    "id": "sabesp_scraper_validation",
+    "until": "2024-04-30",
+    "matrix_cells_closed": "sabesp_validation_20261201"
+  },
+  "expansion_campaign": {
+    "id": "sabesp_expansao_2026",
+    "since": "2022-05-02",
+    "planned_end": "2026-12-31",
+    "effective_end_at_audit": "2026-12-04",
+    "promote_automatically": false
+  },
+  "gaps_before_this_execution": [
+    "url-level scrape outcomes not persisted from SiteScraper",
+    "nine mandatory sources disabled pending P2/P4",
+    "exame insight routes not separated from wp-json"
+  ],
+  "implemented_in_branch": [
+    "sabesp_expansao_2026 campaign + source_registry",
+    "scrapers_expansion.yaml site contracts",
+    "ScrapeAttempt logging + matrix coverage_status",
+    "document_views + eligibility v5 greve operacional",
+    "documentation strata correction DR-038"
+  ],
+  "pending": [
+    "P2 live DOM/endpoints per adapter",
+    "P4-P7 full matrix production run",
+    "P8 candidate build and v2 diff",
+    "human acceptance benchmark 30+30 per source"
+  ]
+}

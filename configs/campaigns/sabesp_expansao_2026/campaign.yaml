@@ -1,0 +1,53 @@
+schema_version: "campaign_1"
+campaign_id: sabesp_expansao_2026
+description: >
+  Recoleta candidata ampliada (2022-05-02→2026-12-31 planejado) com fontes jornalísticas
+  e institucionais. Sem promoção automática; rotulação 120×3 intocada.
+official_data_immutable: true
+promote_automatically: false
+inherits_period_from: null
+sector:
+  id: water_utilities_br
+entities_profile:
+  config: configs/entities.yaml
+discovery:
+  queries:
+    - Sabesp
+    - SBSP3
+    - abastecimento Sabesp
+    - manutenção Sabesp
+    - qualidade da água Sabesp
+    - Arsesp Sabesp
+    - interrupção Sabesp
+    - greve Sabesp
+run_defaults:
+  since: "2022-05-02"
+  until: "2026-12-04"
+  planned_end: "2026-12-31"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers_expansion.yaml
+  timezone: America/Sao_Paulo
+paths:
+  runs_root: data/campaigns/sabesp_expansao_2026/scrapers/runs
+  candidates_root: data/campaigns/sabesp_expansao_2026/datasets/candidates
+  scrape_reports: outputs/campaigns/sabesp_expansao_2026/scrape
+sites:
+  - g1_economia
+  - infomoney
+  - money_times
+  - valor
+  - exame
+  - agencia_brasil
+  - midia_ninja
+  - agencia_publica
+  - sabesp_noticias
+  - sabesp_ri
+  - arsesp
+  - cetesb
+  - mp_sp
+  - cvm_ipe
+queries_version: sabesp_expansion_v1
+document_views_version: document_views_v1
+decision_refs:
+  - DR-038

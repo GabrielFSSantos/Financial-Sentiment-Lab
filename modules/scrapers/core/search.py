@@ -19,6 +19,9 @@ from modules.scrapers.core.http import fetch_text
 logger = logging.getLogger(__name__)
 
 _ARTICLE_DATE_IN_URL = re.compile(r"/(\d{4})/(\d{2})/(\d{2})/")
+_AB_NOTICIA_DATE = re.compile(r"/noticia/(\d{4})-(\d{2})/(\d{2})/")
+_AB_NOTICIA_YM = re.compile(r"/noticia/(\d{4})-(\d{2})/")
+_SABESP_SLUG_DATE = re.compile(r"-(\d{2})-(\d{2})-(\d{4})(?:/)?$")
 
 
 @dataclass(frozen=True)
@@ -52,13 +55,23 @@ def discover_links(
         scraping_with_dates.setdefault("api_after", f"{since}T00:00:00")
         scraping_with_dates.setdefault("rss_since", since)
         scraping_with_dates.setdefault("playwright_since", since)
+        scraping_with_dates.setdefault("sitemap_since", since)
+        scraping_with_dates.setdefault("listing_since", since)
     if until:
         scraping_with_dates.setdefault("api_before", f"{until}T23:59:59")
         scraping_with_dates.setdefault("rss_until", until)
         scraping_with_dates.setdefault("playwright_until", until)
+        scraping_with_dates.setdefault("sitemap_until", until)
+        scraping_with_dates.setdefault("listing_until", until)
 
     if normalized == "wordpress_api":
         return _wordpress_api(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+    if normalized in {"sitemap_query", "sitemap"}:
+        return _sitemap_query(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+    if normalized in {"listing_crawl", "html_listing"}:
+        return _html_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
+    if normalized == "playwright_listing":
+        return _playwright_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
     if normalized == "rss":
         return _rss_feed(scraping=scraping_with_dates, queries=queries, timeout=timeout)
     if normalized == "playwright":
@@ -118,13 +131,27 @@ def _resolve_search_result_url(href: str) -> str:
 
 
 def _date_from_article_url(url: str) -> date | None:
-    match = _ARTICLE_DATE_IN_URL.search(str(url or ""))
-    if not match:
-        return None
-    try:
-        return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
-    except ValueError:
-        return None
+    raw = str(url or "")
+    for pattern in (_AB_NOTICIA_DATE, _ARTICLE_DATE_IN_URL):
+        match = pattern.search(raw)
+        if match:
+            try:
+                return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+            except ValueError:
+                pass
+    ym = _AB_NOTICIA_YM.search(raw)
+    if ym:
+        try:
+            return date(int(ym.group(1)), int(ym.group(2)), 1)
+        except ValueError:
+            return None
+    sab = _SABESP_SLUG_DATE.search(raw.rstrip("/").split("/")[-1])
+    if sab:
+        try:
+            return date(int(sab.group(3)), int(sab.group(2)), int(sab.group(1)))
+        except ValueError:
+            return None
+    return None
 
 
 def _link_in_date_window(
@@ -341,6 +368,85 @@ def _playwright_search(
     return hits
 
 
+def _normalize_sitemap_loc(loc: str, base_url: str) -> str:
+    raw = str(loc or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith("http://"):
+        raw = "https://" + raw[len("http://") :]
+    if raw.startswith("/"):
+        return urljoin(base_url, raw)
+    return raw
+
+
+def _sitemap_query(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+) -> list[SearchHit]:
+    index_url = str(scraping.get("sitemap_index_url", "")).strip()
+    if not index_url:
+        return []
+    base_url = str(scraping.get("base_url", "")).strip() or index_url
+    max_pages = int(scraping.get("sitemap_max_pages", 16))
+    require_term_in_url = bool(scraping.get("sitemap_require_term_in_url", True))
+    article_pattern = scraping.get("article_url_pattern")
+    pattern = re.compile(str(article_pattern)) if article_pattern else None
+    exclude = tuple(str(item) for item in scraping.get("link_exclude_substrings") or ())
+    since_date = _parse_iso_date(str(scraping.get("sitemap_since", scraping.get("api_after", ""))[:10]))
+    until_date = _parse_iso_date(str(scraping.get("sitemap_until", scraping.get("api_before", ""))[:10]))
+    query_terms = tuple(str(q).strip().lower() for q in queries if str(q).strip())
+
+    page_urls: list[str] = [index_url]
+    if scraping.get("sitemap_paginated_index"):
+        page_urls = [f"{index_url}?page={n}" for n in range(1, max_pages + 1)]
+
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    for page_url in page_urls:
+        try:
+            xml_payload = fetch_text(page_url, timeout=timeout)
+        except Exception as exc:
+            logger.warning("Falha ao buscar sitemap %s: %s", page_url, exc)
+            continue
+        try:
+            root = ET.fromstring(xml_payload.encode("utf-8"))
+        except ET.ParseError:
+            continue
+        tag_urls = root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+        if not tag_urls:
+            tag_urls = root.findall("url")
+        if not tag_urls:
+            continue
+        for url_node in tag_urls:
+            loc = _normalize_sitemap_loc(url_node.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") or url_node.findtext("loc") or "", base_url)
+            if not loc or loc in seen:
+                continue
+            if any(token in loc for token in exclude):
+                continue
+            if pattern is not None and not pattern.search(loc):
+                continue
+            loc_l = loc.lower()
+            if require_term_in_url and query_terms and not any(t in loc_l for t in query_terms):
+                continue
+            lastmod_raw = (
+                url_node.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod")
+                or url_node.findtext("lastmod")
+                or ""
+            )
+            published = _parse_rss_date(lastmod_raw) if lastmod_raw else ""
+            item_date = _date_from_article_url(loc) or _parse_iso_date(published)
+            if item_date and since_date and item_date < since_date:
+                continue
+            if item_date and until_date and item_date > until_date:
+                continue
+            seen.add(loc)
+            published_iso = item_date.isoformat() if item_date else published
+            hits.append(SearchHit(url=loc, published=published_iso))
+    return hits
+
+
 def _wordpress_api(
     *,
     scraping: Mapping[str, Any],
@@ -454,6 +560,204 @@ def _rss_feed(
                 continue
         seen.add(link)
         hits.append(SearchHit(url=link, title=title, published=published))
+    return hits
+
+
+def _html_listing(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+) -> list[SearchHit]:
+    list_urls = scraping.get("listing_urls") or scraping.get("list_urls") or []
+    if isinstance(list_urls, str):
+        list_urls = [list_urls]
+    listing_max_pages = max(1, int(scraping.get("listing_max_pages", 1)))
+    page_param = str(scraping.get("listing_page_param", "page")).strip() or "page"
+    base_url = str(scraping.get("base_url", "")).strip()
+    link_selector = str(scraping.get("link_selector", "a[href*='/noticia/']"))
+    exclude = tuple(str(item) for item in scraping.get("link_exclude_substrings") or ())
+    article_pattern = scraping.get("article_url_pattern")
+    pattern = re.compile(str(article_pattern)) if article_pattern else None
+    since_date = _parse_iso_date(str(scraping.get("listing_since", scraping.get("api_after", ""))[:10]))
+    until_date = _parse_iso_date(str(scraping.get("listing_until", scraping.get("api_before", ""))[:10]))
+    query_terms = tuple(str(q).strip().lower() for q in queries if str(q).strip())
+    if scraping.get("listing_ignore_queries"):
+        query_terms = ()
+    match_in_url_only = bool(scraping.get("listing_match_url_only", False))
+
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    for list_url in list_urls:
+        if not str(list_url).strip():
+            continue
+        page_urls: list[str] = []
+        for page_idx in range(1, listing_max_pages + 1):
+            root = str(list_url).strip()
+            if page_idx == 1:
+                page_urls.append(root)
+            else:
+                sep = "&" if "?" in root else "?"
+                page_urls.append(f"{root}{sep}{page_param}={page_idx}")
+        for page_idx, listing_page_url in enumerate(page_urls, start=1):
+            try:
+                listing_html = fetch_text(listing_page_url, timeout=timeout)
+            except Exception as exc:
+                logger.warning("Falha ao listar %s: %s", listing_page_url, exc)
+                continue
+            hits_before = len(hits)
+            _html_listing_collect_from_html(
+                listing_html,
+                base_url=base_url or str(list_url).strip(),
+                link_selector=link_selector,
+                exclude=exclude,
+                pattern=pattern,
+                query_terms=query_terms,
+                match_in_url_only=match_in_url_only,
+                since_date=since_date,
+                until_date=until_date,
+                seen=seen,
+                hits=hits,
+            )
+            if page_idx > 1 and len(hits) == hits_before:
+                break
+    if scraping.get("sitemap_supplement"):
+        extra = _sitemap_query(scraping=scraping, queries=queries, timeout=timeout)
+        for hit in extra:
+            if hit.url in seen:
+                continue
+            item_date = _date_from_article_url(hit.url) or _parse_iso_date((hit.published or "")[:10])
+            if item_date and since_date and item_date < since_date:
+                continue
+            if item_date and until_date and item_date > until_date:
+                continue
+            seen.add(hit.url)
+            hits.append(hit)
+    return hits
+
+
+def _html_listing_collect_from_html(
+    listing_html: str,
+    *,
+    base_url: str,
+    link_selector: str,
+    exclude: tuple[str, ...],
+    pattern: re.Pattern[str] | None,
+    query_terms: tuple[str, ...],
+    match_in_url_only: bool,
+    since_date: date | None,
+    until_date: date | None,
+    seen: set[str],
+    hits: list[SearchHit],
+) -> None:
+    soup = parse_html(listing_html)
+    for anchor in soup.select(link_selector):
+        href = anchor.get("href")
+        if not href:
+            continue
+        link = href.strip()
+        if not link.startswith("http"):
+            link = urljoin(base_url, link)
+        if link in seen:
+            continue
+        if any(token in link for token in exclude):
+            continue
+        if pattern is not None and not pattern.search(link):
+            continue
+        title = (anchor.get_text(" ", strip=True) or "").lower()
+        link_l = link.lower()
+        if query_terms:
+            in_url = any(t in link_l for t in query_terms)
+            in_title = any(t in title for t in query_terms)
+            if match_in_url_only and not in_url:
+                continue
+            if not match_in_url_only and not (in_url or in_title):
+                continue
+        item_date = _date_from_article_url(link)
+        if item_date and since_date and item_date < since_date:
+            continue
+        if item_date and until_date and item_date > until_date:
+            continue
+        seen.add(link)
+        published = item_date.isoformat() if item_date else ""
+        hits.append(SearchHit(url=link, title=anchor.get_text(" ", strip=True), published=published))
+
+
+def _playwright_listing(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+) -> list[SearchHit]:
+    from modules.scrapers.core.playwright_html import fetch_page_html
+
+    pseudo = dict(scraping)
+    pseudo["search_strategy"] = "html_listing"
+    list_urls = pseudo.get("listing_urls") or pseudo.get("list_urls") or []
+    if isinstance(list_urls, str):
+        list_urls = [list_urls]
+    wait_ms = int(pseudo.get("playwright_wait_ms", 2500))
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    link_selector = str(pseudo.get("link_selector", "a[href]"))
+    exclude = tuple(str(item) for item in pseudo.get("link_exclude_substrings") or ())
+    article_pattern = pseudo.get("article_url_pattern")
+    pattern = re.compile(str(article_pattern)) if article_pattern else None
+    since_date = _parse_iso_date(str(pseudo.get("listing_since", pseudo.get("api_after", ""))[:10]))
+    until_date = _parse_iso_date(str(pseudo.get("listing_until", pseudo.get("api_before", ""))[:10]))
+    query_terms = tuple(str(q).strip().lower() for q in queries if str(q).strip())
+    if pseudo.get("listing_ignore_queries"):
+        query_terms = ()
+    match_in_url_only = bool(pseudo.get("listing_match_url_only", False))
+    base_url = str(pseudo.get("base_url", "")).strip()
+    listing_end_slugs = tuple(
+        str(s).strip("/")
+        for s in (pseudo.get("listing_exclude_index_slugs") or ("noticias", "utilidade-publica"))
+    )
+
+    for list_url in list_urls:
+        if not str(list_url).strip():
+            continue
+        try:
+            listing_html = fetch_page_html(str(list_url).strip(), timeout=timeout, wait_ms=wait_ms)
+        except Exception as exc:
+            logger.warning("Falha playwright listing %s: %s", list_url, exc)
+            continue
+        soup = parse_html(listing_html)
+        for anchor in soup.select(link_selector):
+            href = anchor.get("href")
+            if not href:
+                continue
+            link = href.strip()
+            if not link.startswith("http"):
+                link = urljoin(base_url or str(list_url), link)
+            slug = link.rstrip("/").split("/")[-1]
+            if slug in listing_end_slugs:
+                continue
+            if link in seen:
+                continue
+            if any(token in link for token in exclude):
+                continue
+            if pattern is not None and not pattern.search(link):
+                continue
+            title_raw = anchor.get_text(" ", strip=True)
+            title = title_raw.lower()
+            link_l = link.lower()
+            if query_terms:
+                in_url = any(t in link_l for t in query_terms)
+                in_title = any(t in title for t in query_terms)
+                if match_in_url_only and not in_url:
+                    continue
+                if not match_in_url_only and not (in_url or in_title):
+                    continue
+            item_date = _date_from_article_url(link)
+            if item_date and since_date and item_date < since_date:
+                continue
+            if item_date and until_date and item_date > until_date:
+                continue
+            seen.add(link)
+            published = item_date.isoformat() if item_date else ""
+            hits.append(SearchHit(url=link, title=title_raw, published=published))
     return hits
 
 

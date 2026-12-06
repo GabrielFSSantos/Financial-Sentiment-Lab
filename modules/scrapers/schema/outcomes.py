@@ -13,6 +13,9 @@ class ScrapeOutcome(str, Enum):
     FETCH_TIMEOUT = "fetch_timeout"
     FETCH_ERROR = "fetch_error"
     ACCESS_RESTRICTED = "access_restricted"
+    NOT_FOUND = "not_found"
+    SHELL_NO_CONTENT = "shell_no_content"
+    LISTING_CARD = "listing_card"
     BODY_MISSING = "body_missing"
     TITLE_ONLY = "title_only"
     PARTIAL_BODY = "partial_body"
@@ -23,6 +26,28 @@ class ScrapeOutcome(str, Enum):
     DUPLICATE = "duplicate"
     DATE_OUT_OF_SCOPE = "date_out_of_scope"
     ELIGIBLE = "eligible"
+    LIMIT_ARTICLES_REACHED = "limit_articles_reached"
+    LIMIT_FETCH_MISSES = "limit_fetch_misses"
+
+
+@dataclass(frozen=True)
+class ScrapeRunMeta:
+    """Resumo de parada da rodada (não é tentativa por URL)."""
+
+    site_key: str
+    outcome: ScrapeOutcome
+    detail: str
+    hits_seen: int = 0
+    records_eligible: int = 0
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "site_key": self.site_key,
+            "outcome": self.outcome.value,
+            "detail": self.detail,
+            "hits_seen": self.hits_seen,
+            "records_eligible": self.records_eligible,
+        }
 
 
 @dataclass
@@ -57,6 +82,11 @@ class ScrapeAttempt:
             ScrapeOutcome.DUPLICATE,
             ScrapeOutcome.DATE_OUT_OF_SCOPE,
         }
+
+
+def append_url_attempts(path, attempts: list[ScrapeAttempt]) -> None:
+    for att in attempts:
+        append_attempt_log(path, att.to_json())
 
 
 def append_attempt_log(path, payload: dict[str, Any]) -> None:

@@ -28,14 +28,18 @@ from modules.scrapers.cli.matrix_run import (
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.pipeline.runner import run_scrape
 from modules.scrapers.runtime.playwright_preflight import PlaywrightRuntimeError, run_playwright_smoke
-from modules.scrapers.schema.outcomes import append_attempt_log
+from modules.scrapers.campaign.coverage_status import matrix_coverage_status
+from modules.scrapers.schema.outcomes import ScrapeRunMeta, append_attempt_log
 
 
 def _site_uses_playwright(configuration, site_key: str) -> bool:
     for site in configuration.sites:
         if site.key == site_key:
             strat = str(site.scraping.get("search_strategy", "")).lower()
-            return strat == "playwright"
+            if strat in {"playwright", "playwright_listing"}:
+                return True
+            if bool(site.scraping.get("playwright_fetch")):
+                return True
     return False
 
 
@@ -88,12 +92,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--run-id", required=True)
     p.add_argument("--site", help="Rodar só um portal")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--since", help="Sobrescreve início da janela (YYYY-MM-DD)")
+    p.add_argument("--until", help="Sobrescreve fim da janela (YYYY-MM-DD)")
     args = p.parse_args(argv)
     cfg_path = PROJECT_ROOT / args.config
     campaign = load_campaign(cfg_path)
     defaults = campaign.run_defaults
-    since = str(defaults.get("since", "2022-05-02"))
-    until = str(defaults.get("until", "2024-04-30"))
+    since = str(args.since or defaults.get("since", "2022-05-02"))
+    until = str(args.until or defaults.get("until", "2024-04-30"))
     sites = list(campaign.sites)
     if args.site:
         sites = [args.site]
@@ -182,25 +188,65 @@ def main(argv: list[str] | None = None) -> int:
                     entry["status"] = "skipped_resume"
                     log.append(entry)
                     continue
+                if not configuration.enabled_sites(site_key=site_key):
+                    entry["status"] = "skipped_disabled"
+                    entry["coverage_status"] = "not_executed"
+                    entry["error"] = "site_disabled_in_scrapers_config"
+                    log.append(entry)
+                    append_attempt_log(attempts_path, entry)
+                    continue
                 if playwright_blocked and site_key in playwright_sites:
                     entry["status"] = "skipped_playwright"
                     entry["error"] = "playwright_preflight_failed"
+                    entry["coverage_status"] = matrix_coverage_status(
+                        run_meta=None,
+                        cell_error=entry["error"],
+                        playwright_skipped=True,
+                    )
                     log.append(entry)
                     append_attempt_log(attempts_path, entry)
                     continue
                 try:
+                    cell_attempts = (
+                        run_root
+                        / "url_attempts"
+                        / f"{site_key}_{w_since}_{w_until}.jsonl"
+                    )
+                    cell_attempts.parent.mkdir(parents=True, exist_ok=True)
+                    cell_config = configuration.__class__(
+                        project_root=configuration.project_root,
+                        defaults={
+                            **dict(configuration.defaults),
+                            "url_attempts_log": str(cell_attempts),
+                        },
+                        sites=configuration.sites,
+                    )
+                    meta_sink: list[ScrapeRunMeta] = []
                     added = run_scrape(
-                        configuration,
+                        cell_config,
                         since=w_since,
                         until=w_until,
                         site_key=site_key,
                         use_state=False,
+                        run_meta_sink=meta_sink,
                     )
                     entry["status"] = "ok"
                     entry["added_rows"] = added
+                    if meta_sink:
+                        entry["run_meta"] = meta_sink[-1].to_json()
+                    entry["coverage_status"] = matrix_coverage_status(
+                        run_meta=meta_sink[-1] if meta_sink else None,
+                        cell_error=None,
+                        playwright_skipped=False,
+                    )
                 except Exception as exc:
                     entry["status"] = "error"
                     entry["error"] = str(exc)
+                    entry["coverage_status"] = matrix_coverage_status(
+                        run_meta=None,
+                        cell_error=str(exc),
+                        playwright_skipped=False,
+                    )
                     exit_code = 1
                 log.append(entry)
                 (reports_dir / f"{site_key}_{w_since}_{w_until}.json").write_text(

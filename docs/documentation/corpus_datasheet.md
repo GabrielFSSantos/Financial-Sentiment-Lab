@@ -53,6 +53,18 @@ Coleta histórica por scrapers por veículo; merge strict Sabesp; heurísticas o
 
 O candidato promovido constitui o **corpus oficial v2** (`corpus_official_v2_20261202`). A população de anotação e o sorteio de 120 itens foram recalibrados para **475** e manifesto DEFINITIVE de 2026-12-02. Campanha de rotulação liberada com `g1_closed: false` (registro de apoio `CAMPANHA_LIBERADA_20261202.json`).
 
+### Estratos vazios no sorteio (correção documental)
+
+A população elegível tem **32** estratos trimestre×fonte; o sorteio DEFINITIVE alocou itens em **29** estratos com documentos sorteados. Três estratos tinham população N>0 mas **zero** itens na amostra de 120 (limitação do alocador proporcional em estratos pequenos — o sorteio **não** foi refeito):
+
+| Estrato | N população | N amostra |
+|---------|-------------|-----------|
+| 2022-Q3 \| InfoMoney | 2 | 0 |
+| 2024-Q1 \| Money Times | 2 | 0 |
+| 2024-Q1 \| Valor Econômico | 1 | 0 |
+
+Expansão de corpus candidata: campanha `sabesp_expansao_2026` (ver `07_campaigns_and_datasets.md` e `collection_protocol_sabesp_expansion.md`).
+
 ## Limitações conhecidas
 
 - Exame: predominância de corpo igual ao título (quarentena analítica); matriz adicionou 1 registro; recuperação dirigida utilizável = 0.

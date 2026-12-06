@@ -1,0 +1,22 @@
+{
+  "phase": "P4+pilot",
+  "generated_at": "2026-12-06T19:30:00+00:00",
+  "run_id": "pilot_july2024_p4",
+  "window": { "since": "2024-07-01", "until": "2024-07-31" },
+  "sites": ["agencia_brasil", "midia_ninja", "agencia_publica", "exame"],
+  "results": {
+    "agencia_brasil": { "added_rows": 0, "note": "listagem+páginas sem Sabesp elegível na janela" },
+    "midia_ninja": { "added_rows": 3 },
+    "agencia_publica": { "added_rows": 0, "note": "WP API sem posts sabesp em jul/2024" },
+    "exame": { "added_rows": 14, "note": "fallback wp-json quando HTML bloqueia" }
+  },
+  "sabesp_noticias_smoke": {
+    "run_id": "pilot_sabesp_dec2026",
+    "window": { "since": "2026-12-01", "until": "2026-12-04" },
+    "added_rows": 13
+  },
+  "artifacts": {
+    "matrix_summary": "outputs/campaigns/sabesp_expansao_2026/scrape/pilot_july2024_p4/matrix_summary.json",
+    "raw_csv": "data/campaigns/sabesp_expansao_2026/scrapers/runs/pilot_july2024_p4/raw/"
+  }
+}

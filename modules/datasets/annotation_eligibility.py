@@ -53,8 +53,17 @@ _SUBSTANTIVE_SABESP_RE = re.compile(
     r"\b(lucro|receita|prejuízo|prejuizo|ebitda|tarifa|reajuste|concessão|concessao|"
     r"dividendo|resultado|arsesp|obras?|"
     r"arrecada|contrato|agência|agencia|"
-    r"revisão tarifária|ad referendum)\b",
+    r"revisão tarifária|ad referendum|"
+    r"manutenção|manutencao|interrupção|interrupcao|abastecimento|pressão|pressao|"
+    r"qualidade da água|qualidade da agua|contaminação|contaminacao|vazamento|"
+    r"fiscalização|fiscalizacao|multa|autuação|autuacao|greve|negociação|negociacao|"
+    r"terceirização|terceirizacao|restabelecimento|hidrômetro|hidrometro)\b",
     re.IGNORECASE,
+)
+_OPERATIONAL_GREVE_RE = re.compile(
+    r"\b(greve|paralisa(ção|cao)|assembleia).{0,120}\b(sabesp|sbsp3)\b|"
+    r"\b(sabesp|sbsp3)\b.{0,120}\b(greve|paralisa(ção|cao)|assembleia)",
+    re.IGNORECASE | re.DOTALL,
 )
 _SABESP_CORPORATE_FACT_RE = re.compile(
     r"\b(sabesp|sbsp3)\b.{0,100}\b(investimento|privatiza(ção|cao)|lucro|receita|"
@@ -270,13 +279,8 @@ def _has_substantive_sabesp_fact(titulo: str, noticia: str) -> bool:
         for sent in re.split(r"[.!?]\s+", w):
             if not _SABESP_RE.search(sent):
                 continue
-            if re.search(r"greve|apoiou a greve", sent, re.IGNORECASE):
-                if not re.search(
-                    r"\b(sabesp|sbsp3)\b.{0,90}\b(lucro|receita|tarifa|reajuste|resultado|ebitda)\b",
-                    sent,
-                    re.IGNORECASE,
-                ):
-                    continue
+            if _OPERATIONAL_GREVE_RE.search(sent):
+                return True
             if _SABESP_CORPORATE_FACT_RE.search(sent):
                 return True
             for m in _SABESP_RE.finditer(sent):

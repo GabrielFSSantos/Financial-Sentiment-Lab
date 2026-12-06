@@ -1,0 +1,62 @@
+{
+  "phase": "P4+pilot_6m",
+  "generated_at": "2026-12-06T18:50:30+00:00",
+  "requirement": "piloto matriz >= 6 meses (sem alterar rotulação 120×3 ou corpus v2)",
+  "runs": {
+    "pilot_6m_2024h1": {
+      "config": "configs/campaigns/sabesp_expansao_2026/pilot_matrix_6months.yaml",
+      "window": "2024-01-01 .. 2024-06-30",
+      "cells": 24,
+      "sites": ["agencia_brasil", "midia_ninja", "agencia_publica", "exame"],
+      "docs_added_total": 103,
+      "by_site": {
+        "agencia_brasil": { "added_rows": 0, "hits_seen": 0 },
+        "midia_ninja": { "added_rows": 2, "hits_seen": 2 },
+        "agencia_publica": { "added_rows": 2, "hits_seen": 2 },
+        "exame": { "added_rows": 99, "hits_seen": 107 }
+      },
+      "matrix_summary": "outputs/campaigns/sabesp_expansao_2026/scrape/pilot_6m_2024h1/matrix_summary.json"
+    },
+    "pilot_spread_6m": {
+      "config": "configs/campaigns/sabesp_expansao_2026/pilot_matrix_spread.yaml",
+      "runner": "scripts/run_expansion_pilot_months.py",
+      "pilot_months": ["2022-05", "2022-11", "2023-06", "2024-07", "2025-03", "2026-02"],
+      "cells": 24,
+      "docs_added_total": 58,
+      "by_site": {
+        "agencia_brasil": { "added_rows": 0 },
+        "midia_ninja": { "added_rows": 3 },
+        "agencia_publica": { "added_rows": 2 },
+        "exame": { "added_rows": 53 }
+      },
+      "matrix_summary": "outputs/campaigns/sabesp_expansao_2026/scrape/pilot_spread_6m/matrix_summary.json",
+      "runner_log": "outputs/campaigns/sabesp_expansao_2026/scrape/pilot_spread_6m/pilot_spread_log.json"
+    },
+    "prior": {
+      "pilot_july2024_p4": "docs/research_trail/expansion_p4_pilot_july2024.json",
+      "pilot_sabesp_dec2026": { "docs": 13, "site": "sabesp_noticias" }
+    }
+  },
+  "adjustments_this_session": [
+    {
+      "item": "sitemap_supplement",
+      "where": "modules/scrapers/core/search.py + agencia_brasil scraping",
+      "effect": "0 hits em jan–jun/2024; sitemap legado fora da janela"
+    },
+    {
+      "item": "run_expansion_pilot_months.py",
+      "where": "scripts/",
+      "effect": "meses esparsos sem varrer run_defaults inteiro"
+    }
+  ],
+  "aggregate": {
+    "distinct_months_sampled": 12,
+    "matrix_docs_4sources": 161,
+    "note": "sem deduplicar URL entre runs; Sabesp portal e jul/2024 fora desta soma"
+  },
+  "next_plan_steps": [
+    "AB: rota de arquivo/busca histórica (além de capa paginada)",
+    "Habilitar arsesp/cetesb/mp_sp ou sabesp_ri stub→live conforme P4+",
+    "P5–P6: benchmarks 30+30 e casos do protocolo §11.2"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "phase": "P2",
+  "generated_at": "2026-12-06T19:00:00+00:00",
+  "live_inspection": {
+    "agencia_brasil": {
+      "discovery": "listing_crawl (economia, meio-ambiente, saude)",
+      "search_s_param": "inoperante (homepage)",
+      "sitemap": "arquivo legado; poucos slugs sabesp pós-2022",
+      "pilot_scrape": {
+        "2024-07": 0,
+        "2026-12-01_2026-12-04": 0,
+        "note": "14 URLs descobertas em dez/2026; nenhuma com entidade Sabesp no corpo (strict)"
+      }
+    },
+    "midia_ninja": {
+      "discovery": "rss search feed",
+      "pilot_scrape_2024-07": 3
+    },
+    "agencia_publica": {
+      "discovery": "wp-json search=sabesp",
+      "playwright_search": "nao filtra",
+      "pilot_scrape_2026-02": 1
+    },
+    "exame": {
+      "insight_sentinel": "404_html_anonimo",
+      "wp_slug_fallback": "implementado",
+      "wp_search_hits_sample": 300
+    }
+  },
+  "enabled_in_scrapers_expansion": [
+    "agencia_brasil",
+    "midia_ninja",
+    "agencia_publica",
+    "exame"
+  ],
+  "next_p4": [
+    "paginacao arquivo AB",
+    "sabesp_noticias DOM",
+    "arsesp/cetesb/mp_sp playwright"
+  ]
+}

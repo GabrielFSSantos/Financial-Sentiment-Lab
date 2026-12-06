@@ -1,0 +1,39 @@
+schema_version: "campaign_1"
+campaign_id: sabesp_expansao_2026
+description: "Piloto — 6 meses esparsos (2022–2026) para cobertura temporal."
+official_data_immutable: true
+promote_automatically: false
+sector:
+  id: water_utilities_br
+entities_profile:
+  config: configs/entities.yaml
+discovery:
+  queries:
+    - Sabesp
+    - SBSP3
+run_defaults:
+  since: "2022-05-02"
+  until: "2026-02-28"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers_expansion.yaml
+paths:
+  runs_root: data/campaigns/sabesp_expansao_2026/scrapers/runs
+  candidates_root: data/campaigns/sabesp_expansao_2026/datasets/candidates
+  scrape_reports: outputs/campaigns/sabesp_expansao_2026/scrape
+sites:
+  - agencia_brasil
+  - midia_ninja
+  - agencia_publica
+  - exame
+# Meses alvo: scripts/run_expansion_pilot_months.py (não usar collect_matrix só com este YAML)
+pilot_months:
+  - "2022-05"
+  - "2022-11"
+  - "2023-06"
+  - "2024-07"
+  - "2025-03"
+  - "2026-02"
+queries_version: sabesp_expansion_pilot_spread
+decision_refs:
+  - DR-038

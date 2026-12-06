@@ -4,6 +4,7 @@
 
 - Template: `configs/campaigns/_template/campaign.yaml`
 - Validação: `configs/campaigns/sabesp_scraper_validation/campaign.yaml`
+- Expansão (DR-038): `configs/campaigns/sabesp_expansao_2026/campaign.yaml` + `configs/scrapers_expansion.yaml`
 - Matriz: `python -m modules.scrapers.cli.collect_matrix --run-id <id>`
 
 ## Reconciliação e candidato (sem promoção)

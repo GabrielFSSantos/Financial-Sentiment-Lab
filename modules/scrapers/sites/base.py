@@ -13,6 +13,7 @@ from modules.scrapers.core.http import fetch_text, sleep
 from modules.scrapers.core.search import SearchHit, discover_links
 from modules.scrapers.pipeline.state import is_url_seen
 from modules.scrapers.schema.entities import PENDING_COMPANY, resolve_entity_runtime
+from modules.scrapers.schema.outcomes import ScrapeAttempt, ScrapeOutcome, ScrapeRunMeta
 from modules.datasets.corpus_quality import passes_strict_corpus_gate
 from modules.scrapers.schema.csv import normalize_url
 
@@ -30,6 +31,7 @@ class SiteScraper:
         self.defaults = configuration.defaults
         self.scraping: Mapping[str, Any] = site.scraping
         self._entity_runtime = resolve_entity_runtime(self.defaults)
+        self.last_run_meta: ScrapeRunMeta | None = None
 
     def scrape(
         self,
@@ -61,11 +63,18 @@ class SiteScraper:
         )
 
         records: list[dict[str, str]] = []
+        url_attempts: list[ScrapeAttempt] = []
         seen_urls: set[str] = set()
         max_misses = int(self.defaults.get("max_fetch_misses", 25))
         misses = 0
+        hits_seen = 0
+        stop_outcome = ScrapeOutcome.ELIGIBLE
+        stop_detail = "completed"
         for hit in hits:
+            hits_seen += 1
             if len(records) >= max_articles:
+                stop_outcome = ScrapeOutcome.LIMIT_ARTICLES_REACHED
+                stop_detail = f"max_articles_per_site={max_articles}"
                 break
             record, miss_kind = self._fetch_article(
                 hit,
@@ -77,6 +86,7 @@ class SiteScraper:
                 seen_urls=seen_urls,
                 state=state,
                 collection_mode=collection_mode,
+                url_attempts=url_attempts,
             )
             if record is not None:
                 records.append(record)
@@ -85,7 +95,22 @@ class SiteScraper:
             if miss_kind == "operational":
                 misses += 1
                 if misses >= max_misses:
+                    stop_outcome = ScrapeOutcome.LIMIT_FETCH_MISSES
+                    stop_detail = f"max_fetch_misses={max_misses}"
                     break
+        self.last_run_meta = ScrapeRunMeta(
+            site_key=self.site.key,
+            outcome=stop_outcome,
+            detail=stop_detail,
+            hits_seen=hits_seen,
+            records_eligible=len(records),
+        )
+        attempts_log = self.defaults.get("url_attempts_log")
+        if attempts_log and url_attempts:
+            from modules.scrapers.schema.outcomes import append_url_attempts
+            from pathlib import Path
+
+            append_url_attempts(Path(str(attempts_log)), url_attempts)
         return records
 
     def _fetch_article(
@@ -100,12 +125,30 @@ class SiteScraper:
         seen_urls: set[str],
         state: Mapping[str, Any] | None,
         collection_mode: str,
+        url_attempts: list[ScrapeAttempt] | None = None,
+        prefetched_html: str | None = None,
     ) -> tuple[dict[str, str] | None, str]:
         article_url = hit.url.strip()
         normalized = normalize_url(article_url)
+        def _log(outcome: ScrapeOutcome, detail: str, record_id: str | None = None) -> None:
+            if url_attempts is None:
+                return
+            url_attempts.append(
+                ScrapeAttempt(
+                    url=article_url,
+                    site_key=self.site.key,
+                    outcome=outcome,
+                    record_id=record_id,
+                    query=hit.title or None,
+                    detail=detail,
+                )
+            )
+
         if not normalized or normalized in seen_urls:
+            _log(ScrapeOutcome.DUPLICATE, "seen_in_run")
             return None, "reject"
         if state is not None and is_url_seen(state, normalized):
+            _log(ScrapeOutcome.DUPLICATE, "seen_in_state")
             return None, "reject"
         seen_urls.add(normalized)
 
@@ -118,8 +161,9 @@ class SiteScraper:
         fonte = str(self.scraping.get("fonte") or self.site.display_name or self.site.key)
 
         try:
-            article_html = fetch_text(article_url, timeout=timeout)
-        except Exception:
+            article_html = prefetched_html if prefetched_html is not None else fetch_text(article_url, timeout=timeout)
+        except Exception as exc:
+            _log(ScrapeOutcome.FETCH_ERROR, str(exc)[:240])
             return None, "operational"
         sleep(delay)
 
@@ -128,8 +172,15 @@ class SiteScraper:
         body = extract_paragraphs(soup, body_selector)
         combined = f"{title} {body}".strip()
         if len(combined) < min_chars:
+            outcome = (
+                ScrapeOutcome.TITLE_ONLY
+                if title and len(title.strip()) >= min_chars and not body.strip()
+                else ScrapeOutcome.BODY_MISSING
+            )
+            _log(outcome, f"min_chars={min_chars} len={len(combined)}")
             return None, "reject"
         if not passes_strict_corpus_gate(title, body, url=article_url):
+            _log(ScrapeOutcome.QUALITY_REJECTED, "strict_corpus_gate")
             return None, "reject"
 
         matches = self._entity_runtime.match_entities(combined)
@@ -137,6 +188,7 @@ class SiteScraper:
             if collection_mode != "broad" or not self._entity_runtime.matches_sector_keywords(
                 combined
             ):
+                _log(ScrapeOutcome.ENTITY_NOT_FOUND, "no_entity_match")
                 return None, "reject"
             empresa = PENDING_COMPANY
             setor = str(self.defaults.get("sector_id", "Saneamento"))
@@ -149,21 +201,30 @@ class SiteScraper:
 
         parsed_date = hit.published or self._extract_date(soup, article_url, until_date)
         if not parsed_date:
+            _log(ScrapeOutcome.BODY_MISSING, "date_missing")
             return None, "reject"
 
         article_date = datetime.strptime(parsed_date, "%Y-%m-%d").date()
         if article_date < since_date or article_date > until_date:
+            _log(
+                ScrapeOutcome.DATE_OUT_OF_SCOPE,
+                f"{parsed_date} not in [{since_date},{until_date}]",
+            )
             return None, "reject"
 
         body_text = (body or "").strip()
         if collection_mode == "strict" and not body_text:
+            _log(ScrapeOutcome.BODY_MISSING, "strict_requires_body")
             return None, "reject"
         if not body_text and collection_mode != "broad":
+            _log(ScrapeOutcome.BODY_MISSING, "empty_body")
             return None, "reject"
 
         digest = hashlib.sha256(normalized.encode()).hexdigest()[:12]
+        record_id = f"{self.site.key}_{digest}"
+        _log(ScrapeOutcome.ELIGIBLE, "accepted", record_id=record_id)
         return {
-            "id": f"{self.site.key}_{digest}",
+            "id": record_id,
             "data": parsed_date,
             "empresa": empresa,
             "setor": setor,

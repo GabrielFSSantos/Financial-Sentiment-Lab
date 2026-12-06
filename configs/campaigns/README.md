@@ -8,5 +8,6 @@
 
 | [`sabesp_mestrado/`](sabesp_mestrado/) | Corpus oficial congelado (DR-037) — rotulação 120×3 |
 | [`sabesp_scraper_validation/`](sabesp_scraper_validation/) | Recoleta isolada; candidatos sem promoção automática |
+| [`sabesp_expansao_2026/`](sabesp_expansao_2026/) | Expansão de fontes e recoleta candidata 2022–2026 (DR-038); sem promoção automática |
 
 Campanhas históricas (Sabesp R0–R9, Marco 2, FNSPID, FinMarBa) foram retiradas do repositório; números e protocolos permanecem em [`docs/research_trail/`](../../docs/research_trail/). Campanhas executáveis ativas: **iti_v2**, **trilha_b**, **sabesp_mestrado** (dados), **sabesp_scraper_validation** (ferramenta).

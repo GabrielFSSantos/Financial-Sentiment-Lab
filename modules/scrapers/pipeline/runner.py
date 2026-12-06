@@ -17,6 +17,7 @@ from modules.scrapers.schema.entity_relations import (
     correlate_persisted_records,
     upsert_entity_relations,
 )
+from modules.scrapers.schema.outcomes import ScrapeRunMeta
 
 
 def import_scraper(adapter: str):
@@ -32,6 +33,7 @@ def run_scrape(
     until: str,
     site_key: str | None = None,
     use_state: bool = False,
+    run_meta_sink: list[ScrapeRunMeta] | None = None,
 ) -> int:
     sites = configuration.enabled_sites(site_key=site_key)
     if site_key and not sites:
@@ -49,6 +51,8 @@ def run_scrape(
                 until=until,
                 state=state if use_state else None,
             )
+            if run_meta_sink is not None and getattr(scraper, "last_run_meta", None) is not None:
+                run_meta_sink.append(scraper.last_run_meta)
             output_path = configuration.raw_dir / site.output_file
             total_rows, added_rows = append_records(output_path, records)
             persisted = correlate_persisted_records(output_path, records)

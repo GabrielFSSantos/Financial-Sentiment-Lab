@@ -1,0 +1,63 @@
+schema_version: source_registry_v1
+campaign_id: sabesp_expansao_2026
+planned_window:
+  since: "2022-05-02"
+  planned_end: "2026-12-31"
+  effective_end_note: Atualizar until em campaign.yaml conforme data de execução (fuso America/Sao_Paulo).
+sources:
+  - source_id: g1_economia
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.base.SiteScraper
+    status: enabled
+    legacy_id_alias: G1 Economia
+    discovery_routes: [site_search, editorial_paths]
+    risks: [editoria_mista, medidas_redirect]
+  - source_id: exame
+    group: journalistic_existing
+    adapter: modules.scrapers.sites.base.SiteScraper
+    status: enabled_revalidate
+    sentinel_urls:
+      - https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
+    risks: [wp_api_incompleto, rotas_insight, paywall]
+  - source_id: agencia_brasil
+    group: journalistic_new
+    status: enabled_limited
+    discovery: listing_crawl
+    entry: https://agenciabrasil.ebc.com.br/
+    limitation: capa de editorias sem arquivo paginado; sitemap desatualizado
+  - source_id: midia_ninja
+    group: journalistic_new
+    status: enabled
+    discovery: rss_search_feed
+    entry: https://midianinja.org/search/sabesp/feed/rss2/
+  - source_id: agencia_publica
+    group: journalistic_new
+    status: enabled
+    discovery: wordpress_api_search
+    entry: https://apublica.org/
+  - source_id: exame
+    group: journalistic_existing
+    status: enabled_revalidate
+    adapter: modules.scrapers.sites.exame.ExameScraper
+  - source_id: sabesp_noticias
+    group: institutional_corporate
+    adapter: modules.scrapers.sites.sabesp_portal.SabespPortalScraper
+    status: disabled_pending_p4
+  - source_id: sabesp_ri
+    group: institutional_corporate
+    adapter: modules.scrapers.sites.sabesp_portal.SabespRiScraper
+    status: disabled_pending_p4
+  - source_id: arsesp
+    group: institutional_public
+    status: disabled_pending_p2
+  - source_id: cetesb
+    group: institutional_public
+    status: disabled_pending_p2
+  - source_id: mp_sp
+    group: institutional_public
+    status: disabled_pending_p2
+  - source_id: cvm_ipe
+    group: regulated_distribution
+    adapter: modules.scrapers.sites.cvm_ipe.CvmIpeScraper
+    issuer_cnpj: "43.776.517/0001-80"
+    status: disabled_pending_p4

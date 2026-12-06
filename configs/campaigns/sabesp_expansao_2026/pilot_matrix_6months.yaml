@@ -1,0 +1,33 @@
+schema_version: "campaign_1"
+campaign_id: sabesp_expansao_2026
+description: >
+  Piloto matriz — 6 meses (jan–jun/2024) — quatro fontes jornalísticas P2.
+  Meses adicionais amostrados em pilot_matrix_spread.yaml (execução separada).
+official_data_immutable: true
+promote_automatically: false
+sector:
+  id: water_utilities_br
+entities_profile:
+  config: configs/entities.yaml
+discovery:
+  queries:
+    - Sabesp
+    - SBSP3
+run_defaults:
+  since: "2024-01-01"
+  until: "2024-06-30"
+  collection_mode: strict
+  use_state: false
+  scrapers_config: configs/scrapers_expansion.yaml
+paths:
+  runs_root: data/campaigns/sabesp_expansao_2026/scrapers/runs
+  candidates_root: data/campaigns/sabesp_expansao_2026/datasets/candidates
+  scrape_reports: outputs/campaigns/sabesp_expansao_2026/scrape
+sites:
+  - agencia_brasil
+  - midia_ninja
+  - agencia_publica
+  - exame
+queries_version: sabesp_expansion_pilot_6m_2024h1
+decision_refs:
+  - DR-038
