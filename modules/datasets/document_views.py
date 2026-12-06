@@ -48,6 +48,10 @@ def classify_document_view(
         return DocumentView.INSTITUTIONAL_CORPORATE
     if "ri.sabesp" in u or "sabesp.com.br/ri" in u:
         return DocumentView.INSTITUTIONAL_CORPORATE
+    if "central-noticias" in u or "utilidade-publica" in u:
+        return DocumentView.INSTITUTIONAL_CORPORATE
+    if "sabesp" in f and ("notícias" in f or "noticias" in f or "utilidade" in f):
+        return DocumentView.INSTITUTIONAL_CORPORATE
     if "cvm" in f and "ipe" in f:
         return DocumentView.INSTITUTIONAL_CORPORATE
     if any(

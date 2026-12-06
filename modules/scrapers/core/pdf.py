@@ -16,6 +16,7 @@ _PDF_MAGIC = b"%PDF"
 class PdfPageStatus(str, Enum):
     TEXT = "text"
     EMPTY = "empty"
+    SCANNED_LIKELY = "scanned_likely"
     EXTRACT_ERROR = "extract_error"
 
 
@@ -35,11 +36,12 @@ class PdfPageRecord:
     status: PdfPageStatus
     text_sha256: str
     char_count: int
+    note: str = ""
 
 
 @dataclass
 class PdfExtractResult:
-    text: str
+    documental_text: str
     page_count: int
     status: PdfExtractionStatus
     raw_sha256: str
@@ -50,8 +52,23 @@ class PdfExtractResult:
     error_detail: str = ""
 
     @property
+    def text(self) -> str:
+        """Alias legado — preferir documental_text para o núcleo validado."""
+        return self.documental_text
+
+    @property
     def empty_pages(self) -> int:
-        return sum(1 for p in self.pages if p.status == PdfPageStatus.EMPTY)
+        return sum(
+            1
+            for page in self.pages
+            if page.status in {PdfPageStatus.EMPTY, PdfPageStatus.SCANNED_LIKELY}
+        )
+
+    def is_corpus_eligible(self, *, min_chars: int = 1) -> bool:
+        return (
+            self.status == PdfExtractionStatus.COMPLETE
+            and len(self.documental_text.strip()) >= min_chars
+        )
 
     def to_meta(self) -> dict[str, object]:
         return {
@@ -62,16 +79,17 @@ class PdfExtractResult:
             "text_sha256": self.text_sha256,
             "content_type": self.content_type,
             "ocr_pages": list(self.ocr_pages),
-            "text_len": len(self.text),
+            "documental_text_len": len(self.documental_text),
             "error_detail": self.error_detail[:240],
             "pages": [
                 {
-                    "index": p.index,
-                    "status": p.status.value,
-                    "text_sha256": p.text_sha256,
-                    "char_count": p.char_count,
+                    "index": page.index,
+                    "status": page.status.value,
+                    "text_sha256": page.text_sha256,
+                    "char_count": page.char_count,
+                    "note": page.note,
                 }
-                for p in self.pages
+                for page in self.pages
             ],
         }
 
@@ -92,11 +110,29 @@ def fetch_binary(url: str, *, timeout: float) -> tuple[bytes, str]:
     return bytes(response.content), content_type
 
 
-def extract_pdf_text(payload: bytes) -> PdfExtractResult:
+def _try_ocr_page(payload: bytes, page_index: int) -> str:
+    try:
+        import pytesseract
+        from pdf2image import convert_from_bytes
+    except ImportError:
+        return ""
+    try:
+        images = convert_from_bytes(payload, first_page=page_index, last_page=page_index)
+    except Exception:
+        return ""
+    if not images:
+        return ""
+    try:
+        return (pytesseract.image_to_string(images[0], lang="por") or "").strip()
+    except Exception:
+        return ""
+
+
+def extract_pdf_text(payload: bytes, *, enable_ocr: bool = False) -> PdfExtractResult:
     raw_sha = hashlib.sha256(payload).hexdigest()
     if _looks_like_html(payload) and not is_pdf_bytes(payload):
         return PdfExtractResult(
-            text="",
+            documental_text="",
             page_count=0,
             status=PdfExtractionStatus.HTML_WRAPPER,
             raw_sha256=raw_sha,
@@ -105,7 +141,7 @@ def extract_pdf_text(payload: bytes) -> PdfExtractResult:
         )
     if not is_pdf_bytes(payload):
         return PdfExtractResult(
-            text="",
+            documental_text="",
             page_count=0,
             status=PdfExtractionStatus.NON_PDF,
             raw_sha256=raw_sha,
@@ -118,7 +154,7 @@ def extract_pdf_text(payload: bytes) -> PdfExtractResult:
         reader = PdfReader(io.BytesIO(payload))
     except Exception as exc:
         return PdfExtractResult(
-            text="",
+            documental_text="",
             page_count=0,
             status=PdfExtractionStatus.CORRUPT,
             raw_sha256=raw_sha,
@@ -131,7 +167,7 @@ def extract_pdf_text(payload: bytes) -> PdfExtractResult:
             reader.decrypt("")
         except Exception:
             return PdfExtractResult(
-                text="",
+                documental_text="",
                 page_count=len(reader.pages),
                 status=PdfExtractionStatus.ENCRYPTED,
                 raw_sha256=raw_sha,
@@ -139,33 +175,37 @@ def extract_pdf_text(payload: bytes) -> PdfExtractResult:
                 content_type="application/pdf",
             )
     page_count = len(reader.pages)
-    ordered_parts: list[str] = []
+    documental_parts: list[str] = []
     page_records: list[PdfPageRecord] = []
+    ocr_used: list[int] = []
     for idx, page in enumerate(reader.pages, start=1):
         try:
             chunk = (page.extract_text() or "").strip()
-        except Exception:
-            chunk = ""
+        except Exception as exc:
             page_records.append(
                 PdfPageRecord(
                     index=idx,
                     status=PdfPageStatus.EXTRACT_ERROR,
                     text_sha256="",
                     char_count=0,
+                    note=str(exc)[:120],
                 )
             )
-            ordered_parts.append(f"[página {idx}: erro de extração]")
             continue
+        if not chunk and enable_ocr:
+            chunk = _try_ocr_page(payload, idx)
+            if chunk:
+                ocr_used.append(idx)
         if not chunk:
             page_records.append(
                 PdfPageRecord(
                     index=idx,
-                    status=PdfPageStatus.EMPTY,
+                    status=PdfPageStatus.SCANNED_LIKELY,
                     text_sha256="",
                     char_count=0,
+                    note="sem camada de texto",
                 )
             )
-            ordered_parts.append(f"[página {idx}: sem texto extraível]")
             continue
         page_records.append(
             PdfPageRecord(
@@ -175,33 +215,48 @@ def extract_pdf_text(payload: bytes) -> PdfExtractResult:
                 char_count=len(chunk),
             )
         )
-        ordered_parts.append(chunk)
-    text = _normalize_pdf_text("\n\n".join(ordered_parts))
-    empty = sum(1 for p in page_records if p.status == PdfPageStatus.EMPTY)
-    errors = sum(1 for p in page_records if p.status == PdfPageStatus.EXTRACT_ERROR)
+        documental_parts.append(chunk)
+    documental_text = _normalize_pdf_text("\n\n".join(documental_parts))
+    errors = sum(1 for page in page_records if page.status == PdfPageStatus.EXTRACT_ERROR)
+    empty_like = sum(
+        1
+        for page in page_records
+        if page.status in {PdfPageStatus.EMPTY, PdfPageStatus.SCANNED_LIKELY}
+    )
+    text_pages = sum(1 for page in page_records if page.status == PdfPageStatus.TEXT)
     if page_count == 0:
         status = PdfExtractionStatus.CORRUPT
-    elif errors > 0 or empty > 0:
+    elif errors > 0:
+        status = PdfExtractionStatus.PARTIAL
+    elif text_pages == 0 and empty_like > 0:
+        status = PdfExtractionStatus.OCR_PENDING
+    elif empty_like > 0:
         status = PdfExtractionStatus.PARTIAL
     else:
         status = PdfExtractionStatus.COMPLETE
     return PdfExtractResult(
-        text=text,
+        documental_text=documental_text,
         page_count=page_count,
         status=status,
         raw_sha256=raw_sha,
-        text_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        text_sha256=hashlib.sha256(documental_text.encode("utf-8")).hexdigest(),
         content_type="application/pdf",
         pages=page_records,
+        ocr_pages=tuple(ocr_used),
     )
 
 
-def fetch_and_extract_pdf(url: str, *, timeout: float) -> tuple[PdfExtractResult, bytes]:
+def fetch_and_extract_pdf(
+    url: str,
+    *,
+    timeout: float,
+    enable_ocr: bool = False,
+) -> tuple[PdfExtractResult, bytes]:
     payload, content_type = fetch_binary(url, timeout=timeout)
-    result = extract_pdf_text(payload)
+    result = extract_pdf_text(payload, enable_ocr=enable_ocr)
     if result.status not in {PdfExtractionStatus.NON_PDF, PdfExtractionStatus.HTML_WRAPPER}:
         result = PdfExtractResult(
-            text=result.text,
+            documental_text=result.documental_text,
             page_count=result.page_count,
             status=result.status,
             raw_sha256=result.raw_sha256,

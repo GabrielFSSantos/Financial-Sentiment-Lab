@@ -69,10 +69,11 @@ class SabespRiScraper(SiteScraper):
             MziqQueryError,
             fetch_documents_for_year,
             list_category_years,
+            parse_mziq_download_url,
         )
         from modules.scrapers.core.pdf import PdfExtractionStatus, fetch_and_extract_pdf
         from modules.scrapers.schema.discovery import DiscoveryReport
-        from modules.scrapers.schema.document_meta import append_document_meta, default_sidecar_path
+        from modules.scrapers.schema.document_meta import append_document_meta, resolve_sidecar_path
         from modules.scrapers.schema.outcomes import ScrapeOutcome, ScrapeRunMeta
 
         since_d = date.fromisoformat(since[:10])
@@ -92,7 +93,13 @@ class SabespRiScraper(SiteScraper):
                 "outputs/campaigns/sabesp_expansao_2026/cache/sabesp_ri",
             )
         )
-        sidecar = default_sidecar_path(campaign=campaign, site_key=self.site.key)
+        run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()
+        sidecar = resolve_sidecar_path(
+            campaign=campaign,
+            site_key=self.site.key,
+            scraping=self.scraping,
+            defaults=self.defaults,
+        )
 
         report = DiscoveryReport(strategy="mziq_filemanager", queries=("Sabesp",))
         report.routes.append(f"mziq://{company_id}")
@@ -131,11 +138,12 @@ class SabespRiScraper(SiteScraper):
                 refs_in_window.append(doc)
 
         discovered = len(refs_in_window)
+        discovered_unique = len({doc.stable_id for doc in refs_in_window})
 
         records: list[dict[str, str]] = []
         seen_ids: set[str] = set()
         processed = 0
-        pdfs_ok = 0
+        pdfs_complete = 0
         outcome_counts: dict[str, int] = {}
 
         def _bump(key: str) -> None:
@@ -144,32 +152,46 @@ class SabespRiScraper(SiteScraper):
         for doc in refs_in_window:
             if len(records) >= max_articles:
                 break
-            if doc.stable_id in seen_ids:
+            dedupe_key = doc.stable_id or doc.download_url
+            if dedupe_key in seen_ids:
+                _bump(ScrapeOutcome.DUPLICATE.value)
                 continue
-            seen_ids.add(doc.stable_id)
+            seen_ids.add(dedupe_key)
             processed += 1
+            legacy_id = parse_mziq_download_url(doc.download_url, expected_company_id=company_id)[1]
             try:
                 extracted, raw = fetch_and_extract_pdf(doc.download_url, timeout=timeout)
                 stored = persist_raw_bytes(
                     cache_dir,
-                    stable_id=doc.stable_id,
+                    stable_id=doc.stable_id or f"ri_url_{hashlib.sha256(doc.download_url.encode()).hexdigest()[:16]}",
                     payload=raw,
                     source_url=doc.download_url,
                 )
             except Exception:
                 _bump(ScrapeOutcome.FETCH_ERROR.value)
                 continue
-            if extracted.status not in {
-                PdfExtractionStatus.COMPLETE,
-                PdfExtractionStatus.PARTIAL,
-            }:
+            if extracted.status != PdfExtractionStatus.COMPLETE:
                 _bump(extracted.status.value)
+                append_document_meta(
+                    sidecar,
+                    f"quarantine_{doc.stable_id or processed}",
+                    {
+                        "quarantine": True,
+                        "url": doc.download_url,
+                        "file_id": doc.file_id,
+                        "legacy_url_file_id": legacy_id,
+                        "identity_source": doc.identity_source,
+                        "extraction": extracted.to_meta(),
+                        "raw_sha256": stored.raw_sha256,
+                    },
+                    run_id=run_id or None,
+                )
                 continue
-            if len(extracted.text) < min_chars:
+            if not extracted.is_corpus_eligible(min_chars=min_chars):
                 _bump(ScrapeOutcome.PARTIAL_BODY.value)
                 continue
-            pdfs_ok += 1
-            record_id = f"sabesp_ri_{hashlib.sha256(doc.stable_id.encode()).hexdigest()[:12]}"
+            pdfs_complete += 1
+            record_id = f"sabesp_ri_{hashlib.sha256((doc.stable_id or doc.download_url).encode()).hexdigest()[:12]}"
             records.append(
                 {
                     "id": record_id,
@@ -178,7 +200,7 @@ class SabespRiScraper(SiteScraper):
                     "setor": "Saneamento",
                     "ticker": "SBSP3",
                     "titulo": f"{doc.category_internal} — {doc.title}",
-                    "noticia": extracted.text,
+                    "noticia": extracted.documental_text,
                     "fonte": fonte,
                     "url": doc.download_url,
                 }
@@ -192,12 +214,17 @@ class SabespRiScraper(SiteScraper):
                     "category": doc.category_internal,
                     "published_at_utc": doc.published_at_utc,
                     "file_id": doc.file_id,
+                    "api_file_id": doc.api_file_id,
+                    "company_id": doc.company_id,
+                    "identity_source": doc.identity_source,
+                    "legacy_url_file_id": legacy_id,
                     "year": doc.year,
                     "raw_sha256": stored.raw_sha256,
                     "text_sha256": extracted.text_sha256,
                     "extraction": extracted.to_meta(),
                     "pdf_path": str(stored.path),
                 },
+                run_id=run_id or None,
             )
             _bump(ScrapeOutcome.ELIGIBLE.value)
 
@@ -205,11 +232,13 @@ class SabespRiScraper(SiteScraper):
         report.urls_found = discovered
         if api_errors:
             report.limits_hit.append(f"mziq_api_errors={api_errors}")
+            report.routes_exhausted = False
+            report.stop_reason = report.stop_reason or "mziq_partial_api_failure"
         if limit_hit:
             report.limits_hit.append(f"max_articles_per_site={max_articles}")
             report.routes_exhausted = False
             report.stop_reason = "sabesp_ri_article_cap"
-        else:
+        elif not api_errors:
             report.routes_exhausted = True
             report.stop_reason = "mziq_years_scanned"
 
@@ -221,19 +250,20 @@ class SabespRiScraper(SiteScraper):
             site_key=self.site.key,
             outcome=outcome,
             detail=(
-                f"discovered={discovered} processed={processed} pdf_ok={pdfs_ok} "
-                f"eligible={len(records)} api_errors={api_errors}"
+                f"discovered={discovered} unique={discovered_unique} processed={processed} "
+                f"pdf_complete={pdfs_complete} eligible={len(records)} api_errors={api_errors}"
             ),
-            hits_seen=discovered,
+            hits_seen=discovered_unique,
             records_eligible=len(records),
             discovery=report.to_dict(),
             url_outcomes=outcome_counts,
             recovery_summary={
-                "urls_discovered": discovered,
+                "urls_discovered": discovered_unique,
+                "refs_listed": discovered,
                 "urls_attempted": processed,
                 "urls_eligible": len(records),
                 "urls_unresolved": max(0, processed - len(records)),
-                "pdfs_extracted": pdfs_ok,
+                "pdfs_complete": pdfs_complete,
             },
         )
         return records

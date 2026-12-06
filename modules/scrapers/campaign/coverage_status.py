@@ -71,6 +71,8 @@ def _classify_zero_eligible(
 ) -> str:
     total_attempts = sum(int(v) for v in url_outcomes.values())
     if total_attempts <= 0:
+        if hits > 0:
+            return COVERAGE_RECOVERY_INCOMPLETE
         return COVERAGE_NONE_ELIGIBLE
     ops = sum(int(url_outcomes.get(k, 0)) for k in OPERATIONAL_OUTCOMES)
     blocked = int(url_outcomes.get(ScrapeOutcome.ACCESS_RESTRICTED.value, 0))

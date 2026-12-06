@@ -7,13 +7,43 @@ development_sets:
     status: partial
     n_target: 30
     n_available: 1
-    urls: [https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua]
+    urls:
+      - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
   exame:
     status: partial
     n_target: 30
     n_available: 1
-    urls: [https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/]
-acceptance_sets: {}
+    urls:
+      - https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
+  cvm_ipe:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 37
+    run_id: wave_b_cvm_pipeline_20261206b
+    evidence: docs/research_trail/cvm_pdf_revalidation_20261206.json
+  sabesp_ri:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 6
+    run_id: wave_b_ri_identity_revalidated_20261206
+    evidence: docs/research_trail/wave_b_ri_identity_revalidated_20261206.json
+  midia_ninja:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 15
+    run_id: wave_b_ninja_ap_2023
+    note: pipeline 2023 — 15 recuperados completos vs 15 descobertos na API
+  agencia_publica:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 4
+    run_id: wave_b_ninja_ap_2023
+acceptance_sets:
+  cvm_ipe:
+    status: reserved
+    n_target: 30
+    n_available: 0
+    note: conjunto reservado — não reutilizar os 37 de desenvolvimento
 metrics:
   extraction:
     precision_min: 0.95
@@ -24,4 +54,14 @@ metrics:
     recall_min: 0.90
     f1_min: 0.90
   critical_cases_pass_rate: 1.0
-notes: acceptance_sets permanece vazio até congelamento formal; não usar campanha humana 120×3.
+computed_dev_metrics:
+  cvm_ipe:
+    method: assistido_pdf_revalidation
+    extraction_complete_rate: 0.946
+    denominator: 37
+    note: 35 complete / 2 partial — nova evidência cvm_pdf_revalidation_20261206.json
+  sabesp_ri:
+    method: assistido_reconcile_script
+    extraction_complete_rate: 1.0
+    denominator: 6
+notes: acceptance_sets vazio exceto reserva CVM; métricas humanas pendentes para HTML portais

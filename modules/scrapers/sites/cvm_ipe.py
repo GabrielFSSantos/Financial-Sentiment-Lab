@@ -14,7 +14,7 @@ from modules.scrapers.core.cvm_ipe_catalog import (
 )
 from modules.scrapers.core.pdf import PdfExtractionStatus, fetch_and_extract_pdf
 from modules.scrapers.schema.discovery import DiscoveryReport
-from modules.scrapers.schema.document_meta import append_document_meta, default_sidecar_path
+from modules.scrapers.schema.document_meta import append_document_meta, resolve_sidecar_path
 from modules.scrapers.schema.outcomes import ScrapeOutcome, ScrapeRunMeta
 from modules.scrapers.sites.base import SiteScraper
 
@@ -31,7 +31,13 @@ class CvmIpeScraper(SiteScraper):
             )
         )
         campaign = str(self.scraping.get("campaign_id", "sabesp_expansao_2026"))
-        sidecar = default_sidecar_path(campaign=campaign, site_key=self.site.key)
+        run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()
+        sidecar = resolve_sidecar_path(
+            campaign=campaign,
+            site_key=self.site.key,
+            scraping=self.scraping,
+            defaults=self.defaults,
+        )
         timeout = float(self.defaults.get("request_timeout", 60.0))
         min_chars = int(self.scraping.get("min_article_chars", 200))
         max_articles = int(self.defaults.get("max_articles_per_site", 50))
@@ -59,7 +65,7 @@ class CvmIpeScraper(SiteScraper):
         records: list[dict[str, str]] = []
         seen_protocols: set[str] = set()
         processed = 0
-        pdfs_ok = 0
+        pdfs_complete = 0
         outcome_counts: dict[str, int] = {}
 
         def _bump(key: str) -> None:
@@ -84,16 +90,25 @@ class CvmIpeScraper(SiteScraper):
             except Exception as exc:
                 _bump(ScrapeOutcome.FETCH_ERROR.value)
                 continue
-            if extracted.status not in {
-                PdfExtractionStatus.COMPLETE,
-                PdfExtractionStatus.PARTIAL,
-            }:
+            if extracted.status != PdfExtractionStatus.COMPLETE:
                 _bump(extracted.status.value)
+                append_document_meta(
+                    sidecar,
+                    f"quarantine_{ref.stable_id}",
+                    {
+                        "quarantine": True,
+                        "protocol": ref.protocol,
+                        "url": ref.download_url,
+                        "raw_sha256": stored.raw_sha256,
+                        "extraction": extracted.to_meta(),
+                    },
+                    run_id=run_id or None,
+                )
                 continue
-            if len(extracted.text) < min_chars:
+            if not extracted.is_corpus_eligible(min_chars=min_chars):
                 _bump(ScrapeOutcome.PARTIAL_BODY.value)
                 continue
-            pdfs_ok += 1
+            pdfs_complete += 1
             record_id = f"cvm_ipe_{hashlib.sha256(ref.stable_id.encode()).hexdigest()[:12]}"
             records.append(
                 {
@@ -103,7 +118,7 @@ class CvmIpeScraper(SiteScraper):
                     "setor": "Saneamento",
                     "ticker": "SBSP3",
                     "titulo": title,
-                    "noticia": extracted.text,
+                    "noticia": extracted.documental_text,
                     "fonte": fonte,
                     "url": ref.download_url,
                 }
@@ -131,6 +146,7 @@ class CvmIpeScraper(SiteScraper):
                     "extraction": extracted.to_meta(),
                     "pdf_path": str(stored.path),
                 },
+                run_id=run_id or None,
             )
             _bump(ScrapeOutcome.ELIGIBLE.value)
 
@@ -149,7 +165,7 @@ class CvmIpeScraper(SiteScraper):
         if limit_hit and records:
             outcome = ScrapeOutcome.LIMIT_ARTICLES_REACHED
         detail = (
-            f"discovered={discovered} processed={processed} pdf_ok={pdfs_ok} "
+            f"discovered={discovered} processed={processed} pdf_complete={pdfs_complete} "
             f"eligible={len(records)}"
         )
         self.last_run_meta = ScrapeRunMeta(
@@ -165,7 +181,7 @@ class CvmIpeScraper(SiteScraper):
                 "urls_attempted": processed,
                 "urls_eligible": len(records),
                 "urls_unresolved": unresolved,
-                "pdfs_extracted": pdfs_ok,
+                "pdfs_complete": pdfs_complete,
             },
         )
         return records

@@ -1,22 +1,17 @@
 {
-  "generated_at": "2026-12-06T17:30:00-03:00",
+  "generated_at": "2026-12-06T18:05:00-03:00",
   "branch": "main",
   "corpus_official_v2": { "rows": 576, "sha256_prefix": "1ecc6d7f05f62f2e" },
-  "pytest_offline": "322 passed",
+  "pytest_offline": "327 passed",
   "phases": {
-    "P0_P1": "done",
-    "P2_P4": "pilots + DR-039/040 + main integrated",
-    "P4_validation": "drupal pagination; recovery_incomplete; sentinels",
-    "P5_P6": "wave A complement + wave B partial; benchmark still sparse",
-    "P7": "blocked until acceptance sets + AB historical discovery",
+    "P5_P6": "RI identity fix; PDF corpus-only COMPLETE; NINJA/AP pipeline 2023; benchmark parcial",
+    "P7": "órgãos públicos live ainda 0 elegíveis (jun/2024); AB histórico em aberto",
     "P8_P10": "not_started"
   },
-  "wave_a": "expansion_wave_a_20261206.json",
-  "wave_b": "expansion_wave_b_20261206.json",
-  "scripts_architecture": "docs/documentation/scripts_architecture.md",
-  "live_runs": [
-    "wave_b_cvm_pipeline_20261206b",
-    "cvm_ri_families_sample.json"
+  "wave_b_runs": [
+    "wave_b_ri_identity_revalidated_20261206",
+    "wave_b_ninja_ap_2023",
+    "wave_b_cvm_pipeline_20261206b"
   ],
-  "resume_command": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_continue --since 2024-01-01 --until 2024-03-31 --site sabesp_ri"
+  "resume_command": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_public_retry --site arsesp --since 2024-01-01 --until 2024-03-31"
 }

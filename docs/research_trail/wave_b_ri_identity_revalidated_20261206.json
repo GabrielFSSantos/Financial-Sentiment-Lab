@@ -1,0 +1,303 @@
+{
+  "window": {
+    "since": "2024-01-01",
+    "until": "2024-03-31"
+  },
+  "company_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+  "references": [
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e733c17c-4713-cf96-e581-b72d86978fc1?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "42d5132c-9669-4d56-9d2b-bd7555eaa958",
+      "stable_id": "ri_42d5132c-9669-4d56-9d2b-bd7555eaa958",
+      "identity_source": "api_meta",
+      "data": "2024-03-31",
+      "category": "cvm-comunicado-ao-mercado",
+      "title": "Comunicado ao Mercado - Renúncia de membro do Conselho de Administração",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "4adb9e47771b88d2bb8f094d80618e516184cee75bd4213ddfa442fe9387f281",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 1,
+        "empty_pages": 0,
+        "raw_sha256": "97d28bc9148e13a70e7fa0831ff13c24958b4d6d9a112994b7946393dd1fe36f",
+        "text_sha256": "4adb9e47771b88d2bb8f094d80618e516184cee75bd4213ddfa442fe9387f281",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 755,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "d57c5f2dfe74a89cafe8d0ce0873c074de044c5a5f6b2e36abf72c627449f16e",
+            "char_count": 792,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    },
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/5bab186c-ddd4-aafd-f6a7-3389a96b2ca7?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "f2af0a84-c7c2-4eaf-9725-2da718556360",
+      "stable_id": "ri_f2af0a84-c7c2-4eaf-9725-2da718556360",
+      "identity_source": "api_meta",
+      "data": "2024-03-11",
+      "category": "cvm-comunicado-ao-mercado",
+      "title": "Comunicado ao Mercado - Renúncia de membro do Conselho de Administração",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 1,
+        "empty_pages": 0,
+        "raw_sha256": "19a87fb83b6f3a24ec7f7789ddbf0591dab499f40744d4aa30e34d8c5d448a9c",
+        "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 760,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "9a8f89c97347776569f0868f791a86a375b789740f3f2e4d87acab441e3fc36c",
+            "char_count": 797,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    },
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/84c80843-5269-37ac-9d6a-8a5112b76289?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "ee46222f-1d2d-45ed-a9e3-a365946b797f",
+      "stable_id": "ri_ee46222f-1d2d-45ed-a9e3-a365946b797f",
+      "identity_source": "api_meta",
+      "data": "2024-02-28",
+      "category": "cvm-comunicado-ao-mercado",
+      "title": "Comunicado referente ao Resultado do Procedimento de Bookbuilding no âmbito da 31ª Emissão de Debêntures",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 7,
+        "empty_pages": 0,
+        "raw_sha256": "7aea74c3d4fabac34790b1f67cb12c45c73dd52f44a914bdd6f107d2584f0fbb",
+        "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 14039,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "e516d48c61488bd3c78b0fc177b3f28bdb7b9bf689e93ae512374fd6076f4ad6",
+            "char_count": 1512,
+            "note": ""
+          },
+          {
+            "index": 2,
+            "status": "text",
+            "text_sha256": "15684065fe6c4447a1cdbf2effa7c34f8b9a2f8c7d2b3036182662b3af20c5e6",
+            "char_count": 2851,
+            "note": ""
+          },
+          {
+            "index": 3,
+            "status": "text",
+            "text_sha256": "abaf9ed5910d68c0459ac610d0ddc8a756e58e21c065ebf3324c1a184ea60d23",
+            "char_count": 2573,
+            "note": ""
+          },
+          {
+            "index": 4,
+            "status": "text",
+            "text_sha256": "2c0c65ca23e1b40baf10fb690ec5f1fdb62c578f814a672e618825258e93267e",
+            "char_count": 2721,
+            "note": ""
+          },
+          {
+            "index": 5,
+            "status": "text",
+            "text_sha256": "269bf8a1c6810903c7a8ec7a40129e5d707b89e5ccd6f78b4ddb0a56d73d39cc",
+            "char_count": 1987,
+            "note": ""
+          },
+          {
+            "index": 6,
+            "status": "text",
+            "text_sha256": "e7ad2759b469b497f6b2a562be8bd844b944ff8d24c3db2103bae52fd9b37cf9",
+            "char_count": 2167,
+            "note": ""
+          },
+          {
+            "index": 7,
+            "status": "text",
+            "text_sha256": "8dbd24c88893bb3832eca5f83d4e1476f42b48249eafd6547ec84f0ac242349e",
+            "char_count": 550,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    },
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/e9837ea1-5514-1e7f-bfca-553da6f9eee3?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "f90e1227-c20f-4d6c-87fe-78b94a902e96",
+      "stable_id": "ri_f90e1227-c20f-4d6c-87fe-78b94a902e96",
+      "identity_source": "api_meta",
+      "data": "2024-02-14",
+      "category": "cvm-fatos-relevantes",
+      "title": "Fato Relevante - Consulta Pública Sobre a Desestatização",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 2,
+        "empty_pages": 0,
+        "raw_sha256": "4d75efa50e78307a4e422257608bd16eecadb1de23623d741f97fecbc1f556c6",
+        "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 2848,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "8134b4bfffb067d6f9ca75f60506e16d36230b046e43b1e2754be0c525d46eff",
+            "char_count": 1439,
+            "note": ""
+          },
+          {
+            "index": 2,
+            "status": "text",
+            "text_sha256": "38ce5fea253852e6712766e08cc3fda9fefa923b263d84c5b6325e12f9e66fc0",
+            "char_count": 1483,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    },
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/c07a3897-a984-f1df-a9c4-62ea42e7ad1e?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "cdb17061-421d-4dbb-9b7d-bfff488bd0cc",
+      "stable_id": "ri_cdb17061-421d-4dbb-9b7d-bfff488bd0cc",
+      "identity_source": "api_meta",
+      "data": "2024-01-28",
+      "category": "cvm-fatos-relevantes",
+      "title": "Fato Relevante - Aprovação da 31ª Emissão de Debêntures",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 4,
+        "empty_pages": 0,
+        "raw_sha256": "1191b4a7dac954e5b2d39b72d6e7a979fb4c25cf55baa60f90750dbcde109147",
+        "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 8038,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "c2deaafa78c7b37247d913226515d812dbfb8e9a999d0fc3cecb252147e509b2",
+            "char_count": 2366,
+            "note": ""
+          },
+          {
+            "index": 2,
+            "status": "text",
+            "text_sha256": "eb5d85482b72005838791162e4416472db509e7c8946841a6c11240104b31b1e",
+            "char_count": 1771,
+            "note": ""
+          },
+          {
+            "index": 3,
+            "status": "text",
+            "text_sha256": "6a42504aad04f77623bd2ee9b41717a36271ec5ab581056c7d7d4c05612734af",
+            "char_count": 2472,
+            "note": ""
+          },
+          {
+            "index": 4,
+            "status": "text",
+            "text_sha256": "b16b9922af1a9d6304acdb715695372919e0a8da8ce2b667bf6942964e8b81cb",
+            "char_count": 1557,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    },
+    {
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/9e47ee51-f833-4a23-af98-2bac9e54e0b3/a900b028-0ae2-dc66-f28a-27f91db11c1e?origin=2",
+      "legacy_id": "9e47ee51-f833-4a23-af98-2bac9e54e0b3",
+      "file_id": "4c7d298a-9528-4ea7-b6d1-76051bae6aa8",
+      "stable_id": "ri_4c7d298a-9528-4ea7-b6d1-76051bae6aa8",
+      "identity_source": "api_meta",
+      "data": "2024-01-11",
+      "category": "cvm-avisos-aos-acionistas",
+      "title": "Aviso aos Acionistas - Data prevista para a Assembleia Geral Ordinária de 2024",
+      "version_hint": "",
+      "download": "ok",
+      "pdf_status": "complete",
+      "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+      "extraction": {
+        "extraction_status": "complete",
+        "page_count": 2,
+        "empty_pages": 0,
+        "raw_sha256": "2e97ec11b9aa16776b959367e4c9a71b4e0479527e64680382ed0fd15acc8939",
+        "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+        "content_type": "application/pdf",
+        "ocr_pages": [],
+        "documental_text_len": 1433,
+        "error_detail": "",
+        "pages": [
+          {
+            "index": 1,
+            "status": "text",
+            "text_sha256": "b5b08e36bf27c0cc16f84f55a71df554da99894eb56d455d56bb8121bb0e497c",
+            "char_count": 758,
+            "note": ""
+          },
+          {
+            "index": 2,
+            "status": "text",
+            "text_sha256": "011278c9dbefe0dfcfcc5153351af0647c1b461c6a11c86454b60ce8e71ce3fc",
+            "char_count": 735,
+            "note": ""
+          }
+        ]
+      },
+      "eligible": true,
+      "rejection": ""
+    }
+  ],
+  "artifact_sha256": "74f331fb61cf2c98465682caafc317f85dc60609c2bcc62adaeccfc1c8eefe62"
+}

@@ -1,0 +1,310 @@
+{
+  "window": {
+    "since": "2024-01-01",
+    "until": "2024-03-31"
+  },
+  "counts": {
+    "complete": 35,
+    "corpus_eligible": 35,
+    "partial": 2,
+    "not_eligible": 2
+  },
+  "documents": [
+    {
+      "stable_id": "ipe_01444310042024010453710510_1",
+      "protocol": "014443IPE100420240104537105-10",
+      "delivery_date": "2024-03-20",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 13493
+    },
+    {
+      "stable_id": "ipe_01444311042024010453710553_1",
+      "protocol": "014443IPE110420240104537105-53",
+      "delivery_date": "2024-03-20",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 13568
+    },
+    {
+      "stable_id": "ipe_01444311042024020453720491_2",
+      "protocol": "014443IPE110420240204537204-91",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 13963
+    },
+    {
+      "stable_id": "ipe_01444310042024010453710501_1",
+      "protocol": "014443IPE100420240104537105-01",
+      "delivery_date": "2024-03-20",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 71182
+    },
+    {
+      "stable_id": "ipe_01444311042024010453710543_1",
+      "protocol": "014443IPE110420240104537105-43",
+      "delivery_date": "2024-03-20",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 71411
+    },
+    {
+      "stable_id": "ipe_01444311042024010453720487_1",
+      "protocol": "014443IPE110420240104537204-87",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 72251
+    },
+    {
+      "stable_id": "ipe_01444325042024010453731449_1",
+      "protocol": "014443IPE250420240104537314-49",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 12875
+    },
+    {
+      "stable_id": "ipe_01444325042024010453731428_1",
+      "protocol": "014443IPE250420240104537314-28",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 9952
+    },
+    {
+      "stable_id": "ipe_01444325042024010453731432_1",
+      "protocol": "014443IPE250420240104537314-32",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 17477
+    },
+    {
+      "stable_id": "ipe_01444325042024010453031163_1",
+      "protocol": "014443IPE250420240104530311-63",
+      "delivery_date": "2024-01-12",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 1433
+    },
+    {
+      "stable_id": "ipe_01444323032023010453371150_1",
+      "protocol": "014443IPE230320230104533711-50",
+      "delivery_date": "2024-02-15",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 3205
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201273_1",
+      "protocol": "014443IPE290120240104532012-73",
+      "delivery_date": "2024-01-29",
+      "status": "partial",
+      "corpus_eligible": false,
+      "documental_len": 10990
+    },
+    {
+      "stable_id": "ipe_01444322032024020453730687_2",
+      "protocol": "014443IPE220320240204537306-87",
+      "delivery_date": "2024-03-22",
+      "status": "partial",
+      "corpus_eligible": false,
+      "documental_len": 9325
+    },
+    {
+      "stable_id": "ipe_01444312032024010453631080_1",
+      "protocol": "014443IPE120320240104536310-80",
+      "delivery_date": "2024-03-12",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 760
+    },
+    {
+      "stable_id": "ipe_01444331122023010453721261_1",
+      "protocol": "014443IPE311220230104537212-61",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 407336
+    },
+    {
+      "stable_id": "ipe_01444331122023010453721430_1",
+      "protocol": "014443IPE311220230104537214-30",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 80952
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201394_1",
+      "protocol": "014443IPE290120240104532013-94",
+      "delivery_date": "2024-01-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 29587
+    },
+    {
+      "stable_id": "ipe_01444306032024010453571201_1",
+      "protocol": "014443IPE060320240104535712-01",
+      "delivery_date": "2024-03-06",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 11217
+    },
+    {
+      "stable_id": "ipe_01444304032024010453551366_1",
+      "protocol": "014443IPE040320240104535513-66",
+      "delivery_date": "2024-03-04",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 14703
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201413_1",
+      "protocol": "014443IPE290120240104532014-13",
+      "delivery_date": "2024-01-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 13593
+    },
+    {
+      "stable_id": "ipe_01444329022024010453511282_1",
+      "protocol": "014443IPE290220240104535112-82",
+      "delivery_date": "2024-02-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 14039
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201390_1",
+      "protocol": "014443IPE290120240104532013-90",
+      "delivery_date": "2024-01-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 170127
+    },
+    {
+      "stable_id": "ipe_01444329022024010453551364_1",
+      "protocol": "014443IPE290220240104535513-64",
+      "delivery_date": "2024-03-04",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 194802
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201395_1",
+      "protocol": "014443IPE290120240104532013-95",
+      "delivery_date": "2024-01-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 8038
+    },
+    {
+      "stable_id": "ipe_01444315022024010453370588_1",
+      "protocol": "014443IPE150220240104533705-88",
+      "delivery_date": "2024-02-15",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 2848
+    },
+    {
+      "stable_id": "ipe_01444321122023010452931160_1",
+      "protocol": "014443IPE211220230104529311-60",
+      "delivery_date": "2024-01-02",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 10410
+    },
+    {
+      "stable_id": "ipe_01444321032024010453731433_1",
+      "protocol": "014443IPE210320240104537314-33",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 19142
+    },
+    {
+      "stable_id": "ipe_01444321032024010453721360_1",
+      "protocol": "014443IPE210320240104537213-60",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 13036
+    },
+    {
+      "stable_id": "ipe_01444315032024010453731439_1",
+      "protocol": "014443IPE150320240104537314-39",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 20942
+    },
+    {
+      "stable_id": "ipe_01444322032024010453731441_1",
+      "protocol": "014443IPE220320240104537314-41",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 12475
+    },
+    {
+      "stable_id": "ipe_01444321122023010452931183_1",
+      "protocol": "014443IPE211220230104529311-83",
+      "delivery_date": "2024-01-02",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 3035
+    },
+    {
+      "stable_id": "ipe_01444329012024010453201392_1",
+      "protocol": "014443IPE290120240104532013-92",
+      "delivery_date": "2024-01-29",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 47508
+    },
+    {
+      "stable_id": "ipe_01444321032024010453731432_1",
+      "protocol": "014443IPE210320240104537314-32",
+      "delivery_date": "2024-03-22",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 2773
+    },
+    {
+      "stable_id": "ipe_01444321032024010453721357_1",
+      "protocol": "014443IPE210320240104537213-57",
+      "delivery_date": "2024-03-21",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 1093
+    },
+    {
+      "stable_id": "ipe_01444301122023010453010398_1",
+      "protocol": "014443IPE011220230104530103-98",
+      "delivery_date": "2024-01-10",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 3378
+    },
+    {
+      "stable_id": "ipe_01444301012024010453300462_1",
+      "protocol": "014443IPE010120240104533004-62",
+      "delivery_date": "2024-02-08",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 3444
+    },
+    {
+      "stable_id": "ipe_01444301022024010453570496_1",
+      "protocol": "014443IPE010220240104535704-96",
+      "delivery_date": "2024-03-06",
+      "status": "complete",
+      "corpus_eligible": true,
+      "documental_len": 3444
+    }
+  ]
+}

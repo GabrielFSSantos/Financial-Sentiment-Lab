@@ -120,7 +120,17 @@ def _cache_zip(cache_dir: Path, resource: IpeZipResource, *, timeout: float) -> 
     target = cache_dir / f"ipe_cia_aberta_{resource.year}.zip"
     meta_path = cache_dir / f"ipe_cia_aberta_{resource.year}.zip.meta.json"
     if target.is_file() and target.stat().st_size > 0 and meta_path.is_file():
-        return target
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            expected = str(meta.get("sha256", ""))
+            if expected:
+                digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                if digest == expected:
+                    return target
+        except (json.JSONDecodeError, OSError):
+            pass
+        target.unlink(missing_ok=True)
+        meta_path.unlink(missing_ok=True)
     response = fetch_get(resource.url, timeout=timeout)
     payload = bytes(response.content)
     digest = hashlib.sha256(payload).hexdigest()
@@ -146,7 +156,8 @@ def _read_ipe_csv(zip_path: Path) -> csv.DictReader | None:
         csv_names = [n for n in archive.namelist() if n.lower().endswith(".csv")]
         if not csv_names:
             return None
-        csv_name = sorted(csv_names, key=len)[0]
+        preferred = [name for name in csv_names if "ipe_cia_aberta" in name.lower()]
+        csv_name = sorted(preferred or csv_names, key=len)[0]
         raw = archive.read(csv_name).decode("latin-1", errors="replace")
     reader = csv.DictReader(io.StringIO(raw), delimiter=";")
     if not reader.fieldnames:
@@ -250,11 +261,15 @@ def persist_raw_bytes(
                 existing_version = str(row.get("file", ""))
                 break
     if existing_version:
-        return PersistRawResult(
-            path=base / existing_version,
-            raw_sha256=digest,
-            version_suffix="",
-        )
+        cached_path = base / existing_version
+        if cached_path.is_file():
+            on_disk = hashlib.sha256(cached_path.read_bytes()).hexdigest()
+            if on_disk == digest:
+                return PersistRawResult(
+                    path=cached_path,
+                    raw_sha256=digest,
+                    version_suffix="",
+                )
     suffix = digest[:12]
     filename = f"{suffix}.pdf"
     target = base / filename

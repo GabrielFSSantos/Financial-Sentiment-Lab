@@ -1,4 +1,4 @@
-"""Compara famílias documentais CVM × RI (piloto expansão)."""
+"""Compara famílias documentais CVM × RI a partir de artefatos persistidos."""
 
 from __future__ import annotations
 
@@ -7,76 +7,96 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 from modules.scrapers import PROJECT_ROOT
 
 
-def _norm_text(text: str) -> str:
-    collapsed = re.sub(r"\s+", " ", (text or "").strip().lower())
-    return collapsed
+def _norm_full(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
+
+
+def _load_sidecar_rows(run_id: str, site: str) -> list[dict[str, Any]]:
+    path = (
+        PROJECT_ROOT
+        / "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs"
+        / run_id
+        / f"{site}_document_meta.jsonl"
+    )
+    if not path.is_file():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rows.append(json.loads(line))
+    return rows
+
+
+def _classify_relation(cvm: dict, ri: dict) -> str:
+    if cvm.get("raw_sha256") and cvm.get("raw_sha256") == ri.get("raw_sha256"):
+        return "exact_duplicate_raw"
+    if cvm.get("text_sha256") and cvm.get("text_sha256") == ri.get("text_sha256"):
+        return "exact_duplicate_text"
+    cvm_text = _norm_full(cvm.get("documental_text", ""))
+    ri_text = _norm_full(ri.get("documental_text", ""))
+    if cvm_text and cvm_text == ri_text:
+        return "mirror_equivalent"
+    if cvm_text and ri_text:
+        if cvm_text in ri_text or ri_text in cvm_text:
+            return "related_distinct"
+    prefix_match = (
+        cvm_text[:240] == ri_text[:240]
+        if len(cvm_text) >= 240 and len(ri_text) >= 240
+        else False
+    )
+    if prefix_match:
+        return "candidate_unconfirmed"
+    return "unrelated"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--campaign", default="sabesp_expansao_2026")
-    parser.add_argument("--window-since", default="2024-01-01")
-    parser.add_argument("--window-until", default="2024-03-31")
-    parser.add_argument(
-        "--out",
-        type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/cvm_ri_families_sample.json",
-    )
+    parser.add_argument("--cvm-artifact", type=Path, required=True)
+    parser.add_argument("--ri-artifact", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    from modules.scrapers.config.loader import load_scrapers_configuration
-    from modules.scrapers.pipeline.runner import import_scraper
+    cvm_doc = json.loads(args.cvm_artifact.read_text(encoding="utf-8"))
+    ri_doc = json.loads(args.ri-artifact.read_text(encoding="utf-8"))
+    cvm_refs = {
+        row.get("protocol", row.get("stable_id", "")): row for row in cvm_doc.get("documents", [])
+    }
+    ri_refs = {row.get("stable_id", row.get("url", "")): row for row in ri_doc.get("references", [])}
 
-    cfg = load_scrapers_configuration(
-        project_root=PROJECT_ROOT,
-        config_path=PROJECT_ROOT / "configs/scrapers_expansion.yaml",
-    )
-    docs: list[dict] = []
-    for key in ("cvm_ipe", "sabesp_ri"):
-        site = next(s for s in cfg.sites if s.key == key)
-        scraper = import_scraper(site.adapter)(cfg, site)
-        for row in scraper.scrape(since=args.window_since, until=args.window_until):
-            body = row.get("noticia", "")
-            docs.append(
+    pairs: list[dict] = []
+    for cvm in cvm_doc.get("documents", []):
+        for ri in ri_doc.get("references", []):
+            relation = _classify_relation(cvm, ri)
+            if relation == "unrelated":
+                continue
+            pairs.append(
                 {
-                    "source": key,
-                    "id": row.get("id"),
-                    "data": row.get("data"),
-                    "titulo": row.get("titulo"),
-                    "url": row.get("url"),
-                    "text_sha256": hashlib.sha256(body.encode()).hexdigest(),
-                    "text_norm_prefix": _norm_text(body)[:240],
+                    "relation": relation,
+                    "cvm_protocol": cvm.get("protocol"),
+                    "cvm_delivery": cvm.get("delivery_date"),
+                    "ri_date": ri.get("data"),
+                    "cvm_text_sha256": cvm.get("text_sha256"),
+                    "ri_text_sha256": ri.get("text_sha256"),
+                    "ri_file_id": ri.get("file_id"),
+                    "title_ri": ri.get("title"),
                 }
             )
 
-    families: list[dict] = []
-    for i, left in enumerate(docs):
-        for right in docs[i + 1 :]:
-            if left["source"] == right["source"]:
-                continue
-            same_hash = left["text_sha256"] == right["text_sha256"]
-            same_prefix = left["text_norm_prefix"] == right["text_norm_prefix"]
-            if same_hash or same_prefix:
-                families.append(
-                    {
-                        "match": "text_hash" if same_hash else "norm_prefix",
-                        "cvm" if left["source"] == "cvm_ipe" else "ri": left,
-                        "ri" if right["source"] == "sabesp_ri" else "cvm": right,
-                    }
-                )
-
     payload = {
-        "window": {"since": args.window_since, "until": args.window_until},
-        "documents": docs,
-        "families": families,
+        "cvm_artifact": str(args.cvm_artifact),
+        "ri_artifact": str(args.ri_artifact),
+        "cvm_sha256": hashlib.sha256(args.cvm_artifact.read_bytes()).hexdigest(),
+        "ri_sha256": hashlib.sha256(args.ri_artifact.read_bytes()).hexdigest(),
+        "pairs": pairs,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"wrote {args.out} docs={len(docs)} families={len(families)}")
+    print(f"families={len(pairs)} -> {args.out}")
     return 0
 
 

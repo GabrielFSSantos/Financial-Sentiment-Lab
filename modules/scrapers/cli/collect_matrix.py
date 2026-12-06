@@ -177,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
         overlay["defaults"]["raw_dir"] = f"{rel}/raw"
         overlay["defaults"]["state_path"] = f"{rel}/.scrape_state.json"
         overlay["defaults"]["collection_mode"] = defaults.get("collection_mode", "strict")
+        overlay["defaults"]["campaign_run_id"] = args.run_id
         overlay_path = run_root / "scrapers_overlay.yaml"
         overlay_path.write_text(yaml.dump(overlay, allow_unicode=True), encoding="utf-8")
         configuration = load_scrapers_configuration(

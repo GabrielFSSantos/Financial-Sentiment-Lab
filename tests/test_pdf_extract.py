@@ -70,7 +70,7 @@ def test_extract_pdf_empty_page_marked():
     result = extract_pdf_text(payload)
     assert result.page_count == 1
     assert result.empty_pages >= 1
-    assert result.pages[0].status == PdfPageStatus.EMPTY
+    assert result.pages[0].status in {PdfPageStatus.EMPTY, PdfPageStatus.SCANNED_LIKELY}
     assert result.raw_sha256
     assert result.text_sha256
 
