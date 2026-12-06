@@ -99,6 +99,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--since", help="Sobrescreve início da janela (YYYY-MM-DD)")
     p.add_argument("--until", help="Sobrescreve fim da janela (YYYY-MM-DD)")
+    p.add_argument(
+        "--exit-mode",
+        choices=("strict", "lenient"),
+        default="strict",
+        help=(
+            "strict: falha com células obrigatórias incompletas, discovery incompleto ou erro; "
+            "lenient: falha apenas em exceções de célula nesta execução"
+        ),
+    )
     args = p.parse_args(argv)
     cfg_path = PROJECT_ROOT / args.config
     campaign = load_campaign(cfg_path)
@@ -343,12 +352,15 @@ def main(argv: list[str] | None = None) -> int:
             atomic_write_json(summary_path, summary)
             planned, finished = _planned_cells(sites, windows, completed, log)
             sci_incomplete = int(summary.get("operational", {}).get("cells_discovery_incomplete", 0))
-            if (
-                finished < planned
-                or any(e.get("status") == "error" for e in log)
-                or sci_incomplete > 0
-            ):
+            cell_errors = any(e.get("status") == "error" for e in log)
+            if args.exit_mode == "strict":
+                if finished < planned or cell_errors or sci_incomplete > 0:
+                    exit_code = max(exit_code, 1)
+            elif cell_errors:
                 exit_code = max(exit_code, 1)
+            summary["exit_mode"] = args.exit_mode
+            summary["process_exit_code"] = exit_code
+            atomic_write_json(summary_path, summary)
             print(summary_path, "cells=", summary.get("cells_logged"), "exit=", exit_code)
         finally:
             release_run_lock(lock)

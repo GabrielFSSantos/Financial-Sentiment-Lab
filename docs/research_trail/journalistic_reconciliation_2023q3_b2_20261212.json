@@ -1,0 +1,57 @@
+{
+  "schema_version": "journalistic_reconciliation_bundle_v1",
+  "period": "2023-Q3",
+  "sections": [
+    {
+      "schema_version": "journalistic_reconciliation_v1",
+      "preferred": {
+        "run_id": "wave_b_journalistic_provisional_2023q3_20261211",
+        "csv": "g1.csv",
+        "count": 56
+      },
+      "runs": [
+        {
+          "run_id": "wave_b_journalistic_g1_2023q3_20261211",
+          "csv": "g1.csv",
+          "count": 56,
+          "overlap_id": 56
+        }
+      ],
+      "only_in_preferred": [],
+      "only_in_other": [],
+      "same_id_text_diff": [
+        {
+          "id": "g1_economia_52df994f3460",
+          "preferred": "wave_b_journalistic_provisional_2023q3_20261211",
+          "other": "wave_b_journalistic_g1_2023q3_20261211"
+        },
+        {
+          "id": "g1_economia_c43750239e88",
+          "preferred": "wave_b_journalistic_provisional_2023q3_20261211",
+          "other": "wave_b_journalistic_g1_2023q3_20261211"
+        }
+      ],
+      "same_id_url_diff": []
+    },
+    {
+      "schema_version": "journalistic_reconciliation_v1",
+      "preferred": {
+        "run_id": "wave_b_journalistic_provisional_2023q3_20261211",
+        "csv": "valor.csv",
+        "count": 58
+      },
+      "runs": [
+        {
+          "run_id": "wave_b_journalistic_valor_2023q3_20261211",
+          "csv": "valor.csv",
+          "count": 58,
+          "overlap_id": 58
+        }
+      ],
+      "only_in_preferred": [],
+      "only_in_other": [],
+      "same_id_text_diff": [],
+      "same_id_url_diff": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v4",
+  "generated_at": "2026-12-06T21:15:00-03:00",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_20261212.json",
+  "scientific_protection": {
+    "schema": "scientific_protection_v2",
+    "universe_dev_excluded_ids": 319,
+    "builder_module": "modules.datasets.protection_universe",
+    "journalistic_validation": "validate_journalistic_dev_independent v2 — rebuild from sources",
+    "reconciliation_note": "Validador não importa export_benchmark_protection_manifest"
+  },
+  "journalistic_2023q3": {
+    "preferred_run": "wave_b_journalistic_provisional_2023q3_20261211",
+    "counts": {"g1_economia": 56, "valor": 58, "money_times": 57, "total": 171},
+    "reconciliation": "docs/research_trail/journalistic_reconciliation_2023q3_b2_20261212.json",
+    "redundant_runs_preserved": [
+      "wave_b_journalistic_g1_2023q3_20261211",
+      "wave_b_journalistic_valor_2023q3_20261211"
+    ],
+    "text_diff_same_id_g1": 2,
+    "matrix_cells_logged": 9,
+    "matrix_cells_executed_this_run": 3
+  },
+  "p8": {
+    "prior_builds": ["p8_partial_20261210", "p8_provisional_20261211"],
+    "dataset_build": "p8_provisional_b2_20261212",
+    "inputs_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b2_20261212.json",
+    "inventory_physical_records": 431,
+    "eligible_physical_records": 431,
+    "distinct_text_sha256_eligible": 390,
+    "cvm_unlinked_structural": 178,
+    "quarantine_count": 0,
+    "gate_ok": true,
+    "dataset_semantics": "dataset.jsonl = elegíveis fora da quarentena"
+  },
+  "human_review": {
+    "instrument": "outputs/human_review/instrument_20261212/index.html",
+    "ready_exact": 171,
+    "blocked": 37
+  },
+  "pending": [
+    "CVM estrutural: sidecars por run de expansão além do índice 20261206",
+    "Coleta P2 InfoMoney/Exame/AB/NINJA/AP 2023-Q3",
+    "Retomar células matriz falhas com --exit-mode strict",
+    "Decisão pesquisador reserva CVM abril/2024"
+  ]
+}
