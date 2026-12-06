@@ -110,10 +110,12 @@ case "$cmd" in
     exec "$PY" -m modules.experiment.campaign.iti_v2_pipeline export-thesis --run-id "$RUN_ID"
     ;;
   pin-env)
-    exec ./scripts/campaigns/iti_v2_pin_env.sh
+    exec ./modules/experiment/scripts/iti_v2_pin_env.sh
     ;;
   gate-local)
-    exec ./scripts/campaigns/iti_v2_gate_local.sh
+    echo "[INFO] gate com SDumont: harness/stages/formation/scripts/iti_v2_gate_local.sh" >&2
+    "${BASH_SOURCE[0]}" smoke
+    ./venv/bin/python -m pytest -m "not network and not slow" -q
     ;;
   sdumont-preflight)
     exec ./scripts/campaigns/iti_v2_sdumont_preflight.sh

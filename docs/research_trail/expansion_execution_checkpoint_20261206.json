@@ -1,16 +1,17 @@
 {
-  "generated_at": "2026-12-06T19:30:00-03:00",
-  "branch": "feat/sabesp-expansao-2026",
+  "generated_at": "2026-12-06T19:50:00-03:00",
+  "branch": "main",
   "corpus_official_v2": { "rows": 576, "sha256_prefix": "1ecc6d7f05f62f2e" },
-  "pytest_offline": "312 passed",
+  "pytest_offline": "315 passed",
   "phases": {
     "P0_P1": "done",
-    "P2_P4": "pilots + DR-039/040 coverage contract",
-    "P4_validation": "wordpress_pagination + drupal_fulltext AB + sentinels OK",
-    "P5_P6": "manifest scaffold only",
+    "P2_P4": "pilots + DR-039/040 + main integrated",
+    "P4_validation": "drupal pagination fix; recovery_incomplete; sentinels manifest",
+    "P5_P6": "partial dev sets + sentinels.yaml; acceptance not frozen",
     "P7": "blocked",
     "P8_P10": "not_started"
   },
+  "scripts_architecture": "docs/documentation/scripts_architecture.md",
   "live_runs": ["pilot_validate_20261206_v2", "sentinel_validate_20261206"],
   "resume_command": "./venv/bin/python -m modules.scrapers.cli.collect_matrix --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id candidato_2026_v1"
 }

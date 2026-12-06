@@ -19,7 +19,11 @@ def test_exame_wp_api_fallback_builds_record(project_root):
         "começar ainda no próximo trimestre, com recursos previstos no plano de "
         "investimentos apresentado aos acionistas na assembleia geral."
     )
-    api_payload = '[{"date":"2024-06-01T10:00:00","content":{"rendered":"<p>' + body + "</p>\"}}]"
+    api_payload = (
+        '[{"slug":"foo-sabesp-bar","link":"https://exame.com/brasil/foo-sabesp-bar/",'
+        '"date":"2024-06-01T10:00:00","title":{"rendered":"Sabesp detalha plano"},'
+        '"content":{"rendered":"<p>' + body + "</p>\"}}]"
+    )
 
     def fake_fetch(url, timeout=30, headers=None):
         if "wp-json" in url:

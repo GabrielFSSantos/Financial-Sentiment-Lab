@@ -1,0 +1,17 @@
+# URLs sentinela — acesso direto (não comprova descoberta histórica).
+version: "1"
+campaign: sabesp_expansao_2026
+required_sites:
+  - agencia_brasil
+  - exame
+sentinels:
+  agencia_brasil:
+    - url: https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
+      since: "2026-08-01"
+      until: "2026-08-31"
+      min_chars: 400
+  exame:
+    - url: https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
+      since: "2024-01-01"
+      until: "2026-12-31"
+      min_chars: 2000

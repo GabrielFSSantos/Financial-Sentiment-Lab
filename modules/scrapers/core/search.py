@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import logging
@@ -664,6 +665,27 @@ def _wordpress_api(
     return hits, report
 
 
+def _drupal_pager_has_next(
+    listing_html: str,
+    *,
+    page_idx: int,
+    page_param: str,
+) -> bool:
+    soup = parse_html(listing_html)
+    next_idx = page_idx + 1
+    needle = f"{page_param}={next_idx}"
+    for anchor in soup.select("a[href]"):
+        href = (anchor.get("href") or "").strip()
+        if not href:
+            continue
+        if needle in href or f"{page_param}%3D{next_idx}" in href:
+            return True
+    rel_next = soup.select_one("link[rel='next'], a[rel='next']")
+    if rel_next is not None and rel_next.get("href"):
+        return True
+    return False
+
+
 def _drupal_fulltext(
     *,
     scraping: Mapping[str, Any],
@@ -693,22 +715,42 @@ def _drupal_fulltext(
             q = str(query).strip()
             if not q:
                 continue
+            route_label = f"{route}:{q}"
+            prev_fingerprint = ""
+            pages_fetched = 0
+            query_exhausted = False
+            stop_reason = ""
             for page_idx in range(1, max_pages + 1):
                 sep = "&" if "?" in route else "?"
                 if page_idx == 1:
                     listing_url = f"{route}{sep}{param}={quote_plus(q)}"
                 else:
                     listing_url = f"{route}{sep}{param}={quote_plus(q)}&{page_param}={page_idx}"
+                pages_fetched = page_idx
                 try:
                     listing_html = fetch_text(listing_url, timeout=timeout)
+                    http_status = "ok"
                 except Exception as exc:
+                    err = str(exc)
                     report.record_page(
-                        url=listing_url, route=route, status="error", error=str(exc)
+                        url=listing_url, route=route_label, status="error", error=err
+                    )
+                    report.query_pages.append(
+                        {
+                            "route": route_label,
+                            "page": page_idx,
+                            "url": listing_url,
+                            "http_status": "error",
+                            "error": err[:200],
+                            "added": 0,
+                            "stop": "network_error",
+                        }
                     )
                     routes_exhausted = False
+                    stop_reason = "drupal_network_error_after_partial" if hits else "drupal_network_error"
                     break
                 hits_before = len(hits)
-                _html_listing_collect_from_html(
+                stats = _html_listing_collect_from_html(
                     listing_html,
                     base_url=base_url or route,
                     link_selector=link_selector,
@@ -726,16 +768,67 @@ def _drupal_fulltext(
                     hits=hits,
                 )
                 added = len(hits) - hits_before
+                fingerprint = str(stats.get("page_fingerprint", ""))
+                page_entry = {
+                    "route": route_label,
+                    "page": page_idx,
+                    "url": listing_url,
+                    "http_status": http_status,
+                    "added": added,
+                    "links_on_page": stats.get("links_on_page", 0),
+                    "skipped_seen": stats.get("skipped_seen", 0),
+                    "skipped_window": stats.get("skipped_window", 0),
+                    "skipped_pattern": stats.get("skipped_pattern", 0),
+                    "page_fingerprint": fingerprint,
+                }
                 report.record_page(
-                    url=listing_url, route=f"{route}:{q}", status="ok", urls_added=added
+                    url=listing_url, route=route_label, status="ok", urls_added=added
                 )
-                if page_idx > 1 and added == 0:
+                if stats.get("links_on_page", 0) == 0:
+                    page_entry["stop"] = "empty_page"
+                    report.query_pages.append(page_entry)
+                    query_exhausted = True
+                    stop_reason = "drupal_empty_page"
                     break
+                if page_idx > 1 and fingerprint and fingerprint == prev_fingerprint:
+                    page_entry["stop"] = "page_repeated"
+                    report.query_pages.append(page_entry)
+                    stop_reason = "drupal_pagination_ignored"
+                    break
+                has_next = _drupal_pager_has_next(
+                    listing_html, page_idx=page_idx, page_param=page_param
+                )
+                page_entry["pager_next"] = has_next
+                if not has_next and page_idx >= 1:
+                    page_entry["stop"] = "last_page_confirmed"
+                    report.query_pages.append(page_entry)
+                    query_exhausted = True
+                    stop_reason = "drupal_last_page_confirmed"
+                    break
+                report.query_pages.append(page_entry)
+                prev_fingerprint = fingerprint
             else:
-                if max_pages > 1:
+                if pages_fetched >= max_pages:
                     routes_exhausted = False
-    report.routes_exhausted = routes_exhausted
-    report.stop_reason = "drupal_fulltext_exhausted" if routes_exhausted else "drupal_fulltext_cap"
+                    report.limits_hit.append(f"drupal_max_pages={max_pages}")
+                    stop_reason = stop_reason or "drupal_max_pages"
+            if not stop_reason and query_exhausted:
+                stop_reason = "drupal_query_exhausted"
+    non_exhausted_stops = {
+        "drupal_max_pages",
+        "drupal_network_error",
+        "drupal_network_error_after_partial",
+        "drupal_pagination_ignored",
+    }
+    if stop_reason in non_exhausted_stops:
+        report.routes_exhausted = False
+    elif stop_reason:
+        report.routes_exhausted = True
+    else:
+        report.routes_exhausted = routes_exhausted
+    report.stop_reason = stop_reason or (
+        "drupal_fulltext_exhausted" if report.routes_exhausted else "drupal_fulltext_cap"
+    )
     return hits, report
 
 
@@ -915,20 +1008,33 @@ def _html_listing_collect_from_html(
     until_date: date | None,
     seen: set[str],
     hits: list[SearchHit],
-) -> None:
+) -> dict[str, int | str]:
     soup = parse_html(listing_html)
+    links_on_page = 0
+    skipped_seen = 0
+    skipped_window = 0
+    skipped_pattern = 0
+    skipped_exclude = 0
+    skipped_query = 0
+    added = 0
+    page_urls: list[str] = []
     for anchor in soup.select(link_selector):
         href = anchor.get("href")
         if not href:
             continue
+        links_on_page += 1
         link = href.strip()
         if not link.startswith("http"):
             link = urljoin(base_url, link)
+        page_urls.append(link)
         if link in seen:
+            skipped_seen += 1
             continue
         if any(token in link for token in exclude):
+            skipped_exclude += 1
             continue
         if pattern is not None and not pattern.search(link):
+            skipped_pattern += 1
             continue
         title = (anchor.get_text(" ", strip=True) or "").lower()
         link_l = link.lower()
@@ -936,17 +1042,35 @@ def _html_listing_collect_from_html(
             in_url = any(t in link_l for t in query_terms)
             in_title = any(t in title for t in query_terms)
             if match_in_url_only and not in_url:
+                skipped_query += 1
                 continue
             if not match_in_url_only and not (in_url or in_title):
+                skipped_query += 1
                 continue
         item_date = _date_from_article_url(link)
         if item_date and since_date and item_date < since_date:
+            skipped_window += 1
             continue
         if item_date and until_date and item_date > until_date:
+            skipped_window += 1
             continue
         seen.add(link)
+        added += 1
         published = item_date.isoformat() if item_date else ""
         hits.append(SearchHit(url=link, title=anchor.get_text(" ", strip=True), published=published))
+    fingerprint = ""
+    if page_urls:
+        fingerprint = hashlib.sha256("|".join(sorted(set(page_urls))).encode()).hexdigest()[:16]
+    return {
+        "added": added,
+        "links_on_page": links_on_page,
+        "skipped_seen": skipped_seen,
+        "skipped_window": skipped_window,
+        "skipped_pattern": skipped_pattern,
+        "skipped_exclude": skipped_exclude,
+        "skipped_query": skipped_query,
+        "page_fingerprint": fingerprint,
+    }
 
 
 def _playwright_listing(

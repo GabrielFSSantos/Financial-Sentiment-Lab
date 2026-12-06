@@ -107,14 +107,38 @@ class SiteScraper:
         from collections import Counter
 
         outcome_counts = Counter(a.outcome.value for a in url_attempts)
+        last_by_url: dict[str, ScrapeOutcome] = {}
+        for att in url_attempts:
+            last_by_url[att.url] = att.outcome
+        rejected_outcomes = {
+            ScrapeOutcome.ENTITY_NOT_FOUND,
+            ScrapeOutcome.ENTITY_NOT_SUBSTANTIVE,
+            ScrapeOutcome.QUALITY_REJECTED,
+            ScrapeOutcome.DATE_OUT_OF_SCOPE,
+            ScrapeOutcome.DUPLICATE,
+            ScrapeOutcome.LISTING_CARD,
+        }
+        rejected_urls = sum(
+            1 for outcome in last_by_url.values() if outcome in rejected_outcomes
+        )
+        eligible_n = len(records)
+        unresolved = max(0, hits_seen - eligible_n - rejected_urls)
+        recovery_summary = {
+            "urls_discovered": hits_seen,
+            "urls_eligible": eligible_n,
+            "urls_rejected_justified": rejected_urls,
+            "urls_unresolved": unresolved,
+            "attempt_events": len(url_attempts),
+        }
         self.last_run_meta = ScrapeRunMeta(
             site_key=self.site.key,
             outcome=stop_outcome,
             detail=stop_detail,
             hits_seen=hits_seen,
-            records_eligible=len(records),
+            records_eligible=eligible_n,
             discovery=discovery_dict,
             url_outcomes=dict(outcome_counts),
+            recovery_summary=recovery_summary,
         )
         attempts_log = self.defaults.get("url_attempts_log")
         if attempts_log and url_attempts:

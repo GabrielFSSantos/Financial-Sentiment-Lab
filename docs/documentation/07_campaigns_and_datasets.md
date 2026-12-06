@@ -25,7 +25,7 @@ Build **final** (após matriz encerrada e 120 células):
 
 ```bash
 ./venv/bin/python -m modules.datasets validate-matrix
-./scripts/close_sabesp_scraper_validation.sh
+Fechamento histórico `sabesp_validation_20261201`: matriz + benchmarks em `modules/scrapers/scripts/` + `modules.datasets` (ver [scripts_architecture.md](scripts_architecture.md)).
 ```
 
 O script executa: `verify-official-corpus`, validação da matriz, benchmarks (sintético + real), recuperação dirigida Exame (amostra), build `--phase final`, verificação final.
@@ -64,7 +64,7 @@ Benchmark sintético ≠ validação integral dos portais; ver `benchmark_editor
 ## Benchmark editorial
 
 ```bash
-./venv/bin/python scripts/benchmark_five_portals.py
+./venv/bin/python modules/scrapers/scripts/benchmark_five_portals.py
 ```
 
 Relatório: `outputs/campaigns/sabesp_scraper_validation/benchmark_editorial.json`

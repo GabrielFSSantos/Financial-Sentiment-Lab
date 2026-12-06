@@ -84,7 +84,7 @@ def main() -> int:
 
     report = {
         "schema_version": "benchmark_editorial_real_1",
-        "synthetic_benchmark": "tests/fixtures + scripts/benchmark_five_portals.py",
+        "synthetic_benchmark": "tests/fixtures + modules/scrapers/scripts/benchmark_five_portals.py",
         "real_validation": portals,
         "summary": {
             "n_portals": len(PORTAL_PATTERNS),

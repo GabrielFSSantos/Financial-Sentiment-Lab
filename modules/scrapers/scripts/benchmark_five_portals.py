@@ -43,7 +43,7 @@ def main() -> int:
         "exame_historical_stats": exame_strict_stats(STRICT_CSV)
         if STRICT_CSV.is_file()
         else {},
-        "real_validation": "scripts/benchmark_editorial_real.py (rede, amostras do strict)",
+        "real_validation": "modules/scrapers/scripts/benchmark_editorial_real.py (rede, amostras do strict)",
     }
     missing = 0
     complete = 0

@@ -80,7 +80,7 @@ class ExameScraper(SiteScraper):
                 record = item
                 break
         if record is None:
-            record = records[0]
+            return None
         slug = str(record.get("slug", "")).strip()
         if slug and slug != path_slug:
             return None

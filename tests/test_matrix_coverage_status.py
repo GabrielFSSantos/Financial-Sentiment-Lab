@@ -6,6 +6,7 @@ from modules.scrapers.campaign.coverage_status import (
     COVERAGE_NONE_ELIGIBLE,
     COVERAGE_PARTIAL_LIMIT,
     COVERAGE_PARTIAL_PERIOD,
+    COVERAGE_RECOVERY_INCOMPLETE,
     matrix_coverage_status,
 )
 from modules.scrapers.schema.outcomes import ScrapeOutcome, ScrapeRunMeta
@@ -83,6 +84,27 @@ def test_eligible_without_route_exhaustion_historical_month():
     )
 
 
+def test_recovery_incomplete_when_unresolved_urls_remain():
+    meta = ScrapeRunMeta(
+        site_key="valor",
+        outcome=ScrapeOutcome.ELIGIBLE,
+        detail="completed",
+        hits_seen=100,
+        records_eligible=60,
+        discovery={"routes_exhausted": True},
+        recovery_summary={
+            "urls_discovered": 100,
+            "urls_eligible": 60,
+            "urls_rejected_justified": 20,
+            "urls_unresolved": 20,
+        },
+    )
+    assert (
+        matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
+        == COVERAGE_RECOVERY_INCOMPLETE
+    )
+
+
 def test_complete_with_exhausted_routes_and_eligible():
     meta = ScrapeRunMeta(
         site_key="exame",
@@ -91,6 +113,12 @@ def test_complete_with_exhausted_routes_and_eligible():
         hits_seen=5,
         records_eligible=2,
         discovery={"routes_exhausted": True, "stop_reason": "wordpress_all_queries_exhausted"},
+        recovery_summary={
+            "urls_discovered": 5,
+            "urls_eligible": 2,
+            "urls_rejected_justified": 3,
+            "urls_unresolved": 0,
+        },
     )
     assert (
         matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)

@@ -59,6 +59,8 @@ git clone <repo>
 cd financial-sentiment-lab
 chmod +x scripts/*.sh modules/*/scripts/*.sh
 
+Coleta e scripts: [docs/documentation/scripts_architecture.md](docs/documentation/scripts_architecture.md)
+
 ./scripts/setup_env.sh --fetch-assets   # venv + modelos/datasets dos YAMLs
 ./scripts/audit_project.sh              # pytest + dry-run
 ./scripts/run_experiment.sh               # todas as combinações enabled

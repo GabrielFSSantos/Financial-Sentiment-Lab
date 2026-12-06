@@ -42,6 +42,7 @@ class ScrapeRunMeta:
     records_eligible: int = 0
     discovery: Mapping[str, Any] | None = None
     url_outcomes: Mapping[str, int] | None = None
+    recovery_summary: Mapping[str, int] | None = None
 
     def to_json(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -55,6 +56,8 @@ class ScrapeRunMeta:
             payload["discovery"] = dict(self.discovery)
         if self.url_outcomes:
             payload["url_outcomes"] = dict(self.url_outcomes)
+        if self.recovery_summary:
+            payload["recovery_summary"] = dict(self.recovery_summary)
         return payload
 
 

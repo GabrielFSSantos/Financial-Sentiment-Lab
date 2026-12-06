@@ -19,6 +19,7 @@ COVERAGE_DISCOVERY_FAILED = "discovery_failed"
 COVERAGE_DISCOVERY_INCOMPLETE = "discovery_incomplete"
 COVERAGE_ALL_INACCESSIBLE = "all_candidates_inaccessible"
 COVERAGE_ALL_EXTRACTION_FAILED = "all_extraction_failed"
+COVERAGE_RECOVERY_INCOMPLETE = "recovery_incomplete"
 
 TERMINAL_COMPLETE = frozenset({COVERAGE_COMPLETE_ROUTES})
 
@@ -138,6 +139,11 @@ def matrix_coverage_status(
         if _cell_period_still_open(cell_until):
             return COVERAGE_PARTIAL_PERIOD
         return COVERAGE_DISCOVERY_INCOMPLETE
+
+    recovery = dict(run_meta.recovery_summary or {})
+    unresolved = int(recovery.get("urls_unresolved", 0))
+    if unresolved > 0:
+        return COVERAGE_RECOVERY_INCOMPLETE
 
     return COVERAGE_COMPLETE_ROUTES
 
