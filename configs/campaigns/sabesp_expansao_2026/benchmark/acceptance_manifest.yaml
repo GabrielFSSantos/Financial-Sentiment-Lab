@@ -1,0 +1,15 @@
+schema_version: benchmark_acceptance_v1
+campaign_id: sabesp_expansao_2026
+frozen_at: null
+development_sets: {}
+acceptance_sets: {}
+sentinel_urls:
+  agencia_brasil:
+    - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
+  exame:
+    - https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
+targets:
+  extraction_f1_min: 0.95
+  pertinence_f1_min: 0.90
+  critical_cases_pass_rate: 1.0
+notes: Congelar acceptance_sets antes de ajustes de desenvolvimento (P5–P6).

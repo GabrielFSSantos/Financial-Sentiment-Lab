@@ -20,6 +20,7 @@ class DiscoveryReport:
     stop_reason: str = ""
     routes_exhausted: bool = False
     discovery_failed: bool = False
+    query_pages: list[dict[str, Any]] = field(default_factory=list)
 
     def record_page(
         self,
@@ -56,6 +57,7 @@ class DiscoveryReport:
             "stop_reason": self.stop_reason,
             "routes_exhausted": self.routes_exhausted,
             "discovery_failed": self.discovery_failed,
+            "query_pages": list(self.query_pages),
         }
 
 
@@ -72,9 +74,11 @@ def finalize_discovery_report(
         report.limits_hit.append(f"listing_max_pages={listing_max_pages}")
         report.routes_exhausted = False
         report.stop_reason = report.stop_reason or "listing_page_cap"
-    elif stopped_no_progress or (pages_fetched and not report.limits_hit):
+    elif stopped_no_progress:
         report.routes_exhausted = True
         report.stop_reason = report.stop_reason or "listing_no_new_urls"
+    elif pages_fetched and not report.limits_hit and report.stop_reason:
+        pass
     if report.http_errors and report.urls_found == 0:
         report.discovery_failed = True
         report.stop_reason = report.stop_reason or "http_errors_no_hits"

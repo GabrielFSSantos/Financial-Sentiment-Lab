@@ -51,4 +51,5 @@ sites:
 queries_version: sabesp_expansion_v1
 document_views_version: document_views_v1
 decision_refs:
-  - DR-038
+  - DR-040
+  - DR-039

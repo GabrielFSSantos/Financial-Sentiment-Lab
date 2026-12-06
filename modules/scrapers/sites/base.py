@@ -104,6 +104,9 @@ class SiteScraper:
                     stop_outcome = ScrapeOutcome.LIMIT_FETCH_MISSES
                     stop_detail = f"max_fetch_misses={max_misses}"
                     break
+        from collections import Counter
+
+        outcome_counts = Counter(a.outcome.value for a in url_attempts)
         self.last_run_meta = ScrapeRunMeta(
             site_key=self.site.key,
             outcome=stop_outcome,
@@ -111,6 +114,7 @@ class SiteScraper:
             hits_seen=hits_seen,
             records_eligible=len(records),
             discovery=discovery_dict,
+            url_outcomes=dict(outcome_counts),
         )
         attempts_log = self.defaults.get("url_attempts_log")
         if attempts_log and url_attempts:
@@ -209,7 +213,7 @@ class SiteScraper:
 
         parsed_date = hit.published or self._extract_date(soup, article_url, until_date)
         if not parsed_date:
-            _log(ScrapeOutcome.BODY_MISSING, "date_missing")
+            _log(ScrapeOutcome.DATE_UNRESOLVED, "date_missing")
             return None, "reject"
 
         article_date = datetime.strptime(parsed_date, "%Y-%m-%d").date()

@@ -25,6 +25,7 @@ class ScrapeOutcome(str, Enum):
     ENTITY_NOT_SUBSTANTIVE = "entity_not_substantive"
     DUPLICATE = "duplicate"
     DATE_OUT_OF_SCOPE = "date_out_of_scope"
+    DATE_UNRESOLVED = "date_unresolved"
     ELIGIBLE = "eligible"
     LIMIT_ARTICLES_REACHED = "limit_articles_reached"
     LIMIT_FETCH_MISSES = "limit_fetch_misses"
@@ -40,6 +41,7 @@ class ScrapeRunMeta:
     hits_seen: int = 0
     records_eligible: int = 0
     discovery: Mapping[str, Any] | None = None
+    url_outcomes: Mapping[str, int] | None = None
 
     def to_json(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -51,6 +53,8 @@ class ScrapeRunMeta:
         }
         if self.discovery:
             payload["discovery"] = dict(self.discovery)
+        if self.url_outcomes:
+            payload["url_outcomes"] = dict(self.url_outcomes)
         return payload
 
 

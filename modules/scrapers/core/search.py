@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse, urlun
 from xml.etree import ElementTree as ET
 
 from modules.scrapers.core.html import extract_links, parse_html
-from modules.scrapers.core.http import fetch_text
+from modules.scrapers.core.http import fetch_get, fetch_text
 from modules.scrapers.schema.discovery import DiscoveryReport, finalize_discovery_report
 
 logger = logging.getLogger(__name__)
@@ -68,10 +68,21 @@ def discover_links_with_report(
         scraping_with_dates.setdefault("listing_until", until)
 
     if normalized == "wordpress_api":
-        hits = _wordpress_api(scraping=scraping_with_dates, queries=queries, timeout=timeout)
-        report.routes.append("wordpress_api")
-        report.routes_exhausted = True
-        report.stop_reason = "wordpress_api_single_pass"
+        hits, report = _wordpress_api(
+            scraping=scraping_with_dates,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+        )
+        report.urls_found = len(hits)
+        return hits, report
+    if normalized == "drupal_fulltext":
+        hits, report = _drupal_fulltext(
+            scraping=scraping_with_dates,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+        )
         report.urls_found = len(hits)
         return hits, report
     if normalized in {"sitemap_query", "sitemap"}:
@@ -505,7 +516,7 @@ def _sitemap_query(
             if item_date and until_date and item_date > until_date:
                 continue
             seen.add(loc)
-            published_iso = item_date.isoformat() if item_date else published
+            published_iso = item_date.isoformat() if item_date else ""
             hits.append(SearchHit(url=loc, published=published_iso))
     return hits
 
@@ -515,7 +526,8 @@ def _wordpress_api(
     scraping: Mapping[str, Any],
     queries: Iterable[str],
     timeout: float,
-) -> list[SearchHit]:
+    report: DiscoveryReport,
+) -> tuple[list[SearchHit], DiscoveryReport]:
     api_url = str(
         scraping.get(
             "api_url",
@@ -523,12 +535,17 @@ def _wordpress_api(
         )
     )
     per_page = int(scraping.get("api_per_page", 20))
+    max_pages = int(scraping.get("api_max_pages", 3))
     hits: list[SearchHit] = []
     seen: set[str] = set()
+    report.routes.append(api_url)
+    all_queries_exhausted = True
 
     for query in queries:
         page = 1
-        while page <= int(scraping.get("api_max_pages", 3)):
+        query_exhausted = False
+        prev_ids: list[int] | None = None
+        while page <= max_pages:
             params = [
                 f"search={quote_plus(str(query))}",
                 f"per_page={per_page}",
@@ -541,14 +558,57 @@ def _wordpress_api(
             if before:
                 params.append(f"before={quote_plus(before)}")
             url = f"{api_url}?{'&'.join(params)}"
+            page_meta: dict[str, Any] = {
+                "query": str(query),
+                "page": page,
+                "url": url,
+                "http_status": None,
+                "results": 0,
+                "wp_total": None,
+                "wp_total_pages": None,
+                "stop": "",
+                "error": "",
+            }
             try:
-                payload = fetch_text(url, timeout=timeout, headers={"Accept": "application/json"})
-            except Exception:
+                response = fetch_get(
+                    url, timeout=timeout, headers={"Accept": "application/json"}
+                )
+                page_meta["http_status"] = response.status_code
+                page_meta["wp_total"] = response.headers.get("X-WP-Total")
+                page_meta["wp_total_pages"] = response.headers.get("X-WP-TotalPages")
+                payload = response.text
+                records = json.loads(payload)
+            except Exception as exc:
+                err = str(exc)
+                page_meta["error"] = err[:240]
+                page_meta["stop"] = "fetch_or_parse_error"
+                report.query_pages.append(page_meta)
+                report.record_page(url=url, route=str(query), status="error", error=err)
+                if page == 1:
+                    report.discovery_failed = True
+                all_queries_exhausted = False
                 break
-            records = json.loads(payload)
-            if not isinstance(records, list) or not records:
+            if not isinstance(records, list):
+                page_meta["stop"] = "invalid_json"
+                report.query_pages.append(page_meta)
+                report.discovery_failed = True
+                all_queries_exhausted = False
+                break
+            if not records:
+                page_meta["stop"] = "empty_page"
+                report.query_pages.append(page_meta)
+                query_exhausted = True
                 break
 
+            ids = [int(r.get("id", 0)) for r in records if isinstance(r, Mapping)]
+            if prev_ids is not None and ids == prev_ids:
+                page_meta["stop"] = "duplicate_page"
+                report.query_pages.append(page_meta)
+                all_queries_exhausted = False
+                break
+            prev_ids = ids
+
+            added = 0
             for record in records:
                 if not isinstance(record, Mapping):
                     continue
@@ -562,9 +622,121 @@ def _wordpress_api(
                     title = _strip_html(str(title_payload.get("rendered", "")))
                 published = str(record.get("date", ""))[:10]
                 hits.append(SearchHit(url=link, title=title, published=published))
+                added += 1
 
+            page_meta["results"] = len(records)
+            page_meta["urls_added"] = added
+            total_pages_hdr = page_meta.get("wp_total_pages")
+            if total_pages_hdr is not None:
+                try:
+                    if page >= int(total_pages_hdr):
+                        page_meta["stop"] = "last_page_confirmed"
+                        report.query_pages.append(page_meta)
+                        query_exhausted = True
+                        break
+                except ValueError:
+                    pass
+            if len(records) < per_page:
+                page_meta["stop"] = "short_page"
+                report.query_pages.append(page_meta)
+                query_exhausted = True
+                break
+            page_meta["stop"] = "continue"
+            report.query_pages.append(page_meta)
             page += 1
-    return hits
+
+        if page > max_pages and not query_exhausted:
+            report.limits_hit.append(f"api_max_pages={max_pages}")
+            all_queries_exhausted = False
+        if not query_exhausted and page_meta.get("stop") not in {
+            "last_page_confirmed",
+            "short_page",
+            "empty_page",
+        }:
+            all_queries_exhausted = False
+
+    report.routes_exhausted = all_queries_exhausted and not report.discovery_failed
+    report.stop_reason = (
+        "wordpress_all_queries_exhausted"
+        if report.routes_exhausted
+        else report.stop_reason or "wordpress_partial"
+    )
+    return hits, report
+
+
+def _drupal_fulltext(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    report: DiscoveryReport,
+) -> tuple[list[SearchHit], DiscoveryReport]:
+    bases = scraping.get("drupal_search_bases") or scraping.get("listing_urls") or []
+    if isinstance(bases, str):
+        bases = [bases]
+    param = str(scraping.get("drupal_search_param", "search_api_fulltext")).strip()
+    page_param = str(scraping.get("listing_page_param", "pagina")).strip() or "pagina"
+    max_pages = int(scraping.get("listing_max_pages", 5))
+    base_url = str(scraping.get("base_url", "")).strip()
+    link_selector = str(scraping.get("link_selector", "a[href*='/noticia/']"))
+    since_date = _parse_iso_date(str(scraping.get("listing_since", ""))[:10])
+    until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    routes_exhausted = True
+    for search_base in bases:
+        route = str(search_base).strip()
+        if not route:
+            continue
+        report.routes.append(route)
+        for query in queries:
+            q = str(query).strip()
+            if not q:
+                continue
+            for page_idx in range(1, max_pages + 1):
+                sep = "&" if "?" in route else "?"
+                if page_idx == 1:
+                    listing_url = f"{route}{sep}{param}={quote_plus(q)}"
+                else:
+                    listing_url = f"{route}{sep}{param}={quote_plus(q)}&{page_param}={page_idx}"
+                try:
+                    listing_html = fetch_text(listing_url, timeout=timeout)
+                except Exception as exc:
+                    report.record_page(
+                        url=listing_url, route=route, status="error", error=str(exc)
+                    )
+                    routes_exhausted = False
+                    break
+                hits_before = len(hits)
+                _html_listing_collect_from_html(
+                    listing_html,
+                    base_url=base_url or route,
+                    link_selector=link_selector,
+                    exclude=tuple(str(item) for item in scraping.get("link_exclude_substrings") or ()),
+                    pattern=(
+                        re.compile(str(scraping.get("article_url_pattern")))
+                        if scraping.get("article_url_pattern")
+                        else None
+                    ),
+                    query_terms=(),
+                    match_in_url_only=False,
+                    since_date=since_date,
+                    until_date=until_date,
+                    seen=seen,
+                    hits=hits,
+                )
+                added = len(hits) - hits_before
+                report.record_page(
+                    url=listing_url, route=f"{route}:{q}", status="ok", urls_added=added
+                )
+                if page_idx > 1 and added == 0:
+                    break
+            else:
+                if max_pages > 1:
+                    routes_exhausted = False
+    report.routes_exhausted = routes_exhausted
+    report.stop_reason = "drupal_fulltext_exhausted" if routes_exhausted else "drupal_fulltext_cap"
+    return hits, report
 
 
 def _rss_feed(

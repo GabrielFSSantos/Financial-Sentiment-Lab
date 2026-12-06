@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from modules.scrapers.campaign.coverage_status import is_cell_coverage_terminal
+from modules.scrapers.campaign.coverage_status import is_cell_resume_terminal
 
 
 def pid_alive(pid: int) -> bool:
@@ -106,7 +106,14 @@ def release_run_lock(handle: RunLockHandle | Path | None) -> None:
     lock.unlink(missing_ok=True)
 
 
-def _cell_report_ok(reports_dir: Path, site: str, since: str, until: str) -> bool:
+def _cell_report_ok(
+    reports_dir: Path,
+    site: str,
+    since: str,
+    until: str,
+    *,
+    expansion_mode: bool = False,
+) -> bool:
     report = reports_dir / f"{site}_{since}_{until}.json"
     if not report.is_file():
         return False
@@ -119,9 +126,14 @@ def _cell_report_ok(reports_dir: Path, site: str, since: str, until: str) -> boo
     if "added_rows" not in data:
         return False
     cov = data.get("coverage_status")
+    discovery = data.get("discovery") if isinstance(data.get("discovery"), dict) else None
     if cov is None or cov == "":
-        return True
-    return is_cell_coverage_terminal(str(cov))
+        return not expansion_mode
+    return is_cell_resume_terminal(
+        coverage_status=str(cov),
+        discovery=discovery,
+        expansion_mode=expansion_mode,
+    )
 
 
 def load_completed_cells(
@@ -129,6 +141,7 @@ def load_completed_cells(
     *,
     reports_dir: Path | None = None,
     require_cell_reports: bool = True,
+    expansion_mode: bool = False,
 ) -> set[tuple[str, str, str]]:
     """Células concluídas: último status `ok` no log e relatório de célula consistente."""
     if not attempts_path.is_file():
@@ -154,7 +167,7 @@ def load_completed_cells(
         if status != "ok":
             continue
         if require_cell_reports and reports_dir is not None:
-            if not _cell_report_ok(reports_dir, *cell):
+            if not _cell_report_ok(reports_dir, *cell, expansion_mode=expansion_mode):
                 continue
         done.add(cell)
     return done

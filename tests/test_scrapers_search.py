@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import requests
 
@@ -66,7 +66,13 @@ def test_wordpress_api_search() -> None:
     scraping = {
         "api_url": "https://www.infomoney.com.br/wp-json/wp/v2/posts",
     }
-    with patch("modules.scrapers.core.search.fetch_text", return_value=SAMPLE_WP_JSON):
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.text = SAMPLE_WP_JSON
+    mock_resp.headers = {"X-WP-Total": "1", "X-WP-TotalPages": "1"}
+    mock_resp.encoding = "utf-8"
+    mock_resp.raise_for_status = MagicMock()
+    with patch("modules.scrapers.core.search.fetch_get", return_value=mock_resp):
         hits = discover_links(
             strategy="wordpress_api",
             scraping=scraping,

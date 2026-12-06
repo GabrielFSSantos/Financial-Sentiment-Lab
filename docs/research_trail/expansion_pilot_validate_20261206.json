@@ -1,0 +1,46 @@
+{
+  "run_id": "pilot_validate_20261206_v2",
+  "code_ref": "feat/sabesp-expansao-2026",
+  "sentinels": {
+    "path": "outputs/campaigns/sabesp_expansao_2026/scrape/sentinel_validate_20261206.json",
+    "agencia_brasil_eligible": true,
+    "exame_eligible": true,
+    "exame_noticia_len": 8346,
+    "ab_sentinel_noticia_len": 1445
+  },
+  "cells": [
+    {
+      "site": "agencia_brasil",
+      "window": "2024-07",
+      "added_rows": 0,
+      "coverage_status": "no_candidates_found",
+      "discovery": "drupal_fulltext",
+      "routes_exhausted": true,
+      "note": "Busca Drupal paginada sem URLs /noticia/ na janela jul/2024; sentinela ago/2026 extraível por acesso direto"
+    },
+    {
+      "site": "agencia_publica",
+      "window": "2024-07",
+      "added_rows": 0,
+      "coverage_status": "no_candidates_found",
+      "wp_total": "0",
+      "routes_exhausted": true
+    },
+    {
+      "site": "midia_ninja",
+      "window": "2024-01",
+      "added_rows": 0,
+      "coverage_status": "no_candidates_found",
+      "discovery": "wordpress_api",
+      "routes_exhausted": true
+    },
+    {
+      "site": "cvm_ipe",
+      "window": "2025-01",
+      "status": "skipped_disabled",
+      "note": "habilitar após smoke catalog CKAN"
+    }
+  ],
+  "pytest_offline": "312 passed",
+  "corpus_v2_sha_prefix": "1ecc6d7f05f62f2e"
+}

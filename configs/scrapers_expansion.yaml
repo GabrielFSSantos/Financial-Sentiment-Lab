@@ -201,8 +201,13 @@ sites:
     output_file: agencia_brasil.csv
     scraping:
       fonte: Agência Brasil
-      search_strategy: listing_crawl
+      search_strategy: drupal_fulltext
       base_url: https://agenciabrasil.ebc.com.br
+      drupal_search_param: search_api_fulltext
+      drupal_search_bases:
+        - https://agenciabrasil.ebc.com.br/meio-ambiente
+        - https://agenciabrasil.ebc.com.br/economia
+        - https://agenciabrasil.ebc.com.br/saude
       listing_ignore_queries: true
       listing_urls:
         - https://agenciabrasil.ebc.com.br/meio-ambiente
@@ -231,7 +236,10 @@ sites:
     output_file: midia_ninja.csv
     scraping:
       fonte: Mídia NINJA
-      search_strategy: rss
+      search_strategy: wordpress_api
+      api_url: https://midianinja.org/wp-json/wp/v2/posts
+      api_max_pages: 15
+      api_per_page: 20
       rss_url: https://midianinja.org/search/sabesp/feed/rss2/
       base_url: https://midianinja.org
       body_selector: "article p, .entry-content p, .post-content p"
@@ -352,7 +360,7 @@ sites:
         - Sabesp
 
   cvm_ipe:
-    enabled: false
+    enabled: true
     order: 50
     display_name: CVM IPE
     adapter: modules.scrapers.sites.cvm_ipe.CvmIpeScraper

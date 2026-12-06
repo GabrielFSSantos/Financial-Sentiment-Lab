@@ -151,7 +151,12 @@ def main(argv: list[str] | None = None) -> int:
         config_sha256=config_sha,
     )
     lock: RunLockHandle | None = None
-    completed = load_completed_cells(attempts_path, reports_dir=reports_dir)
+    expansion_mode = campaign.campaign_id == "sabesp_expansao_2026"
+    completed = load_completed_cells(
+        attempts_path,
+        reports_dir=reports_dir,
+        expansion_mode=expansion_mode,
+    )
     existing_summary = _load_existing_summary(summary_path)
     log: list[dict] = []
     exit_code = 0
@@ -273,7 +278,10 @@ def main(argv: list[str] | None = None) -> int:
                         cell_error=None,
                         playwright_skipped=False,
                         discovery=disc,
+                        cell_until=w_until,
                     )
+                    if meta and meta.url_outcomes:
+                        entry["url_outcomes"] = dict(meta.url_outcomes)
                     if meta and meta.discovery:
                         entry["discovery"] = dict(meta.discovery)
                 except Exception as exc:

@@ -36,4 +36,4 @@ pilot_months:
   - "2026-02"
 queries_version: sabesp_expansion_pilot_spread
 decision_refs:
-  - DR-038
+  - DR-040

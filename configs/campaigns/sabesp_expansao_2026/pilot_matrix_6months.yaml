@@ -30,4 +30,4 @@ sites:
   - exame
 queries_version: sabesp_expansion_pilot_6m_2024h1
 decision_refs:
-  - DR-038
+  - DR-040

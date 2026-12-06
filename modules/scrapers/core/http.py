@@ -15,12 +15,12 @@ DEFAULT_HEADERS: Mapping[str, str] = {
 }
 
 
-def fetch_text(
+def fetch_get(
     url: str,
     *,
     timeout: float,
     headers: Mapping[str, str] | None = None,
-) -> str:
+) -> requests.Response:
     response = requests.get(
         url,
         timeout=timeout,
@@ -28,7 +28,16 @@ def fetch_text(
     )
     response.raise_for_status()
     response.encoding = response.encoding or "utf-8"
-    return response.text
+    return response
+
+
+def fetch_text(
+    url: str,
+    *,
+    timeout: float,
+    headers: Mapping[str, str] | None = None,
+) -> str:
+    return fetch_get(url, timeout=timeout, headers=headers).text
 
 
 def sleep(delay_seconds: float) -> None:

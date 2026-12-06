@@ -1,6 +1,7 @@
 from modules.scrapers.campaign.coverage_status import (
     COVERAGE_BLOCKED,
     COVERAGE_COMPLETE_ROUTES,
+    COVERAGE_DISCOVERY_INCOMPLETE,
     COVERAGE_NO_CANDIDATES,
     COVERAGE_NONE_ELIGIBLE,
     COVERAGE_PARTIAL_LIMIT,
@@ -31,14 +32,14 @@ def test_blocked_on_playwright_skip():
     )
 
 
-def test_zero_hits_is_not_complete():
+def test_zero_hits_exhausted_is_no_candidates():
     meta = ScrapeRunMeta(
         site_key="agencia_brasil",
         outcome=ScrapeOutcome.ELIGIBLE,
         detail="completed",
         hits_seen=0,
         records_eligible=0,
-        discovery={"routes_exhausted": True, "stop_reason": "listing_no_new_urls"},
+        discovery={"routes_exhausted": True, "stop_reason": "drupal"},
     )
     assert (
         matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
@@ -46,14 +47,15 @@ def test_zero_hits_is_not_complete():
     )
 
 
-def test_hits_without_eligible():
+def test_hits_without_eligible_uses_outcomes():
     meta = ScrapeRunMeta(
         site_key="exame",
         outcome=ScrapeOutcome.ELIGIBLE,
         detail="completed",
-        hits_seen=12,
+        hits_seen=2,
         records_eligible=0,
         discovery={"routes_exhausted": True},
+        url_outcomes={"entity_not_found": 2},
     )
     assert (
         matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
@@ -61,29 +63,34 @@ def test_hits_without_eligible():
     )
 
 
-def test_eligible_without_route_exhaustion_is_partial():
+def test_eligible_without_route_exhaustion_historical_month():
     meta = ScrapeRunMeta(
         site_key="exame",
         outcome=ScrapeOutcome.ELIGIBLE,
         detail="completed",
         hits_seen=12,
         records_eligible=3,
-        discovery={"routes_exhausted": False, "limits_hit": ["listing_max_pages=8"]},
+        discovery={"routes_exhausted": False, "limits_hit": ["api_max_pages=8"]},
     )
     assert (
-        matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
+        matrix_coverage_status(
+            run_meta=meta,
+            cell_error=None,
+            playwright_skipped=False,
+            cell_until="2024-07-31",
+        )
         == COVERAGE_PARTIAL_LIMIT
     )
 
 
-def test_complete_only_with_exhausted_routes_and_eligible():
+def test_complete_with_exhausted_routes_and_eligible():
     meta = ScrapeRunMeta(
         site_key="exame",
         outcome=ScrapeOutcome.ELIGIBLE,
         detail="completed",
         hits_seen=5,
         records_eligible=2,
-        discovery={"routes_exhausted": True, "stop_reason": "listing_no_new_urls"},
+        discovery={"routes_exhausted": True, "stop_reason": "wordpress_all_queries_exhausted"},
     )
     assert (
         matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
@@ -91,7 +98,30 @@ def test_complete_only_with_exhausted_routes_and_eligible():
     )
 
 
-def test_no_discovery_report_with_eligible_defaults_partial():
+def test_open_calendar_period_partial():
+    meta = ScrapeRunMeta(
+        site_key="rss",
+        outcome=ScrapeOutcome.ELIGIBLE,
+        detail="completed",
+        hits_seen=2,
+        records_eligible=1,
+        discovery={"routes_exhausted": False},
+    )
+    from datetime import date
+
+    future_end = date.today().replace(day=28).isoformat()
+    assert (
+        matrix_coverage_status(
+            run_meta=meta,
+            cell_error=None,
+            playwright_skipped=False,
+            cell_until=future_end,
+        )
+        == COVERAGE_PARTIAL_PERIOD
+    )
+
+
+def test_no_discovery_report_eligible_partial_incomplete():
     meta = ScrapeRunMeta(
         site_key="legacy",
         outcome=ScrapeOutcome.ELIGIBLE,
@@ -100,6 +130,11 @@ def test_no_discovery_report_with_eligible_defaults_partial():
         records_eligible=1,
     )
     assert (
-        matrix_coverage_status(run_meta=meta, cell_error=None, playwright_skipped=False)
-        == COVERAGE_PARTIAL_PERIOD
+        matrix_coverage_status(
+            run_meta=meta,
+            cell_error=None,
+            playwright_skipped=False,
+            cell_until="2023-01-31",
+        )
+        == COVERAGE_DISCOVERY_INCOMPLETE
     )
