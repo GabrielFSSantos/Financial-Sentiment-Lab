@@ -1,0 +1,20 @@
+{
+  "schema_version": "benchmark_exposure_expansion_v1",
+  "note": "Complemento à campanha 120×3 — não altera exposure_registry oficial congelado",
+  "exame_53_candidates": {
+    "benchmark_set": "acceptance_prospective",
+    "exposure": "retrospective_validation",
+    "independence_proven": false,
+    "reason": "Coletados e triados no mesmo ciclo de pilotos 6m usados para ajuste heurístico; sem protocolo congelado pré-coleta",
+    "recommended_disposition": "validação retrospectiva até seleção independente congelada",
+    "overlap_with_dev_urls": 0,
+    "overlap_with_dev_text_hash": 0
+  },
+  "expansion_dev_runs": [
+    "pilot_6m_2024h1",
+    "pilot_spread_6m",
+    "wave_b_cvm_pipeline_20261206b",
+    "wave_b_ri_identity_revalidated_20261206",
+    "wave_b_ninja_ap_2023"
+  ]
+}

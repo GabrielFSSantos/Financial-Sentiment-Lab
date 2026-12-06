@@ -1,0 +1,36 @@
+{
+  "schema_version": "portal_editorial_triage_v1",
+  "generated_at": "2026-12-09T19:00:00-03:00",
+  "g1_economia": {
+    "status": "no_expansion_csv",
+    "impediment": "Ausência de run CSV sabesp_expansao_2026 para G1 — revalidação exige coleta dirigida ou sentinelas",
+    "next": "Casos a partir de sentinels.yaml + piloto mensal isolado"
+  },
+  "infomoney": {
+    "status": "no_expansion_csv",
+    "impediment": "Idem G1"
+  },
+  "money_times": {
+    "status": "no_expansion_csv",
+    "impediment": "Idem G1"
+  },
+  "valor": {
+    "status": "no_expansion_csv",
+    "impediment": "Idem G1 — cobertura histórica em pilot_july2024_p4 parcial para outras fontes"
+  },
+  "exame": {
+    "status": "triage_complete_152",
+    "audit": "docs/research_trail/exame_editorial_audit_20261209.json",
+    "high_risk": 37,
+    "low_risk": 114,
+    "pertinence_weak": 1
+  },
+  "midia_ninja": {
+    "status": "structural_inventory_15",
+    "human_review_tasks": 15
+  },
+  "agencia_publica": {
+    "status": "structural_inventory_4",
+    "human_review_tasks": 4
+  }
+}

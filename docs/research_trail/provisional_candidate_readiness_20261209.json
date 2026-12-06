@@ -1,0 +1,35 @@
+{
+  "schema_version": "provisional_candidate_readiness_v1",
+  "generated_at": "2026-12-09T19:00:00-03:00",
+  "promote_automatically": false,
+  "sources": {
+    "cvm_ipe": {
+      "readiness": "technically_ready_provisional",
+      "structural_complete": 35,
+      "structural_partial": 2,
+      "editorial_benchmark": "pending_human",
+      "proposed_run_id": "wave_b_provisional_cvm_q1_20261209"
+    },
+    "sabesp_ri": {
+      "readiness": "technically_ready_provisional",
+      "records": 6,
+      "families_linked": 5,
+      "editorial_benchmark": "pending_human"
+    },
+    "exame": {
+      "readiness": "awaiting_editorial_assisted_review",
+      "development": 99,
+      "acceptance_prospective": 53
+    },
+    "arsesp": {
+      "readiness": "discovery_limited"
+    },
+    "cetesb": {
+      "readiness": "discovery_limited"
+    },
+    "mp_sp": {
+      "readiness": "discovery_limited"
+    }
+  },
+  "resume_command": "./scripts/run_collection.sh --config configs/campaigns/sabesp_expansao_2026/campaign.yaml --run-id wave_b_provisional_cvm_q1_20261209 --site cvm_ipe --since 2024-01-01 --until 2024-03-31"
+}

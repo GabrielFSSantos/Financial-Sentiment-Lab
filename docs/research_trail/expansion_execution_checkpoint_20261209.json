@@ -1,0 +1,16 @@
+{
+  "schema_version": "expansion_checkpoint_v4",
+  "previous": "docs/research_trail/expansion_execution_checkpoint_20261208.json",
+  "generated_at_utc": "2026-12-06T21:59:56+00:00",
+  "generated_at_local": "2026-12-06T18:59:56-03:00",
+  "P0_P10_summary": {
+    "benchmark_inventory": "benchmark_inventory_individual_20261209.json v2",
+    "cvm_ri_families": "5 espelhos textuais confirmados",
+    "cvm_revalidated": "35 complete / 2 partial",
+    "exame_triage": "152 registros — 37 alto risco assistido",
+    "exame_53_disposition": "retrospective_validation — independência não comprovada",
+    "provisional_run": "wave_b_provisional_cvm_q1_20261209 — 35 docs Q1/2024",
+    "portals_g1_valor": "sem CSV expansão — triagem documentada",
+    "promote_automatically": false
+  }
+}

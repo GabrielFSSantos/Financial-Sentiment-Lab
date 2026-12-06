@@ -1,0 +1,34 @@
+{
+  "schema_version": "benchmark_metrics_v1",
+  "generated_at": "2026-12-09T19:00:00-03:00",
+  "note": "Somente métricas estruturais com denominador explícito; editorial not_evaluable",
+  "cvm_ipe": {
+    "extraction_structural": {
+      "true_positive_complete": 35,
+      "partial": 2,
+      "denominator": 37,
+      "rate_complete": 0.946,
+      "editorial_precision": null,
+      "editorial_recall": null,
+      "method": "cvm_pdf_revalidation_20261206"
+    }
+  },
+  "sabesp_ri": {
+    "extraction_structural": {
+      "complete": 6,
+      "denominator": 6,
+      "rate_complete": 1.0,
+      "method": "sidecar_plus_csv"
+    }
+  },
+  "exame": {
+    "editorial_triage": {
+      "denominator": 152,
+      "high_risk_assisted_review": 37,
+      "low_risk_assisted_review": 114,
+      "pertinence_weak": 1,
+      "precision": null,
+      "recall": null
+    }
+  }
+}
