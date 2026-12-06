@@ -1,0 +1,35 @@
+schema_version: benchmark_inventory_sources_v1
+campaign_id: sabesp_expansao_2026
+development_sources:
+  - key: cvm_ipe
+    run_id: wave_b_cvm_pipeline_20261206b
+    csv: cvm_ipe.csv
+    sidecar_site_key: cvm_ipe
+    structural_evidence: docs/research_trail/cvm_pdf_revalidation_20261206.json
+  - key: sabesp_ri
+    run_id: wave_b_ri_identity_revalidated_20261206
+    csv: sabesp_ri.csv
+    sidecar_site_key: sabesp_ri
+    structural_evidence: docs/research_trail/wave_b_ri_identity_revalidated_20261206.json
+  - key: midia_ninja
+    run_id: wave_b_ninja_ap_2023
+    csv: midia_ninja.csv
+    sidecar_site_key: midia_ninja
+  - key: agencia_publica
+    run_id: wave_b_ninja_ap_2023
+    csv: agencia_publica.csv
+    sidecar_site_key: agencia_publica
+  - key: exame
+    run_id: pilot_6m_2024h1
+    csv: exame.csv
+    sidecar_site_key: exame
+    editorial_audit_run_ids:
+      - pilot_6m_2024h1
+      - pilot_spread_6m
+acceptance_candidate_sources:
+  - key: exame
+    run_id: pilot_spread_6m
+    csv: exame.csv
+    benchmark_set: acceptance_prospective
+    exposure: retrospective_validation
+    independence_note: mesmo pipeline editorial dos 152; independência não comprovada sem protocolo congelado pré-ajuste

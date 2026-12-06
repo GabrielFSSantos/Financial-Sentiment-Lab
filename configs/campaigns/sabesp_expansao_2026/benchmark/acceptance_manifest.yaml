@@ -1,26 +1,20 @@
-schema_version: benchmark_acceptance_v1
+schema_version: benchmark_acceptance_v2
 campaign_id: sabesp_expansao_2026
 frozen_at: null
 sentinel_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml
+inventory_sources: configs/campaigns/sabesp_expansao_2026/benchmark/inventory_sources.yaml
+inventory_individual: docs/research_trail/benchmark_inventory_individual_20261209.json
+exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261209.json
+cvm_revalidated_collection: docs/research_trail/cvm_revalidated_collection_20261209.json
+cvm_ri_families: docs/research_trail/cvm_ri_document_families_20261209.json
+benchmark_exposure: docs/research_trail/benchmark_exposure_expansion_20261209.json
 development_sets:
-  agencia_brasil:
-    status: partial
-    n_target: 30
-    n_available: 1
-    urls:
-      - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
-  exame:
-    status: partial
-    n_target: 30
-    n_available: 1
-    urls:
-      - https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/
   cvm_ipe:
     status: frozen_dev_partial
     n_target: 30
     n_available: 37
     run_id: wave_b_cvm_pipeline_20261206b
-    evidence: docs/research_trail/cvm_pdf_revalidation_20261206.json
+    evidence: docs/research_trail/cvm_revalidated_collection_20261209.json
   sabesp_ri:
     status: frozen_dev_partial
     n_target: 30
@@ -32,18 +26,35 @@ development_sets:
     n_target: 30
     n_available: 15
     run_id: wave_b_ninja_ap_2023
-    note: pipeline 2023 — 15 recuperados completos vs 15 descobertos na API
   agencia_publica:
     status: frozen_dev_partial
     n_target: 30
     n_available: 4
     run_id: wave_b_ninja_ap_2023
+  exame:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 99
+    run_id: pilot_6m_2024h1
+    note: inventário reconciliado — não confundir com 1 URL no manifesto legado
+  agencia_brasil:
+    status: partial
+    n_target: 30
+    n_available: 0
+    note: CSV piloto vazio — sentinela única no manifesto anterior
 acceptance_sets:
   cvm_ipe:
     status: reserved
     n_target: 30
     n_available: 0
-    note: conjunto reservado — não reutilizar os 37 de desenvolvimento
+    note: reservado — não reutilizar os 37 de desenvolvimento
+  exame:
+    status: prospective_not_independent
+    n_target: 30
+    n_available: 53
+    run_id: pilot_spread_6m
+    exposure: retrospective_validation
+    note: independência não comprovada — ver benchmark_exposure_expansion_20261209.json
 metrics:
   extraction:
     precision_min: 0.95
@@ -57,13 +68,13 @@ metrics:
 computed_dev_metrics:
   cvm_ipe:
     method: assistido_pdf_revalidation
-    extraction_complete_rate: 0.946
+    extraction_structural_complete_rate: 0.946
     denominator: 37
-    note: 35 complete / 2 partial — nova evidência cvm_pdf_revalidation_20261206.json
+    complete: 35
+    partial: 2
+    editorial_precision: not_evaluable
   sabesp_ri:
     method: assistido_reconcile_script
-    extraction_complete_rate: 1.0
+    extraction_structural_complete_rate: 1.0
     denominator: 6
-inventory_individual: docs/research_trail/benchmark_inventory_individual_20261208.json
-exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261208.json
-notes: acceptance_sets parcial (Exame spread 53 candidatos); métricas humanas pendentes para HTML portais
+notes: métricas editoriais exigem referência humana ou assistida com captura autorizada

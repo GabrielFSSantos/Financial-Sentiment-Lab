@@ -21,6 +21,15 @@ def _read_csv(path: Path) -> tuple[list[dict[str, str]], str | None]:
         return list(csv.DictReader(handle)), None
 
 
+def _mention_in_footer(body: str) -> bool:
+    if len(body) < 200:
+        return False
+    tail = body[-max(80, len(body) // 5) :].lower()
+    return bool(re.search(r"sabesp|sbsp3", tail)) and not re.search(
+        r"sabesp|sbsp3", body[: len(body) // 2].lower()
+    )
+
+
 def _classify_row(row: dict[str, str]) -> dict:
     url = (row.get("url") or "").strip()
     title = (row.get("titulo") or row.get("title") or "").strip()
@@ -29,21 +38,36 @@ def _classify_row(row: dict[str, str]) -> dict:
     title_len = len(title)
     text_hash = hashlib.sha256(body.encode("utf-8")).hexdigest() if body else ""
     canonical = normalize_url(url) if url else ""
-    sabesp = bool(re.search(r"sabesp|sbsp3", f"{title} {body}".lower()))
+    combined = f"{title} {body}".lower()
+    sabesp = bool(re.search(r"\bsabesp\b|sbsp3", combined))
     title_only = body_len < 80 and title_len > 0
     truncated_hint = body.endswith("…") or body.endswith("...")
-    dup_title_body = title and body and title == body[: len(title)]
-    status = "pending_review"
+    dup_title_body = bool(title and body and body.startswith(title) and len(body) - len(title) < 40)
+    footer_only = _mention_in_footer(body)
+    multi_ticker = bool(re.search(r"\bpetr4\b|\bvale3\b|\bitub4\b", combined))
+    related_block = "veja também" in combined or "leia mais" in combined
+    risks = {
+        "truncated_hint": truncated_hint,
+        "title_equals_body_prefix": dup_title_body,
+        "title_only_risk": title_only,
+        "footer_only_mention": footer_only,
+        "multi_company_tickers": multi_ticker,
+        "related_links_block": related_block,
+    }
+    pertinence = "substantive_pending" if sabesp else "weak_or_absent"
+    if footer_only:
+        pertinence = "incidental_footer_risk"
+    triage = "pending_assisted_review"
     if not url:
-        status = "identity_uncertain"
+        triage = "identity_uncertain"
     elif body_len < 40:
-        status = "partial_or_shell"
+        triage = "structural_shell"
     elif not sabesp:
-        status = "pertinence_weak"
-    elif title_only:
-        status = "title_only_risk"
+        triage = "pertinence_weak"
+    elif any([truncated_hint, title_only, footer_only, multi_ticker]):
+        triage = "high_risk_assisted_review"
     else:
-        status = "auto_pass_heuristic"
+        triage = "low_risk_assisted_review"
     return {
         "id": row.get("id", ""),
         "url": url,
@@ -54,10 +78,10 @@ def _classify_row(row: dict[str, str]) -> dict:
         "body_len": body_len,
         "text_sha256": text_hash,
         "sabesp_mention": sabesp,
-        "title_only_risk": title_only,
-        "truncated_hint": truncated_hint,
-        "title_equals_body_prefix": dup_title_body,
-        "editorial_status": status,
+        "risks": risks,
+        "pertinence_triage": pertinence,
+        "triage_status": triage,
+        "editorial_status": triage,
     }
 
 
@@ -100,7 +124,7 @@ def main() -> int:
         st = str(row.get("editorial_status", "unknown"))
         by_status[st] = by_status.get(st, 0) + 1
     payload = {
-        "schema_version": "exame_editorial_audit_v1",
+        "schema_version": "exame_editorial_audit_v2",
         "generated_from": str(args.pilot_json),
         "records": records,
         "counts": {
