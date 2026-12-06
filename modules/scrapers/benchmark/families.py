@@ -61,12 +61,29 @@ def _relation_for_members(members: list[dict[str, str]]) -> str:
     return "text_hash_group_cross_source"
 
 
+def _merge_run_csvs(run_ids: list[str], csv_name: str) -> dict[str, dict[str, str]]:
+    merged: dict[str, dict[str, str]] = {}
+    for run_id in run_ids:
+        rows = _load_rows(run_id, csv_name)
+        for rid, row in rows.items():
+            if rid not in merged:
+                merged[rid] = dict(row)
+                merged[rid]["_run_id"] = run_id
+            else:
+                merged[rid].setdefault("_alternate_runs", []).append(run_id)
+    return merged
+
+
 def reconcile_cvm_ri_families(
     *,
+    cvm_runs: list[str] | None = None,
+    ri_runs: list[str] | None = None,
     extra_records: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    cvm = _load_rows(_CVM_RUN, "cvm_ipe.csv")
-    ri = _load_rows(_RI_RUN, "sabesp_ri.csv")
+    cvm_run_list = cvm_runs or [_CVM_RUN]
+    ri_run_list = ri_runs or [_RI_RUN]
+    cvm = _merge_run_csvs(cvm_run_list, "cvm_ipe.csv")
+    ri = _merge_run_csvs(ri_run_list, "sabesp_ri.csv")
     all_rows: dict[str, dict[str, str]] = {**cvm, **ri}
     if extra_records:
         all_rows.update(extra_records)
@@ -125,8 +142,8 @@ def reconcile_cvm_ri_families(
 
     return {
         "schema_version": "cvm_ri_document_families_v2",
-        "cvm_run": _CVM_RUN,
-        "ri_run": _RI_RUN,
+        "cvm_runs": cvm_run_list,
+        "ri_runs": ri_run_list,
         "physical_records": len(cvm) + len(ri),
         "distinct_text_hashes": len(text_index),
         "preliminary_distinct_after_partial_and_mirrors_note": (

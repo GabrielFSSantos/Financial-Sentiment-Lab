@@ -139,47 +139,89 @@ def run_integrity_gate(
     }
 
 
+def _metric_num(value: Any) -> float | None:
+    if isinstance(value, (int, float)) and value == value and abs(value) != float("inf"):
+        return float(value)
+    return None
+
+
 def _evaluate_acceptance_set(key: str, block: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
     metrics = manifest.get("computed_acceptance_metrics") or {}
     block_metrics = metrics.get(key) or {}
     state = str(block.get("scientific_state") or "")
     if not block.get("frozen"):
         return {"source": key, "state": state or "reserved", "approved": False}
-    if block.get("independence_proven") is True:
-        independence_ok = True
-    elif block.get("independence_evidence"):
-        independence_ok = False
-    else:
-        independence_ok = False
-    has_reference = bool(block.get("reference_artifact"))
-    precision = block_metrics.get("editorial_precision")
-    recall = block_metrics.get("editorial_recall")
+
+    ref_artifact = block.get("reference_artifact")
+    editorial_ref = block.get("editorial_reference_artifact") or ref_artifact
+    pert_ref = block.get("pertinence_reference_artifact")
+    has_freeze = bool(ref_artifact) and (PROJECT_ROOT / str(ref_artifact)).is_file()
+    has_editorial_ref = bool(editorial_ref) and (PROJECT_ROOT / str(editorial_ref)).is_file()
+
+    independence_ok = block.get("independence_proven") is True
     thresholds = manifest.get("metrics") or {}
-    ext_ok = False
-    pert_ok = False
-    if isinstance(precision, (int, float)) and isinstance(recall, (int, float)):
-        ext_thresh = (thresholds.get("extraction") or {}) if isinstance(thresholds.get("extraction"), dict) else {}
-        if precision >= float(ext_thresh.get("precision_min", 0.95)) and recall >= float(
-            ext_thresh.get("recall_min", 0.95)
-        ):
-            ext_ok = True
-    pending_ref = not has_reference or precision is None
-    if pending_ref:
+    ext_th = thresholds.get("extraction") if isinstance(thresholds.get("extraction"), dict) else {}
+    pert_th = thresholds.get("pertinence") if isinstance(thresholds.get("pertinence"), dict) else {}
+
+    ext_p = _metric_num(block_metrics.get("editorial_precision"))
+    ext_r = _metric_num(block_metrics.get("editorial_recall"))
+    ext_f1 = _metric_num(block_metrics.get("editorial_f1"))
+    pert_p = _metric_num(block_metrics.get("pertinence_precision"))
+    pert_r = _metric_num(block_metrics.get("pertinence_recall"))
+    pert_f1 = _metric_num(block_metrics.get("pertinence_f1"))
+    crit = block_metrics.get("critical_cases_pass_rate")
+    crit_ok = isinstance(crit, (int, float)) and float(crit) >= float(
+        thresholds.get("critical_cases_pass_rate", 1.0)
+    )
+
+    if not has_freeze:
+        return {
+            "source": key,
+            "state": "pending_reference",
+            "approved": False,
+            "reason": "freeze_manifest_missing",
+        }
+    if not has_editorial_ref and ext_p is None:
         return {
             "source": key,
             "state": "frozen_pending_evaluation",
             "approved": False,
-            "reason": "pending_reference_or_metrics",
+            "reason": "pending_editorial_reference_or_metrics",
         }
-    if not independence_ok:
+    if ext_p is None or ext_r is None or ext_f1 is None:
         return {
             "source": key,
-            "state": "independence_unverified",
+            "state": "frozen_pending_evaluation",
             "approved": False,
+            "reason": "extraction_metrics_missing",
         }
-    if not ext_ok:
-        return {"source": key, "state": "evaluated_failed", "approved": False}
-    return {"source": key, "state": "evaluated_passed", "approved": True}
+    if ext_p < float(ext_th.get("precision_min", 0.95)) or ext_r < float(ext_th.get("recall_min", 0.95)):
+        return {"source": key, "state": "evaluated_failed", "approved": False, "reason": "extraction_pr_below"}
+    if ext_f1 < float(ext_th.get("f1_min", 0.95)):
+        return {"source": key, "state": "evaluated_failed", "approved": False, "reason": "extraction_f1_below"}
+
+    if pert_p is None or pert_r is None or pert_f1 is None:
+        return {
+            "source": key,
+            "state": "frozen_pending_evaluation",
+            "approved": False,
+            "reason": "pertinence_metrics_missing",
+        }
+    if pert_p < float(pert_th.get("precision_min", 0.90)) or pert_r < float(pert_th.get("recall_min", 0.90)):
+        return {"source": key, "state": "evaluated_failed", "approved": False, "reason": "pertinence_pr_below"}
+    if pert_f1 < float(pert_th.get("f1_min", 0.90)):
+        return {"source": key, "state": "evaluated_failed", "approved": False, "reason": "pertinence_f1_below"}
+
+    if not crit_ok:
+        return {"source": key, "state": "evaluated_failed", "approved": False, "reason": "critical_cases"}
+
+    if not independence_ok:
+        return {"source": key, "state": "independence_unverified", "approved": False}
+
+    if pert_ref and not (PROJECT_ROOT / str(pert_ref)).is_file():
+        return {"source": key, "state": "pending_reference", "approved": False, "reason": "pertinence_ref_missing"}
+
+    return {"source": key, "state": "scientifically_approved", "approved": True}
 
 
 def run_scientific_gate(
@@ -219,30 +261,38 @@ def run_scientific_gate(
     if retrospective and exame_block.get("independence_proven") is True:
         errors.append("exame independence_proven com candidatos retrospective_validation")
 
-    any_approved = False
+    frozen_keys = [
+        k
+        for k, b in (manifest.get("acceptance_sets") or {}).items()
+        if isinstance(b, dict) and b.get("frozen")
+    ]
+    approved_keys: list[str] = []
     for key, block in (manifest.get("acceptance_sets") or {}).items():
         if not isinstance(block, dict):
             continue
         evaluation = _evaluate_acceptance_set(key, block, manifest)
         per_source.append(evaluation)
         if evaluation.get("approved"):
-            any_approved = True
+            approved_keys.append(key)
         if block.get("frozen") and not block.get("reference_artifact"):
             errors.append(f"acceptance_sets.{key}: frozen sem reference_artifact")
 
+    all_frozen_approved = bool(frozen_keys) and all(k in approved_keys for k in frozen_keys)
     global_state = "frozen_pending_evaluation"
     if errors:
         global_state = "evaluated_failed"
-    elif any_approved:
+    elif all_frozen_approved:
         global_state = "scientifically_approved"
-    elif not any((b or {}).get("frozen") for b in (manifest.get("acceptance_sets") or {}).values()):
+    elif not frozen_keys:
         global_state = "reserved"
         warnings.append("nenhum conjunto congelado")
 
     return {
         "gate": "scientific_acceptance",
         "ok": not errors,
-        "approved": any_approved and not errors,
+        "approved": all_frozen_approved and not errors,
+        "approved_sources": approved_keys,
+        "required_frozen_sources": frozen_keys,
         "global_state": global_state,
         "errors": errors,
         "warnings": warnings,
