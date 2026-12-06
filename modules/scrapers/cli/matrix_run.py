@@ -122,12 +122,15 @@ def release_run_lock(handle: RunLockHandle | Path | None) -> None:
     meta = _read_lock_meta(lock)
     owner = int(meta.get("pid", 0))
     lock_host = str(meta.get("host", "")).strip()
-    lock_token = str(meta.get("lock_token", ""))
+    lock_token = str(meta.get("lock_token", "")).strip()
     if lock_host and lock_host != expected_host:
         return
     if owner != expected_pid:
         return
-    if expected_token and lock_token and lock_token != expected_token:
+    if lock_token:
+        if not expected_token or lock_token != expected_token:
+            return
+    elif isinstance(handle, RunLockHandle) and expected_token:
         return
     lock.unlink(missing_ok=True)
 
@@ -256,14 +259,12 @@ def merge_matrix_summaries(
     if existing and existing.get("cells_planned"):
         cells_planned = max(int(existing.get("cells_planned") or 0), int(cells_planned or 0))
     matrix_scope = partial.get("matrix_scope") or (existing or {}).get("matrix_scope")
-    operational = partial.get("operational") or (existing or {}).get("operational")
     return {
         **partial,
         "entries": entries,
         "cells_logged": len(entries),
         "cells_planned": cells_planned,
         "matrix_scope": matrix_scope,
-        "operational": operational,
     }
 
 

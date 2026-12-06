@@ -41,6 +41,8 @@ def _site_uses_playwright(configuration, site_key: str) -> bool:
             strat = str(site.scraping.get("search_strategy", "")).lower()
             if strat in {"playwright", "playwright_listing"}:
                 return True
+            if strat == "route_listing" and bool(site.scraping.get("route_listing_playwright")):
+                return True
             if bool(site.scraping.get("playwright_fetch")):
                 return True
     return False
@@ -310,35 +312,46 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 append_attempt_log(attempts_path, entry)
     finally:
-        release_run_lock(lock)
-        partial = {
-            "run_id": args.run_id,
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "windows": len(windows),
-            "sites": len(sites),
-            "cells_planned": matrix_cells_planned,
-            "cells_executed_this_run": len(log),
-            "matrix_scope": {
-                "since": matrix_since,
-                "until": matrix_until,
-                "sites": matrix_sites,
-                "windows": len(matrix_windows),
-            },
-            "operational": summarize_operational(log, cells_planned=matrix_cells_planned),
-            "entries": log,
-        }
-        existing = _load_existing_summary(summary_path)
-        summary = merge_matrix_summaries(existing, partial)
-        atomic_write_json(summary_path, summary)
-        planned, finished = _planned_cells(sites, windows, completed, log)
-        sci_incomplete = int(summary.get("operational", {}).get("cells_discovery_incomplete", 0))
-        if (
-            finished < planned
-            or any(e.get("status") == "error" for e in log)
-            or sci_incomplete > 0
-        ):
-            exit_code = max(exit_code, 1)
-        print(summary_path, "cells=", summary.get("cells_logged"), "exit=", exit_code)
+        try:
+            partial = {
+                "run_id": args.run_id,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "windows": len(windows),
+                "sites": len(sites),
+                "cells_planned": matrix_cells_planned,
+                "cells_executed_this_run": len(log),
+                "matrix_scope": {
+                    "since": matrix_since,
+                    "until": matrix_until,
+                    "sites": matrix_sites,
+                    "windows": len(matrix_windows),
+                },
+                "entries": log,
+            }
+            operational_this_run = summarize_operational(
+                log,
+                cells_planned=matrix_cells_planned,
+            )
+            existing = _load_existing_summary(summary_path)
+            summary = merge_matrix_summaries(existing, partial)
+            merged_entries = summary.get("entries") or []
+            summary["operational_this_run"] = operational_this_run
+            summary["operational"] = summarize_operational(
+                merged_entries,
+                cells_planned=int(summary.get("cells_planned") or matrix_cells_planned),
+            )
+            atomic_write_json(summary_path, summary)
+            planned, finished = _planned_cells(sites, windows, completed, log)
+            sci_incomplete = int(summary.get("operational", {}).get("cells_discovery_incomplete", 0))
+            if (
+                finished < planned
+                or any(e.get("status") == "error" for e in log)
+                or sci_incomplete > 0
+            ):
+                exit_code = max(exit_code, 1)
+            print(summary_path, "cells=", summary.get("cells_logged"), "exit=", exit_code)
+        finally:
+            release_run_lock(lock)
 
     return exit_code
 

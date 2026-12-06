@@ -138,6 +138,18 @@ def test_remote_lock_not_cleared_by_local_pid(tmp_path: Path, monkeypatch) -> No
         acquire_run_lock(run_root, "remote")
 
 
+def test_release_refuses_when_file_has_token_but_handle_lacks(tmp_path: Path) -> None:
+    run_root = tmp_path / "run"
+    run_root.mkdir()
+    lock = run_root / ".run.lock"
+    lock.write_text(
+        json.dumps({"pid": 1, "host": "localhost", "lock_token": "abc"}),
+        encoding="utf-8",
+    )
+    release_run_lock(run_root)
+    assert lock.is_file()
+
+
 def test_release_requires_matching_token(tmp_path: Path) -> None:
     run_root = tmp_path / "run"
     handle = acquire_run_lock(run_root, "t", campaign_id="c", config_sha256="x")

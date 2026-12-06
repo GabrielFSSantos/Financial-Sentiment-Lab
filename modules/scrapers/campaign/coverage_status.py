@@ -135,6 +135,10 @@ def matrix_coverage_status(
         return COVERAGE_DISCOVERY_INCOMPLETE
 
     if eligible == 0:
+        if not routes_exhausted:
+            if hits > 0 and sum(int(v) for v in url_outcomes.values()) > 0:
+                return _classify_zero_eligible(hits, url_outcomes)
+            return COVERAGE_DISCOVERY_INCOMPLETE
         return _classify_zero_eligible(hits, url_outcomes)
 
     if not routes_exhausted:

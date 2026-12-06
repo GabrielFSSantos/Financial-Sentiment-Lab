@@ -18,6 +18,7 @@ from modules.scrapers.core.search import SearchHit
 from modules.scrapers.schema.entities import PENDING_COMPANY
 from modules.scrapers.schema.outcomes import ScrapeOutcome
 from modules.scrapers.sites.base import SiteScraper
+from modules.scrapers.sites.institutional_temporal import resolve_institutional_publication
 
 _PDF_URL = re.compile(r"\.pdf(?:\?|#|$)", re.I)
 
@@ -113,7 +114,6 @@ class InstitutionalPublicScraper(SiteScraper):
         if state is not None and is_url_seen(state, normalized):
             _log(ScrapeOutcome.DUPLICATE, "seen_in_state")
             return None, "reject"
-        seen_urls.add(normalized)
 
         campaign = str(self.scraping.get("campaign_id", "sabesp_expansao_2026"))
         run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()
@@ -163,20 +163,36 @@ class InstitutionalPublicScraper(SiteScraper):
             _log(ScrapeOutcome.PARTIAL_BODY, f"min_chars={min_chars}")
             return None, "reject"
 
-        from modules.scrapers.core.search import _date_from_article_url
-
-        parsed_date = (hit.published or "")[:10]
-        if not parsed_date:
-            url_date = _date_from_article_url(article_url)
-            if url_date is not None:
-                parsed_date = url_date.isoformat()
-        if not parsed_date:
-            year_match = re.search(r"(20\d{2})", Path(article_url).name)
-            if year_match:
-                parsed_date = f"{year_match.group(1)}-12-31"
-        if not parsed_date:
-            _log(ScrapeOutcome.DATE_UNRESOLVED, "pdf_no_date")
+        temporal = resolve_institutional_publication(
+            url=article_url,
+            hit_published=hit.published or "",
+            since_date=since_date,
+            until_date=until_date,
+        )
+        if temporal.precision != "day" or not temporal.publication_iso:
+            _log(ScrapeOutcome.DATE_UNRESOLVED, f"temporal_{temporal.precision}")
+            append_document_meta(
+                sidecar,
+                f"quarantine_{stable}",
+                {
+                    "quarantine": True,
+                    "reason": "temporal_precision_insufficient",
+                    "url": article_url,
+                    "raw_sha256": stored.raw_sha256,
+                    "extraction": extracted.to_meta(),
+                    "temporal": {
+                        "precision": temporal.precision,
+                        "reference_year": temporal.reference_year,
+                        "reference_month": temporal.reference_month,
+                        "evidence": temporal.evidence,
+                        "in_analysis_window": temporal.in_analysis_window,
+                        "discovery_published": hit.published,
+                    },
+                },
+                run_id=run_id or None,
+            )
             return None, "reject"
+        parsed_date = temporal.publication_iso
         article_date = datetime.strptime(parsed_date, "%Y-%m-%d").date()
         if article_date < since_date or article_date > until_date:
             _log(ScrapeOutcome.DATE_OUT_OF_SCOPE, parsed_date)
@@ -191,6 +207,7 @@ class InstitutionalPublicScraper(SiteScraper):
             _log(ScrapeOutcome.ENTITY_NOT_SUBSTANTIVE, "entity_pending")
             return None, "reject"
 
+        seen_urls.add(normalized)
         digest = hashlib.sha256(body.encode()).hexdigest()[:12]
         record_id = f"{self.site.key}_{digest}"
         fonte = str(self.scraping.get("fonte") or self.site.display_name)
@@ -213,6 +230,11 @@ class InstitutionalPublicScraper(SiteScraper):
                 "text_sha256": extracted.text_sha256,
                 "extraction": extracted.to_meta(),
                 "discovery_published": hit.published,
+                "temporal": {
+                    "precision": temporal.precision,
+                    "evidence": temporal.evidence,
+                    "publication_iso": temporal.publication_iso,
+                },
                 "pdf_path": str(stored.path),
             },
             run_id=run_id or None,
