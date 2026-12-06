@@ -1,0 +1,12 @@
+{
+  "schema_version": "p8_quality_v1",
+  "physical_records": 260,
+  "distinct_ids": 260,
+  "distinct_text_sha256": 219,
+  "text_duplicate_groups": 41,
+  "quarantine_count": 0,
+  "cvm_unlinked_structural": 178,
+  "layers": {
+    "institutional_corporate": 260
+  }
+}

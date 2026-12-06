@@ -1,0 +1,113 @@
+{
+  "schema_version": "expansion_p8_v2",
+  "build_id": "p8_provisional_20261211",
+  "generated_at": "2026-12-06T19:53:46.639295-03:00",
+  "promote_automatically": false,
+  "p8_state": "dataset_materialized",
+  "prior_partial_build": "p8_partial_20261210",
+  "input_runs": [
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "source": "cvm_ipe",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q1_20261209/raw/cvm_ipe.csv",
+      "csv_sha256": "470131e71b24f6841828f0bf282a20d33b03b14bafff57aa2948362c228dde40",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 35
+    },
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "source": "cvm_ipe",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_q2_20261210/raw/cvm_ipe.csv",
+      "csv_sha256": "64585db507718bac1bc12dae9f67f96f4ee2b5ba0769664c89af411946812685",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 124
+    },
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "source": "cvm_ipe",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_cvm_2024q3_20261211/raw/cvm_ipe.csv",
+      "csv_sha256": "738715c64e4277eafe4f3cff88a619bccca31419a2c2c1d2fbdc62c026b5c839",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 54
+    },
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_ri_identity_revalidated_20261206",
+      "source": "sabesp_ri",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_ri_identity_revalidated_20261206/raw/sabesp_ri.csv",
+      "csv_sha256": "bdce5692b8e8f8ee53d8bd8bd42172dcb85976d4ef0659e282afb6f64d8e136c",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 6
+    },
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_provisional_ri_q2_20261210",
+      "source": "sabesp_ri",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_q2_20261210/raw/sabesp_ri.csv",
+      "csv_sha256": "2cbc1f0907b9861635cd4cd4a08bdfe0ec0a774dda9e807bcf60d73a2a9fc005",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 29
+    },
+    {
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_provisional_ri_2024q3_20261211",
+      "source": "sabesp_ri",
+      "required": true,
+      "csv_path": "data/campaigns/sabesp_expansao_2026/scrapers/runs/wave_b_provisional_ri_2024q3_20261211/raw/sabesp_ri.csv",
+      "csv_sha256": "19badf571b14469ff9e6203641588bc1ca980141257845461d861699cf484054",
+      "run_manifest_exists": true,
+      "matrix_summary": true,
+      "state": "verified",
+      "row_count": 12
+    }
+  ],
+  "counts": {
+    "physical_records": 260,
+    "distinct_ids": 260,
+    "distinct_text_sha256": 219,
+    "text_duplicate_groups": 41,
+    "deduplicated_representatives": 219
+  },
+  "layers": {
+    "institutional_corporate": 260
+  },
+  "comparison_official_v2": {
+    "state": "performed",
+    "release": "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv",
+    "release_sha256": "1ecc6d7f05f62f2eae9de9bde966dd1f7221f74a287d54d03f41b1758faf57d0",
+    "overlap_id": 0,
+    "overlap_url_canonical": 0,
+    "candidate_ids": 260,
+    "note": "Escopo institucional candidato vs v2 jornalístico — interpretar separadamente"
+  },
+  "family_registry_sha256": "7a06448edbcc9642235525fde463a11ce1b2bf396db0483cbdaecaae8469dcd7",
+  "artifact_sha256": {
+    "inventory.jsonl": "7c10bb18f6696f06c30ec88190b5a2e75e5ac2d792c7469f6bf3f95629c23403",
+    "dataset.jsonl": "6e89aee3bc155b3df417f732f76a7f7b556e1c2db55950d7438ffa14015a4b60",
+    "deduplicated_view.jsonl": "47dc792ced1ad9b5b34654ddb0062183467012f3eacb0f01f7dd0f97e326d224",
+    "families.json": "41c4a66bab470697fe427427bd6fc508eff4f7f07c6d77feaf4a38d30ab16f00",
+    "inclusion_ledger.jsonl": "7666c49d0718408cc4cd5b0cd228da6ed3a9948b3c83f6781d87946918ec1694",
+    "quarantine.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "input_runs_manifest.json": "de85942165adf8594931b973878a9eb783485dd3baf5cb4e51b5da408ced898e",
+    "quality_report.json": "b695d9992df6d3af3e27de813d41d282d198a6628e183561e34d9beb908b7a16",
+    "comparison_official_v2.json": "17a42c5af1288f8afbe6f374c26c074ea82ec441f33039d8198a57dccdc099b5"
+  }
+}
