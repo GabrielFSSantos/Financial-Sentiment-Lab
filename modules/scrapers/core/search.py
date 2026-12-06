@@ -364,7 +364,7 @@ def _route_listing(
         before = len(hits)
         _html_listing_collect_from_html(
             listing_html,
-            base_url=base_url or route_url,
+            base_url=route_url,
             link_selector=link_selector,
             exclude=exclude,
             pattern=pattern,
@@ -377,7 +377,13 @@ def _route_listing(
         )
         added = len(hits) - before
         report.record_page(url=route_url, route="route_listing", status="ok", urls_added=added)
-        report.query_pages.append({"route": route_url, "added": added})
+        report.query_pages.append(
+            {
+                "route": route_url,
+                "added": added,
+                "route_status": "partial_no_pagination" if use_playwright else "static_fetch",
+            }
+        )
     report.routes_exhausted = False
     report.stop_reason = "route_listing_pass"
     return hits, report
@@ -482,6 +488,7 @@ def _playwright_collect_query(
         if str(q).strip()
     )
     require_query_in_link = bool(scraping.get("playwright_require_query_in_link")) and bool(listing_urls)
+    use_row_context = bool(scraping.get("playwright_listing_row_context", True)) and bool(listing_urls)
 
     raw: list[str] = []
     filtered: list[str] = []
@@ -499,7 +506,8 @@ def _playwright_collect_query(
             resolved = _resolve_search_result_url(href.strip())
             if not resolved:
                 continue
-            link = resolved if resolved.startswith("http") else urljoin(base_url, resolved)
+            page_base = (active_page.url or base_url).strip() or base_url
+            link = resolved if resolved.startswith("http") else urljoin(page_base, resolved)
             if link in seen:
                 continue
             seen.add(link)
@@ -509,8 +517,19 @@ def _playwright_collect_query(
             if pattern is not None and not pattern.search(link):
                 continue
             title = (anchor.inner_text() or "").strip()
+            context_text = ""
+            if use_row_context:
+                try:
+                    context_text = anchor.evaluate(
+                        """el => {
+                        const row = el.closest('tr, li, article, .ms-listviewtable, [role=row]');
+                        return row ? row.innerText : '';
+                    }"""
+                    ) or ""
+                except Exception:
+                    context_text = ""
             if require_query_in_link and query_terms:
-                blob = f"{link} {title}".lower()
+                blob = f"{link} {title} {context_text}".lower()
                 if not any(term in blob for term in query_terms):
                     continue
             filtered.append(link)
