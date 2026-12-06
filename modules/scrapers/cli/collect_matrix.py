@@ -21,9 +21,12 @@ from modules.scrapers.campaign.loader import (
 from modules.scrapers.cli.matrix_run import (
     RunLockHandle,
     acquire_run_lock,
+    atomic_write_json,
     load_completed_cells,
     merge_matrix_summaries,
+    record_lock_blocked_attempt,
     release_run_lock,
+    summarize_operational,
 )
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.pipeline.runner import run_scrape
@@ -150,7 +153,6 @@ def main(argv: list[str] | None = None) -> int:
         campaign_id=campaign.campaign_id,
         config_sha256=config_sha,
     )
-    lock: RunLockHandle | None = None
     expansion_mode = campaign.campaign_id == "sabesp_expansao_2026"
     completed = load_completed_cells(
         attempts_path,
@@ -158,8 +160,6 @@ def main(argv: list[str] | None = None) -> int:
         expansion_mode=expansion_mode,
     )
     existing_summary = _load_existing_summary(summary_path)
-    log: list[dict] = []
-    exit_code = 0
     try:
         lock = acquire_run_lock(
             run_root,
@@ -167,6 +167,15 @@ def main(argv: list[str] | None = None) -> int:
             campaign_id=campaign.campaign_id,
             config_sha256=config_sha,
         )
+    except SystemExit as exc:
+        detail = str(exc)
+        record_lock_blocked_attempt(run_root, run_id=args.run_id, detail=detail)
+        print(detail, flush=True)
+        return 1
+
+    log: list[dict] = []
+    exit_code = 0
+    try:
         overlay = yaml.safe_load(scrapers_yaml.read_text(encoding="utf-8"))
         overlay = apply_campaign_to_overlay(overlay, campaign)
         overlay.setdefault("defaults", {})
@@ -301,29 +310,35 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 append_attempt_log(attempts_path, entry)
     finally:
+        release_run_lock(lock)
         partial = {
             "run_id": args.run_id,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "windows": len(windows),
             "sites": len(sites),
             "cells_planned": matrix_cells_planned,
-            "cells_executed_this_run": len(sites) * len(windows),
+            "cells_executed_this_run": len(log),
             "matrix_scope": {
                 "since": matrix_since,
                 "until": matrix_until,
                 "sites": matrix_sites,
                 "windows": len(matrix_windows),
             },
+            "operational": summarize_operational(log, cells_planned=matrix_cells_planned),
             "entries": log,
         }
         existing = _load_existing_summary(summary_path)
         summary = merge_matrix_summaries(existing, partial)
-        summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        atomic_write_json(summary_path, summary)
         planned, finished = _planned_cells(sites, windows, completed, log)
-        if finished < planned or any(e.get("status") == "error" for e in log):
-            exit_code = 1
+        sci_incomplete = int(summary.get("operational", {}).get("cells_discovery_incomplete", 0))
+        if (
+            finished < planned
+            or any(e.get("status") == "error" for e in log)
+            or sci_incomplete > 0
+        ):
+            exit_code = max(exit_code, 1)
         print(summary_path, "cells=", summary.get("cells_logged"), "exit=", exit_code)
-        release_run_lock(lock)
 
     return exit_code
 

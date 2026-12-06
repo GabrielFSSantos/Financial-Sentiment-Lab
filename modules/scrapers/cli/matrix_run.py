@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import socket
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -18,6 +19,8 @@ def pid_alive(pid: int) -> bool:
         return False
     try:
         os.kill(pid, 0)
+    except PermissionError:
+        return True
     except OSError:
         return False
     return True
@@ -37,10 +40,12 @@ def _read_lock_meta(lock: Path) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-@dataclass
+@dataclass(frozen=True)
 class RunLockHandle:
     path: Path
     owner_pid: int
+    owner_host: str
+    lock_token: str
 
 
 def acquire_run_lock(
@@ -50,42 +55,48 @@ def acquire_run_lock(
     campaign_id: str = "",
     config_sha256: str = "",
 ) -> RunLockHandle:
-    """Cria `.run.lock` com O_EXCL; recupera lock abandonado se o pid morreu."""
+    """Cria `.run.lock` com O_EXCL; recupera lock abandonado somente no mesmo host."""
     run_root.mkdir(parents=True, exist_ok=True)
     lock = run_root / ".run.lock"
+    local_host = _hostname()
+    token = secrets.token_hex(16)
     meta = {
         "run_id": run_id,
         "pid": os.getpid(),
-        "host": _hostname(),
+        "host": local_host,
+        "lock_token": token,
         "campaign_id": campaign_id,
         "config_sha256": config_sha256,
         "started_at": datetime.now(timezone.utc).isoformat(),
     }
     payload = json.dumps(meta, ensure_ascii=False)
-    for attempt in range(3):
+    for _attempt in range(3):
         try:
             fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
                 fh.write(payload)
-            return RunLockHandle(path=lock, owner_pid=os.getpid())
+            return RunLockHandle(
+                path=lock,
+                owner_pid=os.getpid(),
+                owner_host=local_host,
+                lock_token=token,
+            )
         except FileExistsError:
             existing = _read_lock_meta(lock)
             owner = int(existing.get("pid", 0))
-            if owner == os.getpid():
-                return RunLockHandle(path=lock, owner_pid=os.getpid())
-            lock_host = str(existing.get("host", ""))
-            if pid_alive(owner):
-                if lock_host and lock_host != _hostname():
-                    raise SystemExit(
-                        f"run-id {run_id} em execução em outro host "
-                        f"({lock_host}, pid {owner})"
-                    )
+            lock_host = str(existing.get("host", "")).strip()
+            if lock_host and lock_host != local_host:
                 raise SystemExit(
-                    f"run-id {run_id} em execução (pid {owner} em {lock_host or '?'})"
+                    f"run-id {run_id} em execução em outro host "
+                    f"({lock_host}, pid {owner})"
                 )
-            if lock_host and lock_host != _hostname():
+            if lock_host == local_host and pid_alive(owner):
                 raise SystemExit(
-                    f"run-id {run_id}: lock abandonado em {lock_host}; "
+                    f"run-id {run_id} em execução (pid {owner} em {local_host})"
+                )
+            if not lock_host:
+                raise SystemExit(
+                    f"run-id {run_id}: lock sem host identificado; "
                     "liberação manual necessária"
                 )
             lock.unlink(missing_ok=True)
@@ -96,14 +107,55 @@ def acquire_run_lock(
 def release_run_lock(handle: RunLockHandle | Path | None) -> None:
     if handle is None:
         return
-    lock = handle.path if isinstance(handle, RunLockHandle) else handle
+    if isinstance(handle, RunLockHandle):
+        lock = handle.path
+        expected_pid = handle.owner_pid
+        expected_host = handle.owner_host
+        expected_token = handle.lock_token
+    else:
+        lock = handle
+        expected_pid = os.getpid()
+        expected_host = _hostname()
+        expected_token = ""
     if not lock.is_file():
         return
     meta = _read_lock_meta(lock)
     owner = int(meta.get("pid", 0))
-    if owner not in (0, os.getpid()):
+    lock_host = str(meta.get("host", "")).strip()
+    lock_token = str(meta.get("lock_token", ""))
+    if lock_host and lock_host != expected_host:
+        return
+    if owner != expected_pid:
+        return
+    if expected_token and lock_token and lock_token != expected_token:
         return
     lock.unlink(missing_ok=True)
+
+
+def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def record_lock_blocked_attempt(
+    run_root: Path,
+    *,
+    run_id: str,
+    detail: str,
+) -> None:
+    run_root.mkdir(parents=True, exist_ok=True)
+    path = run_root / "lock_blocked.jsonl"
+    row = {
+        "at": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_id,
+        "host": _hostname(),
+        "pid": os.getpid(),
+        "detail": detail[:500],
+    }
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def _cell_report_ok(
@@ -204,10 +256,44 @@ def merge_matrix_summaries(
     if existing and existing.get("cells_planned"):
         cells_planned = max(int(existing.get("cells_planned") or 0), int(cells_planned or 0))
     matrix_scope = partial.get("matrix_scope") or (existing or {}).get("matrix_scope")
+    operational = partial.get("operational") or (existing or {}).get("operational")
     return {
         **partial,
         "entries": entries,
         "cells_logged": len(entries),
         "cells_planned": cells_planned,
         "matrix_scope": matrix_scope,
+        "operational": operational,
     }
+
+
+def summarize_operational(entries: list[dict[str, Any]], *, cells_planned: int) -> dict[str, int]:
+    counts = {
+        "cells_planned_scope": cells_planned,
+        "cells_logged": len(entries),
+        "cells_ok": 0,
+        "cells_error": 0,
+        "cells_skipped": 0,
+        "cells_discovery_incomplete": 0,
+        "cells_no_candidates": 0,
+        "cells_complete_routes": 0,
+        "cells_recovery_incomplete": 0,
+    }
+    for entry in entries:
+        status = str(entry.get("status", ""))
+        if status == "ok":
+            counts["cells_ok"] += 1
+        elif status == "error":
+            counts["cells_error"] += 1
+        else:
+            counts["cells_skipped"] += 1
+        cov = str(entry.get("coverage_status", ""))
+        if cov == "discovery_incomplete":
+            counts["cells_discovery_incomplete"] += 1
+        elif cov == "no_candidates_found":
+            counts["cells_no_candidates"] += 1
+        elif cov == "complete_for_defined_routes":
+            counts["cells_complete_routes"] += 1
+        elif cov == "recovery_incomplete":
+            counts["cells_recovery_incomplete"] += 1
+    return counts

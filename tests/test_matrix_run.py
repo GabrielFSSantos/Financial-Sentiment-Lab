@@ -118,6 +118,37 @@ def _lock_worker(run_root: str, token: int) -> int:
         return -1
 
 
+def test_remote_lock_not_cleared_by_local_pid(tmp_path: Path, monkeypatch) -> None:
+    run_root = tmp_path / "run"
+    lock = run_root / ".run.lock"
+    run_root.mkdir()
+    lock.write_text(
+        json.dumps(
+            {
+                "run_id": "remote",
+                "pid": 99999,
+                "host": "Afrodite",
+                "lock_token": "abc",
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("modules.scrapers.cli.matrix_run._hostname", lambda: "WSL-Local")
+    with pytest.raises(SystemExit, match="outro host"):
+        acquire_run_lock(run_root, "remote")
+
+
+def test_release_requires_matching_token(tmp_path: Path) -> None:
+    run_root = tmp_path / "run"
+    handle = acquire_run_lock(run_root, "t", campaign_id="c", config_sha256="x")
+    lock = run_root / ".run.lock"
+    meta = json.loads(lock.read_text(encoding="utf-8"))
+    meta["lock_token"] = "other"
+    lock.write_text(json.dumps(meta), encoding="utf-8")
+    release_run_lock(handle)
+    assert lock.is_file()
+
+
 def test_acquire_run_lock_exclusive(tmp_path: Path) -> None:
     run_root = tmp_path / "run"
     handle = acquire_run_lock(run_root, "test", campaign_id="c", config_sha256="x")
