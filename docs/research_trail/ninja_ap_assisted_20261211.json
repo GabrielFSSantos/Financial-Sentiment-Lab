@@ -1,0 +1,483 @@
+{
+  "schema_version": "ninja_ap_assisted_v1",
+  "generated_at": "2026-12-06T20:07:06.571442-03:00",
+  "run_id": "wave_b_ninja_ap_2023",
+  "n_records": 19,
+  "records": [
+    {
+      "id": "midia_ninja_c9b0206b4784",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/rio-que-atravessa-o-centro-financeiro-de-sao-paulo-pinheiros-tem-a-pior-qualidade-na-mata-atlantica-conclui-estudo/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 1547,
+        "paragraph_count": 9,
+        "first_para_len": 88,
+        "last_para_len": 253,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 155,
+        "hypothesis_tokens": 155,
+        "true_positive_tokens": 155,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_17dc7d9ea706",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/atleta-de-linha-de-frente-conheca-rosana-fernandes-que-foi-uma-das-pioneiras-no-futebol-feminino-no-brasil/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 7363,
+        "paragraph_count": 28,
+        "first_para_len": 94,
+        "last_para_len": 64,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 493,
+        "hypothesis_tokens": 493,
+        "true_positive_tokens": 493,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_27e049afcc4d",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/governos-de-sp-e-mg-trabalham-para-privatizar-agua-e-movimentos-reagem/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 4290,
+        "paragraph_count": 13,
+        "first_para_len": 154,
+        "last_para_len": 60,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 313,
+        "hypothesis_tokens": 313,
+        "true_positive_tokens": 313,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_0b89cccd397e",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/solidariedade-expulsa-advogado-de-bolsonarista-que-atacou-o-stf/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 2510,
+        "paragraph_count": 10,
+        "first_para_len": 166,
+        "last_para_len": 98,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 203,
+        "hypothesis_tokens": 203,
+        "true_positive_tokens": 203,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_27cd7e33a0df",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/trabalhadores-se-unem-contra-privatizacao-da-sabesp/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 3062,
+        "paragraph_count": 10,
+        "first_para_len": 105,
+        "last_para_len": 320,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 232,
+        "hypothesis_tokens": 232,
+        "true_positive_tokens": 232,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_6c22d2328710",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/agrotoxicos-sao-detectados-em-agua-de-sao-paulo-fortaleza-e-campinas/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 2549,
+        "paragraph_count": 10,
+        "first_para_len": 111,
+        "last_para_len": 35,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 195,
+        "hypothesis_tokens": 195,
+        "true_positive_tokens": 195,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_5fec43afafe9",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/governo-tarcisio-quer-cortar-r-9-bi-da-educacao-publica-de-sao-paulo/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 2156,
+        "paragraph_count": 8,
+        "first_para_len": 143,
+        "last_para_len": 37,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 182,
+        "hypothesis_tokens": 182,
+        "true_positive_tokens": 182,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_9c2ff1b78b9e",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/contra-privatizacao-sao-paulo-tem-linhas-de-metro-e-trem-em-greve/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 1495,
+        "paragraph_count": 6,
+        "first_para_len": 170,
+        "last_para_len": 335,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 120,
+        "hypothesis_tokens": 120,
+        "true_positive_tokens": 120,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_e9d92e5fdde8",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/greve-une-trabalhadores-que-paralisam-em-protesto-contra-privatizacoes-em-sp/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 1820,
+        "paragraph_count": 6,
+        "first_para_len": 157,
+        "last_para_len": 277,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 143,
+        "hypothesis_tokens": 143,
+        "true_positive_tokens": 143,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_2c7513385f1c",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/plesbicito-popular-97-se-opoe-a-agenda-de-privatizacoes-do-governo-tarcisio/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 1941,
+        "paragraph_count": 9,
+        "first_para_len": 154,
+        "last_para_len": 34,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 168,
+        "hypothesis_tokens": 168,
+        "true_positive_tokens": 168,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_06e2b6cbbe0c",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/mtst-faz-manifestacao-em-frente-ao-predio-da-enel-contra-apagao-em-sao-paulo/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 1786,
+        "paragraph_count": 6,
+        "first_para_len": 65,
+        "last_para_len": 606,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 151,
+        "hypothesis_tokens": 151,
+        "true_positive_tokens": 151,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_a0191d554204",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/antes-de-apagao-deixar-15-milhoes-sem-energia-em-sao-paulo-enel-cortou-36-dos-funcionarios/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 3735,
+        "paragraph_count": 12,
+        "first_para_len": 150,
+        "last_para_len": 545,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 291,
+        "hypothesis_tokens": 291,
+        "true_positive_tokens": 291,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_5281e4343068",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/cpi-da-enel-na-alesp-pede-fim-de-concessao-intervencao-e-indiciamento-de-executivos/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 2003,
+        "paragraph_count": 6,
+        "first_para_len": 154,
+        "last_para_len": 346,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 165,
+        "hypothesis_tokens": 165,
+        "true_positive_tokens": 165,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_ef3cb811e3b6",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/tarcisio-comemora-privatizacao-da-sabesp-mesmo-apos-violencia-policial-e-votacao-sem-oposicao/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 3635,
+        "paragraph_count": 12,
+        "first_para_len": 159,
+        "last_para_len": 497,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 311,
+        "hypothesis_tokens": 311,
+        "true_positive_tokens": 311,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "midia_ninja_5e853a234b81",
+      "source": "midia_ninja",
+      "url": "https://midianinja.org/alesp-aprova-privatizacao-da-sabesp-em-sessao-marcada-por-violencia-policial/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 3501,
+        "paragraph_count": 14,
+        "first_para_len": 180,
+        "last_para_len": 394,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 267,
+        "hypothesis_tokens": 267,
+        "true_positive_tokens": 267,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "agencia_publica_641cde53c8c0",
+      "source": "agencia_publica",
+      "url": "https://apublica.org/2023/10/governo-de-sp-planeja-casas-para-desabrigados-por-chuvas-em-area-que-alaga-em-sao-sebastiao/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 16572,
+        "paragraph_count": 49,
+        "first_para_len": 475,
+        "last_para_len": 153,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 977,
+        "hypothesis_tokens": 977,
+        "true_positive_tokens": 977,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "agencia_publica_c2792592d7f8",
+      "source": "agencia_publica",
+      "url": "https://apublica.org/2023/10/e-um-movimento-poderoso-em-sao-paulo-diz-presidente-de-sindicato-sobre-greve-unificada/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 10893,
+        "paragraph_count": 39,
+        "first_para_len": 360,
+        "last_para_len": 67,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 592,
+        "hypothesis_tokens": 592,
+        "true_positive_tokens": 592,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "agencia_publica_fd1fcfbfa12c",
+      "source": "agencia_publica",
+      "url": "https://apublica.org/2023/12/governo-tarcisio-deu-5-vezes-mais-emendas-a-deputados-que-votaram-para-privatizar-sabesp/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 10130,
+        "paragraph_count": 34,
+        "first_para_len": 192,
+        "last_para_len": 65,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 560,
+        "hypothesis_tokens": 560,
+        "true_positive_tokens": 560,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    },
+    {
+      "id": "agencia_publica_d9e0854b78dc",
+      "source": "agencia_publica",
+      "url": "https://apublica.org/2023/12/privatizacao-da-sabesp-e-ideologica/",
+      "checks": {
+        "title_present": true,
+        "date_present": true,
+        "body_len": 8558,
+        "paragraph_count": 28,
+        "first_para_len": 192,
+        "last_para_len": 59,
+        "url_present": true
+      },
+      "nature": "assisted_technical_not_human_review",
+      "token_self_consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reference_tokens": 621,
+        "hypothesis_tokens": 621,
+        "true_positive_tokens": 621,
+        "method": "token_set_intersection",
+        "note": "baseline assistido; não substitui alinhamento por parágrafo"
+      }
+    }
+  ]
+}

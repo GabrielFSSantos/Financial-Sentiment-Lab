@@ -1,0 +1,29 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v3",
+  "generated_at": "2026-12-06T20:30:00-03:00",
+  "scientific_protection": {
+    "schema": "scientific_protection_v2",
+    "universe_dev_excluded_ids": 319,
+    "journalistic_validation": "harness validate_journalistic_dev_independent.py ok zero overlap",
+    "journalistic_urls_per_portal": 30
+  },
+  "p8": {
+    "prior_inventory_only": "p8_partial_20261210",
+    "dataset_build": "p8_provisional_20261211",
+    "physical_records": 260,
+    "distinct_text_sha256": 219,
+    "p8_state": "dataset_materialized",
+    "gate_ok": true
+  },
+  "collections_new": {
+    "cvm_2024q4": "wave_b_provisional_cvm_2024q4_20261211",
+    "ri_2024q4": "wave_b_provisional_ri_2024q4_20261211",
+    "cvm_2023q1": "wave_b_provisional_cvm_2023q1_20261211",
+    "journalistic_g1_2023q3": "wave_b_journalistic_g1_2023q3_20261211"
+  },
+  "human_review": {
+    "instrument": "outputs/human_review/instrument_20261212/index.html",
+    "ready_exact": 171,
+    "blocked": 37
+  }
+}
