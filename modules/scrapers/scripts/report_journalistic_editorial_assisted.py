@@ -10,8 +10,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from modules.datasets.benchmark_protection import exclusion_reason, load_protection_manifest
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.benchmark.editorial_metrics import token_prf
+from modules.scrapers.benchmark.editorial_metrics import token_multiset_prf, token_set_prf
 from modules.scrapers.scripts.materialize_journalistic_benchmark_urls import _load_rows
 
 
@@ -38,9 +39,16 @@ def _load_run_csv(run_id: str, name: str) -> dict[str, dict[str, str]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", default="wave_b_journalistic_directed_20261210")
+    parser.add_argument(
+        "--protection-manifest",
+        default="configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json",
+        type=Path,
+    )
+    parser.add_argument("--min-reference-chars", type=int, default=120)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
 
+    protection = load_protection_manifest(PROJECT_ROOT / args.protection_manifest, required=True)
     strict = {
         r.get("url"): r
         for r in _load_rows(PROJECT_ROOT / "data/water_utilities_corpus/articles_strict_sabesp.csv")
@@ -60,21 +68,55 @@ def main() -> int:
             ref_row = strict.get(url)
             ref_body = (ref_row or {}).get("noticia") or ""
             hyp_body = row.get("noticia") or ""
-            scores = token_prf(ref_body, hyp_body)
+            rid = (ref_row or {}).get("id") or row.get("id") or ""
+            if rid and exclusion_reason(protection=protection, record_id=str(rid), url=url):
+                continue
+            if len(ref_body.strip()) < args.min_reference_chars:
+                pairs.append(
+                    {
+                        "url": url,
+                        "evaluable": False,
+                        "reason": "reference_stub_or_partial_strict",
+                        "reference_len": len(ref_body),
+                        "hypothesis_len": len(hyp_body),
+                    }
+                )
+                continue
+            if not hyp_body.strip():
+                pairs.append(
+                    {
+                        "url": url,
+                        "evaluable": False,
+                        "reason": "empty_hypothesis",
+                        "reference_len": len(ref_body),
+                        "hypothesis_len": 0,
+                    }
+                )
+                continue
+            scores_set = token_set_prf(ref_body, hyp_body)
+            scores_multi = token_multiset_prf(ref_body, hyp_body)
             pairs.append(
                 {
                     "url": url,
+                    "evaluable": True,
                     "reference_type": "strict_historical_snapshot",
-                    "scores": scores.__dict__,
+                    "token_set_prf": scores_set.__dict__,
+                    "token_multiset_prf": scores_multi.__dict__,
                     "hypothesis_len": len(hyp_body),
                     "reference_len": len(ref_body),
                 }
             )
         if pairs:
-            f1s = [p["scores"]["f1"] for p in pairs if p["scores"]["f1"] is not None]
+            f1s = [
+                p["token_set_prf"]["f1"]
+                for p in pairs
+                if p.get("evaluable") and p["token_set_prf"]["f1"] is not None
+            ]
             by_portal[portal] = {
-                "n_compared": len(pairs),
-                "mean_f1_token": round(sum(f1s) / len(f1s), 4) if f1s else None,
+                "n_rows": len(fetched),
+                "n_evaluable": sum(1 for p in pairs if p.get("evaluable")),
+                "n_not_evaluable": sum(1 for p in pairs if not p.get("evaluable")),
+                "mean_f1_token_set": round(sum(f1s) / len(f1s), 4) if f1s else None,
                 "pairs": pairs,
             }
 
@@ -86,7 +128,12 @@ def main() -> int:
         "portals": by_portal,
     }
     args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({k: v.get("n_compared") for k, v in by_portal.items()}, indent=2))
+    print(
+        json.dumps(
+            {k: {"n_evaluable": v.get("n_evaluable"), "n_rows": v.get("n_rows")} for k, v in by_portal.items()},
+            indent=2,
+        )
+    )
     return 0
 
 

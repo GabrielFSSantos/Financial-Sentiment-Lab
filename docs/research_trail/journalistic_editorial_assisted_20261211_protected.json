@@ -1,0 +1,887 @@
+{
+  "schema_version": "journalistic_editorial_assisted_v1",
+  "generated_at": "2026-12-06T19:36:21.095170-03:00",
+  "run_id": "wave_b_journalistic_directed_20261211",
+  "nature": "assisted_reference_strict_snapshot_not_live_page",
+  "portals": {
+    "g1_economia": {
+      "n_rows": 8,
+      "n_evaluable": 8,
+      "n_not_evaluable": 0,
+      "mean_f1_token_set": 0.9952,
+      "pairs": [
+        {
+          "url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/05/29/trecho-da-rua-goias-em-santos-sera-interditado-nesta-segunda-feira-para-obras-da-sabesp.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 252,
+            "hypothesis_tokens": 252,
+            "true_positive_tokens": 252,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 487,
+            "hypothesis_tokens": 487,
+            "true_positive_tokens": 487,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3119,
+          "reference_len": 3119
+        },
+        {
+          "url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/16/audiencia-publica-sobre-privatizacao-da-sabesp-e-marcada-por-tumulto-e-protesto-na-alesp.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9734,
+            "recall": 1.0,
+            "f1": 0.9865,
+            "reference_tokens": 183,
+            "hypothesis_tokens": 188,
+            "true_positive_tokens": 183,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9776,
+            "recall": 1.0,
+            "f1": 0.9887,
+            "reference_tokens": 305,
+            "hypothesis_tokens": 312,
+            "true_positive_tokens": 305,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2083,
+          "reference_len": 2038
+        },
+        {
+          "url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/01/02/tarcisio-volta-a-prometer-reducao-na-conta-de-agua-com-privatizacao-da-sabesp.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9921,
+            "recall": 1.0,
+            "f1": 0.996,
+            "reference_tokens": 504,
+            "hypothesis_tokens": 508,
+            "true_positive_tokens": 504,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9937,
+            "recall": 1.0,
+            "f1": 0.9969,
+            "reference_tokens": 1108,
+            "hypothesis_tokens": 1115,
+            "true_positive_tokens": 1108,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 7714,
+          "reference_len": 7669
+        },
+        {
+          "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2022/05/03/inauguracao-de-call-center-oferece-mais-de-500-vagas-em-itapetininga-veja-como-se-candidatar.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9735,
+            "recall": 1.0,
+            "f1": 0.9866,
+            "reference_tokens": 147,
+            "hypothesis_tokens": 151,
+            "true_positive_tokens": 147,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9697,
+            "recall": 1.0,
+            "f1": 0.9846,
+            "reference_tokens": 224,
+            "hypothesis_tokens": 231,
+            "true_positive_tokens": 224,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1460,
+          "reference_len": 1415
+        },
+        {
+          "url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/28/presidente-da-alesp-convoca-sessao-para-discutir-privatizacao-da-sabesp-na-proxima-segunda.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 341,
+            "hypothesis_tokens": 341,
+            "true_positive_tokens": 341,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 606,
+            "hypothesis_tokens": 606,
+            "true_positive_tokens": 606,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 4174,
+          "reference_len": 4174
+        },
+        {
+          "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/05/moradores-das-regioes-de-jundiai-e-itapetininga-podem-renegociar-dividas-com-a-sabesp-durante-mutirao.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 133,
+            "hypothesis_tokens": 133,
+            "true_positive_tokens": 133,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 193,
+            "hypothesis_tokens": 193,
+            "true_positive_tokens": 193,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1319,
+          "reference_len": 1319
+        },
+        {
+          "url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/05/09/imagens-ineditas-mostram-obra-e-tatuzao-do-metro-3-meses-apos-esgoto-que-vazou-de-tunel-da-sabesp-abrir-cratera-na-marginal-tiete-em-sp.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9849,
+            "recall": 1.0,
+            "f1": 0.9924,
+            "reference_tokens": 326,
+            "hypothesis_tokens": 331,
+            "true_positive_tokens": 326,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9898,
+            "recall": 1.0,
+            "f1": 0.9948,
+            "reference_tokens": 676,
+            "hypothesis_tokens": 683,
+            "true_positive_tokens": 676,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 4449,
+          "reference_len": 4404
+        },
+        {
+          "url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/11/28/trabalhadores-da-sabesp-participam-de-greve-contra-a-privatizacao-dos-servicos-de-saneamento-basico-em-presidente-prudente.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 242,
+            "hypothesis_tokens": 242,
+            "true_positive_tokens": 242,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 522,
+            "hypothesis_tokens": 522,
+            "true_positive_tokens": 522,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3736,
+          "reference_len": 3736
+        }
+      ]
+    },
+    "infomoney": {
+      "n_rows": 5,
+      "n_evaluable": 5,
+      "n_not_evaluable": 0,
+      "mean_f1_token_set": 0.991,
+      "pairs": [
+        {
+          "url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-comecara-a-ser-discutida-em-plenario-na-segunda-feira/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9362,
+            "recall": 1.0,
+            "f1": 0.967,
+            "reference_tokens": 132,
+            "hypothesis_tokens": 141,
+            "true_positive_tokens": 132,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9417,
+            "recall": 1.0,
+            "f1": 0.97,
+            "reference_tokens": 194,
+            "hypothesis_tokens": 206,
+            "true_positive_tokens": 194,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1423,
+          "reference_len": 1338
+        },
+        {
+          "url": "https://www.infomoney.com.br/mercados/itau-bba-aposta-em-acoes-bond-proxies-e-destaca-4-empresas-preferidas/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 284,
+            "hypothesis_tokens": 284,
+            "true_positive_tokens": 284,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9924,
+            "recall": 1.0,
+            "f1": 0.9962,
+            "reference_tokens": 523,
+            "hypothesis_tokens": 527,
+            "true_positive_tokens": 523,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3651,
+          "reference_len": 3620
+        },
+        {
+          "url": "https://www.infomoney.com.br/stock-pickers/petrobras-petr4-uma-boa-acao-para-comprar-mesmo-com-eleicoes-e-sem-privatizacao/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 292,
+            "hypothesis_tokens": 292,
+            "true_positive_tokens": 292,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 558,
+            "hypothesis_tokens": 558,
+            "true_positive_tokens": 558,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3809,
+          "reference_len": 3809
+        },
+        {
+          "url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-bradesco-bbi-ve-acao-podendo-disparar-ate-134-a-r-180-com-privatizacao/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 253,
+            "hypothesis_tokens": 253,
+            "true_positive_tokens": 253,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9917,
+            "recall": 1.0,
+            "f1": 0.9958,
+            "reference_tokens": 478,
+            "hypothesis_tokens": 482,
+            "true_positive_tokens": 478,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3247,
+          "reference_len": 3216
+        },
+        {
+          "url": "https://www.infomoney.com.br/politica/vamos-seguir-no-proposito-de-privatizacao-diz-tarcisio-sobre-greve-em-sao-paulo/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9762,
+            "recall": 1.0,
+            "f1": 0.988,
+            "reference_tokens": 328,
+            "hypothesis_tokens": 336,
+            "true_positive_tokens": 328,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9746,
+            "recall": 1.0,
+            "f1": 0.9871,
+            "reference_tokens": 613,
+            "hypothesis_tokens": 629,
+            "true_positive_tokens": 613,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 4409,
+          "reference_len": 4293
+        }
+      ]
+    },
+    "money_times": {
+      "n_rows": 8,
+      "n_evaluable": 8,
+      "n_not_evaluable": 0,
+      "mean_f1_token_set": 0.9348,
+      "pairs": [
+        {
+          "url": "https://www.moneytimes.com.br/ibovespa-hoje-fecha-petrobras-bb-30-05-2022/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9774,
+            "recall": 0.9799,
+            "f1": 0.9787,
+            "reference_tokens": 398,
+            "hypothesis_tokens": 399,
+            "true_positive_tokens": 390,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9794,
+            "recall": 0.9794,
+            "f1": 0.9794,
+            "reference_tokens": 681,
+            "hypothesis_tokens": 681,
+            "true_positive_tokens": 667,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 4581,
+          "reference_len": 4595
+        },
+        {
+          "url": "https://www.moneytimes.com.br/greve-em-sao-paulo-confira-as-ultimas-atualizacoes-sobre-funcionamento-do-metro-e-cptm/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9068,
+            "recall": 0.9068,
+            "f1": 0.9068,
+            "reference_tokens": 118,
+            "hypothesis_tokens": 118,
+            "true_positive_tokens": 107,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9162,
+            "recall": 0.9329,
+            "f1": 0.9245,
+            "reference_tokens": 164,
+            "hypothesis_tokens": 167,
+            "true_positive_tokens": 153,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1126,
+          "reference_len": 1129
+        },
+        {
+          "url": "https://www.moneytimes.com.br/radar-do-mercado-destaques-corporativos-hoje-energisa-engi11-gol-goll4-iguatemi-igti11-30-01-2024/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9599,
+            "recall": 0.9599,
+            "f1": 0.9599,
+            "reference_tokens": 274,
+            "hypothesis_tokens": 274,
+            "true_positive_tokens": 263,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9673,
+            "recall": 0.9741,
+            "f1": 0.9707,
+            "reference_tokens": 425,
+            "hypothesis_tokens": 428,
+            "true_positive_tokens": 414,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2965,
+          "reference_len": 2968
+        },
+        {
+          "url": "https://www.moneytimes.com.br/por-que-investir-na-vale-vale3-nesta-semana-acao-pode-saltar-16-no-curto-prazo/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9317,
+            "recall": 0.9317,
+            "f1": 0.9317,
+            "reference_tokens": 161,
+            "hypothesis_tokens": 161,
+            "true_positive_tokens": 150,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9402,
+            "recall": 0.9402,
+            "f1": 0.9402,
+            "reference_tokens": 234,
+            "hypothesis_tokens": 234,
+            "true_positive_tokens": 220,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1576,
+          "reference_len": 1590
+        },
+        {
+          "url": "https://www.moneytimes.com.br/greve-em-sao-paulo-veja-como-esta-o-funcionamento-do-metro-e-cptm-nesta-terca-28/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9421,
+            "recall": 0.9471,
+            "f1": 0.9446,
+            "reference_tokens": 189,
+            "hypothesis_tokens": 190,
+            "true_positive_tokens": 179,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9556,
+            "recall": 0.9647,
+            "f1": 0.9601,
+            "reference_tokens": 312,
+            "hypothesis_tokens": 315,
+            "true_positive_tokens": 301,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2226,
+          "reference_len": 2229
+        },
+        {
+          "url": "https://www.moneytimes.com.br/sabesp-sbsp3-vai-emitir-ate-r3-bi-em-debentures/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.806,
+            "recall": 0.8308,
+            "f1": 0.8182,
+            "reference_tokens": 65,
+            "hypothesis_tokens": 67,
+            "true_positive_tokens": 54,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.8228,
+            "recall": 0.8553,
+            "f1": 0.8387,
+            "reference_tokens": 76,
+            "hypothesis_tokens": 79,
+            "true_positive_tokens": 65,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 574,
+          "reference_len": 577
+        },
+        {
+          "url": "https://www.moneytimes.com.br/sabesp-sbsp3-esta-barata-privatizada-acao-vale-o-dobro-mas-qual-a-chance/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.952,
+            "recall": 0.9561,
+            "f1": 0.954,
+            "reference_tokens": 228,
+            "hypothesis_tokens": 229,
+            "true_positive_tokens": 218,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9576,
+            "recall": 0.9576,
+            "f1": 0.9576,
+            "reference_tokens": 330,
+            "hypothesis_tokens": 330,
+            "true_positive_tokens": 316,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2233,
+          "reference_len": 2247
+        },
+        {
+          "url": "https://www.moneytimes.com.br/ibovespa-na-contramao-de-wall-street-greve-unificada-em-sao-paulo-e-outras-noticias-que-agitam-os-mercados-hoje/",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9842,
+            "recall": 0.9842,
+            "f1": 0.9842,
+            "reference_tokens": 505,
+            "hypothesis_tokens": 505,
+            "true_positive_tokens": 497,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9831,
+            "recall": 0.9867,
+            "f1": 0.9849,
+            "reference_tokens": 824,
+            "hypothesis_tokens": 827,
+            "true_positive_tokens": 813,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 5558,
+          "reference_len": 5561
+        }
+      ]
+    },
+    "valor": {
+      "n_rows": 8,
+      "n_evaluable": 8,
+      "n_not_evaluable": 0,
+      "mean_f1_token_set": 0.9914,
+      "pairs": [
+        {
+          "url": "https://valor.globo.com/politica/noticia/2022/05/31/pr-candidato-ao-governo-de-so-paulo-rodrigo-garcia-aumenta-o-valor-do-vale-gs.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9545,
+            "recall": 0.9608,
+            "f1": 0.9577,
+            "reference_tokens": 153,
+            "hypothesis_tokens": 154,
+            "true_positive_tokens": 147,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9657,
+            "recall": 0.9657,
+            "f1": 0.9657,
+            "reference_tokens": 233,
+            "hypothesis_tokens": 233,
+            "true_positive_tokens": 225,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1510,
+          "reference_len": 1521
+        },
+        {
+          "url": "https://valor.globo.com/politica/noticia/2023/11/28/em-dia-de-greve-contra-privatizacoes-assembleia-de-sp-define-data-para-votar-projeto-da-sabesp.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 334,
+            "hypothesis_tokens": 334,
+            "true_positive_tokens": 334,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 651,
+            "hypothesis_tokens": 651,
+            "true_positive_tokens": 651,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 4383,
+          "reference_len": 4383
+        },
+        {
+          "url": "https://valor.globo.com/financas/noticia/2024/01/31/sondagem-do-c6-aponta-que-43-pontos-percentuais-dos-gestores-locais-esto-com-caixa-acima-da-mdia-histrica.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 116,
+            "hypothesis_tokens": 116,
+            "true_positive_tokens": 116,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 165,
+            "hypothesis_tokens": 165,
+            "true_positive_tokens": 165,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1034,
+          "reference_len": 1034
+        },
+        {
+          "url": "https://valor.globo.com/brasil/noticia/2022/05/28/favela-de-sp-ter-gua-encanada-e-esgoto-pela-1-vez-em-30-anos.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 300,
+            "hypothesis_tokens": 300,
+            "true_positive_tokens": 300,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 525,
+            "hypothesis_tokens": 525,
+            "true_positive_tokens": 525,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 3615,
+          "reference_len": 3615
+        },
+        {
+          "url": "https://valor.globo.com/politica/noticia/2023/11/28/prejuzo-com-greve-em-sp-passa-de-r-60-milhes-diz-associao-comercial.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 222,
+            "hypothesis_tokens": 222,
+            "true_positive_tokens": 222,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 365,
+            "hypothesis_tokens": 365,
+            "true_positive_tokens": 365,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2548,
+          "reference_len": 2548
+        },
+        {
+          "url": "https://valor.globo.com/empresas/noticia/2024/01/26/aps-assumir-auditoria-de-americanas-receita-da-bdo-sobe-17-pontos-percentuais-em-2023.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 118,
+            "hypothesis_tokens": 118,
+            "true_positive_tokens": 118,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 167,
+            "hypothesis_tokens": 167,
+            "true_positive_tokens": 167,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 1189,
+          "reference_len": 1189
+        },
+        {
+          "url": "https://valor.globo.com/empresas/noticia/2022/05/23/agenda-de-empresas-cbic-divulga-dados-da-construcao-e-sabesp-abre-semana-da-agua.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 0.9712,
+            "recall": 0.9752,
+            "f1": 0.9732,
+            "reference_tokens": 242,
+            "hypothesis_tokens": 243,
+            "true_positive_tokens": 236,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 0.9785,
+            "recall": 0.9785,
+            "f1": 0.9785,
+            "reference_tokens": 372,
+            "hypothesis_tokens": 372,
+            "true_positive_tokens": 364,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2605,
+          "reference_len": 2616
+        },
+        {
+          "url": "https://valor.globo.com/brasil/noticia/2023/11/28/ate-quando-vai-a-greve-metro-sp-cptm.ghtml",
+          "evaluable": true,
+          "reference_type": "strict_historical_snapshot",
+          "token_set_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 185,
+            "hypothesis_tokens": 185,
+            "true_positive_tokens": 185,
+            "method": "token_set_intersection",
+            "note": "baseline assistido; não substitui alinhamento por parágrafo"
+          },
+          "token_multiset_prf": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "reference_tokens": 338,
+            "hypothesis_tokens": 338,
+            "true_positive_tokens": 338,
+            "method": "token_multiset_intersection",
+            "note": "sensível a repetição indevida e perda de tokens"
+          },
+          "hypothesis_len": 2260,
+          "reference_len": 2260
+        }
+      ]
+    },
+    "exame": {
+      "n_rows": 8,
+      "n_evaluable": 0,
+      "n_not_evaluable": 8,
+      "mean_f1_token_set": null,
+      "pairs": [
+        {
+          "url": "https://exame.com/invest/minhas-financas/carteira-dividendos-btg-pactual-bpac11-cyrela-cyre3-sabesp-sbsp3/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 94,
+          "hypothesis_len": 2733
+        },
+        {
+          "url": "https://exame.com/brasil/privatizacao-da-sabesp-oposicao-apresenta-emendas-e-votacao-do-projeto-e-adiada-para-dia-4/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 91,
+          "hypothesis_len": 2295
+        },
+        {
+          "url": "https://exame.com/invest/mercados/europa-evita-recessao-debentures-da-sabesp-energisa-e-cogna-4-assuntos-que-movem-o-mercado/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 93,
+          "hypothesis_len": 2148
+        },
+        {
+          "url": "https://exame.com/brasil/eleicoes-2022-no-debate-de-sp-haddad-e-tarcisio-divergem-sobre-privatizacao-da-sabesp/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 87,
+          "hypothesis_len": 1640
+        },
+        {
+          "url": "https://exame.com/brasil/privatizacao-da-sabesp-texto-deve-ser-aprovado-na-primeira-semana-de-dezembro-diz-relator/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 91,
+          "hypothesis_len": 3059
+        },
+        {
+          "url": "https://exame.com/brasil/camara-municipal-de-sp-aprova-projeto-de-privatizacao-da-sabesp-proposta-vai-para-2a-votacao/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 93,
+          "hypothesis_len": 2210
+        },
+        {
+          "url": "https://exame.com/invest/mercados/reacao-a-vitoria-de-lula-no-2o-turno-petrobras-e-sabesp-em-foco-e-o-que-o-mais-move-o-mercado/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 94,
+          "hypothesis_len": 3089
+        },
+        {
+          "url": "https://exame.com/brasil/30-do-valor-da-capitalizacao-da-sabesp-sera-usado-para-reduzir-tarifa-diz-secretaria-de-sp/",
+          "evaluable": false,
+          "reason": "reference_stub_or_partial_strict",
+          "reference_len": 92,
+          "hypothesis_len": 1748
+        }
+      ]
+    }
+  }
+}

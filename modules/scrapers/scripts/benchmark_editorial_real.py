@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from modules.datasets.benchmark_protection import exclusion_reason, load_protection_manifest
 from modules.datasets.corpus_quality import read_csv_dicts
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.editorial import compare_selectors, pick_recommended
@@ -99,20 +100,38 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument("--url-manifest", type=Path, help="YAML com URLs por portal")
+    parser.add_argument(
+        "--protection-manifest",
+        type=Path,
+        help="Exclusões científicas fail-closed (recomendado com --url-manifest)",
+    )
     parser.add_argument("--out", type=Path)
     parser.add_argument("--portals", nargs="*", default=list(PORTAL_HOST_SUFFIXES))
     args = parser.parse_args()
 
     configuration = load_scrapers_configuration(project_root=PROJECT_ROOT)
     strict = PROJECT_ROOT / args.strict_csv
+    strict_by_url = {r.get("url", ""): r for r in read_csv_dicts(strict)}
+    protection = (
+        load_protection_manifest(PROJECT_ROOT / args.protection_manifest, required=True)
+        if args.protection_manifest
+        else None
+    )
     manifest_urls = _urls_from_manifest(args.url_manifest) if args.url_manifest else {}
+
+    def _url_allowed(url: str) -> bool:
+        if protection is None:
+            return True
+        row = strict_by_url.get(url) or {}
+        rid = str(row.get("id") or "")
+        return exclusion_reason(protection=protection, record_id=rid, url=url) is None
 
     portals: dict[str, Any] = {}
     for portal in args.portals:
-        urls = list(manifest_urls.get(portal) or [])
+        urls = [u for u in list(manifest_urls.get(portal) or []) if _url_allowed(u)]
         if not urls:
             sample = _pick_sample_url(strict, portal)
-            if sample:
+            if sample and _url_allowed(sample):
                 urls = [sample]
         if not urls:
             portals[portal] = {
