@@ -1,0 +1,622 @@
+version: 1
+portals:
+  g1:
+    available_in_strict: 203
+    selected: 30
+    urls:
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2022/05/29/trecho-da-rua-goias-em-santos-sera-interditado-nesta-segunda-feira-para-obras-da-sabesp.ghtml
+      id: g1_economia_684cc3ccfe73
+      data: '2022-05-29'
+      body_len: 3119
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/11/22/privatizacao-da-sabesp-avanca-na-alesp-e-vai-ao-plenario.ghtml
+      id: g1_economia_8ee3b76ead80
+      data: '2023-11-22'
+      body_len: 9775
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2024/01/02/tarcisio-volta-a-prometer-reducao-na-conta-de-agua-com-privatizacao-da-sabesp.ghtml
+      id: g1_economia_4c30083e1773
+      data: '2024-01-02'
+      body_len: 7669
+    - url: https://g1.globo.com/sp/itapetininga-regiao/noticia/2022/05/03/inauguracao-de-call-center-oferece-mais-de-500-vagas-em-itapetininga-veja-como-se-candidatar.ghtml
+      id: g1_economia_8860e122ffc6
+      data: '2022-05-03'
+      body_len: 1415
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/11/23/furto-em-instalacao-da-sabesp-afeta-abastecimento-de-agua-em-pindamonhangaba.ghtml
+      id: g1_economia_271cd71d17be
+      data: '2023-11-23'
+      body_len: 1458
+    - url: https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/05/moradores-das-regioes-de-jundiai-e-itapetininga-podem-renegociar-dividas-com-a-sabesp-durante-mutirao.ghtml
+      id: g1_economia_0c65cd10b876
+      data: '2024-01-05'
+      body_len: 1319
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2022/05/09/imagens-ineditas-mostram-obra-e-tatuzao-do-metro-3-meses-apos-esgoto-que-vazou-de-tunel-da-sabesp-abrir-cratera-na-marginal-tiete-em-sp.ghtml
+      id: g1_economia_bab116408bf9
+      data: '2022-05-09'
+      body_len: 4404
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/11/16/audiencia-publica-sobre-privatizacao-da-sabesp-e-marcada-por-tumulto-e-protesto-na-alesp.ghtml
+      id: g1_economia_8cf96e3fd16c
+      data: '2023-11-16'
+      body_len: 2038
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/08/furto-e-vandalismo-em-estacoes-da-sabesp-deixam-moradores-sem-agua-em-taubate-e-redencao-da-serra.ghtml
+      id: g1_economia_ba5e5a8cb8c9
+      data: '2024-01-08'
+      body_len: 1076
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2022/05/31/cratera-abre-em-avenida-de-santos-apos-tubulacao-de-esgoto-romper.ghtml
+      id: g1_economia_6d410bfec1db
+      data: '2022-05-31'
+      body_len: 2088
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/11/28/presidente-da-alesp-convoca-sessao-para-discutir-privatizacao-da-sabesp-na-proxima-segunda.ghtml
+      id: g1_economia_d822d453760a
+      data: '2023-11-28'
+      body_len: 4174
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/10/manutencao-emergencial-pode-afetar-abastecimento-de-agua-nesta-quarta-em-sao-jose.ghtml
+      id: g1_economia_4990651dc50f
+      data: '2024-01-10'
+      body_len: 1151
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2022/05/02/rompimento-de-tubulacao-abre-cratera-e-provoca-alagamento-na-marginal-pinheiros-em-sp.ghtml
+      id: g1_economia_3b1187b40faa
+      data: '2022-05-02'
+      body_len: 2464
+    - url: https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/11/28/trabalhadores-da-sabesp-participam-de-greve-contra-a-privatizacao-dos-servicos-de-saneamento-basico-em-presidente-prudente.ghtml
+      id: g1_economia_b9cce7a1a4a0
+      data: '2023-11-28'
+      body_len: 3736
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/15/moradores-reclamam-de-cheiro-e-gosto-da-agua-em-taubate-sp.ghtml
+      id: g1_economia_d0c25cffc139
+      data: '2024-01-15'
+      body_len: 1341
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/05/26/bairros-de-lorena-ficam-sem-agua-a-partir-da-noite-desta-quinta-para-servico-de-manutencao.ghtml
+      id: g1_economia_bf3c4f12f954
+      data: '2022-05-26'
+      body_len: 1077
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/11/09/uniao-brasil-substitui-deputado-que-se-manifestou-contra-a-privatizacao-da-sabesp-camara-discute-tema.ghtml
+      id: g1_economia_3e16b1a50221
+      data: '2023-11-09'
+      body_len: 4329
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/19/obras-danificam-tubulacao-e-vazamento-afeta-abastecimento-de-agua-em-sao-jose.ghtml
+      id: g1_economia_18374e32d60d
+      data: '2024-01-19'
+      body_len: 1593
+    - url: https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2022/06/21/apos-9-anos-de-espera-sabesp-inaugura-estacao-que-deve-dobrar-abastecimento-de-agua-em-franca-sp.ghtml
+      id: g1_economia_1e6fd1ccfe10
+      data: '2022-06-21'
+      body_len: 2189
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/11/05/justica-suspende-audiencia-publica-sobre-privatizacao-da-sabesp-na-alesp-por-falta-de-prazo-para-divulgacao.ghtml
+      id: g1_economia_e5a860c76537
+      data: '2023-11-05'
+      body_len: 3698
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/16/cheiro-forte-e-gosto-muito-ruim-diz-morador-que-reclama-da-agua-em-taubate-sp.ghtml
+      id: g1_economia_e0c154c5d4fc
+      data: '2024-01-16'
+      body_len: 2452
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2022/06/23/sabesp-utiliza-explosivos-para-implantar-coletor-de-esgoto-e-causa-transtornos-a-moradores-do-capao-redondo-na-zona-sul-de-sp.ghtml
+      id: g1_economia_275003174d7d
+      data: '2022-06-23'
+      body_len: 3932
+    - url: https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/11/20/bairros-afastados-de-mogi-das-cruzes-ainda-sofrem-com-a-falta-de-saneamento-basico.ghtml
+      id: g1_economia_d860246981f5
+      data: '2023-11-20'
+      body_len: 6595
+    - url: https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/11/moradores-reclamam-de-falta-de-agua-em-salto-de-pirapora.ghtml
+      id: g1_economia_12b5cb3cde8b
+      data: '2024-01-11'
+      body_len: 1589
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/06/10/trecho-de-asfalto-cede-apos-passagem-de-onibus-em-sao-jose-dos-campos.ghtml
+      id: g1_economia_25eaf440efa7
+      data: '2022-06-10'
+      body_len: 1102
+    - url: https://g1.globo.com/jornal-nacional/noticia/2023/12/06/votacao-de-projeto-sobre-privatizacao-da-sabesp-e-suspensa.ghtml
+      id: g1_economia_700edc4a8693
+      data: '2023-12-06'
+      body_len: 1890
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/02/27/sabesp-debate-plano-de-privatizacao-em-audiencia-realizada-em-sao-jose-dos-campos-sp.ghtml
+      id: g1_economia_f5c1022f5857
+      data: '2024-02-27'
+      body_len: 2454
+    - url: https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/06/18/vazamentos-deixam-dois-bairros-de-presidente-prudente-sem-agua-neste-sabado.ghtml
+      id: g1_economia_971bba833556
+      data: '2022-06-18'
+      body_len: 1142
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2023/12/06/privatizacao-da-sabesp-e-aprovada-na-alesp.ghtml
+      id: g1_economia_b37a5eedfc8d
+      data: '2023-12-06'
+      body_len: 13582
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2024/02/16/tarcisio-faz-afago-e-diz-que-camara-municipal-de-sp-virou-a-chave-da-resistencia-a-privatizacao-da-sabesp.ghtml
+      id: g1_economia_9b76e1047e16
+      data: '2024-02-16'
+      body_len: 6163
+  infomoney:
+    available_in_strict: 329
+    selected: 30
+    urls:
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-30052022/
+      id: infomoney_aeb2732b299b
+      data: '2022-05-30'
+      body_len: 44547
+    - url: https://www.infomoney.com.br/politica/privatizacao-da-sabesp-comecara-a-ser-discutida-em-plenario-na-segunda-feira/
+      id: infomoney_057325b13949
+      data: '2023-11-29'
+      body_len: 1338
+    - url: https://www.infomoney.com.br/mercados/itau-bba-aposta-em-acoes-bond-proxies-e-destaca-4-empresas-preferidas/
+      id: infomoney_e2a3bf4b6ad9
+      data: '2024-01-30'
+      body_len: 3620
+    - url: https://www.infomoney.com.br/stock-pickers/petrobras-petr4-uma-boa-acao-para-comprar-mesmo-com-eleicoes-e-sem-privatizacao/
+      id: infomoney_5453f240846f
+      data: '2022-05-20'
+      body_len: 3809
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-28112023/
+      id: infomoney_e0e5b3449c01
+      data: '2023-11-28'
+      body_len: 358727
+    - url: https://www.infomoney.com.br/mercados/sabesp-sbsp3-bradesco-bbi-ve-acao-podendo-disparar-ate-134-a-r-180-com-privatizacao/
+      id: infomoney_42fb1a635b96
+      data: '2024-01-29'
+      body_len: 3216
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-09052022/
+      id: infomoney_03cb343fc615
+      data: '2022-05-09'
+      body_len: 56084
+    - url: https://www.infomoney.com.br/politica/nao-adianta-fazer-greve-vamos-continuar-estudando-privatizacoes-em-sp-diz-tarcisio-de-freitas/
+      id: infomoney_0c53428d47bb
+      data: '2023-11-28'
+      body_len: 4293
+    - url: https://www.infomoney.com.br/mercados/eletrobras-elet3-morgan-stanley-elege-acao-como-a-nova-top-pick-do-setor-de-energia-para-2024/
+      id: infomoney_edba1df77c5a
+      data: '2024-01-19'
+      body_len: 3920
+    - url: https://www.infomoney.com.br/mercados/eletrobras-elet3elet6-fecha-spe-centro-de-solucoes-estrategicas-anuncios-de-dividendos-balancos-e-mais-noticias/
+      id: infomoney_12ced611d379
+      data: '2022-05-09'
+      body_len: 7134
+    - url: https://www.infomoney.com.br/politica/vamos-seguir-no-proposito-de-privatizacao-diz-tarcisio-sobre-greve-em-sao-paulo/
+      id: infomoney_21b448deba36
+      data: '2023-11-28'
+      body_len: 4293
+    - url: https://www.infomoney.com.br/onde-investir/verde-desponta-entre-gestoras-mais-badaladas-e-volta-a-ter-varejo-na-carteira/
+      id: infomoney_21f8ef9b861b
+      data: '2024-01-18'
+      body_len: 8834
+    - url: https://www.infomoney.com.br/mercados/bolsas-mundiais-petroleo-e-minerio-caem-apos-dados-da-china-e-a-espera-de-numeros-de-inflacao-os-assuntos-do-mercado-hoje/
+      id: infomoney_fe79a2eebf81
+      data: '2022-05-09'
+      body_len: 11962
+    - url: https://www.infomoney.com.br/minhas-financas/salario-pode-ser-descontado-em-ausencia-no-trabalho-por-causa-da-greve-dos-transporte-em-sp/
+      id: infomoney_5262efa4b398
+      data: '2023-11-28'
+      body_len: 2286
+    - url: https://www.infomoney.com.br/onde-investir/por-que-a-renda-fixa-ainda-e-uma-boa-opcao-para-2024-segundo-gestores/
+      id: infomoney_334da4d44ef2
+      data: '2024-01-17'
+      body_len: 3824
+    - url: https://www.infomoney.com.br/mercados/petroleo-em-alta-deve-manter-lucro-de-empresas-do-setor-nos-proximos-meses/
+      id: infomoney_2d1502730660
+      data: '2022-05-07'
+      body_len: 4664
+    - url: https://www.infomoney.com.br/consumo/paulistanos-se-deslocam-com-dificuldade-em-dia-de-greve-no-metro-e-cptm/
+      id: infomoney_591c2aaaa4db
+      data: '2023-11-28'
+      body_len: 4471
+    - url: https://www.infomoney.com.br/onde-investir/de-titulos-publicos-a-acoes-como-montar-uma-carteira-de-investimentos-em-2024/
+      id: infomoney_da504dfb78e0
+      data: '2024-01-15'
+      body_len: 5356
+    - url: https://www.infomoney.com.br/mercados/resultado-sabesp-sbsp3-primeiro-trimestre-2022/
+      id: infomoney_da81dee713f4
+      data: '2022-05-06'
+      body_len: 1675
+    - url: https://www.infomoney.com.br/consumo/governo-de-sp-decreta-ponto-facultativo-por-ameaca-de-greve-em-trem-e-metro-nesta-terca-28/
+      id: infomoney_1cd9f10a9e5f
+      data: '2023-11-27'
+      body_len: 2765
+    - url: https://www.infomoney.com.br/mercados/ibovespa-cai-015-com-repercussao-de-dados-de-inflacao-brasileira-e-americana-mais-fortes-do-que-o-esperado/
+      id: infomoney_f0f6744cbfd0
+      data: '2024-01-11'
+      body_len: 3869
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-06052022/
+      id: infomoney_fa57ec67d734
+      data: '2022-05-06'
+      body_len: 93397
+    - url: https://www.infomoney.com.br/mercados/analistas-estao-otimistas-com-ritmo-de-tramitacao-da-privatizacao-da-sabesp/
+      id: infomoney_7c89bbe68dd8
+      data: '2023-11-25'
+      body_len: 1926
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-11012024/
+      id: infomoney_e4537d27ca9d
+      data: '2024-01-11'
+      body_len: 177805
+    - url: https://www.infomoney.com.br/mercados/radar-cogna-cogn3-marco-1-milhao-alunos-graduacao-cpfl-cpfe3-antecipa-dividendo-balancos-e-mais/
+      id: infomoney_461116392126
+      data: '2022-05-06'
+      body_len: 9655
+    - url: https://www.infomoney.com.br/consumo/funcionalismo-publico-do-estado-de-sp-anuncia-greve-geral-para-terca/
+      id: infomoney_39067ebcd725
+      data: '2023-11-25'
+      body_len: 4067
+    - url: https://www.infomoney.com.br/mercados/sabesp-sbsp3-acao-pode-valer-r-125-com-novo-regime-regulatorio-aponta-jpmorgan/
+      id: infomoney_f4819d185a56
+      data: '2024-01-11'
+      body_len: 2764
+    - url: https://www.infomoney.com.br/mercados/bolsas-queda-apos-pior-dia-wall-street-desde-2020-payroll-assuntos-mercado-hoje/
+      id: infomoney_d41d434acfe1
+      data: '2022-05-06'
+      body_len: 9234
+    - url: https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-24112023/
+      id: infomoney_c84c56edd691
+      data: '2023-11-24'
+      body_len: 283826
+    - url: https://www.infomoney.com.br/business/marco-sera-mes-chave-para-a-privatizacao-da-sabesp/
+      id: infomoney_46a4d25ce430
+      data: '2024-01-10'
+      body_len: 2159
+  money_times:
+    available_in_strict: 360
+    selected: 30
+    urls:
+    - url: https://www.moneytimes.com.br/ibovespa-hoje-fecha-petrobras-bb-30-05-2022/
+      id: money_times_1b621779aee0
+      data: '2022-05-30'
+      body_len: 4595
+    - url: https://www.moneytimes.com.br/greve-em-sao-paulo-confira-as-ultimas-atualizacoes-sobre-funcionamento-do-metro-e-cptm/
+      id: money_times_33d0ad01846d
+      data: '2023-11-28'
+      body_len: 1129
+    - url: https://www.moneytimes.com.br/radar-do-mercado-destaques-corporativos-hoje-energisa-engi11-gol-goll4-iguatemi-igti11-30-01-2024/
+      id: money_times_72f20cf1d754
+      data: '2024-01-30'
+      body_len: 2968
+    - url: https://www.moneytimes.com.br/por-que-investir-na-vale-vale3-nesta-semana-acao-pode-saltar-16-no-curto-prazo/
+      id: money_times_76f45817148e
+      data: '2022-05-30'
+      body_len: 1590
+    - url: https://www.moneytimes.com.br/greve-em-sao-paulo-veja-como-esta-o-funcionamento-do-metro-e-cptm-nesta-terca-28/
+      id: money_times_b552719c6f93
+      data: '2023-11-28'
+      body_len: 2229
+    - url: https://www.moneytimes.com.br/sabesp-sbsp3-vai-emitir-ate-r3-bi-em-debentures/
+      id: money_times_dc255c2e485b
+      data: '2024-01-30'
+      body_len: 577
+    - url: https://www.moneytimes.com.br/sabesp-sbsp3-esta-barata-privatizada-acao-vale-o-dobro-mas-qual-a-chance/
+      id: money_times_5882e64625f7
+      data: '2022-05-14'
+      body_len: 2247
+    - url: https://www.moneytimes.com.br/ibovespa-na-contramao-de-wall-street-greve-unificada-em-sao-paulo-e-outras-noticias-que-agitam-os-mercados-hoje/
+      id: money_times_000372f0f89d
+      data: '2023-11-28'
+      body_len: 5561
+    - url: https://www.moneytimes.com.br/gestor-que-deixou-ibovespa-comendo-poeira-abre-carteira-para-2024-veja-20-acoes/
+      id: money_times_f0b2d4fccd7e
+      data: '2024-01-19'
+      body_len: 3366
+    - url: https://www.moneytimes.com.br/ibovespa-cede-com-acoes-de-commodities-em-meio-a-aversao-ao-risco-global/
+      id: money_times_70030c1737f7
+      data: '2022-05-09'
+      body_len: 4888
+    - url: https://www.moneytimes.com.br/greve-em-sao-paulo-governo-decreta-ponto-facultativo-na-terca-feira-28-entenda/
+      id: money_times_458d9fbea281
+      data: '2023-11-27'
+      body_len: 2655
+    - url: https://www.moneytimes.com.br/acao-da-vale-vale-em-queda-livre-confira-as-principais-noticias-dos-jornais-hoje-segunda-feira-15-01-2024/
+      id: money_times_9c344fe2ccf5
+      data: '2024-01-15'
+      body_len: 2116
+    - url: https://www.moneytimes.com.br/sabesp-sbsp3-tem-salto-no-lucro-do-1o-tri-apoiado-em-valorizacao-do-real/
+      id: money_times_bb2944213426
+      data: '2022-05-06'
+      body_len: 2032
+    - url: https://www.moneytimes.com.br/magazine-luiza-lidera-reclamacoes-no-procon-sp-em-black-friday-confira-as-principais-noticias-dos-jornais-hoje-segunda-feira-27-11-2023/
+      id: money_times_31d51adb3f83
+      data: '2023-11-27'
+      body_len: 2426
+    - url: https://www.moneytimes.com.br/china-o-que-doria-e-a-vale-vale3-foram-fazer-no-pais/
+      id: money_times_a073550ec0e2
+      data: '2024-01-12'
+      body_len: 4373
+    - url: https://www.moneytimes.com.br/ibovespa-futuro-hoje-entre-perdas-e-ganhos-06-05-2022/
+      id: money_times_ada114148699
+      data: '2022-05-06'
+      body_len: 1456
+    - url: https://www.moneytimes.com.br/greve-em-sao-paulo-metro-cptm-e-sabesp-prometem-parar-na-proxima-terca-28-em-protesto-a-privatizacoes/
+      id: money_times_8b37be4f9aa1
+      data: '2023-11-25'
+      body_len: 2012
+    - url: https://www.moneytimes.com.br/verde-ve-menor-potencial-nestas-3-acoes-uma-e-eletrica-veja-quais/
+      id: money_times_3b6d926cb09b
+      data: '2024-01-09'
+      body_len: 3710
+    - url: https://www.moneytimes.com.br/modelo-de-concessao-de-servico-de-saneamento-pode-ser-revisto-em-sp/
+      id: money_times_944f2b924001
+      data: '2022-05-06'
+      body_len: 5925
+    - url: https://www.moneytimes.com.br/banco-do-brasil-bbas3-sabesp-sbsp3-e-mais-3-acoes-para-bater-o-ibovespa-na-semana-segundo-guide/
+      id: money_times_6a677152e70a
+      data: '2023-11-25'
+      body_len: 786
+    - url: https://www.moneytimes.com.br/11-acoes-de-pagadoras-de-dividendos-e-10-papeis-no-radar-do-bb-os-destaques-em-comprar-ou-vender/
+      id: money_times_2a9c663b4bb0
+      data: '2024-01-06'
+      body_len: 1989
+    - url: https://www.moneytimes.com.br/estatais-podem-perder-servicos-de-saneamento-em-mais-de-mil-cidades/
+      id: money_times_53bdcacd598e
+      data: '2022-05-03'
+      body_len: 6401
+    - url: https://www.moneytimes.com.br/estas-6-acoes-merecem-sua-atencao-em-2024-segundo-btg/
+      id: money_times_036efab456be
+      data: '2023-11-24'
+      body_len: 4056
+    - url: https://www.moneytimes.com.br/10-acoes-para-investir-e-comecar-o-ano-batendo-o-ibovespa-segundo-guide/
+      id: money_times_45be3346c5b6
+      data: '2024-01-04'
+      body_len: 1772
+    - url: https://www.moneytimes.com.br/sabesp-acerta-emprestimo-de-r-470-mi-com-bid-para-investir-em-despoluicao-do-tiete/
+      id: money_times_5a1f4aaaef84
+      data: '2022-06-24'
+      body_len: 1112
+    - url: https://www.moneytimes.com.br/black-friday-com-petrobras-nova-york-e-haddad-veja-o-que-mexe-com-seus-investimentos-hoje/
+      id: money_times_c9621265d96d
+      data: '2023-11-24'
+      body_len: 4683
+    - url: https://www.moneytimes.com.br/dividendos-em-2024-alem-de-eletricas-vale-vale3-e-petrobras-petr3-empresa-que-saltou-mais-de-75-em-2023-pode-destravar-valor/
+      id: money_times_b45bcbec6e31
+      data: '2024-01-02'
+      body_len: 1928
+    - url: https://www.moneytimes.com.br/rendimentos-de-ate-14-veja-as-acoes-de-dividendos-favoritas-do-btg-pactual/
+      id: money_times_71db544b0332
+      data: '2022-06-02'
+      body_len: 2210
+    - url: https://www.moneytimes.com.br/ibovespa-hoje-agora-altas-e-baixas-do-ibovespa-bradesco-bbdc4-e-destaque-de-alta-e-csn-mineracao-cmin3-lidera-baixas-veja-23-11-2023/
+      id: money_times_c93fd9edb876
+      data: '2023-11-23'
+      body_len: 1444
+    - url: https://www.moneytimes.com.br/para-buscar-dividendos-orama-indica-vale-vale3-e-mais-4-acoes-para-buscar-retornos-de-ate-349-em-marco/
+      id: money_times_6dff701626e6
+      data: '2024-02-29'
+      body_len: 757
+  valor:
+    available_in_strict: 251
+    selected: 30
+    urls:
+    - url: https://valor.globo.com/politica/noticia/2022/05/31/pr-candidato-ao-governo-de-so-paulo-rodrigo-garcia-aumenta-o-valor-do-vale-gs.ghtml
+      id: valor_969c4f2f9249
+      data: '2022-05-31'
+      body_len: 1521
+    - url: https://valor.globo.com/politica/noticia/2023/11/28/em-dia-de-greve-contra-privatizacoes-assembleia-de-sp-define-data-para-votar-projeto-da-sabesp.ghtml
+      id: valor_ef33744e7044
+      data: '2023-11-28'
+      body_len: 4383
+    - url: https://valor.globo.com/financas/noticia/2024/01/31/sondagem-do-c6-aponta-que-43-pontos-percentuais-dos-gestores-locais-esto-com-caixa-acima-da-mdia-histrica.ghtml
+      id: valor_909a49a6e1e3
+      data: '2024-01-31'
+      body_len: 1034
+    - url: https://valor.globo.com/empresas/noticia/2022/05/30/fitch-revisa-perspectiva-de-nota-de-crdito-em-moeda-local-da-sabesp-para-negativa.ghtml
+      id: valor_942849d2d361
+      data: '2022-05-30'
+      body_len: 186
+    - url: https://valor.globo.com/politica/noticia/2023/11/28/prejuzo-com-greve-em-sp-passa-de-r-60-milhes-diz-associao-comercial.ghtml
+      id: valor_a9922f99db77
+      data: '2023-11-28'
+      body_len: 2548
+    - url: https://valor.globo.com/empresas/noticia/2024/01/26/aps-assumir-auditoria-de-americanas-receita-da-bdo-sobe-17-pontos-percentuais-em-2023.ghtml
+      id: valor_e07f6557b7c3
+      data: '2024-01-26'
+      body_len: 1189
+    - url: https://valor.globo.com/brasil/noticia/2022/05/28/favela-de-sp-ter-gua-encanada-e-esgoto-pela-1-vez-em-30-anos.ghtml
+      id: valor_dbccc515eff4
+      data: '2022-05-28'
+      body_len: 3615
+    - url: https://valor.globo.com/politica/noticia/2023/11/28/cidade-de-sp-nao-abrira-mao-de-participar-das-discussoes-sobre-sabesp-diz-presidente-da-camara.ghtml
+      id: valor_fb62786b949e
+      data: '2023-11-28'
+      body_len: 5001
+    - url: https://valor.globo.com/brasil/noticia/2024/01/26/governo-de-sp-vai-a-china-para-viabilizar-trem-para-campinas.ghtml
+      id: valor_785689398359
+      data: '2024-01-26'
+      body_len: 4603
+    - url: https://valor.globo.com/empresas/noticia/2022/05/23/agenda-de-empresas-cbic-divulga-dados-da-construcao-e-sabesp-abre-semana-da-agua.ghtml
+      id: valor_0b0c2b111faf
+      data: '2022-05-23'
+      body_len: 2616
+    - url: https://valor.globo.com/brasil/noticia/2023/11/28/ate-quando-vai-a-greve-metro-sp-cptm.ghtml
+      id: valor_8bca2e0bae5a
+      data: '2023-11-28'
+      body_len: 2260
+    - url: https://valor.globo.com/brasil/noticia/2024/01/24/o-que-abre-e-fecha-no-dia-25-de-janeiro-aniversario-de-sao-paulo.ghtml
+      id: valor_95abc7135875
+      data: '2024-01-24'
+      body_len: 4738
+    - url: https://valor.globo.com/empresas/noticia/2022/05/17/sabesp-ve-brecha-na-lei-para-operar-contratos-de-saneamento-sem-leilao.ghtml
+      id: valor_0461db0133c0
+      data: '2022-05-17'
+      body_len: 261
+    - url: https://valor.globo.com/brasil/noticia/2023/11/28/no-podemos-tolerar-desrespeito-indisciplina-diz-tarcsio-sobre-greve.ghtml
+      id: valor_8522041b370b
+      data: '2023-11-28'
+      body_len: 2326
+    - url: https://valor.globo.com/financas/noticia/2024/01/10/maior-seca-de-ipos-em-20-anos-no-brasil-pode-chegar-ao-fim-no-2o-trimestre.ghtml
+      id: valor_29ab04bfa94a
+      data: '2024-01-10'
+      body_len: 3115
+    - url: https://valor.globo.com/empresas/noticia/2022/05/11/agenda-de-empresas-lucro-da-telefonica-cai-20percent-e-balancos-da-braskem-equatorial-e-moura-dubeux.ghtml
+      id: valor_1783c80d115e
+      data: '2022-05-11'
+      body_len: 4214
+    - url: https://valor.globo.com/brasil/noticia/2023/11/28/trens-circulam-em-trecho-reduzido-e-metro-funciona-parcialmente-em-dia-de-greve-em-sp.ghtml
+      id: valor_3a858fb0f3e4
+      data: '2023-11-28'
+      body_len: 2955
+    - url: https://valor.globo.com/financas/noticia/2024/02/29/sabesp-capta-r-294-bilhoes-com-oferta-de-debentures.ghtml
+      id: valor_f62ccdff61ca
+      data: '2024-02-29'
+      body_len: 899
+    - url: https://valor.globo.com/empresas/noticia/2022/05/09/agenda-de-empresas-itau-lucra-r-736-bi-e-balancos-da-via-biontech-coty-tyson-foods-e-bb-seguridade.ghtml
+      id: valor_bfb682461b97
+      data: '2022-05-09'
+      body_len: 3433
+    - url: https://valor.globo.com/brasil/noticia/2023/11/28/greve-vejas-linhas-do-metro-de-sp-e-da-cptm-que-estao-funcionando.ghtml
+      id: valor_b7796174ff19
+      data: '2023-11-28'
+      body_len: 2716
+    - url: https://valor.globo.com/empresas/noticia/2024/02/16/agenda-de-empresas-indefinicao-na-vale-privatizacao-da-sabesp-preve-investimento-de-r-68-bi.ghtml
+      id: valor_3dfbbe9cf22a
+      data: '2024-02-16'
+      body_len: 1625
+    - url: https://valor.globo.com/empresas/noticia/2022/05/06/lucro-da-sabesp-praticamente-dobra-no-1o-trimestre-para-r-9755-milhoes.ghtml
+      id: valor_98fc843703e8
+      data: '2022-05-06'
+      body_len: 1442
+    - url: https://valor.globo.com/brasil/noticia/2023/11/28/saiba-se-rodizio-e-zona-azul-em-sp-estao-suspensos.ghtml
+      id: valor_fb973e00a838
+      data: '2023-11-28'
+      body_len: 1825
+    - url: https://valor.globo.com/empresas/noticia/2024/02/15/agenda-de-empresas-sabesp-podera-ter-acionista-de-referencia-lucro-da-jalles-machado-cai-83percent.ghtml
+      id: valor_ea44bedf9eda
+      data: '2024-02-15'
+      body_len: 1120
+    - url: https://valor.globo.com/empresas/noticia/2022/06/24/agenda-de-empresas-espacolaser-troca-o-comando-justica-manda-samarco-ressarcir-inss.ghtml
+      id: valor_66d4b021595f
+      data: '2022-06-24'
+      body_len: 2406
+    - url: https://valor.globo.com/brasil/noticia/2023/11/27/greve-ignora-justia-e-promete-parar-so-paulo-pela-terceira-vez-no-ano.ghtml
+      id: valor_bc25f52b2b1e
+      data: '2023-11-27'
+      body_len: 6460
+    - url: https://valor.globo.com/empresas/noticia/2024/02/14/exclusivo-governo-de-sp-define-regulacao-apos-privatizacao-da-sabesp-veja-pontos.ghtml
+      id: valor_75d3c01b02d7
+      data: '2024-02-14'
+      body_len: 398
+    - url: https://valor.globo.com/empresas/noticia/2022/06/23/conselho-da-sabesp-aprova-contratacao-de-r-12-bilhao-em-financiamentos.ghtml
+      id: valor_9a6b0a7442c8
+      data: '2022-06-23'
+      body_len: 1165
+    - url: https://valor.globo.com/politica/noticia/2023/11/27/sp-suspende-rodzio-de-veculos-nesta-tera-feira-devido-greve.ghtml
+      id: valor_889079ae92b0
+      data: '2023-11-27'
+      body_len: 2459
+    - url: https://valor.globo.com/brasil/noticia/2024/02/09/o-que-abre-e-fecha-no-carnaval-2024-em-sao-paulo.ghtml
+      id: valor_f62a6238fe55
+      data: '2024-02-09'
+      body_len: 20221
+  exame:
+    available_in_strict: 65
+    selected: 30
+    urls:
+    - url: https://exame.com/invest/minhas-financas/carteira-dividendos-btg-pactual-bpac11-cyrela-cyre3-sabesp-sbsp3/
+      id: exame_3f835cc4a304
+      data: '2022-06-01'
+      body_len: 94
+    - url: https://exame.com/brasil/privatizacao-da-sabesp-oposicao-apresenta-emendas-e-votacao-do-projeto-e-adiada-para-dia-4/
+      id: exame_5af4cc624c4a
+      data: '2023-11-28'
+      body_len: 91
+    - url: https://exame.com/invest/mercados/europa-evita-recessao-debentures-da-sabesp-energisa-e-cogna-4-assuntos-que-movem-o-mercado/
+      id: exame_32cc2fcae6e9
+      data: '2024-01-30'
+      body_len: 93
+    - url: https://exame.com/brasil/eleicoes-2022-no-debate-de-sp-haddad-e-tarcisio-divergem-sobre-privatizacao-da-sabesp/
+      id: exame_9e208ad471e8
+      data: '2022-08-08'
+      body_len: 87
+    - url: https://exame.com/brasil/privatizacao-da-sabesp-texto-deve-ser-aprovado-na-primeira-semana-de-dezembro-diz-relator/
+      id: exame_b24d8b6328eb
+      data: '2023-11-23'
+      body_len: 91
+    - url: https://exame.com/economia/discussoes-na-camara-de-sp-nao-vao-atrasar-privatizacao-da-sabesp-afirma-secretaria/
+      id: exame_5664f68de5b5
+      data: '2024-02-20'
+      body_len: 95
+    - url: https://exame.com/invest/mercados/reacao-a-vitoria-de-lula-no-2o-turno-petrobras-e-sabesp-em-foco-e-o-que-o-mais-move-o-mercado/
+      id: exame_a5310ab5e0ba
+      data: '2022-10-31'
+      body_len: 94
+    - url: https://exame.com/brasil/30-do-valor-da-capitalizacao-da-sabesp-sera-usado-para-reduzir-tarifa-diz-secretaria-de-sp/
+      id: exame_f1a479789eb0
+      data: '2023-11-21'
+      body_len: 92
+    - url: https://exame.com/invest/mercados/privatizacao-da-sabesp-otimismo-na-asia-ppi-nos-eua-e-hapvida-3-assuntos-que-movem-o-mercado/
+      id: exame_5fe0b1aeb3fa
+      data: '2024-02-16'
+      body_len: 95
+    - url: https://exame.com/invest/mercados/sabesp-sbsp3-dispara-mais-de-12-com-possivel-vitoria-de-tarcisio-de-freitas-em-sp/
+      id: exame_b43f0791677c
+      data: '2022-10-03'
+      body_len: 82
+    - url: https://exame.com/brasil/sem-privatizacao-sabesp-pode-perder-50-dos-contratos-nos-proximos-15-anos-afirma-secretaria/
+      id: exame_3c2865d41c34
+      data: '2023-11-16'
+      body_len: 94
+    - url: https://exame.com/brasil/privatizacao-da-sabesp-teremos-mudanca-da-logica-tarifaria-diz-secretaria-de-meio-ambiente/
+      id: exame_f8e2a75ab568
+      data: '2024-02-16'
+      body_len: 92
+    - url: https://exame.com/invest/mercados/bolsa-brasileira-dispara-no-exterior-apos-eleicoes-estatais-petrobras-e-sabesp-sao-destaque-de-alta/
+      id: exame_9bb5ce43af2c
+      data: '2022-10-03'
+      body_len: 92
+    - url: https://exame.com/invest/mercados/sabesp-sbsp3-b3-b3sa3-minerva-beef3-o-que-movimenta-as-empresas-na-bolsa-hoje/
+      id: exame_25fbd3d7f085
+      data: '2024-03-22'
+      body_len: 86
+    - url: https://exame.com/brasil/sabesp-o-que-realmente-importa-na-privatizacao-de-uma-das-maiores-empresas-de-saneamento-do-mundo/
+      id: exame_74baeb946c8f
+      data: '2023-11-15'
+      body_len: 98
+    - url: https://exame.com/brasil/sabesp-camara-da-sinalizacao-positiva-ao-governo-e-comissao-aprova-relatorio-de-privatizacao/
+      id: exame_2dbbb9b55fa5
+      data: '2024-03-21'
+      body_len: 93
+    - url: https://exame.com/invest/onde-investir/calendario-do-investidor-cinco-assuntos-quentes-para-o-brasil-na-proxima-semana-8/
+      id: exame_973c1102ca7e
+      data: '2023-11-11'
+      body_len: 2600
+    - url: https://exame.com/brasil/prefeitura-de-sp-envia-projeto-a-camara-dos-vereadores-em-novo-passo-para-privatizacao-da-sabesp/
+      id: exame_a5d21bd69da4
+      data: '2024-03-20'
+      body_len: 96
+    - url: https://exame.com/invest/onde-investir/sabesp-sbsp3-bb-investimentos-nao-se-assusta-com-numeros-do-3t23-e-eleva-recomendacao/
+      id: exame_757945cc7696
+      data: '2023-11-10'
+      body_len: 88
+    - url: https://exame.com/invest/minhas-financas/dia-do-consumidor-clientes-da-sabesp-podem-pagar-contas-em-atraso-com-ate-100-de-desconto-em-juros/
+      id: exame_549fd653e723
+      data: '2024-03-15'
+      body_len: 100
+    - url: https://exame.com/brasil/privatizacao-da-sabesp-vai-andar-apesar-de-questionamentos-apos-o-apagao-em-sp-diz-ceo/
+      id: exame_462f7404ab54
+      data: '2023-11-10'
+      body_len: 87
+    - url: https://exame.com/brasil/tcm-de-sp-aponta-falta-de-clareza-sobre-tarifa-de-agua-com-privatizacao-da-sabesp/
+      id: exame_fc1ee78853e7
+      data: '2024-03-04'
+      body_len: 100
+    - url: https://exame.com/brasil/trt-2-condena-sabesp-a-pagar-pensao-a-beneficiarios-de-aposentados-divida-total-soma-r-12-bi/
+      id: exame_130f586800af
+      data: '2023-12-18'
+      body_len: 95
+    - url: https://exame.com/economia/sabesp-trem-da-byd-na-linha-17-e-rodoanel-norte-as-promessas-de-tarcisio-para-infraestrutura-de-sp/
+      id: exame_e6b284a236a8
+      data: '2024-04-20'
+      body_len: 100
+    - url: https://exame.com/economia/sabesp-aprova-plano-de-investimento-de-r-47-bi-ate-2028-valor-deve-aumentar-com-privatizacao/
+      id: exame_9429ad620244
+      data: '2023-12-18'
+      body_len: 94
+    - url: https://exame.com/economia/privatizacao-da-emae-estatal-de-energia-do-governo-de-sp-acontece-na-b3-e-e-previa-da-sabesp/
+      id: exame_d5f048ad796e
+      data: '2024-04-19'
+      body_len: 94
+    - url: https://exame.com/brasil/procuradora-acata-parcialmente-adi-da-oposicao-contra-pl-da-privatizacao-da-sabesp/
+      id: exame_90d2f53078af
+      data: '2023-12-15'
+      body_len: 82
+    - url: https://exame.com/invest/mercados/privatizacao-da-sabesp-e-balancos-de-netflix-e-tsmc-3-assuntos-que-movem-o-mercado/
+      id: exame_b5ec3aaf2a23
+      data: '2024-04-18'
+      body_len: 83
+    - url: https://exame.com/brasil/privatizacao-da-sabesp-oposicao-na-alesp-protocola-acao-na-justica-contra-projeto-de-lei/
+      id: exame_feca0d9da36b
+      data: '2023-12-14'
+      body_len: 89
+    - url: https://exame.com/brasil/governo-tarcisio-anuncia-desconto-de-10-na-tarifa-social-da-sabesp-com-privatizacao/
+      id: exame_7f22586689df
+      data: '2024-04-17'
+      body_len: 84

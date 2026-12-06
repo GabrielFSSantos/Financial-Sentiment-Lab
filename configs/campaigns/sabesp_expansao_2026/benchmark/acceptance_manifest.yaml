@@ -4,6 +4,7 @@ frozen_at: null
 sentinel_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml
 inventory_sources: configs/campaigns/sabesp_expansao_2026/benchmark/inventory_sources.yaml
 inventory_individual: docs/research_trail/benchmark_inventory_individual_20261210.json
+scientific_protection_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json
 exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261209.json
 cvm_revalidated_collection: docs/research_trail/cvm_revalidated_collection_20261210.json
 cvm_ri_families: docs/research_trail/cvm_ri_document_families_20261210.json
@@ -47,15 +48,16 @@ development_sets:
     note: CSV piloto vazio — sentinela única no manifesto anterior
 acceptance_sets:
   cvm_ipe:
-    status: frozen_independent_provisional
+    status: frozen_pending_evaluation
+    scientific_state: frozen_pending_evaluation
     frozen: true
     n_target: 30
     n_available: 30
     run_id: wave_b_provisional_cvm_q2_20261210
     reference_artifact: docs/research_trail/benchmark_independent_freeze_cvm_20261210.json
     independence_evidence: temporal_partition_dev_q1_pilot_vs_acceptance_q2_provisional
-    independence_proven: provisional_partition_not_human_signed
-    note: congelado antes de feedback de scraper sobre este conjunto
+    independence_proven: false
+    note: painel reservado Q2 — independência e métricas editoriais pendentes
   exame:
     status: prospective_not_independent
     n_target: 30

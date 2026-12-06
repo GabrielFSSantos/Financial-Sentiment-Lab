@@ -14,6 +14,12 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+import hashlib
+
+from modules.datasets.benchmark_protection import (
+    exclusion_reason,
+    load_protection_manifest,
+)
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.portal_hosts import portal_key_for_url
 
@@ -57,8 +63,14 @@ def main() -> int:
     )
     parser.add_argument("--per-portal", type=int, default=30)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument(
+        "--protection-manifest",
+        default="configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json",
+        type=Path,
+    )
     args = parser.parse_args()
 
+    protection = load_protection_manifest(PROJECT_ROOT / args.protection_manifest, required=True)
     rows = _load_rows(PROJECT_ROOT / args.strict_csv)
     by_portal: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
@@ -69,8 +81,18 @@ def main() -> int:
         body = (row.get("noticia") or "").strip()
         if len(body) < 80:
             continue
+        rid = row.get("id", "")
+        text_h = hashlib.sha256(body.encode("utf-8")).hexdigest() if body else ""
+        if exclusion_reason(
+            protection=protection,
+            record_id=str(rid),
+            url=url,
+            text_sha256=text_h,
+        ):
+            continue
         by_portal[portal].append(row)
 
+    exclusion_counts: dict[str, int] = {}
     portals_out: dict[str, Any] = {}
     for portal in ("g1", "infomoney", "money_times", "valor", "exame"):
         pool = by_portal.get(portal, [])
@@ -93,7 +115,11 @@ def main() -> int:
         "schema_version": "journalistic_benchmark_urls_v1",
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "source": args.strict_csv.as_posix(),
-        "note": "Strict histórico; não substitui coleta expansão nem campanha 120×3",
+        "note": "Strict histórico autorizado; exclusões fail-closed via scientific_protection_manifest",
+        "protection_manifest": args.protection_manifest.as_posix(),
+        "protection_manifest_sha256": hashlib.sha256(
+            (PROJECT_ROOT / args.protection_manifest).read_bytes()
+        ).hexdigest(),
         "portals": portals_out,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
