@@ -56,7 +56,12 @@ Registro engenharia-local — metas do plano P5/P6, não prescrição bibliográ
 |----------|-----------|---------------|-----------|
 | 53 Exame retrospectivos | Independência exige evidência, não run diferente | Mantidos em `retrospective_validation` | `benchmark_exposure_expansion_20261209.json` |
 | Partição temporal CVM | Desenvolvimento Q1 piloto vs aceitação Q2 provisória | `benchmark_independent_freeze_cvm_20261210.json` (30 docs) | `freeze_independent_acceptance.py` |
-| F1 token | Baseline assistido, não gold | `editorial_metrics.token_prf` + natureza explícita no JSON | `journalistic_editorial_assisted_20261210.json` |
+| F1 token-set | Baseline assistido, não gold | `token_set_prf` (+ `token_multiset_prf` para repetição/perda) | `journalistic_editorial_assisted_20261211_protected.json` |
+| Manifesto dev sem exclusões | Vazamento amostra/holdout → ajuste de scraper | `scientific_protection_manifest.json` fail-closed; harness gera hashes; L2 sem IDs protegidos | `benchmark_protection.py`, incidente harness 20261210 |
+| Gate `frozen_any` | Congelado ≠ aprovado cientificamente | Estados explícitos; métricas+independência obrigatórios | `manifest_gates.py`, `validate_benchmark_manifest --scientific-only` |
+| CSV dirigido mistura rejeitados | Denominador inflado | Só `miss=="ok"` no núcleo; ledger `directed_attempts.jsonl` | `run_journalistic_directed_benchmark.py` |
+| Stubs Exame no strict | F1=0 não prova falha de extração live | `not_evaluable` se referência &lt;120 chars | relatório assistido protegido 20261211 |
+| P8 só planejamento | Candidata deve existir em disco | `materialize_expansion_p8_partial.py`; `p8_state: partial_materialized` | `p8_partial_materialization_manifest_20261211.json` |
 
 Limiares de caracteres (40/120) são **engenharia de triagem**, não achados da literatura.
 
