@@ -2,7 +2,7 @@
   "schema_version": "expansion_execution_checkpoint_v1",
   "wave": "B.5",
   "generated_at": "2026-12-06T22:21:00-03:00",
-  "git_reference_l2": "pending_push",
+  "git_reference_l2": "94c5c45059d602d246e167c86afa8b3a635f8532",
   "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b4_20261207.json",
   "git_tracking": {
     "ahead_resolved": true,
@@ -39,10 +39,22 @@
       "exit": 0
     },
     "wave_b_journalistic_g1_resume_2023q3_20261207": {
-      "status": "in_progress_or_pending_at_checkpoint"
+      "rows_total": 56,
+      "cells": 3,
+      "exit": 0,
+      "note": "retomada 2023-Q3; +17 novos na execução"
     },
     "wave_b_journalistic_valor_resume_2023q3_20261207": {
-      "status": "in_progress_or_pending_at_checkpoint"
+      "rows_total": 58,
+      "cells": 3,
+      "exit": 0,
+      "note": "retomada 2023-Q3; +17 novos na execução"
+    },
+    "journalistic_2023_q3_matrix": {
+      "cells": 24,
+      "complete_for_defined_routes": 11,
+      "discovery_incomplete": 6,
+      "no_candidates_found": 7
     }
   },
   "global_coverage_matrix": {

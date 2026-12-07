@@ -13,9 +13,9 @@ g1_economia,2023,3,2023-03-01,2023-03-31,not_executed,0,
 g1_economia,2023,4,2023-04-01,2023-04-30,not_executed,0,
 g1_economia,2023,5,2023-05-01,2023-05-31,not_executed,0,
 g1_economia,2023,6,2023-06-01,2023-06-30,not_executed,0,
-g1_economia,2023,7,2023-07-01,2023-07-31,discovery_incomplete,2,wave_b_journalistic_g1_2023q3_20261211
-g1_economia,2023,8,2023-08-01,2023-08-31,discovery_incomplete,2,wave_b_journalistic_g1_2023q3_20261211
-g1_economia,2023,9,2023-09-01,2023-09-30,discovery_incomplete,2,wave_b_journalistic_g1_2023q3_20261211
+g1_economia,2023,7,2023-07-01,2023-07-31,discovery_incomplete,3,wave_b_journalistic_g1_2023q3_20261211
+g1_economia,2023,8,2023-08-01,2023-08-31,discovery_incomplete,3,wave_b_journalistic_g1_2023q3_20261211
+g1_economia,2023,9,2023-09-01,2023-09-30,discovery_incomplete,3,wave_b_journalistic_g1_2023q3_20261211
 g1_economia,2023,10,2023-10-01,2023-10-31,not_executed,0,
 g1_economia,2023,11,2023-11-01,2023-11-30,not_executed,0,
 g1_economia,2023,12,2023-12-01,2023-12-31,not_executed,0,
@@ -181,9 +181,9 @@ valor,2023,3,2023-03-01,2023-03-31,not_executed,0,
 valor,2023,4,2023-04-01,2023-04-30,not_executed,0,
 valor,2023,5,2023-05-01,2023-05-31,not_executed,0,
 valor,2023,6,2023-06-01,2023-06-30,not_executed,0,
-valor,2023,7,2023-07-01,2023-07-31,discovery_incomplete,2,wave_b_journalistic_valor_2023q3_20261211
-valor,2023,8,2023-08-01,2023-08-31,discovery_incomplete,2,wave_b_journalistic_valor_2023q3_20261211
-valor,2023,9,2023-09-01,2023-09-30,discovery_incomplete,2,wave_b_journalistic_valor_2023q3_20261211
+valor,2023,7,2023-07-01,2023-07-31,discovery_incomplete,3,wave_b_journalistic_valor_2023q3_20261211
+valor,2023,8,2023-08-01,2023-08-31,discovery_incomplete,3,wave_b_journalistic_valor_2023q3_20261211
+valor,2023,9,2023-09-01,2023-09-30,discovery_incomplete,3,wave_b_journalistic_valor_2023q3_20261211
 valor,2023,10,2023-10-01,2023-10-31,not_executed,0,
 valor,2023,11,2023-11-01,2023-11-30,not_executed,0,
 valor,2023,12,2023-12-01,2023-12-31,not_executed,0,

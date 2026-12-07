@@ -241,9 +241,10 @@
       "preferred_run_id": "wave_b_journalistic_g1_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207",
         "wave_b_journalistic_provisional_2023q3_20261211"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 20,
@@ -263,9 +264,10 @@
       "preferred_run_id": "wave_b_journalistic_g1_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207",
         "wave_b_journalistic_provisional_2023q3_20261211"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 19,
@@ -285,9 +287,10 @@
       "preferred_run_id": "wave_b_journalistic_g1_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207",
         "wave_b_journalistic_provisional_2023q3_20261211"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 17,
@@ -2818,9 +2821,10 @@
       "preferred_run_id": "wave_b_journalistic_valor_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_provisional_2023q3_20261211",
-        "wave_b_journalistic_valor_2023q3_20261211"
+        "wave_b_journalistic_valor_2023q3_20261211",
+        "wave_b_journalistic_valor_resume_2023q3_20261207"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 14,
@@ -2840,9 +2844,10 @@
       "preferred_run_id": "wave_b_journalistic_valor_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_provisional_2023q3_20261211",
-        "wave_b_journalistic_valor_2023q3_20261211"
+        "wave_b_journalistic_valor_2023q3_20261211",
+        "wave_b_journalistic_valor_resume_2023q3_20261207"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 27,
@@ -2862,9 +2867,10 @@
       "preferred_run_id": "wave_b_journalistic_valor_2023q3_20261211",
       "runs": [
         "wave_b_journalistic_provisional_2023q3_20261211",
-        "wave_b_journalistic_valor_2023q3_20261211"
+        "wave_b_journalistic_valor_2023q3_20261211",
+        "wave_b_journalistic_valor_resume_2023q3_20261207"
       ],
-      "attempt_count": 2,
+      "attempt_count": 3,
       "last_status": "ok",
       "last_coverage_status": "discovery_incomplete",
       "added_rows": 17,
@@ -12894,8 +12900,8 @@
       "partial_window_coverage": 1
     }
   },
-  "matrix_cells_content_sha256": "ebc58f63dde428bd255ecb12a01aa60f28544ef8ef2b2ef6df8bd92d45158068",
-  "evidence_manifest_sha256": "144446ddf98c491a7ecf00a18334aebd20f358ea58749b0ddd8c7405cf6ecf71",
+  "matrix_cells_content_sha256": "78d8bc602a4ff4f4f2e6dfaf74c41c4ab1110fc7f3ab4c6aaacd02a9ac830bf8",
+  "evidence_manifest_sha256": "e295585ab1ea2bc592df9ec61d0d7f8c2e8844e3cdb882bda115f966cb4f2f75",
   "evidence_files": [
     {
       "path": "outputs/campaigns/sabesp_expansao_2026/scrape/pilot_6m_2024h1/matrix_summary.json",
@@ -12950,6 +12956,10 @@
       "sha256": "6292ee245044db8f535d7e4a4420850864aee9d866e93b6a4ae6841e4cb1333a"
     },
     {
+      "path": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_journalistic_g1_resume_2023q3_20261207/matrix_summary.json",
+      "sha256": "f050b9b0146fb733dd5213dd5f77524ed47fd3461449f95d917f3f8a4a26f8ab"
+    },
+    {
       "path": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_journalistic_infomoney_2023q3_20261206/matrix_summary.json",
       "sha256": "adee78b725e7b9133d005097bfcb30ae65eb5d341f0a1913d3c8f0d39be401a5"
     },
@@ -12964,6 +12974,10 @@
     {
       "path": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_journalistic_valor_2023q3_20261211/matrix_summary.json",
       "sha256": "8fb239fc8e1e5cdc4d41ce5c07a5d2575609a9baeabd517c589cf66231e3715f"
+    },
+    {
+      "path": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_journalistic_valor_resume_2023q3_20261207/matrix_summary.json",
+      "sha256": "d4f6a05ea8278825e6dc00492f643bbcc7eec253158f6a8df7dce88db74ab4f6"
     },
     {
       "path": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_ninja_ap_2023/matrix_summary.json",
