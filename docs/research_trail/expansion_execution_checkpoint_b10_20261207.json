@@ -1,0 +1,51 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v2",
+  "wave": "B.10",
+  "closed_at": "2026-12-07T09:15:00-03:00",
+  "git_implementation_sha": "4a06ab9",
+  "prior_remote_head": "4cdce324d243f8e039addc1df39b6667f5951644",
+  "p8_build": {
+    "build_id": "p8_provisional_b10_20261207",
+    "inputs_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b10_20261207.json",
+    "path": "data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b10_20261207",
+    "counts": {
+      "inventory_physical_records": 685,
+      "eligible_physical_records": 612,
+      "structural_review_count": 0,
+      "pertinence_review_count": 73,
+      "distinct_text_sha256_eligible": 570,
+      "text_duplicate_groups_eligible": 42,
+      "sabesp_ri_eligible": 47
+    },
+    "gate_ok": true,
+    "promote_automatically": false
+  },
+  "human_review_instrument": {
+    "version": "human_review_instrument_v5_b10",
+    "html_path": "outputs/human_review/instrument_20261207_b10/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_b10_20261207.json",
+    "tasks_total": 208,
+    "tasks_ready_binding": 206,
+    "tasks_blocked": 2,
+    "partial_capture_note": "docs/research_trail/human_review_partial_capture_b10_20261207.json"
+  },
+  "hypothesis_47_ri": "confirmed — structural_review B.9 era 100% sabesp_ri; B.10 elegível via sidecar document_meta",
+  "tests": {
+    "pytest_offline": "390 passed",
+    "audit_project": "146 OK",
+    "harness_gate": "OK (após limpeza __pycache__ espúrio)"
+  },
+  "active_collection": {
+    "job_id": "infomoney::2023-Q1",
+    "run_id": "wave_b_backlog_infomoney_2023q1_20261206",
+    "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q1_20261206_attempt_001.log"
+  },
+  "pending": [
+    "sentinelas rede M7",
+    "cobertura M8 consolidate_coverage determinístico",
+    "evidência jornalística index multi-attempt M4",
+    "cvm sidecar precedence audit M2.5",
+    "reconcile backlog pós-Q4",
+    "vínculo exact para 2 PDFs parciais CVM sem CSV na run"
+  ]
+}
