@@ -98,6 +98,8 @@ def structural_status_for_journalistic_row(
     discovery_failed = bool(discovery.get("discovery_failed"))
     if status == "ok" and outcome == "eligible" and not discovery_failed:
         return "journalistic_window_evidence_ok", "run_cell_eligible"
+    if status == "ok" and outcome == "eligible":
+        return "journalistic_provisional_unverified_window", "discovery_failed_flag"
     if status == "ok":
-        return "journalistic_provisional_persisted", f"cell_status_ok_outcome_{outcome or 'unknown'}"
+        return "journalistic_provisional_unverified_window", f"cell_outcome_{outcome or 'unknown'}"
     return "journalistic_provisional_unverified_window", f"cell_status_{status or 'unknown'}"

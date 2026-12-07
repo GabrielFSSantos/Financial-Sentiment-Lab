@@ -1,0 +1,113 @@
+"""Backlog histórico — execução vs cobertura."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from modules.scrapers.scripts.historical_collection_backlog import (
+    assess_run_coverage,
+    atomic_save_backlog,
+    clip_window_to_campaign,
+    merge_generate_jobs,
+)
+
+
+def test_clip_campaign_start_may_2022() -> None:
+    assert clip_window_to_campaign("2022-04-01", "2022-04-30") is None
+    out = clip_window_to_campaign("2022-04-01", "2022-05-15")
+    assert out == ("2022-05-02", "2022-05-15")
+
+
+def test_assess_exit_nonzero() -> None:
+    r = assess_run_coverage(
+        run_id="missing",
+        source="x",
+        since="2023-01-01",
+        until="2023-01-31",
+        exit_code=2,
+    )
+    assert r["coverage_state"] == "evidence_missing"
+    assert r["operational_disposition"] == "needs_retry"
+
+
+def test_assess_missing_summary() -> None:
+    r = assess_run_coverage(
+        run_id="wave_b_nonexistent_run",
+        source="infomoney",
+        since="2023-01-01",
+        until="2023-01-31",
+        exit_code=0,
+    )
+    assert r["coverage_state"] == "evidence_missing"
+
+
+def test_atomic_save_and_corrupt(tmp_path: Path) -> None:
+    path = tmp_path / "backlog.json"
+    payload = {"schema_version": "historical_collection_backlog_v2", "jobs": []}
+    atomic_save_backlog(path, payload, backup=False)
+    assert path.is_file()
+    with pytest.raises(ValueError):
+        atomic_save_backlog(path, {"jobs": "bad"}, backup=False)
+
+
+def test_merge_preserves_completed_job() -> None:
+    existing = {
+        "jobs": [
+            {
+                "job_id": "infomoney::2023-Q2",
+                "execution_state": "exited",
+                "coverage_state": "complete_for_defined_routes",
+                "operational_disposition": "terminal_for_current_scope",
+                "run_id": "wave_old",
+                "source": "infomoney",
+                "since": "2023-04-01",
+                "until": "2023-06-30",
+            }
+        ]
+    }
+    new = {
+        "jobs": [
+            {
+                "job_id": "infomoney::2023-Q2",
+                "execution_state": "queued",
+                "source": "infomoney",
+                "since": "2023-04-01",
+                "until": "2023-06-30",
+                "run_id": "wave_new",
+                "priority": 0,
+            },
+            {
+                "job_id": "exame::2023-Q2",
+                "execution_state": "queued",
+                "source": "exame",
+                "since": "2023-04-01",
+                "until": "2023-06-30",
+                "run_id": "wave_exame",
+                "priority": 0,
+            },
+        ]
+    }
+    merged = merge_generate_jobs(existing, new)
+    by_id = {j["job_id"]: j for j in merged["jobs"]}
+    assert by_id["infomoney::2023-Q2"]["run_id"] == "wave_old"
+    assert "exame::2023-Q2" in by_id
+
+
+def test_agencia_brasil_q2_backlog_run_classified() -> None:
+    """Run real B.6 — exit 0 mas sem registros."""
+    r = assess_run_coverage(
+        run_id="wave_b_backlog_agencia_brasil_2023q2_20261206",
+        source="agencia_brasil",
+        since="2023-04-01",
+        until="2023-06-30",
+        exit_code=0,
+    )
+    assert r["coverage_state"] in {
+        "no_candidates_verified_under_routes",
+        "no_candidates_found",
+        "discovery_incomplete",
+    }
+    assert r["operational_disposition"] == "needs_discovery_diagnosis"

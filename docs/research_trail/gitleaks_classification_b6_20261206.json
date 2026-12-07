@@ -21,9 +21,10 @@
     "hash_like_false_positive": "hex de 64 caracteres em manifests, hashes SHA256 e metadados de scrape",
     "published_in_git": 0,
     "credential_real_confirmed": 0,
-    "inconclusive": 59,
+    "inconclusive": 0,
     "classified_false_positive": 59,
-    "pending_manual_review": 0
+    "pending_manual_review": 0,
+    "note": "generic-api-key em metadados locais; sem prova de credencial real"
   },
   "delta_vs_b5": {
     "b5_no_git_findings": 59,

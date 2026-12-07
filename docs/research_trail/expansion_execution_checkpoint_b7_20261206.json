@@ -1,0 +1,37 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.7",
+  "generated_at": "2026-12-06T23:35:00-03:00",
+  "git_head_l2_reference": "b333ceb1094e81ab7da8162c08f0b4fb64e36c7d",
+  "backlog": {
+    "snapshot_b6": "docs/research_trail/historical_collection_backlog_b6.json",
+    "operational": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+    "schema": "historical_collection_backlog_v2",
+    "changes": [
+      "execução e cobertura separadas",
+      "persistência atômica e lock de supervisor",
+      "logs por tentativa",
+      "merge na regeneração",
+      "prioridade por fonte estável"
+    ],
+    "jobs_b6_ab_ap_reclassified": "no_candidates_verified_under_routes + needs_discovery_diagnosis"
+  },
+  "matrix": {
+    "b6_snapshot_stale_note": "gerada antes das runs AB/AP Q2",
+    "b7": "docs/research_trail/global_coverage_matrix_b7_20261206.json",
+    "delta_not_executed": -2,
+    "delta_no_candidates_found": 2
+  },
+  "collections_started": {
+    "batch": "infomoney,money_times,exame 2023 trimestres enfileirados",
+    "command": "historical_collection_backlog run --max-jobs 3 --sources infomoney,money_times,exame"
+  },
+  "pending_b7_into_b8": [
+    "Sentinelas AB/AP/G1/Valor/NINJA em rede",
+    "Instrumento humano sucessor",
+    "Gate P8 completo e materialização B8",
+    "Evidência individual por documento (outcomes)",
+    "P6 a partir de acceptance_manifest.yaml"
+  ],
+  "continuity_prompt_wave": "B.8 — ver meta-workspace formation/plans/corpus_expansion/"
+}

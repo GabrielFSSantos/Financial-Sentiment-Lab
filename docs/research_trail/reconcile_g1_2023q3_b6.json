@@ -74,6 +74,6 @@
       }
     }
   ],
-  "preferred_run_id": "wave_b_journalistic_provisional_2023q3_20261211",
-  "preference_reason": "max_recency_suffix_then_row_count"
+  "preferred_run_id": "wave_b_journalistic_g1_resume_2023q3_20261207",
+  "preference_reason": "resume_then_recency_then_fewer_text_conflicts"
 }

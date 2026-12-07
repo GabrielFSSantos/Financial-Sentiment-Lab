@@ -94,10 +94,19 @@ def reconcile(
     new_vs_baseline: dict[str, list[str]] = {}
     for r in runs[1:]:
         new_vs_baseline[r] = sorted(set(by_run[r].keys()) - baseline_ids)
-    pref = preferred_run or max(
-        runs,
-        key=lambda r: (_run_recency_key(r), len(by_run.get(r, {}))),
-    )
+    def _pref_score(run_id: str) -> tuple[int, int, int]:
+        rec = _run_recency_key(run_id)
+        resume = 1 if "resume" in run_id else 0
+        conflicts = sum(
+            1
+            for tc in text_conflicts
+            if run_id in tc.get("runs", [])
+            and len(tc.get("text_sha256_by_run", {})) > 1
+            and run_id in tc["text_sha256_by_run"]
+        )
+        return (resume, rec, -conflicts)
+
+    pref = preferred_run or max(runs, key=_pref_score)
     return {
         "schema_version": "journalistic_run_reconciliation_v1",
         "campaign_id": _CAMPAIGN,
@@ -111,7 +120,7 @@ def reconcile(
         "new_ids_vs_first_run": new_vs_baseline,
         "text_conflicts": text_conflicts,
         "preferred_run_id": pref,
-        "preference_reason": "max_recency_suffix_then_row_count",
+        "preference_reason": "resume_then_recency_then_fewer_text_conflicts",
     }
 
 
