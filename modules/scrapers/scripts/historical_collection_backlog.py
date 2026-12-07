@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import errno
 import json
 import os
 import re
@@ -18,8 +20,11 @@ from typing import Any, Iterator
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.cli.matrix_run import atomic_write_json
+from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
+from modules.scrapers.schema.csv import read_csv
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
+
+_MAX_ATTEMPTS_PER_JOB = 5
 
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN_ID = "sabesp_expansao_2026"
@@ -130,19 +135,14 @@ def _default_backlog_path() -> Path:
     return _OPERATIONAL
 
 
-def _csv_row_count(run_id: str, source: str) -> int | None:
-    csv_name = f"{source}.csv" if source != "g1_economia" else "g1.csv"
-    csv_path = (
-        PROJECT_ROOT
-        / f"data/campaigns/{_CAMPAIGN_ID}/scrapers/runs/{run_id}/raw/{csv_name}"
-    )
-    if not csv_path.is_file():
+def logical_csv_record_count(run_id: str, source: str) -> int | None:
+    path = resolve_run_csv(campaign_id=_CAMPAIGN_ID, run_id=run_id, source=source)
+    if not path.is_file():
         return None
-    n = 0
-    for line in csv_path.open(encoding="utf-8", errors="replace"):
-        if line.strip():
-            n += 1
-    return max(0, n - 1)
+    try:
+        return len(read_csv(path))
+    except (csv.Error, UnicodeDecodeError, OSError):
+        return None
 
 
 def assess_run_coverage(
@@ -193,7 +193,18 @@ def assess_run_coverage(
         cov_counts[cov] = cov_counts.get(cov, 0) + 1
         added += int(e.get("added_rows") or 0)
 
-    rows = _csv_row_count(run_id, source)
+    manifest_data: dict[str, Any] = {}
+    try:
+        manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        manifest_data = {}
+    if str(manifest_data.get("campaign_id") or "") not in {"", _CAMPAIGN_ID}:
+        return {
+            "coverage_state": "evidence_missing",
+            "operational_disposition": "awaiting_validation",
+        }
+
+    rows = logical_csv_record_count(run_id, source)
     if rows is None:
         rows = added
 
@@ -288,8 +299,9 @@ def atomic_save_backlog(path: Path, data: dict[str, Any], *, backup: bool = True
     if backup and path.is_file():
         bak = path.with_suffix(path.suffix + ".bak")
         shutil.copy2(path, bak)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    tmp.write_text(payload, encoding="utf-8")
     tmp.replace(path)
 
 
@@ -303,18 +315,28 @@ def backlog_supervisor_lock(*, expected_host: str | None = None) -> Iterator[dic
         "lock_token": uuid.uuid4().hex,
         "started_at": _now_iso(),
     }
-    if _LOCK.is_file():
+    fd: int | None = None
+    try:
+        fd = os.open(_LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            fd = None
+            handle.write(json.dumps(meta, indent=2))
+    except OSError as exc:
+        if fd is not None:
+            os.close(fd)
+        if exc.errno != errno.EEXIST:
+            raise
         try:
             existing = json.loads(_LOCK.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
-            existing = {}
+            raise RuntimeError("backlog lock corrompido") from exc
         ex_host = str(existing.get("host") or "")
         ex_pid = int(existing.get("pid") or 0)
-        if ex_host == host and ex_pid and _pid_alive(ex_pid):
-            raise RuntimeError(f"backlog lock ativo: host={ex_host} pid={ex_pid}")
         if ex_host and ex_host != host:
-            raise RuntimeError(f"backlog lock em outro host: {ex_host}")
-    _LOCK.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+            raise RuntimeError(f"backlog lock em outro host: {ex_host}") from exc
+        if ex_host == host and ex_pid and _pid_alive(ex_pid):
+            raise RuntimeError(f"backlog lock ativo: host={ex_host} pid={ex_pid}") from exc
+        raise RuntimeError("backlog lock órfão ou concorrente; resolva manualmente") from exc
     try:
         yield meta
     finally:
@@ -462,7 +484,8 @@ def run_jobs(
         runnable = [
             j
             for j in jobs
-            if j.get("execution_state") in {"queued", "failed"}
+            if int(j.get("attempts") or 0) < _MAX_ATTEMPTS_PER_JOB
+            and j.get("execution_state") in {"queued", "failed", "interrupted"}
             and j.get("operational_disposition")
             not in {"terminal_for_current_scope", "needs_discovery_diagnosis", "blocked_external"}
             and j.get("coverage_state") not in {"complete_for_defined_routes"}
@@ -533,7 +556,7 @@ def run_jobs(
                 exit_code=exit_code,
             )
             job.update(cov)
-            if exit_code != 0 and attempt < 3:
+            if exit_code != 0 and attempt < _MAX_ATTEMPTS_PER_JOB:
                 job["operational_disposition"] = "needs_retry"
                 job["execution_state"] = "queued"
             job["attempt_history"].append(
@@ -569,6 +592,11 @@ def _status_counts(jobs: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def reconcile_jobs(backlog_path: Path) -> int:
+    with backlog_supervisor_lock():
+        return _reconcile_jobs_unlocked(backlog_path)
+
+
+def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
     data = _load_backlog(backlog_path)
     for job in data.get("jobs") or []:
         if not job.get("run_id"):
@@ -665,17 +693,18 @@ def main() -> int:
     if args.cmd == "generate":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
         pri = [x.strip() for x in args.priority.split(",") if x.strip()]
-        payload = generate_jobs(
-            year=args.year,
-            quarters=args.quarters,
-            sources=src_set,
-            priority_quarters=pri,
-        )
-        out = args.out or backlog_path
-        if args.merge or out == _OPERATIONAL:
-            existing = _load_backlog(out) if out.is_file() else {"jobs": []}
-            payload = merge_generate_jobs(existing, payload)
-        atomic_save_backlog(out, payload)
+        with backlog_supervisor_lock():
+            payload = generate_jobs(
+                year=args.year,
+                quarters=args.quarters,
+                sources=src_set,
+                priority_quarters=pri,
+            )
+            out = args.out or backlog_path
+            if args.merge or out == _OPERATIONAL:
+                existing = _load_backlog(out) if out.is_file() else {"jobs": []}
+                payload = merge_generate_jobs(existing, payload)
+            atomic_save_backlog(out, payload)
         snap = PROJECT_ROOT / f"docs/research_trail/historical_collection_backlog_snapshot_{datetime.now(_TZ).strftime('%Y%m%d')}.json"
         if out == _OPERATIONAL:
             shutil.copy2(out, snap)
