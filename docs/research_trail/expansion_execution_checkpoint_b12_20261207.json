@@ -4,7 +4,7 @@
   "recorded_at": "2026-12-07T10:36:00-03:00",
   "collection_round": "full_recollection_b11",
   "campaign_revision": "b12_20261207",
-  "implementation_commit_l2": "458168c",
+  "implementation_commit_l2": "bfd460d",
   "temporal_cut": "2026-12-07",
   "backlog": {
     "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",

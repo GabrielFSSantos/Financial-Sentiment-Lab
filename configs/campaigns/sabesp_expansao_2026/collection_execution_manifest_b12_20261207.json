@@ -4,7 +4,7 @@
   "campaign_revision": "b12_20261207",
   "collection_round": "full_recollection_b11",
   "prior_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b11_20261207.json",
-  "implementation_commit_l2": "pending_push",
+  "implementation_commit_l2": "bfd460d",
   "purpose": "candidate_corpus_recollection",
   "promote_automatically": false,
   "temporal": {
