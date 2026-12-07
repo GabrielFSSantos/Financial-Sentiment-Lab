@@ -1,0 +1,133 @@
+{
+  "schema_version": "journalistic_pertinence_audit_v1",
+  "generated_at": "2026-12-07T00:42:51.913518-03:00",
+  "automated_only": true,
+  "sources": [
+    {
+      "source": "infomoney",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "logical_records": 50,
+      "pertinence_counts": {
+        "sabesp_substantive": 29,
+        "multi_entity_sabesp_substantive": 15,
+        "other_utility_primary": 6
+      },
+      "sample_dispositions": [
+        {
+          "id": "infomoney_22198e2f09a9",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "infomoney_a13f95001aa5",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "infomoney_654fba526110",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "infomoney_5b3f45f0a066",
+          "empresa": "Sabesp",
+          "disposition": "multi_entity_sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "infomoney_4425a3a9c7d8",
+          "empresa": "Sabesp",
+          "disposition": "multi_entity_sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        }
+      ]
+    },
+    {
+      "source": "money_times",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "logical_records": 56,
+      "pertinence_counts": {
+        "multi_entity_sabesp_substantive": 6,
+        "sabesp_substantive": 32,
+        "other_utility_primary": 18
+      },
+      "sample_dispositions": [
+        {
+          "id": "money_times_28157fa07023",
+          "empresa": "Sabesp",
+          "disposition": "multi_entity_sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "money_times_0975cda039a2",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "money_times_130d44821e51",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "money_times_6d7798658e0c",
+          "empresa": "Sabesp",
+          "disposition": "multi_entity_sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "money_times_aee9469060b3",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        }
+      ]
+    },
+    {
+      "source": "exame",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "logical_records": 21,
+      "pertinence_counts": {
+        "sabesp_substantive": 18,
+        "multi_entity_sabesp_substantive": 2,
+        "other_utility_primary": 1
+      },
+      "sample_dispositions": [
+        {
+          "id": "exame_a2e29e25be07",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "exame_5ff0cd07ae83",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "exame_953d9570067c",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "exame_157cbb124aa2",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        },
+        {
+          "id": "exame_6f3059160ac1",
+          "empresa": "Sabesp",
+          "disposition": "sabesp_substantive",
+          "review_bucket": "eligible_provisional_automated"
+        }
+      ]
+    }
+  ]
+}

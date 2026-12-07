@@ -39,8 +39,8 @@
 - not_executed: 53
 
 ### `infomoney`
-- complete_for_defined_routes: 6
-- not_executed: 50
+- complete_for_defined_routes: 9
+- not_executed: 47
 
 ### `midia_ninja`
 - complete_for_defined_routes: 18
@@ -48,8 +48,8 @@
 - not_executed: 33
 
 ### `money_times`
-- complete_for_defined_routes: 6
-- not_executed: 50
+- complete_for_defined_routes: 8
+- not_executed: 48
 
 ### `mp_sp`
 - discovery_incomplete: 12

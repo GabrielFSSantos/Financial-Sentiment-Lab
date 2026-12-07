@@ -1,0 +1,45 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.9",
+  "generated_at": "2026-12-07T00:50:00-03:00",
+  "git_head_l2_reference": "pending_commit_b9",
+  "coverage_reconcile": {
+    "root_cause": "summarize_operational sem campo state; assess_run_coverage inferia discovery_incomplete com registros CSV",
+    "fix": "coverage_consolidation.py + operational.state em novas runs",
+    "q2_recoleta_necessaria": false,
+    "report": "docs/research_trail/coverage_reconcile_q2_b9_20261207.json"
+  },
+  "p8": {
+    "build_id": "p8_provisional_b9_20261207",
+    "path": "data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b9_20261207",
+    "inputs": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b9_20261207.json",
+    "inventory_physical_records": 685,
+    "eligible_physical_records": 638,
+    "structural_review_count": 47,
+    "gate_ok": true,
+    "promote_automatically": false,
+    "individual_evidence": "url_attempts jsonl + url_outcome_eligible / run_cell_eligible"
+  },
+  "pertinence_q2": "docs/research_trail/pertinence_journalistic_2023q2_b9_20261207.json",
+  "human_instrument": {
+    "path": "outputs/human_review/instrument_20261207_b9/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_b9_20261207.json",
+    "version": "human_review_instrument_v4_b9"
+  },
+  "matrix": "docs/research_trail/global_coverage_matrix_b9_20261207.json",
+  "backlog": {
+    "q4_active_at_checkpoint": "money_times::2023-Q4",
+    "supervisor_pid_reference": 79746,
+    "reconcile_blocked_by_lock": true,
+    "note": "executar reconcile após término do supervisor Q4"
+  },
+  "pending_b9_into_b10": [
+    "reconcile backlog pós-Q4/Q1",
+    "auditar CSV Q4 com contagens lógicas",
+    "CVM/RI jobs no backlog",
+    "sentinelas AB/AP/G1/Valor em rede",
+    "dois missing_capture no instrumento",
+    "G1 quatro conflitos Q3",
+    "revisão humana real (respostas)"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "coverage_reconcile_q2_v1",
+  "generated_at": "2026-12-07T00:42:51.829052-03:00",
+  "note": "Células derivadas do mesmo run trimestral; agregado reconciliado por células no job.",
+  "cells": [
+    {
+      "source": "infomoney",
+      "month_since": "2023-04-01",
+      "month_until": "2023-04-30",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "infomoney",
+      "month_since": "2023-05-01",
+      "month_until": "2023-05-31",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "infomoney",
+      "month_since": "2023-06-01",
+      "month_until": "2023-06-30",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "money_times",
+      "month_since": "2023-04-01",
+      "month_until": "2023-04-30",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "money_times",
+      "month_since": "2023-05-01",
+      "month_until": "2023-05-31",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "money_times",
+      "month_since": "2023-06-01",
+      "month_until": "2023-06-30",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "exame",
+      "month_since": "2023-04-01",
+      "month_until": "2023-04-30",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "exame",
+      "month_since": "2023-05-01",
+      "month_until": "2023-05-31",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    },
+    {
+      "source": "exame",
+      "month_since": "2023-06-01",
+      "month_until": "2023-06-30",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "reconciled_coverage": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "matrix_b8_expected": "complete_for_defined_routes"
+    }
+  ]
+}
