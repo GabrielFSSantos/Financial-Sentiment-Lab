@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from calendar import monthrange
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -49,26 +48,7 @@ def _site_uses_playwright(configuration, site_key: str) -> bool:
     return False
 
 
-def _month_windows(start: date, end: date) -> list[tuple[str, str]]:
-    windows: list[tuple[str, str]] = []
-    y, m = start.year, start.month
-    while (y, m) <= (end.year, end.month):
-        last = monthrange(y, m)[1]
-        w_start = date(y, m, 1)
-        w_end = date(y, m, last)
-        if w_end < start:
-            pass
-        elif w_start > end:
-            break
-        else:
-            s = max(w_start, start)
-            e = min(w_end, end)
-            windows.append((s.isoformat(), e.isoformat()))
-        m += 1
-        if m > 12:
-            m = 1
-            y += 1
-    return windows
+from modules.scrapers.campaign.time_windows import month_windows as _month_windows
 
 
 def _load_existing_summary(summary_path: Path) -> dict | None:
@@ -109,6 +89,10 @@ def main(argv: list[str] | None = None) -> int:
             "lenient: falha apenas em exceções de célula nesta execução"
         ),
     )
+    p.add_argument("--collection-round", default=None)
+    p.add_argument("--campaign-revision", default=None)
+    p.add_argument("--backlog-job-id", default=None)
+    p.add_argument("--run-purpose", default=None)
     args = p.parse_args(argv)
     cfg_path = PROJECT_ROOT / args.config
     campaign = load_campaign(cfg_path)
@@ -164,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
         run_root,
         campaign_id=campaign.campaign_id,
         config_sha256=config_sha,
+        collection_round=args.collection_round,
+        campaign_revision=args.campaign_revision,
     )
     expansion_mode = campaign.campaign_id == "sabesp_expansao_2026"
     completed = load_completed_cells(
@@ -224,6 +210,10 @@ def main(argv: list[str] | None = None) -> int:
             matrix_since=matrix_since,
             matrix_until=matrix_until,
             matrix_cells_planned=matrix_cells_planned,
+            collection_round=args.collection_round,
+            campaign_revision=args.campaign_revision,
+            backlog_job_id=args.backlog_job_id,
+            run_purpose=args.run_purpose,
         )
         for site_key in sites:
             for w_since, w_until in windows:

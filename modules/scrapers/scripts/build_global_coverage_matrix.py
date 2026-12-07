@@ -15,7 +15,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.campaign.loader import load_campaign
+from modules.scrapers.campaign.loader import load_campaign, read_run_manifest
 from modules.scrapers.campaign.coverage_status import COVERAGE_COMPLETE_ROUTES
 
 _CAMPAIGN_ID = "sabesp_expansao_2026"
@@ -138,8 +138,13 @@ def _fix_windows(
     return rows
 
 
-def _index_cell_artifacts(campaign) -> dict[tuple[str, str, str], list[dict[str, Any]]]:
+def _index_cell_artifacts(
+    campaign,
+    *,
+    collection_round: str | None = None,
+) -> dict[tuple[str, str, str], list[dict[str, Any]]]:
     reports_root = PROJECT_ROOT / str(campaign.paths.get("scrape_reports"))
+    runs_root = PROJECT_ROOT / str(campaign.paths.get("runs_root"))
     idx: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
     if not reports_root.is_dir():
         return idx
@@ -147,6 +152,10 @@ def _index_cell_artifacts(campaign) -> dict[tuple[str, str, str], list[dict[str,
         if not run_dir.is_dir():
             continue
         run_id = run_dir.name
+        if collection_round:
+            run_manifest = read_run_manifest(runs_root / run_id)
+            if not run_manifest or run_manifest.get("collection_round") != collection_round:
+                continue
         summary_path = run_dir / "matrix_summary.json"
         summary: dict[str, Any] = {}
         if summary_path.is_file():
@@ -315,13 +324,17 @@ def _consolidate_cell(
     }
 
 
-def build_matrix(*, reference_today: date | None = None) -> dict[str, Any]:
+def build_matrix(
+    *,
+    reference_today: date | None = None,
+    collection_round: str | None = None,
+) -> dict[str, Any]:
     campaign = load_campaign(_CAMPAIGN_YAML)
     defaults = campaign.run_defaults
     since = date.fromisoformat(str(defaults.get("since", "2022-05-02"))[:10])
     planned_end = date.fromisoformat(str(defaults.get("planned_end", "2026-12-31"))[:10])
     sites = list(campaign.sites)
-    cell_index = _index_cell_artifacts(campaign)
+    cell_index = _index_cell_artifacts(campaign, collection_round=collection_round)
     windows = _fix_windows(since, planned_end, today=reference_today)
     cells: list[dict[str, Any]] = []
     summary_by_source: dict[str, dict[str, int]] = {}
@@ -371,6 +384,7 @@ def build_matrix(*, reference_today: date | None = None) -> dict[str, Any]:
     payload = {
         "schema_version": "global_coverage_matrix_v1",
         "campaign_id": _CAMPAIGN_ID,
+        "collection_round": collection_round,
         "period_planned_since": since.isoformat(),
         "period_planned_until": planned_end.isoformat(),
         "sources": sites,
@@ -420,8 +434,13 @@ def main() -> int:
         default="B.4",
         help="Rótulo do relatório Markdown (ex.: B.3, B.4).",
     )
+    parser.add_argument(
+        "--collection-round",
+        default=None,
+        help="Filtrar apenas runs com collection_round no run_manifest.",
+    )
     args = parser.parse_args()
-    payload = build_matrix()
+    payload = build_matrix(collection_round=args.collection_round)
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.json_out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 

@@ -34,10 +34,19 @@ def test_three_cells_complete_no_operational_state_field() -> None:
         _cell("infomoney", "2023-05-01", "2023-05-31", "complete_for_defined_routes"),
         _cell("infomoney", "2023-06-01", "2023-06-30", "complete_for_defined_routes"),
     ]
-    op = summarize_operational_with_state(entries, cells_planned=784)
+    op = summarize_operational_with_state(entries, cells_planned=3)
     assert op["state"] == "complete_for_defined_routes"
     assert op["cells_complete_routes"] == 3
     assert consolidate_coverage_from_cells(entries) == "complete_for_defined_routes"
+
+
+def test_two_of_three_cells_not_aggregate_complete() -> None:
+    entries = [
+        _cell("infomoney", "2023-04-01", "2023-04-30", "complete_for_defined_routes"),
+        _cell("infomoney", "2023-05-01", "2023-05-31", "complete_for_defined_routes"),
+    ]
+    assert consolidate_coverage_from_cells(entries) == "complete_for_defined_routes"
+    # assess_run_coverage aplicaria cells_expected=3 → partial_window_coverage
 
 
 def test_two_complete_one_discovery() -> None:

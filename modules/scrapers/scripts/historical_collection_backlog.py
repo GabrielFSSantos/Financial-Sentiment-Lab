@@ -28,6 +28,7 @@ from modules.scrapers.campaign.coverage_consolidation import (
     consolidate_coverage_from_cells,
     validate_run_manifest,
 )
+from modules.scrapers.campaign.time_windows import month_window_count
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
@@ -83,6 +84,9 @@ _SOURCE_PRIORITY: dict[str, int] = {
 }
 _CAMPAIGN_SINCE = date(2022, 5, 2)
 _CAMPAIGN_PLANNED_END = date(2026, 12, 31)
+_EXEC_MANIFEST = (
+    PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b11_20261207.json"
+)
 
 
 def _today() -> date:
@@ -106,9 +110,16 @@ def _pid_alive(pid: int) -> bool:
 
 
 def _campaign_effective_until() -> date:
+    if _EXEC_MANIFEST.is_file():
+        try:
+            man = json.loads(_EXEC_MANIFEST.read_text(encoding="utf-8"))
+            frozen = str((man.get("temporal") or {}).get("effective_until") or "")[:10]
+            if frozen:
+                return date.fromisoformat(frozen)
+        except (json.JSONDecodeError, ValueError):
+            pass
     today = _today()
-    end = min(_CAMPAIGN_PLANNED_END, today)
-    return end
+    return min(_CAMPAIGN_PLANNED_END, today)
 
 
 def clip_window_to_campaign(since: str, until: str) -> tuple[str, str] | None:
@@ -160,6 +171,7 @@ def assess_run_coverage(
     since: str,
     until: str,
     exit_code: int | None,
+    cells_expected: int | None = None,
 ) -> dict[str, str]:
     """Separa execução de cobertura com base em evidências da run."""
     reports = PROJECT_ROOT / f"outputs/campaigns/{_CAMPAIGN_ID}/scrape/{run_id}"
@@ -212,8 +224,6 @@ def assess_run_coverage(
         all_entries, source=source, since=since, until=until
     )
     if not entries:
-        entries = [e for e in all_entries if str(e.get("site") or "") == source]
-    if not entries:
         return {
             "coverage_state": "evidence_missing",
             "operational_disposition": "awaiting_validation",
@@ -221,7 +231,17 @@ def assess_run_coverage(
 
     op = summary.get("operational") or {}
     op_state = str(op.get("state") or "").strip()
+    expected = cells_expected or month_window_count(since, until)
     cov = consolidate_coverage_from_cells(entries)
+    if expected and len(entries) < expected and cov == "complete_for_defined_routes":
+        cov = "partial_window_coverage"
+    elif expected and len(entries) < expected and cov not in {
+        "evidence_missing",
+        "failed_extraction",
+        "discovery_incomplete",
+        "recovery_incomplete",
+    }:
+        cov = "partial_window_coverage"
     if op_state and op_state == cov:
         pass
     elif not op_state and cov == "evidence_missing":
@@ -251,6 +271,8 @@ def _normalize_job(raw: dict[str, Any]) -> dict[str, Any]:
     job.setdefault("coverage_state", "pending")
     job.setdefault("operational_disposition", "needs_retry")
     job.setdefault("attempt_history", [])
+    if job.get("since") and job.get("until"):
+        job["cells_targeted"] = month_window_count(str(job["since"]), str(job["until"]))
     if job.get("run_id") and job["execution_state"] == "exited" and job.get("coverage_state") == "pending":
         cov = assess_run_coverage(
             run_id=str(job["run_id"]),
@@ -258,6 +280,7 @@ def _normalize_job(raw: dict[str, Any]) -> dict[str, Any]:
             since=str(job["since"]),
             until=str(job["until"]),
             exit_code=job.get("exit_code"),
+            cells_expected=int(job.get("cells_targeted") or 0) or None,
         )
         job.update(cov)
     pri = int(job.get("priority", 100))
@@ -474,6 +497,7 @@ def generate_full_recollection_jobs(
                 if sources and src not in sources:
                     continue
                 run_id = f"wave_cand_{collection_round}_{src}_{ql.lower().replace('-', '')}_{stamp}"
+                n_cells = month_window_count(since, until)
                 pri = _SOURCE_PRIORITY.get(src, 80)
                 jobs.append(
                     {
@@ -496,7 +520,7 @@ def generate_full_recollection_jobs(
                         "coverage_state": "pending",
                         "operational_disposition": "needs_retry",
                         "attempts": 0,
-                        "cells_targeted": 3,
+                        "cells_targeted": n_cells,
                         "cell_states_before": ["full_recollection_planned"],
                         "attempt_history": [],
                         "sort_key": (year * 10 + qn, pri, src),
@@ -543,16 +567,27 @@ def run_jobs(
                     j["operational_disposition"] = "needs_retry"
                     j["updated_at"] = _now_iso()
 
-        runnable = [
-            j
-            for j in jobs
-            if int(j.get("attempts") or 0) < _MAX_ATTEMPTS_PER_JOB
-            and j.get("execution_state") in {"queued", "failed", "interrupted"}
-            and j.get("operational_disposition")
-            not in {"terminal_for_current_scope", "needs_discovery_diagnosis", "blocked_external"}
-            and j.get("coverage_state") not in {"complete_for_defined_routes"}
-            and (not sources or str(j.get("source")) in sources)
-        ]
+        def _job_runnable(j: dict[str, Any]) -> bool:
+            if int(j.get("attempts") or 0) >= _MAX_ATTEMPTS_PER_JOB:
+                return False
+            if sources and str(j.get("source")) not in sources:
+                return False
+            if j.get("coverage_state") == "complete_for_defined_routes":
+                return False
+            if j.get("operational_disposition") in {
+                "terminal_for_current_scope",
+                "needs_discovery_diagnosis",
+                "blocked_external",
+            }:
+                return False
+            state = str(j.get("execution_state") or "")
+            if state in {"queued", "failed", "interrupted"}:
+                return True
+            if state == "exited":
+                return j.get("operational_disposition") != "terminal_for_current_scope"
+            return False
+
+        runnable = [j for j in jobs if _job_runnable(j)]
         runnable.sort(key=lambda j: j.get("sort_key", (999, 999, "")))
 
         started = 0
@@ -576,8 +611,17 @@ def run_jobs(
                 "--exit-mode",
                 job.get("exit_mode", "lenient"),
             ]
+            if job.get("collection_round"):
+                cmd.extend(["--collection-round", str(job["collection_round"])])
+            if job.get("campaign_revision"):
+                cmd.extend(["--campaign-revision", str(job["campaign_revision"])])
+            if job.get("job_id"):
+                cmd.extend(["--backlog-job-id", str(job["job_id"])])
+            if job.get("purpose"):
+                cmd.extend(["--run-purpose", str(job["purpose"])])
             if dry_run:
                 print("DRY-RUN", " ".join(cmd))
+                started += 1
                 continue
 
             attempt = int(job.get("attempts") or 0) + 1
@@ -616,10 +660,17 @@ def run_jobs(
                 since=str(job["since"]),
                 until=str(job["until"]),
                 exit_code=exit_code,
+                cells_expected=int(job.get("cells_targeted") or 0) or None,
             )
             job.update(cov)
             if exit_code != 0 and attempt < _MAX_ATTEMPTS_PER_JOB:
                 job["operational_disposition"] = "needs_retry"
+                job["execution_state"] = "queued"
+            elif (
+                job.get("coverage_state") != "complete_for_defined_routes"
+                and attempt < _MAX_ATTEMPTS_PER_JOB
+            ):
+                job["operational_disposition"] = job.get("operational_disposition") or "needs_retry"
                 job["execution_state"] = "queued"
             job["attempt_history"].append(
                 {
@@ -679,6 +730,7 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
             since=str(job["since"]),
             until=str(job["until"]),
             exit_code=job.get("exit_code"),
+            cells_expected=int(job.get("cells_targeted") or 0) or None,
         )
         job.update(cov)
         job["updated_at"] = _now_iso()
@@ -741,6 +793,11 @@ def main() -> int:
     gf.add_argument("--campaign-revision", default="b11_20261207")
     gf.add_argument("--run-stamp", default=None)
     gf.add_argument("--sources", type=str, default="", help="Filtrar fontes (vírgula)")
+    gf.add_argument(
+        "--force",
+        action="store_true",
+        help="Permite sobrescrever fila existente (migração explícita)",
+    )
     r = sub.add_parser("run")
     r.add_argument("--backlog", type=Path, default=None)
     r.add_argument("--max-jobs", type=int, default=1)
@@ -783,15 +840,30 @@ def main() -> int:
         return 0
     if args.cmd == "generate-full":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
+        if args.out.is_file() and not args.force:
+            raise SystemExit(
+                f"recusa: {args.out} já existe; use --force para migração explícita"
+            )
         payload = generate_full_recollection_jobs(
             collection_round=args.collection_round,
             campaign_revision=args.campaign_revision,
             sources=src_set,
             run_stamp=args.run_stamp,
         )
-        atomic_save_backlog(args.out, payload)
+        with backlog_supervisor_lock():
+            atomic_save_backlog(args.out, payload)
         print(args.out)
-        print(json.dumps({"jobs": len(payload["jobs"]), "collection_round": args.collection_round}, indent=2))
+        nominal_cells = sum(int(j.get("cells_targeted") or 0) for j in payload["jobs"])
+        print(
+            json.dumps(
+                {
+                    "jobs": len(payload["jobs"]),
+                    "collection_round": args.collection_round,
+                    "nominal_cells_sum": nominal_cells,
+                },
+                indent=2,
+            )
+        )
         return 0
     if args.cmd == "run":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None

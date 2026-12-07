@@ -157,6 +157,11 @@ def write_run_manifest(
     matrix_since: str | None = None,
     matrix_until: str | None = None,
     matrix_cells_planned: int | None = None,
+    collection_round: str | None = None,
+    campaign_revision: str | None = None,
+    backlog_job_id: str | None = None,
+    run_purpose: str | None = None,
+    git_commit: str | None = None,
 ) -> Path:
     import json
     from datetime import datetime, timezone
@@ -173,6 +178,11 @@ def write_run_manifest(
         "matrix_since": matrix_since or since,
         "matrix_until": matrix_until or until,
         "matrix_cells_planned": matrix_cells_planned,
+        "collection_round": collection_round,
+        "campaign_revision": campaign_revision,
+        "backlog_job_id": backlog_job_id,
+        "run_purpose": run_purpose,
+        "git_commit": git_commit,
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
     path = run_root / "run_manifest.json"
@@ -207,6 +217,8 @@ def assert_resume_compatible(
     *,
     campaign_id: str,
     config_sha256: str,
+    collection_round: str | None = None,
+    campaign_revision: str | None = None,
 ) -> None:
     manifest = read_run_manifest(run_root)
     if manifest is None:
@@ -219,4 +231,14 @@ def assert_resume_compatible(
     if manifest.get("config_sha256") != config_sha256:
         raise SystemExit(
             "run_manifest config_sha256 não confere com a configuração atual"
+        )
+    if collection_round and manifest.get("collection_round") not in {None, collection_round}:
+        raise SystemExit(
+            f"run_manifest collection_round {manifest.get('collection_round')!r} "
+            f"incompatível com {collection_round!r}"
+        )
+    if campaign_revision and manifest.get("campaign_revision") not in {None, campaign_revision}:
+        raise SystemExit(
+            f"run_manifest campaign_revision {manifest.get('campaign_revision')!r} "
+            f"incompatível com {campaign_revision!r}"
         )
