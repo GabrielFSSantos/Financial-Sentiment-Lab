@@ -6,6 +6,12 @@ from dataclasses import dataclass
 from typing import Any
 
 CVM_SOURCE = "cvm_ipe"
+_STRUCTURAL_OK_NON_CVM = frozenset(
+    {
+        "journalistic_provisional_persisted",
+        "institutional_ri_persisted",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -42,8 +48,8 @@ def assess_automated_eligibility(
             structural_review = "evidence_missing"
         elif structural == "identity_unconfirmed":
             structural_review = structural
-        elif structural not in {"pdf_complete_revalidation"} and not structural.startswith(
-            "pdf_complete"
+        elif structural not in {"pdf_complete_revalidation", "pdf_complete_sidecar"} and not (
+            structural.startswith("pdf_complete")
         ):
             if structural in {"unknown", "empty_body"}:
                 structural_review = "structural_unknown"
@@ -52,15 +58,13 @@ def assess_automated_eligibility(
 
     elif structural in {"empty_body"}:
         quarantine = structural
-    elif structural == "unknown" and body:
-        editorial = "not_evaluated"
-        return EligibilityDecision(
-            eligible_for_dataset=True,
-            structural_state="unknown_non_cvm",
-            editorial_state=editorial,
-            quarantine_reason=quarantine,
-            structural_review_reason=None,
-        )
+    elif structural in _STRUCTURAL_OK_NON_CVM:
+        pass
+    elif structural == "unknown":
+        if body:
+            structural_review = "insufficient_structural_evidence"
+        else:
+            quarantine = "empty_body"
 
     if quarantine:
         return EligibilityDecision(

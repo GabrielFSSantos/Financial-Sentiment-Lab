@@ -14,11 +14,8 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from modules.datasets.benchmark_protection import (
-    BenchmarkProtectionError,
-    exclusion_reason,
-    load_protection_manifest,
-)
+from modules.datasets.benchmark_protection import BenchmarkProtectionError, exclusion_reason
+from modules.datasets.protection_load import load_protection_for_development
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.portal_hosts import portal_key_for_url
 from modules.scrapers.config.loader import load_scrapers_configuration
@@ -68,9 +65,18 @@ def main() -> int:
     parser.add_argument("--until", default="2026-12-06")
     parser.add_argument("--max-per-portal", type=int, default=15)
     parser.add_argument("--portals", nargs="*", default=list(_PORTAL_TO_SITE))
+    parser.add_argument(
+        "--skip-freshness",
+        action="store_true",
+        help="Desliga verificação de freshness (apenas diagnóstico local).",
+    )
     args = parser.parse_args()
 
-    protection = load_protection_manifest(PROJECT_ROOT / args.protection_manifest, required=True)
+    manifest_path = PROJECT_ROOT / args.protection_manifest
+    protection = load_protection_for_development(
+        manifest_path,
+        require_freshness=not args.skip_freshness,
+    )
     manifest = yaml.safe_load((PROJECT_ROOT / args.url_manifest).read_text(encoding="utf-8"))
     configuration = load_scrapers_configuration(
         project_root=PROJECT_ROOT,

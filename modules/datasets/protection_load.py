@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from modules.datasets.benchmark_protection import (
     BenchmarkProtectionError,
@@ -23,19 +26,56 @@ class ProtectionFreshnessSources:
     strict_corpus_csv: Path
 
 
-def _default_formation_root() -> Path:
+def _default_formation_root() -> Path | None:
     env = os.environ.get("FSL_FORMATION_ROOT", "").strip()
     if env:
-        return Path(env)
+        candidate = Path(env)
+        return candidate if candidate.is_dir() else None
     meta = Path.home() / "GitHub/Workspaces/projects/financial-sentiment-lab/harness/stages/formation"
-    if meta.is_dir():
-        return meta
-    return Path()
+    return meta if meta.is_dir() else None
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_protection_freshness_attestation(
+    attestation_path: Path,
+    *,
+    manifest_path: Path,
+    prot: ProtectionManifest,
+) -> None:
+    """Atestação vinculada ao manifesto de proteção — não aceita arquivo arbitrário."""
+    if not attestation_path.is_file():
+        raise BenchmarkProtectionError(f"atestação ausente: {attestation_path}")
+    try:
+        payload: dict[str, Any] = json.loads(attestation_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise BenchmarkProtectionError(f"atestação JSON inválida: {exc}") from exc
+    if payload.get("schema_version") != "protection_freshness_attestation_v1":
+        raise BenchmarkProtectionError("schema da atestação deve ser protection_freshness_attestation_v1")
+    if payload.get("revoked"):
+        raise BenchmarkProtectionError("atestação revogada")
+    expected_manifest = _sha256_file(manifest_path)
+    declared_manifest = str(payload.get("protection_manifest_sha256") or "").strip().lower()
+    if not declared_manifest or declared_manifest != expected_manifest:
+        raise BenchmarkProtectionError("atestação não corresponde ao manifesto de proteção atual")
+    if str(payload.get("campaign_id") or "").strip() != str(prot.raw.get("campaign_id") or "").strip():
+        raise BenchmarkProtectionError("campaign_id da atestação diverge do manifesto")
+    purpose = str(payload.get("purpose") or "").strip()
+    if purpose and purpose != str(prot.purpose or "").strip():
+        raise BenchmarkProtectionError("purpose da atestação diverge do manifesto")
+    result = str(payload.get("validation_result") or "").strip().lower()
+    if result not in {"ok", "passed"}:
+        raise BenchmarkProtectionError("validation_result da atestação deve ser ok ou passed")
+    source_hashes = payload.get("source_hashes")
+    if source_hashes is not None and not isinstance(source_hashes, dict):
+        raise BenchmarkProtectionError("source_hashes deve ser objeto quando presente")
 
 
 def default_freshness_sources() -> ProtectionFreshnessSources | None:
     formation = _default_formation_root()
-    if not formation.is_dir():
+    if formation is None or not formation.is_dir():
         return None
     return ProtectionFreshnessSources(
         sampling_manifest=formation
@@ -57,14 +97,28 @@ def load_protection_for_development(
     if not require_freshness:
         return prot
     sources = default_freshness_sources()
+    attestation = attestation_path
+    if attestation is None:
+        default_att = (
+            PROJECT_ROOT
+            / "configs/campaigns/sabesp_expansao_2026/benchmark/protection_freshness_attestation.json"
+        )
+        if default_att.is_file():
+            attestation = default_att
     if sources is None:
-        if attestation_path and attestation_path.is_file():
-            return prot
-        if os.environ.get("FSL_PROTECTION_FRESHNESS_ATTESTED", "").strip() == "1":
+        if attestation:
+            validate_protection_freshness_attestation(
+                attestation, manifest_path=manifest_path, prot=prot
+            )
+            if os.environ.get("FSL_PROTECTION_FRESHNESS_ATTESTED", "").strip() != "1":
+                raise BenchmarkProtectionError(
+                    "atestação presente mas FSL_PROTECTION_FRESHNESS_ATTESTED=1 é obrigatório "
+                    "quando fontes privadas não estão montadas"
+                )
             return prot
         raise BenchmarkProtectionError(
-            "fontes privadas indisponíveis para freshness; defina FSL_FORMATION_ROOT, "
-            "FSL_PROTECTION_FRESHNESS_ATTESTED=1 com atestação documentada, ou require_freshness=False"
+            "fontes privadas indisponíveis para freshness; defina FSL_FORMATION_ROOT ou "
+            "forneça atestação válida + FSL_PROTECTION_FRESHNESS_ATTESTED=1, ou require_freshness=False"
         )
     missing = [label for label, p in (
         ("sampling", sources.sampling_manifest),

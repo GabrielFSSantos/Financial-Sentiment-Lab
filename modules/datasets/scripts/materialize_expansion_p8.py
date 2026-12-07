@@ -24,13 +24,19 @@ from modules.scrapers.benchmark.cvm_identity import (
     load_merged_revalidation_index,
     structural_status_from_revalidation,
 )
+from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    link_csv_row_to_sidecar,
+    load_cvm_sidecar_index,
+    structural_status_from_sidecar,
+    text_sha256_from_body,
+)
 from modules.scrapers.benchmark.families import reconcile_cvm_ri_families
 from modules.scrapers.schema.csv import normalize_url
 
 _CAMPAIGN = "sabesp_expansao_2026"
 _DEFAULT_INPUTS = (
     PROJECT_ROOT
-    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b3_20261206.json"
+    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b4_20261207.json"
 )
 _OFFICIAL_V2 = (
     PROJECT_ROOT / "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv"
@@ -58,10 +64,10 @@ def _pick_text_representative(members: list[dict[str, Any]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--build-id", default="p8_provisional_b3_20261206")
+    parser.add_argument("--build-id", default="p8_provisional_b4_20261207")
     parser.add_argument(
         "--out-dir",
-        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b3_20261206",
+        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b4_20261207",
     )
     parser.add_argument("--inputs-manifest", type=Path, default=_DEFAULT_INPUTS)
     parser.add_argument("--allow-partial-input", action="store_true")
@@ -95,6 +101,9 @@ def main() -> int:
         _REVALIDATION, _COLLECTION
     )
     cvm_runs = sorted({e["run_id"] for e in input_meta if e["source"] == "cvm_ipe"})
+    cvm_sidecar_index = load_cvm_sidecar_index(
+        campaign_id=_CAMPAIGN, run_ids=set(cvm_runs)
+    )
     ri_runs = sorted({e["run_id"] for e in input_meta if e["source"] == "sabesp_ri"})
     family_reg = reconcile_cvm_ri_families(cvm_runs=cvm_runs, ri_runs=ri_runs)
     fam_by_member: dict[str, str] = {}
@@ -147,8 +156,38 @@ def main() -> int:
                 structural = structural_status_from_revalidation(doc, link_method=link_method)
                 if structural == "pdf_revalidation_unlinked":
                     structural = "pdf_not_in_revalidation_index"
+                if structural in {
+                    "pdf_not_in_revalidation_index",
+                    "identity_unconfirmed",
+                } or link_method == "rad_protocol_hint_unconfirmed":
+                    body_hash = text_sha256_from_body(body) if body else None
+                    smeta, smethod = link_csv_row_to_sidecar(
+                        record_id=str(rid),
+                        run_id=str(spec["run_id"]),
+                        sidecar_index=cvm_sidecar_index,
+                        body_text_sha256=body_hash,
+                    )
+                    if smeta and smethod != "text_sha256_conflict":
+                        structural = structural_status_from_sidecar(smeta)
+                        link_method = smethod
+                    elif smethod == "text_sha256_conflict":
+                        structural = "pdf_sidecar_text_hash_conflict"
+                        link_method = smethod
             elif not body:
                 structural = "empty_body"
+            elif (
+                spec.get("purpose") == "journalistic_provisional"
+                and spec.get("state") in eligible_states
+            ):
+                structural = "journalistic_provisional_persisted"
+            elif (
+                site_key == "sabesp_ri"
+                and spec.get("purpose") == "institutional_ri"
+                and spec.get("state") in eligible_states
+            ):
+                structural = "institutional_ri_persisted"
+            else:
+                structural = "unknown"
             text_sha = hashlib.sha256(body.encode()).hexdigest() if body else ""
             view = classify_document_view(
                 fonte=row.get("fonte", site_key),
@@ -348,14 +387,26 @@ def main() -> int:
         "cvm_unlinked_structural": sum(
             1
             for r in records
-            if r["source"] == "cvm_ipe" and "not_in_revalidation" in str(r["structural"])
+            if r["source"] == "cvm_ipe"
+            and (
+                "not_in_revalidation" in str(r["structural"])
+                or str(r["structural"]).startswith("pdf_sidecar_unlinked")
+            )
+        ),
+        "cvm_complete_sidecar": sum(
+            1 for r in records if r["source"] == "cvm_ipe" and r["structural"] == "pdf_complete_sidecar"
+        ),
+        "cvm_complete_revalidation": sum(
+            1
+            for r in records
+            if r["source"] == "cvm_ipe" and r["structural"] == "pdf_complete_revalidation"
         ),
         "cvm_index_conflicts": len(index_conflicts),
         "layers_eligible": dict(layers),
         "dataset_semantics": (
             "dataset.jsonl = elegíveis automatizados (exclui quarentena e revisão estrutural)"
         ),
-        "global_coverage_ref": "docs/research_trail/global_coverage_matrix_b3_20261206.json",
+        "global_coverage_ref": "docs/research_trail/global_coverage_matrix_b4_20261207.json",
     }
     (staging / "quality_report.json").write_text(
         json.dumps(quality, indent=2, ensure_ascii=False), encoding="utf-8"

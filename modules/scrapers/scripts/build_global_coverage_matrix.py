@@ -9,9 +9,10 @@ import hashlib
 import json
 import re
 from calendar import monthrange
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.loader import load_campaign
@@ -19,12 +20,35 @@ from modules.scrapers.campaign.coverage_status import COVERAGE_COMPLETE_ROUTES
 
 _CAMPAIGN_ID = "sabesp_expansao_2026"
 _CAMPAIGN_YAML = PROJECT_ROOT / f"configs/campaigns/{_CAMPAIGN_ID}/campaign.yaml"
+_TZ = ZoneInfo("America/Sao_Paulo")
+
+
+def _today_sp() -> date:
+    return datetime.now(_TZ).date()
+
+
+def _dates_overlap(s1: str, e1: str, s2: str, e2: str) -> bool:
+    a0, a1 = date.fromisoformat(s1[:10]), date.fromisoformat(e1[:10])
+    b0, b1 = date.fromisoformat(s2[:10]), date.fromisoformat(e2[:10])
+    return a0 <= b1 and b0 <= a1
+
+
+def _attempt_covers_window(since: str, until: str, win_since: str, win_until: str) -> bool:
+    a0, a1 = date.fromisoformat(since[:10]), date.fromisoformat(until[:10])
+    b0, b1 = date.fromisoformat(win_since[:10]), date.fromisoformat(win_until[:10])
+    return a0 <= b0 and a1 >= b1
+
+
+def _attempt_signature(run_id: str, entry: dict[str, Any]) -> tuple[str, str, str]:
+    since = str(entry.get("since") or entry.get("window_since") or "")
+    until = str(entry.get("until") or entry.get("window_until") or "")
+    return run_id, since, until
 
 
 def _fix_windows(start: date, end: date) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     y, m = start.year, start.month
-    today = date.today()
+    today = _today_sp()
     while (y, m) <= (end.year, end.month):
         last = monthrange(y, m)[1]
         w_start = date(y, m, 1)
@@ -93,25 +117,56 @@ def _index_cell_artifacts(campaign) -> dict[tuple[str, str, str], list[dict[str,
                 continue
             site, since, until = m.group(1), m.group(2), m.group(3)
             key = (site, since, until)
-            if key in idx:
-                continue
             try:
                 data = json.loads(report.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
                 data = {}
-            idx.setdefault(key, []).append(
-                {
-                    "run_id": run_id,
-                    "entry": data,
-                    "cell_report_exists": True,
-                    "matrix_summary": (
-                        summary_path.relative_to(PROJECT_ROOT).as_posix()
-                        if summary_path.is_file()
-                        else None
-                    ),
-                }
-            )
+            row = {
+                "run_id": run_id,
+                "entry": data,
+                "cell_report_exists": True,
+                "matrix_summary": (
+                    summary_path.relative_to(PROJECT_ROOT).as_posix()
+                    if summary_path.is_file()
+                    else None
+                ),
+            }
+            sig = _attempt_signature(run_id, data)
+            existing = idx.setdefault(key, [])
+            if not any(_attempt_signature(a["run_id"], a.get("entry") or {}) == sig for a in existing):
+                existing.append(row)
     return idx
+
+
+def _attempts_for_cell(
+    cell_index: dict[tuple[str, str, str], list[dict[str, Any]]],
+    *,
+    site: str,
+    win_since: str,
+    win_until: str,
+) -> list[dict[str, Any]]:
+    exact = cell_index.get((site, win_since, win_until), [])
+    merged: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for att in exact:
+        sig = _attempt_signature(str(att["run_id"]), att.get("entry") or {})
+        if sig not in seen:
+            seen.add(sig)
+            merged.append(att)
+    for (s, since, until), attempts in cell_index.items():
+        if s != site:
+            continue
+        if (site, win_since, win_until) == (s, since, until):
+            continue
+        if not _dates_overlap(since, until, win_since, win_until):
+            continue
+        for att in attempts:
+            sig = _attempt_signature(str(att["run_id"]), att.get("entry") or {})
+            if sig in seen:
+                continue
+            seen.add(sig)
+            merged.append(att)
+    return merged
 
 
 def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[str, Any]:
@@ -132,8 +187,16 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
         entry = att.get("entry") or {}
         cov = str(entry.get("coverage_status") or "")
         status = str(entry.get("status") or "")
+        purpose = str(entry.get("purpose") or entry.get("run_purpose") or "")
+        covers = False
+        since = str(entry.get("since") or "")
+        until = str(entry.get("until") or "")
+        if since and until and att.get("_covers_nominal_window"):
+            covers = bool(att["_covers_nominal_window"])
         score = (
-            4
+            5
+            if covers and cov == COVERAGE_COMPLETE_ROUTES and status == "ok"
+            else 4
             if cov == COVERAGE_COMPLETE_ROUTES and status == "ok"
             else 3
             if status == "ok"
@@ -141,6 +204,8 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
             if status == "error"
             else 1
         )
+        if purpose in {"journalistic_provisional", "institutional_cvm", "institutional_ri"}:
+            score += 0.1
         if best is None or score > best[0]:
             best = (score, att, cov, status)
     assert best is not None
@@ -182,8 +247,18 @@ def build_matrix() -> dict[str, Any]:
     for site in sites:
         summary_by_source.setdefault(site, {})
         for win in windows:
-            key = (site, win["window_since"], win["window_until"])
-            attempts = cell_index.get(key, [])
+            win_since = str(win["window_since"])
+            win_until = str(win["window_until"])
+            attempts = _attempts_for_cell(
+                cell_index, site=site, win_since=win_since, win_until=win_until
+            )
+            for att in attempts:
+                entry = att.get("entry") or {}
+                s = str(entry.get("since") or "")
+                u = str(entry.get("until") or "")
+                att["_covers_nominal_window"] = (
+                    _attempt_covers_window(s, u, win_since, win_until) if s and u else False
+                )
             consolidated = _consolidate_cell(attempts, future=bool(win["future_period"]))
             row = {
                 "source": site,
@@ -215,12 +290,23 @@ def build_matrix() -> dict[str, Any]:
         "cells": cells,
         "summary_by_source": summary_by_source,
         "summary_by_year": summary_by_year,
+        "matrix_cells_content_sha256": None,
         "evidence_manifest_sha256": None,
     }
-    digest = hashlib.sha256(
+    cells_digest = hashlib.sha256(
         json.dumps(cells, sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()
-    payload["evidence_manifest_sha256"] = digest
+    payload["matrix_cells_content_sha256"] = cells_digest
+    evidence_files: list[dict[str, str]] = []
+    reports_root = PROJECT_ROOT / str(load_campaign(_CAMPAIGN_YAML).paths.get("scrape_reports"))
+    if reports_root.is_dir():
+        for summary in sorted(reports_root.glob("*/matrix_summary.json")):
+            rel = summary.relative_to(PROJECT_ROOT).as_posix()
+            evidence_files.append({"path": rel, "sha256": hashlib.sha256(summary.read_bytes()).hexdigest()})
+    payload["evidence_manifest_sha256"] = hashlib.sha256(
+        json.dumps(evidence_files, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+    payload["evidence_files"] = evidence_files
     return payload
 
 
@@ -229,17 +315,22 @@ def main() -> int:
     parser.add_argument(
         "--json-out",
         type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/global_coverage_matrix_b3_20261206.json",
+        default=PROJECT_ROOT / "docs/research_trail/global_coverage_matrix_b4_20261207.json",
     )
     parser.add_argument(
         "--csv-out",
         type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/global_coverage_matrix_b3_20261206.csv",
+        default=PROJECT_ROOT / "docs/research_trail/global_coverage_matrix_b4_20261207.csv",
     )
     parser.add_argument(
         "--md-out",
         type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/global_coverage_report_b3_20261206.md",
+        default=PROJECT_ROOT / "docs/research_trail/global_coverage_report_b4_20261207.md",
+    )
+    parser.add_argument(
+        "--wave-label",
+        default="B.4",
+        help="Rótulo do relatório Markdown (ex.: B.3, B.4).",
     )
     args = parser.parse_args()
     payload = build_matrix()
@@ -263,7 +354,7 @@ def main() -> int:
             writer.writerow(row)
 
     lines = [
-        "# Matriz global de cobertura — Onda B.3",
+        f"# Matriz global de cobertura — Onda {args.wave_label}",
         "",
         f"- Células nominais: **{payload['nominal_cells']}**",
         f"- Campanha: `{payload['campaign_id']}`",

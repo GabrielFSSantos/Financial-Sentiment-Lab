@@ -1,0 +1,60 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.4",
+  "generated_at": "2026-12-07T00:00:00-03:00",
+  "git_reference_l2": "pending_commit",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b3_20261206.json",
+  "p8_build": {
+    "build_id": "p8_provisional_b4_20261207",
+    "inputs_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b4_20261207.json",
+    "inventory_physical_records": 555,
+    "eligible_physical_records": 555,
+    "structural_review_count": 0,
+    "quarantine_count": 0,
+    "promote_automatically": false
+  },
+  "cvm_structural": {
+    "resolution_report": "docs/research_trail/cvm_sidecar_resolution_b4_20261207.json",
+    "pdf_complete_revalidation": 35,
+    "pdf_complete_sidecar": 211,
+    "evidence_missing_after_sidecars": 0
+  },
+  "journalistic_2023_q3": {
+    "exame": {
+      "run_id": "wave_b_journalistic_exame_2023q3_20261206",
+      "rows": 39,
+      "cells": 3,
+      "process_exit_code": 0
+    },
+    "infomoney": {
+      "run_id": "wave_b_journalistic_infomoney_2023q3_20261206",
+      "rows": 52,
+      "cells": 3,
+      "process_exit_code": 0
+    }
+  },
+  "global_coverage_matrix": {
+    "path": "docs/research_trail/global_coverage_matrix_b4_20261207.json",
+    "prior_b3_published": "docs/research_trail/global_coverage_matrix_b3_20261206.json",
+    "complete_for_defined_routes": 86,
+    "discovery_incomplete": 42,
+    "recovery_incomplete": 7,
+    "no_candidates_found": 14,
+    "candidates_none_eligible": 12,
+    "not_executed": 623
+  },
+  "human_review": {
+    "instrument": "outputs/human_review/instrument_20261206_b3/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_20261206_b3.json",
+    "tasks_ready": 201,
+    "tasks_blocked": 7,
+    "usage_instructions": "docs/research_trail/human_review_usage_b4_20261207.md"
+  },
+  "open_coleta_backlog": [
+    "g1_economia 2023-Q3 discovery_incomplete",
+    "valor 2023-Q3 discovery_incomplete",
+    "agencia_brasil 2023-Q3 not_executed",
+    "midia_ninja 2023-Q3 not_executed",
+    "agencia_publica 2023-Q3 not_executed"
+  ]
+}
