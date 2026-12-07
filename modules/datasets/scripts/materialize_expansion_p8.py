@@ -200,6 +200,8 @@ def main() -> int:
                     source=site_key,
                     row_date_raw=str(row.get("data") or ""),
                     body=body,
+                    record_id=str(rid),
+                    url=url,
                 )
             elif (
                 site_key == "sabesp_ri"

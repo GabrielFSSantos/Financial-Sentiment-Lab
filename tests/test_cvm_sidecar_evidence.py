@@ -29,11 +29,23 @@ def test_non_cvm_unknown_body_goes_to_review() -> None:
     assert decision.structural_review_reason == "insufficient_structural_evidence"
 
 
-def test_journalistic_persisted_provisional_eligible() -> None:
+def test_journalistic_persisted_requires_individual_evidence() -> None:
     decision = assess_automated_eligibility(
         source="exame",
         structural="journalistic_provisional_persisted",
         link_method=None,
+        body="texto longo",
+        document_view="journalistic_core",
+    )
+    assert not decision.eligible_for_dataset
+    assert decision.structural_review_reason == "insufficient_individual_evidence"
+
+
+def test_journalistic_window_ok_with_url_link() -> None:
+    decision = assess_automated_eligibility(
+        source="exame",
+        structural="journalistic_window_evidence_ok",
+        link_method="url_outcome_eligible",
         body="texto longo",
         document_view="journalistic_core",
     )

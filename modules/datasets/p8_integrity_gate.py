@@ -100,9 +100,28 @@ def run_p8_integrity_gate(
     for rel, expected in stored_hashes.items():
         if rel == "manifest.json":
             continue
+        if not expected:
+            errors.append(f"hash ausente no manifesto: {rel}")
+            continue
         actual = _sha_file(build_dir / rel)
         if actual != expected:
             errors.append(f"hash divergente: {rel}")
+
+    for name in required_artifacts:
+        if name == "manifest.json":
+            continue
+        if name not in stored_hashes:
+            errors.append(f"hash não registrado para artefato obrigatório: {name}")
+
+    eligible_path = build_dir / "eligible_dataset.jsonl"
+    if eligible_path.is_file():
+        eligible_ids = _load_jsonl_ids(eligible_path)
+        overlap_e = eligible_ids & quarantine_ids
+        if overlap_e:
+            errors.append(f"eligible_dataset contém {len(overlap_e)} IDs em quarentena")
+        overlap_er = eligible_ids & review_ids
+        if overlap_er:
+            errors.append(f"eligible_dataset contém {len(overlap_er)} IDs em revisão estrutural")
 
     return {
         "gate": "p8_integrity",

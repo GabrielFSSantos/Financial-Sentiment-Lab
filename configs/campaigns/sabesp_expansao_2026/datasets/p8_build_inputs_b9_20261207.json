@@ -1,0 +1,147 @@
+{
+  "schema_version": "p8_build_inputs_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "purpose": "provisional_expansion_wave_b9",
+  "require_official_v2_comparison": true,
+  "promote_automatically": false,
+  "notes": "B.9: B.6 + jornalístico 2023-Q2 com evidência url_outcome; elegibilidade exige vínculo individual.",
+  "inputs": [
+    {
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "source": "cvm_ipe",
+      "period": "2024-Q1",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "source": "cvm_ipe",
+      "period": "2024-Q2",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "source": "cvm_ipe",
+      "period": "2024-Q3",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_2024q4_20261211",
+      "source": "cvm_ipe",
+      "period": "2024-Q4",
+      "required": false,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_ri_identity_revalidated_20261206",
+      "source": "sabesp_ri",
+      "period": "historical_revalidated",
+      "required": true,
+      "purpose": "institutional_ri"
+    },
+    {
+      "run_id": "wave_b_provisional_ri_q2_20261210",
+      "source": "sabesp_ri",
+      "period": "2024-Q2",
+      "required": true,
+      "purpose": "institutional_ri"
+    },
+    {
+      "run_id": "wave_b_provisional_ri_2024q3_20261211",
+      "source": "sabesp_ri",
+      "period": "2024-Q3",
+      "required": true,
+      "purpose": "institutional_ri"
+    },
+    {
+      "run_id": "wave_b_journalistic_g1_resume_2023q3_20261207",
+      "source": "g1_economia",
+      "csv_basename": "g1.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_valor_resume_2023q3_20261207",
+      "source": "valor",
+      "csv_basename": "valor.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_provisional_2023q3_20261211",
+      "source": "money_times",
+      "csv_basename": "money_times.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_infomoney_2023q3_20261206",
+      "source": "infomoney",
+      "csv_basename": "infomoney.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_exame_2023q3_20261206",
+      "source": "exame",
+      "csv_basename": "exame.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "source": "infomoney",
+      "csv_basename": "infomoney.csv",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "source": "money_times",
+      "csv_basename": "money_times.csv",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "source": "exame",
+      "csv_basename": "exame.csv",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_midia_ninja_2023q3_20261207",
+      "source": "midia_ninja",
+      "csv_basename": "midia_ninja.csv",
+      "period": "2023-Q3",
+      "required": true,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_agencia_brasil_2023q3_20261207",
+      "source": "agencia_brasil",
+      "csv_basename": "agencia_brasil.csv",
+      "period": "2023-Q3",
+      "required": false,
+      "purpose": "journalistic_provisional"
+    },
+    {
+      "run_id": "wave_b_journalistic_agencia_publica_2023q3_20261207",
+      "source": "agencia_publica",
+      "csv_basename": "agencia_publica.csv",
+      "period": "2023-Q3",
+      "required": false,
+      "purpose": "journalistic_provisional"
+    }
+  ]
+}
