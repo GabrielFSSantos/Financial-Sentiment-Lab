@@ -1,0 +1,3357 @@
+{
+  "schema_version": "human_review_instrument_manifest_v3",
+  "instrument_version": "human_review_instrument_v5_b10",
+  "protocol_version": "benchmark_human_review_protocol_v1",
+  "generated_at": "2026-12-07T09:06:34.547964-03:00",
+  "instrument_path": "outputs/human_review/instrument_20261207_b10/index.html",
+  "open_command": "xdg-open /home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/outputs/human_review/instrument_20261207_b10/index.html",
+  "batches": {
+    "lote_1_prioridade": 57,
+    "lote_2_exame_baixo_risco": 114,
+    "lote_3_cvm_ri_familias": 5,
+    "lote_4_cvm_pdf_parcial": 2,
+    "lote_5_cvm_reserva_aceitacao": 30
+  },
+  "tasks_ready_exact_binding": 206,
+  "tasks_blocked": 2,
+  "binding_stats": {
+    "exact_frozen_hash": 201,
+    "family_binding_ok": 5,
+    "missing_capture": 2
+  },
+  "tasks": [
+    {
+      "task_id": "midia_ninja_c9b0206b4784",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_c9b0206b4784",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "eb98736479adea5fce5bde14652f5a074167e48bbf058d5f3c6c02a64d013542",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_17dc7d9ea706",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_17dc7d9ea706",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "692257a3e708cfedeb22268994bf79073fa168941c3ceeb4c5a35be9a9275c07",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_27e049afcc4d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_27e049afcc4d",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "6d438080d289acb6ea5f4e975810073aa6f6f4d615177d7295adf8c7309df3ad",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_0b89cccd397e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_0b89cccd397e",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "d5a27b36e556eb07bb24bb0ec8b13c18107b5f79e3499b5ffb628109cc61c9a8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_27cd7e33a0df",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_27cd7e33a0df",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "15d3c3a5085e0d3142c37b4aff6ad24025b907908c8a1cab94adfc19be1b310a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_6c22d2328710",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_6c22d2328710",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "98e74de94e0063ab0e0a76f08dacfd980ab3a1d8c854e7f63ac9a2f25d9c915a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_5fec43afafe9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_5fec43afafe9",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "4742a6aa69e971377a309eb1dfb2deb25a585cb60a7125290b80016b7a9e0198",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_9c2ff1b78b9e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_9c2ff1b78b9e",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "8ee860b89a9adc727b731714078fbebe0e032d64118e6e2c410a93c0b3ba98bd",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_e9d92e5fdde8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_e9d92e5fdde8",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "00cf82cb60a8386a435f3bf7216b0d74891b2b7dbfcebf681d1107a28fce9607",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_2c7513385f1c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_2c7513385f1c",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "f3dd00cf760c170f10abf10869b455118e14a620964ce9d9ba07828f295f78d3",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_06e2b6cbbe0c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_06e2b6cbbe0c",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "4f5f74eb561ec9a8806654a65a207a4797d8ee83527cdb1b822018910025da69",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_a0191d554204",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_a0191d554204",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "b1578f7f0fb5f05fd7beffeac9b7512773367f4aea08e2e3f0fbb6f21dd2e8f7",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_5281e4343068",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_5281e4343068",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "27678f357042eb8c1b8f792e7c2b31aa8f8a4b25aecbcf42ee9d547cae9e8ecc",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_ef3cb811e3b6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_ef3cb811e3b6",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "8ef49fc700c7d49f8760aacc44dc68ccb14fcd297a48505a4f56d8a359d8d20f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "midia_ninja_5e853a234b81",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "midia_ninja_5e853a234b81",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "df5ffd1e8537dc5d6ea56533d1b233e211ce3cdd42238e3c51a2bbbc7be03c9e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "agencia_publica_641cde53c8c0",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "agencia_publica_641cde53c8c0",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "f327ac7e67869d025737207e3174c529fb0ddf4239c6f835783be05f2fbb326e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "agencia_publica_c2792592d7f8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "agencia_publica_c2792592d7f8",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "4de8a43f526775cc17c296ba25a56ecbf2d45f4c666c91e759fd0304e47c0c86",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "agencia_publica_fd1fcfbfa12c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "agencia_publica_fd1fcfbfa12c",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "f6dfd003aa0d318384da324ab1d0ae308333ea68b3b380cb662a980185f8abe8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "agencia_publica_d9e0854b78dc",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "agencia_publica_d9e0854b78dc",
+      "run_id": "wave_b_ninja_ap_2023",
+      "text_sha256": "216fa837f01dc63bf402760049ff709799c950b456f7020514304dd3d4a7c335",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1a6f48666eee",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1a6f48666eee",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "1726c25d9e2dd81eec2a8477307dcf44798c1e9dbc303dc626b11b3a026ad273",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5fe0b1aeb3fa",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5fe0b1aeb3fa",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "66462d1d03ccddfddb5aefdbcdeafca66fbbe0ea7186a6feb8e18c31ee6f6818",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_819daec0d42a",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_819daec0d42a",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "aca7ec3efa2a057aa6bea102e596ca0a8708f68c9ee09734a899f019f52c82e6",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_791b704d18b4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_791b704d18b4",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "3b0bf8ec277da049052956014c6592bbfb02dc051597608fc18e56ce5d845080",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_4ca5d133229e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_4ca5d133229e",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "7aa70439b280f4ff7680111d9ce6e9422bf6e3f663849de2fdd5118a588bb89d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_539896a38557",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_539896a38557",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "47e4142b9254de758838ed4e8864a422c326ac509787dfead9fffc67233549c3",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d86a1df938c2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d86a1df938c2",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "1cce51fd71a57cc011048e6e764704b76bc8855b9e2a445f78620fb368b28ec8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_9bfaddf41ec0",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_9bfaddf41ec0",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "9e15c6bf6cceb876dcd3d6e2ed0d28a44af234c8150ba2baaf00b6d67f055513",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_499dd71f822d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_499dd71f822d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "3045e6a4b87c5049211a9439a9e3af76a7fa29701b18747acee7cb2e1db1b5fc",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_7c7da843e07f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_7c7da843e07f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "d9738b49479e86aa6eb36329c5ad2ca1779b0b3c66eb9be927f2536d81e4b942",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_cb39458a9a30",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_cb39458a9a30",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "7c03a69fbfa2a5824493702cfd96dd75a3bcf2784ddaadfc41066eb8f3a2988f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1248036da668",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1248036da668",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6e65f9e528d32755f291b73ea4c344ab7e541753c7b7450e737a26cb67bad57e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_246782732a0e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_246782732a0e",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "816e3d7c2b5961cfe40aae98862c96bac4c03db130b5493575678896c0b571f6",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_88b6067339b2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_88b6067339b2",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "169f5ee7994eb79cdb0914786187faf259fa689939b2dbe2d979e79c148be2f5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_0b54b83b3f67",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_0b54b83b3f67",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "f2fb2a88236f19e0fdfcee74e63a108509d5506bbb8517c23704ee2812352747",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_c535ba03e9e6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_c535ba03e9e6",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "58e015ae3f63c898ec52f59fda47c3e1c4fc66270f0364e7c9ea313e3e4d31cb",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_66dec706f04c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_66dec706f04c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "3191b788c7b64dfcc2f48f3b163b429b5cc93e2b9368ea60fddf993cc79ffce5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_234aedd074f9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_234aedd074f9",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "16fda03877469ce2b867c75c30a92b86450f6c5577a93d5c592d805bb76ee1f5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_cfc1005ac2f8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_cfc1005ac2f8",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "091d8be4c2a719da73c1e871458fa0894e1d956e09cc4125be1584f25018cf95",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1e824858f080",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1e824858f080",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "4b2bcf5fc4651c12cdc1c0e139234f259e72f7423c06559e19a493e39b49578a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f71c3b9ca11f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f71c3b9ca11f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "b9a10f2df386cd7fd5e7636668141888fe1f41307a26adca6c4974ea598e5a3e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b78a6d915eac",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b78a6d915eac",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "99e81e5d59369addc7f10610cd6b85313819280fe836f0b88b2a91c00f5bbfd1",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a5ac97b1fa52",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a5ac97b1fa52",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "296abd5de4564a1460ef94c1ceffcac186dff3c62081027a5b77b783eae08271",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_3c6a4a826fea",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_3c6a4a826fea",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "d4fcab3570a40875fe7a826c6145326c1478eceffa7e6bfe81c7c9b41de46af7",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_dedd03f3dcdd",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_dedd03f3dcdd",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "3e8f185b3e638689f7685cc6b46103b77f6f7c9dc1bec7aaa67b4b4991a08f37",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_67dbe8fc2bbb",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_67dbe8fc2bbb",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "56881a6d23f15ad81f80616e7d29991f5a64f13306f3ec0aa91fc9019ef862bd",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_34abb540e77c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_34abb540e77c",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "c8d44d4a5b64f4a4e8430f27c55b973663e51e6bd8c1bc410b76a43c355b5bcf",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_13a8131f6254",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_13a8131f6254",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "4a74dfa6884df7fb21fd211a39a36f59e8d73e52163b426400a23a66db80bf03",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a29826bb174a",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a29826bb174a",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "c81e59d52c582557bef9ac9117f577d7a17d6e529dd6d70fe848f04ebfc2770c",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_052f9a55797b",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_052f9a55797b",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "5bcf02ba198ae175e382eccfff62ac1ed6109ee44b0855a6fd7f29721eb7f18d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_23802cb7f0d8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_23802cb7f0d8",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "30db5766d5aa0785e529f2f9c3c1d0b5911095e350c00f2a25100a1969e2cac0",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_2a6c9033eb60",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_2a6c9033eb60",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "7519abb59cb987b8326b0a6a718790474a9c378f98e63ded4a02c4bda7f517af",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_080c8f455bd6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_080c8f455bd6",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "ef62a7ddad1445b6b270ab3b63f35397553542b40231751884f26a800a0f9290",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f65afd269955",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f65afd269955",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "aa576467f1c66a72ec6a22a504248285beb25763b2390a426a7c110f3d8c2bee",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_de9222e6ecaf",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_de9222e6ecaf",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "1ce44cb8042951eb6c6d97132261f03c2d6093a799463a58e0c7e14a73640211",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_3c937f77c393",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_3c937f77c393",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "76dc51243d81e39f04f8a171b7a0c598ba49e2febbf3cfdfce32e72163574521",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_dd07438935ba",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_dd07438935ba",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "50739949d8b22c200b2aa059c559628636abfb88162bce361cd36dcb0f5e54c5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5d6d098696d0",
+      "task_kind": "editorial_standard",
+      "batch": "lote_1_prioridade",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5d6d098696d0",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "95888750e79b366d880b9ced69bcae7af07aa97b0af5279a8df1cda40e5e556e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_32cc2fcae6e9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_32cc2fcae6e9",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "79f91cbfd03a090010e3c6c30f2b615677de2866ebfa3daa4974849608ad7edd",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_9f2b7d59ee25",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_9f2b7d59ee25",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "5e5512075b1864e4681a7e2168ea44720b0ae1fe19b4da00efab25d80ad3bdef",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_044798c1a4b1",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_044798c1a4b1",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a379a9c7c1a42ab9ec50ca604e82945a57b26877142a499e59b2809268c97197",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_be2d4ce6f9b4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_be2d4ce6f9b4",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "e886ebe89dbde9652f21910fd6c457846081d3aa0bb340f80d6a736541caf4d9",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5664f68de5b5",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5664f68de5b5",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "b89950ad001fdf0f887402bd849f99104eaa56342925b4d20eb8e1bc22e4d1a4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_bd9555fd1cb9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_bd9555fd1cb9",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "37a08fe7b9f276d2b60d1e9503a5864ef29c19dff5ef776254e128e24857d789",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f8e2a75ab568",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f8e2a75ab568",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "7eb8bf6dad9e72c0e417751658df3dcf32a5fc1cd748fd2249422f9f517af25a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_bcd427792e05",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_bcd427792e05",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a43b881e3c84d399e7a4180891e9fbfc1c0bfdd9e481205985d82f10ab7da328",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_61fb048e268f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_61fb048e268f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "94760cdc86f1cbb5479d6de1dcab8c4ae984475f3aa1e4b9c487d32e513860ff",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_cb550ad7f4f6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_cb550ad7f4f6",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "ac6b95926c7be4485d65e988299cffde9994f67508ddd2987ceb5c98ea0a4a2e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f4f0bd109b34",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f4f0bd109b34",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "c48344bc37af34bc682b90109127e28362d0b3bbb6b70caca2e613f357ff1d00",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1720e85e904a",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1720e85e904a",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "99e049e5a09cd516d0933f4be759d2e2924cd3a907bba44da842e941ef5de1b3",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_0b4bf632f64d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_0b4bf632f64d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6444af95f03c9b540bc421d199381c76e8921950e5048d7806c4c6fec87d3167",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_654449283586",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_654449283586",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "c7ebfaf83865f412dfd7dbfe5dbbab5aa28c9b308d5360a37b52a171233d5710",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_fc50bbc9eff1",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_fc50bbc9eff1",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "fc95bf5cc4dc1163d909edd2db5943a614a17ce61b8ee60bc487f9850d2cef9c",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_25fbd3d7f085",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_25fbd3d7f085",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "f502ab24a8e790d80e4bce9abe195a7eafab5e4e02746e88c307d166c1632405",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_6a63ae11771f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_6a63ae11771f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "cc552a31575352b08db7a3a5fe956cb2162a5b40822950da1b0b552abe39b97e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_2dbbb9b55fa5",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_2dbbb9b55fa5",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "ecd8d59b668340ff15e938bbbc2156efec394b167a6463ff735901c41bec3e27",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a5d21bd69da4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a5d21bd69da4",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "cce01c4d306f76a74ce483c38ebc649d79e6e0f458b50f972e53e74425727628",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_89a9aa656652",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_89a9aa656652",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "c69df16c8d0b21af728a2b3f69fd8c633df183ded5deafe9d628157d1c1a1dac",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a6c762afeb1d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a6c762afeb1d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "3e6841c22a7cb24fc3ff03dc5d04ac06a1300e3352d42520178aabcb4ee83072",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_2a129b5023ae",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_2a129b5023ae",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "eeb5f0726a78515e7a9a4f8d152141b5331fa7253bbbb0e6dff936034c6cbd56",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_57879dd2fc94",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_57879dd2fc94",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "67b30934c39ddd4f7e52e8a68cd2f8c69e8097e68e821c7fbb1f4653786ce176",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_549fd653e723",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_549fd653e723",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "7d72527e95344cbf8e14d88a7ab96ae8ef0d54623d9166ed61d2ee11ea7f6356",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_24783c4cad72",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_24783c4cad72",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "60e799386b85dc8ceb92eaa6413f87c6a91b6a1cc7f13775a20d83aebee1476e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_8ea287762844",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_8ea287762844",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "9b28a619e214836d4d2f2434a79b808b085f91df15f22f479845f5bbb1520ad4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_cb48a9d5285c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_cb48a9d5285c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "4d3b08104a5703d1a80f5e9c9106bccd936cb1ca3955e1f2c59e6ad8e3229028",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_fc1ee78853e7",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_fc1ee78853e7",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "929b8f3db7c0c4ee7234d14f7cb90e05b024bf89203d8e54e224d61652ef5d83",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d862965ff37c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d862965ff37c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "8888d8640e8863f3a3c3040b15222f281aa6100a546f042d76dcf0bd98eef22f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_611911435902",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_611911435902",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "247e4cec56afee6f0d1ea54a9e9dd0fd786132ec5d88c6bd0a92121d86484288",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e6b284a236a8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e6b284a236a8",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "d8edf87c60dc66c4222978ee0f4e297190b945097390298585da434a70c76f79",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d5f048ad796e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d5f048ad796e",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "622caf32b2f8f64572607779243c0abd83d6a0e8b6192e487baf739dae5989dc",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b5ec3aaf2a23",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b5ec3aaf2a23",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "0606c9776d5a9e853d19c1791f6c84e5d37cfd2113f5d599707042fb648d88f2",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_7f22586689df",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_7f22586689df",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "9a51cee979979f3d2ca78e4fbdd8f8870b70d3c50bf49d9e021685250c011411",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5495f8f6a940",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5495f8f6a940",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "20771bb8f42f316cb4ced30da5c286bc7d62cee2d196d03571a277d9ae4eaae0",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d3b360b5b214",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d3b360b5b214",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "01ca6f2fef33dc239f34d21d66ca8e5866d4c9c65ef069ad9d9c770e151deafa",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_4d8ffb565584",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_4d8ffb565584",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "2f4babf21bce1e6f36e21090a2769315e305238d9a2e01c4d9366ca51e1c9abd",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_9fa94bd735fe",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_9fa94bd735fe",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "c42d0cfce0c42897ffae6ef87a957b755886758876fc64c29bc29a4607bc3cbe",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_4c403c013d54",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_4c403c013d54",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "f27969b96bafe92cfb64e0986ac7d8b2f63f62e0b08c6403c22a33a5e8904087",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_fd92bad6fc1b",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_fd92bad6fc1b",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "e8409d46f2f073c7c3457a9490a9643bab6c868a78edb4830edb41f56c180803",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_eb584f6a8c4c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_eb584f6a8c4c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "3a2db3aba67a0d77c21ff0229be260ece21887f232100cd5ad00330540b8cfa9",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_653805c1a1dc",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_653805c1a1dc",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "f88bc78ad64bc9d51914e42982c821806f633b8294d643bdc38f1bd78396ae66",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5f2fec100b00",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5f2fec100b00",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "e6f5cb19a230b11589dd9baae7b714c2bbe3838298ae330d6cb3351e02d46812",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d0702073e11c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d0702073e11c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "0e8c85f538c75760b25bae62541f9074f1fe3726c37f4c603991112f2277ac8a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5f25df90b1fb",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5f25df90b1fb",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "7747600296cdcf8666b80327c32e1714f027c6be9db529b6681cc82f3400c2d8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_849dce0937f2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_849dce0937f2",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "96b617c56bd8ab853e7427a31e0c23d07dd47ba1aaa99731ec8e7f7a544f5262",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a3a3ac5953f9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a3a3ac5953f9",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "d2357f5f394da4995795ae218066541280fb3c7c877fb144191bdc030ff4e52a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_12d5df2baf03",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_12d5df2baf03",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "03e65bd9a7d72eb7e2e5e96c628d1ef53db2dc2da04b3fb46316b8790a007dd5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_ba3f1b8c3b20",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_ba3f1b8c3b20",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6d2d122dd3fcdee0bc90816b78430e8828f01fa0c05119652a1b9e00214f1de4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e56108d00895",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e56108d00895",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "c39ad4cd83a9032ac63b12591d8547e9ecc111ba8ec36d5e995e75261911aa41",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f3f8fcdb9a1b",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f3f8fcdb9a1b",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a3a86117e0f5e762ca6360f5d7c6e118ae6a16303997dcfcf75aaa0beff99324",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_91c5e6527f9c",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_91c5e6527f9c",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "5b9f1e1b1e998b54d04b170fab21629b923277d71e756510fbff6bcd577ed72f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d1fef23d0b09",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d1fef23d0b09",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "031f3087b8ea13ba92bde4120777484016d1aab5fa7dc30107782b64313d5894",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_685a5906e2bb",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_685a5906e2bb",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a50f2a64fae7597830d2d8edddf99ae3554031cf111c6f91011da2d2b463988a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f899721e5e0f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f899721e5e0f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "cdea12859bcf97a80e977ac174d3617bdd1ef333308f6336c857c2e9b4e59747",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_fda2ee325d40",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_fda2ee325d40",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "771ef756e236253c4713c1f5bd7aaff3e33c6c7db61b29ec744536e462cc7ff2",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_277b0c1ff0aa",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_277b0c1ff0aa",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "fdefc2a4d4ba968b8796dbde3ec53fa0f39226fe6b1364013f5a75737e611aef",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e42bc2efd3d4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e42bc2efd3d4",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6a0218eee894385670dd5fe2654e6b4a8114efca21c8d8bff31f384539428f87",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1c79d8ad4c3f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1c79d8ad4c3f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "f253f46f39482f223bc0852d814924897d6f91576d36e719af35247943517510",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_8105ca04272f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_8105ca04272f",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6f9561cd5cd52f49f50a9aa012e04748f2ff958e3dd6e489b03fbe6d096badbe",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_78bf589abb7d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_78bf589abb7d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "d7f3f7cec6df92d76b3d5987adf760c2a032488b016526aca366eac735f52695",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_54e3d899b19d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_54e3d899b19d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "260279eaba4a50615503661ad3909dd216a4c8085e8f1e129239df5e57674dae",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_381c6a44d072",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_381c6a44d072",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "d28c41ca59f60d91109317d123d71fc2642534d1d2fc0ae9c31010cd3a297c45",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_2968eb083990",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_2968eb083990",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "75165d80f87aedc5951e62603a15bb9bfeb88034b364fde26df4f298ebee82f7",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_986f365af69d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_986f365af69d",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "6f2d20c99af951491860a1a06c7ba8172be24c31188f250db6c0b4deae069e4f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_210496431682",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_210496431682",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "8ba7381c8235504df4d8c51cd3575aef9527132726e67d73b0818f75ea31724f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_704ab200648e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_704ab200648e",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "719845e2ace9a825f8206e8055ca240d612dbfad52fb55acd58a9fbd3dc5a505",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b5a1388ba1f3",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b5a1388ba1f3",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "61f394da709240a9bb24bef46f9b81965c8d8f6b42ea424163b057015f19c6f8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_c2158bfc9fc9",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_c2158bfc9fc9",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "bd4f38207862a7e055f62dbdfac7b2cd1dc6f35c1c6b797a08df169c35e14e51",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_c4c78f3d8956",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_c4c78f3d8956",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a660c338a94cc04b306985e6595de8e92088c9ca8e978a3eb31b5c0c55ccdd80",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_fd47455dbe84",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_fd47455dbe84",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "4dfd3dbc35fa1f2aaec7239824d40e98c4b52203b43ab0675ac15c16eb8d9acc",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_983bb8de67d1",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_983bb8de67d1",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "e0f2f2c486ad5b51d72bb1cf4410ed39e30fb5c08381a0fa9d0892c77ae12132",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e694a3b5fcb2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e694a3b5fcb2",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "b044097a3cb6c9655ee62cbeab6b46eb5366c1e138fb61c6c781e4601942f131",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_9b525948ee17",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_9b525948ee17",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "dd2461242aab6ecdfdbc8f6e23997d5622876c84c5c23ae217b2dd06cdade334",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e2d3d27f2361",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e2d3d27f2361",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "e2d3e28b8132eb6b861ce6f61f93fe14ecc3bce9523c38c80ae33f0c3ec95e7a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_c42427c9f856",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_c42427c9f856",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "a3ce786ed62bc32054bad1d2ceda0186813d84a06f12f1b6653da46d4de3806b",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5ab1bbb4a806",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5ab1bbb4a806",
+      "run_id": "pilot_6m_2024h1",
+      "text_sha256": "5fed3e9653aa695539c1fd9090be3645ad0f9bb96d1b2cc664f95ff7c8d69384",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_45f792e0b2b2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_45f792e0b2b2",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "be2a0c2f8ac6fd89e0b93490615c33d977949b4bffb75f7936c825a3cc508a53",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_11988bcacbe3",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_11988bcacbe3",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "02e63b3735c58802ac144dec1ef2ecfa8443714f6e49d0b99c43e3dcfca3b5b0",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_069b41a18776",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_069b41a18776",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "f1e0c5b7bba3afb3eea060c8e7c74126fba205eac6cb979038d29381fcde1c88",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_4bb6fe3399af",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_4bb6fe3399af",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "2d102713df7284cf34d2ebdff9fb29ae8d6aab3cb7496068fa1cfea806ef8281",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_429d099d2292",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_429d099d2292",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "9d0e369d7f84b4810e856f50323a59d360d0094bd097e18f3856932f644cb6e4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_88d3015d2a60",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_88d3015d2a60",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "767af65cbead18640bb91f28dccce064fda5efbccbb8ca6fcd3127f289ba5e73",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_63cce0909d41",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_63cce0909d41",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "c0a96de29abc30f88ed994bbe871652c045238269dd92072a37b6fd41aca4b4c",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_9ecde33ce75b",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_9ecde33ce75b",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "88c09806b682621f343b99401f0d52c996b0e3de28fbd652fa11559ff52f9352",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_338b042525e7",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_338b042525e7",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "4e2d839941d39d8454cc2958b0b945bb8ffc7780961e2de285dd1dd1db1a83d9",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_42324c4e4c2e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_42324c4e4c2e",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "19a1b8968c832643c4d2ad3933c91222c707cb3a79c09eb583c08bbe295e89a8",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_56bfac79bf10",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_56bfac79bf10",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "5229aa5cdf62bc46d3c435706198fd26450047eb0b818a9fb840dad4577ce1dd",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_f39ba1cc5849",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_f39ba1cc5849",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "26849390477dcd601104364cfc610ba6359390b4888d14257d425aa50552c054",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_63a66205e735",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_63a66205e735",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "36d84b3bc64a027c326013e1bef84f74e4ebb5cf9d899024693289ed0e2e3b77",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_5ae7df7b2fa1",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_5ae7df7b2fa1",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "9ad6b9ca1d257cb86c7211bdc19e066748121e2420c5cb76bf823ee5ae1bf4ff",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_8bf98609387e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_8bf98609387e",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "fca7e17787424726b11ba874fec5180d864f3d007bd429a16e775a425c5404e4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_22c797091ddb",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_22c797091ddb",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "7388b819024fc48175d4e2cc73f2f008f9334ddb9329f28c369488551d8f1633",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b97cd89e9fab",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b97cd89e9fab",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "342dd6d399f36f9c6efca6c692927d6fc7f6ff0e42eeb157d4062d7997f14543",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b26743eca563",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b26743eca563",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "15dcdfb9972df6a576e4f477c1aae91ee8b8736fc19e0510e940a835a186c4c4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_b7d8c67f9885",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_b7d8c67f9885",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "57f2ec1fb797102cf0b0b3ba3de8c7bc3c78ac96a4a073c57c7277a4eb8b4a7e",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_71d66aa895e4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_71d66aa895e4",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "58ba6dbf13d985d03a716663b9787b6c7021da1a117f22569bee8c0497efd2bc",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_295f219718e4",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_295f219718e4",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "2d0d1ab681c0fc3f5d50d7df15d4be065e5bdf01e41b09714f3347ae27b42964",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_068929644921",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_068929644921",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "b1ad32e19dcf94c0e68f19d469bcab1be53c0754844b690e500a82cd4d79580f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_6f24c02c17a8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_6f24c02c17a8",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "8e77d51599f3e5617db34bc57a01a540c33dbb9e46ab9100889a3e125206a598",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_19c5a25cd81f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_19c5a25cd81f",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "5db7b1be13e786af988e4f6855980b7b5e618c66ff06a143ad4e9f8b6eff4499",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_d0e15d45fe59",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_d0e15d45fe59",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "73bde03a8cea6190377198410229ae8e302a32bd4c4763dda0f0257dc98feb5a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1bee0aab20ba",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1bee0aab20ba",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "d55faa2b616d74873d0a5f7bdb71919c3c3a1a4e3de6efb8ba7c6cbe9ceb894a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_728f543e05d6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_728f543e05d6",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "6b07f591979e3c1c23b83594dc321321fa86c397c667a9136f6a489b90fbebd5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1486ae862abc",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1486ae862abc",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "d8d0cde77307a0a1f8379bb13fae0ba844d7bdcdf911711e4ed06dde62d11f5a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_20b176cd4d5d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_20b176cd4d5d",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "8b209e8998fbcb970f0e0757074497ce81de2fae0952bb17d5b16f0b402b0281",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_e9a52ae571bd",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_e9a52ae571bd",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "24ab7d681c6f6f633ac159a7f468596880c84596fe07ca4665b84907f74f87d9",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_ba738b8e4a97",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_ba738b8e4a97",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "ec5ce860c0662db3a8d45b97a70575c8a43ade6d0d3b85d207f2eca74bf7e312",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_82611e7c8f29",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_82611e7c8f29",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "9adeb21eac3b914262dd0042ff92daea6727b841d5fabd76c70710e917f35393",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_34173822ceea",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_34173822ceea",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "eda434205470bed6712a0a06dc49c86afd7fcc84f0e1b50f7b77fd713636c3d6",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_8b53735a681f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_8b53735a681f",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "ac871dfc91835732caa636d402e074766aa93b11aeb41b19abed8056a4eeb62d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_3cd155b76920",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_3cd155b76920",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "58993aef60372571992e73c419559947eff08b92819df4ba76d9c15a5beda133",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_1f8a47e809e8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_1f8a47e809e8",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "792a20ec0815ba5ed1e740e2e5338ecb2812c036edbc2f6f125fc278c0caa250",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "exame_a836b6a8bdfe",
+      "task_kind": "editorial_standard",
+      "batch": "lote_2_exame_baixo_risco",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "exame_a836b6a8bdfe",
+      "run_id": "pilot_spread_6m",
+      "text_sha256": "fd05c685ed2fc71f2487a8c65f2b884722b697fa050b123b39f95193360a3469",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "family_pair_cvm_ipe_b0d1c6eae1e7_sabesp_ri_15f99fde925e",
+      "task_kind": "cvm_ri_family_pair",
+      "batch": "lote_3_cvm_ri_familias",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "binding_state": "family_binding_ok",
+      "required_fields": [
+        "family_judgment"
+      ],
+      "cvm_id": "cvm_ipe_b0d1c6eae1e7",
+      "ri_id": "sabesp_ri_15f99fde925e",
+      "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+      "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+      "cvm_binding": "exact_frozen_hash",
+      "ri_binding": "exact_frozen_hash"
+    },
+    {
+      "task_id": "family_pair_cvm_ipe_574c2e9c3cbf_sabesp_ri_6fd8e3acc1f8",
+      "task_kind": "cvm_ri_family_pair",
+      "batch": "lote_3_cvm_ri_familias",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "binding_state": "family_binding_ok",
+      "required_fields": [
+        "family_judgment"
+      ],
+      "cvm_id": "cvm_ipe_574c2e9c3cbf",
+      "ri_id": "sabesp_ri_6fd8e3acc1f8",
+      "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+      "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+      "cvm_binding": "exact_frozen_hash",
+      "ri_binding": "exact_frozen_hash"
+    },
+    {
+      "task_id": "family_pair_cvm_ipe_486e512fcd8c_sabesp_ri_2cfddb844583",
+      "task_kind": "cvm_ri_family_pair",
+      "batch": "lote_3_cvm_ri_familias",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "binding_state": "family_binding_ok",
+      "required_fields": [
+        "family_judgment"
+      ],
+      "cvm_id": "cvm_ipe_486e512fcd8c",
+      "ri_id": "sabesp_ri_2cfddb844583",
+      "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+      "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+      "cvm_binding": "exact_frozen_hash",
+      "ri_binding": "exact_frozen_hash"
+    },
+    {
+      "task_id": "family_pair_cvm_ipe_2c8beb5a7c70_sabesp_ri_16503f3ceb81",
+      "task_kind": "cvm_ri_family_pair",
+      "batch": "lote_3_cvm_ri_familias",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "binding_state": "family_binding_ok",
+      "required_fields": [
+        "family_judgment"
+      ],
+      "cvm_id": "cvm_ipe_2c8beb5a7c70",
+      "ri_id": "sabesp_ri_16503f3ceb81",
+      "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+      "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+      "cvm_binding": "exact_frozen_hash",
+      "ri_binding": "exact_frozen_hash"
+    },
+    {
+      "task_id": "family_pair_cvm_ipe_96a004b5157e_sabesp_ri_07a900d213fb",
+      "task_kind": "cvm_ri_family_pair",
+      "batch": "lote_3_cvm_ri_familias",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "binding_state": "family_binding_ok",
+      "required_fields": [
+        "family_judgment"
+      ],
+      "cvm_id": "cvm_ipe_96a004b5157e",
+      "ri_id": "sabesp_ri_07a900d213fb",
+      "cvm_run_id": "wave_b_provisional_cvm_q1_20261209",
+      "ri_run_id": "wave_b_ri_identity_revalidated_20261206",
+      "cvm_binding": "exact_frozen_hash",
+      "ri_binding": "exact_frozen_hash"
+    },
+    {
+      "task_id": "cvm_ipe_71551959494c",
+      "task_kind": "cvm_pdf_partial",
+      "batch": "lote_4_cvm_pdf_parcial",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_71551959494c",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "text_sha256": null,
+      "binding_state": "missing_capture",
+      "required_fields": [
+        "partial_capture_assessment"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_36149bea1fc0",
+      "task_kind": "cvm_pdf_partial",
+      "batch": "lote_4_cvm_pdf_parcial",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_36149bea1fc0",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "text_sha256": null,
+      "binding_state": "missing_capture",
+      "required_fields": [
+        "partial_capture_assessment"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_dc98cd36ae3d",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_dc98cd36ae3d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "a861ba69aff5c72f1f792bcdef590892472306926efefc72b42d88ead012ab65",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_1a685d6e223f",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_1a685d6e223f",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "49620ec5a64535266dc8ccd31c44353782e7fa2ec54e26797bca515919b8e3be",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_8f455b3c4230",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_8f455b3c4230",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "5e0696ad82fb8db0bd968f9ffc1d153e22bebe97bb252d683915c99f0cd265d0",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_37a328177e9b",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_37a328177e9b",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "324f26df2f1372f4ee0f94912fefddfaae14c0cc6ea40943d439e7baf33641d6",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_22f43e0bfa26",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_22f43e0bfa26",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "80ad4dfd3adff299214b4c10da2cd1c6fc866caf8bd154390bf41f4546d0d2e1",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_83eadaff7d82",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_83eadaff7d82",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "55a36b80896a749786ee1eec76c046293d0c0262849805188c88378fc9cd75ef",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_007eb54a6932",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_007eb54a6932",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "f69f8c6e346b61b26cdf32e3ac1a4261964aa7e3ec1b6e6db063d11a1725e5be",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_144d05bc48ca",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_144d05bc48ca",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "3358d9303b19fd826cd90b7a4b309ce36cc3cbce50de4f03081ea09d59ff9fb4",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_d22aad1911f2",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_d22aad1911f2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "51408891e65b264cee640a279f187bf8d2167304108110f9c977c4bafac5c17f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_8f1dc1f28609",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_8f1dc1f28609",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "f7fa50e7e08c03fb8a4598b57c7adb6e93eefc4971cffcbc447a012b5a7e8f47",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_3952ff5cc802",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_3952ff5cc802",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "3e2985056d76c75d5f71a694bb2639b7803ee10804e920b1e4f6adf51544bf0a",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_27a0599d33ca",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_27a0599d33ca",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "2d611826d9f5e106b49819c03978486a01b749658f434bb4dc4bfe23d5973ed1",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_62ea3c847a27",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_62ea3c847a27",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "0374a8068a8921482a2096f1706d5a37824e0cbc80be92b5b78899a1bf19a353",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_4752d4be19e3",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_4752d4be19e3",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "8a88db7d494d7b7685aa27ba59e2ea0b9d4e64e1fd17de4ca2b81261ae419b0d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_0b3e12dc2915",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_0b3e12dc2915",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "00cb69202813af74138278786293c0f7a9347c91d25fd766a9c32a4a82b8ea9f",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_627a8f51ce7a",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_627a8f51ce7a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "5324b5d52669f7c4ce36d92864bbe2199841e5755d05d128dcb54d99ca68ef84",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_1cbc6ae11a78",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_1cbc6ae11a78",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "c6c370e012f6bf017736530b913aa396e3b042512d0bfacc5b45929938548856",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_1c189c751b1e",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_1c189c751b1e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "11a0ac26209ba6215fd2032ff8dd0f0feccf50d74c95312896a290a17dfd3b0d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_76a380f996e6",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_76a380f996e6",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "1fc5875beaa6df555c98824516f5e0ae38ae1ec864a94cdd13168e8985756ef3",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_0e653bf70db0",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_0e653bf70db0",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "98685d9bc938900a0b7e3f1cb29957466f71bd22fdf8bf2796a919994b836cf2",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_503769f7d6a5",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_503769f7d6a5",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "8ecf72e762f7d47a9d3c59fa55eb46a99c27b9c344c2890fe699d802bb2d62a2",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_3ece8eb15fa8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_3ece8eb15fa8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "57c1e3cb0540512ded61e4839c5f6c71ecf8aacd91461196247c1c6b07b645b5",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_8d99b5d41cc7",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_8d99b5d41cc7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "751bd75e5db72b001ac447920409258a0384cb6148e0892818334bf370d4be36",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_044ec6d95cbf",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_044ec6d95cbf",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "0f158e9baa17605e01dd27486b245f6b4919362e5111f06b3ba9576a2466746d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_a025cb9485af",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_a025cb9485af",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "cbe57ea2d6dba608b3567e2ee4552808476bb076e62b586a63f0843ad3af6a6d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_099dd32650d7",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_099dd32650d7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "c34a93e7349c45d5b439a17cc25d7374ca4e0f58cd0b20b86f0891444bb07503",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_fba7ed0af9f8",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_fba7ed0af9f8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "bd0c12ad969b5238179237b2d0074b39b56c3f6f35c3567a79bbc1cc3c347855",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_2ab4d00759ce",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_2ab4d00759ce",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "4a4c2951e263dae91b687357d07c7741199837043cf21c7ea99d2214f204f441",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_0298b54e415a",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_0298b54e415a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "ff359bdf00cfaba2b176573145d06ec3c9286414409e97c7f9bb41a68e05cdd9",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    },
+    {
+      "task_id": "cvm_ipe_ed435942cf78",
+      "task_kind": "editorial_standard",
+      "batch": "lote_5_cvm_reserva_aceitacao",
+      "protocol_version": "benchmark_human_review_protocol_v1",
+      "instrument_version": "human_review_instrument_v5_b10",
+      "record_id": "cvm_ipe_ed435942cf78",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "text_sha256": "52f5ac4240f59529dd01fa92bb198837d9a72c7b7157c12c3911679eb730977d",
+      "binding_state": "exact_frozen_hash",
+      "required_fields": [
+        "identity_confirmed",
+        "editorial_complete",
+        "pertinence"
+      ]
+    }
+  ],
+  "n_tasks": 208,
+  "package_sha256": "0f98b948b535f38b7e32a9c12dfcf2ea3b14f3d0c08cbf39662814a0cdc551df",
+  "html_sha256": "0cd6ff2b0c2c1caa568c0ea12734d8d3f2e38fc1d665f48eaa1c6c38969e8d3d",
+  "export": "Exportar JSON com protocol e instrument version; reimportar restaura rascunho"
+}

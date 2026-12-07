@@ -1,0 +1,37 @@
+{
+  "schema_version": "human_review_partial_capture_investigation_v1",
+  "investigated_at": "2026-12-07",
+  "wave": "B.10",
+  "tasks": [
+    {
+      "task_id": "cvm_ipe_71551959494c",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "binding_state": "missing_capture",
+      "stable_id": "ipe_01444329012024010453201273_1",
+      "structural_revalidation": "pdf_partial_revalidation",
+      "quarantine": true,
+      "documental_len_reported": 10990,
+      "strategies": [
+        "csv_index wave_b_provisional_cvm_q1_20261209/raw/*.csv",
+        "cvm_ipe_document_meta.jsonl sidecar same run",
+        "docs/research_trail/cvm_revalidated_collection_20261210.json"
+      ],
+      "outcome": "sem linha CSV na run autorizada; sidecar sem record_id; PDF parcial em quarentena — tarefa permanece blocked até vínculo autoritativo"
+    },
+    {
+      "task_id": "cvm_ipe_36149bea1fc0",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "binding_state": "missing_capture",
+      "stable_id": "ipe_01444322032024020453730687_2",
+      "structural_revalidation": "pdf_partial_revalidation",
+      "quarantine": true,
+      "documental_len_reported": 9325,
+      "strategies": [
+        "csv_index wave_b_provisional_cvm_q1_20261209/raw/*.csv",
+        "cvm_ipe_document_meta.jsonl sidecar same run",
+        "docs/research_trail/cvm_revalidated_collection_20261210.json"
+      ],
+      "outcome": "idem — não promover captura parcial para exact_frozen_hash"
+    }
+  ]
+}

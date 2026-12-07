@@ -13,8 +13,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.human_review.contracts import (
+    BINDING_USABLE,
+    IMMUTABLE_EXPORT_KEYS,
+    TASK_CONTRACTS,
+    task_kind_for,
+)
 
-_INSTRUMENT_VERSION = "human_review_instrument_v4_b9"
+_INSTRUMENT_VERSION = "human_review_instrument_v5_b10"
 _PROTOCOL_VERSION = "benchmark_human_review_protocol_v1"
 
 
@@ -99,21 +105,18 @@ def _resolve_row(task: dict, index: dict[str, dict[str, str]]) -> tuple[dict | N
     if run_id and ref_sha:
         row = index.get(f"{rid}|{run_id}|{ref_sha}")
         if row:
-            return row, "exact"
+            return row, "exact_frozen_hash"
+    side_sha = _text_sha_from_cvm_sidecar(str(rid), str(run_id)) if run_id else None
+    if run_id and side_sha:
+        row = index.get(f"{rid}|{run_id}|{side_sha}")
+        if row:
+            return row, "exact_authoritative_evidence"
     if run_id and not ref_sha:
-        inferred = _text_sha_for_id_run(index, str(rid), str(run_id))
-        if inferred:
-            row = index.get(f"{rid}|{run_id}|{inferred}")
-            if row:
-                return row, "exact"
         matches = [row for key, row in index.items() if key.startswith(f"{rid}|{run_id}|")]
         if len(matches) == 1:
-            return matches[0], "exact_single_occurrence"
-        side_sha = _text_sha_from_cvm_sidecar(str(rid), str(run_id))
-        if side_sha:
-            row = index.get(f"{rid}|{run_id}|{side_sha}")
-            if row:
-                return row, "exact"
+            return matches[0], "exact_single_occurrence_unverified"
+        if len(matches) > 1:
+            return None, "conflicting_binding"
     return None, "missing_capture"
 
 
@@ -140,9 +143,10 @@ def _render_task(task: dict, row: dict | None, bind_note: str) -> str:
       <pre class="body full">{html.escape(body)}</pre></details>
       <details><summary>Referência (se houver)</summary>
       <pre class="body ref">{ref_body}</pre></details>
-      <form data-task-id="{task_key}" data-instrument="{_INSTRUMENT_VERSION}">
-        <input type="hidden" name="run_id" value="{run_id}" />
-        <input type="hidden" name="text_sha256" value="{tsha}" />
+      <form data-task-id="{task_key}" data-instrument="{_INSTRUMENT_VERSION}" data-task-kind="editorial_standard">
+        <input type="hidden" name="task_kind" value="editorial_standard" />
+        <input type="hidden" name="run_id" value="{run_id}" data-immutable="1" />
+        <input type="hidden" name="text_sha256" value="{tsha}" data-immutable="1" />
         <label>Identidade confirmada
           <select name="identity_confirmed">
             <option value="">—</option>
@@ -179,6 +183,50 @@ def _render_task(task: dict, row: dict | None, bind_note: str) -> str:
         </label>
         <label>Data publicação confirmada <input name="date_confirmed" type="date" /></label>
         <label>Problemas <input name="issues" placeholder="truncamento, paywall, …" /></label>
+        <label>Observações <textarea name="notes" rows="3"></textarea></label>
+        <label>Avaliador <input name="reviewer" /></label>
+      </form>
+    </section>
+    """
+
+
+def _render_partial_task(task: dict, row: dict | None, bind_note: str) -> str:
+    body = (row or {}).get("noticia", "") or ""
+    preview = body[:1200] + ("\n\n[…]" if len(body) > 1200 else "")
+    url = html.escape(task.get("url") or (row or {}).get("url") or "")
+    titulo = html.escape((row or {}).get("titulo") or task.get("title") or "")
+    run_id = html.escape((row or {}).get("_run_id") or task.get("run_id") or "—")
+    tsha = html.escape((row or {}).get("_text_sha256") or task.get("text_sha256") or "—")
+    task_key = html.escape(task["id"])
+    return f"""
+    <section class="task" id="{task_key}">
+      <h2>{task_key} — captura parcial CVM</h2>
+      <p><a href="{url}" target="_blank" rel="noopener">{url}</a></p>
+      <p><strong>Título:</strong> {titulo}</p>
+      <p><strong>Run:</strong> {run_id} · <strong>text_sha256:</strong> <code>{tsha}</code></p>
+      <p><strong>Vínculo:</strong> {html.escape(bind_note)}</p>
+      <pre class="body preview">{html.escape(preview)}</pre>
+      <form data-task-id="{task_key}" data-instrument="{_INSTRUMENT_VERSION}" data-task-kind="cvm_pdf_partial">
+        <input type="hidden" name="task_kind" value="cvm_pdf_partial" />
+        <input type="hidden" name="run_id" value="{run_id}" data-immutable="1" />
+        <input type="hidden" name="text_sha256" value="{tsha}" data-immutable="1" />
+        <label>Avaliação da captura parcial
+          <select name="partial_capture_assessment" required>
+            <option value="">—</option>
+            <option value="partial_usable">Parcial utilizável</option>
+            <option value="partial_insufficient">Parcial insuficiente</option>
+            <option value="reextract_needed">Reextração necessária</option>
+            <option value="blocked_missing_source">Fonte ausente</option>
+          </select>
+        </label>
+        <label>Identidade confirmada
+          <select name="identity_confirmed">
+            <option value="">—</option>
+            <option>sim</option>
+            <option>não</option>
+            <option>inconclusivo</option>
+          </select>
+        </label>
         <label>Observações <textarea name="notes" rows="3"></textarea></label>
         <label>Avaliador <input name="reviewer" /></label>
       </form>
@@ -269,12 +317,12 @@ def main() -> int:
     )
     parser.add_argument(
         "--manifest-out",
-        default="docs/research_trail/human_review_instrument_manifest_20261212.json",
+        default="docs/research_trail/human_review_instrument_manifest_b10_20261207.json",
         type=Path,
     )
     parser.add_argument(
         "--out-dir",
-        default="outputs/human_review/instrument_20261212",
+        default="outputs/human_review/instrument_20261207_b10",
         type=Path,
     )
     args = parser.parse_args()
@@ -331,6 +379,7 @@ def main() -> int:
     bind_stats: dict[str, int] = {}
     ready = 0
     blocked = 0
+    task_manifest: list[dict] = []
     for batch_name, tasks in batches.items():
         if not tasks:
             continue
@@ -358,10 +407,9 @@ def main() -> int:
                 }
                 c_row, c_note = _resolve_row(c_task, csv_index)
                 r_row, r_note = _resolve_row(r_task, csv_index)
-                ok_notes = {"exact", "exact_single_occurrence"}
                 note = (
-                    "exact"
-                    if c_note in ok_notes and r_note in ok_notes
+                    "family_binding_ok"
+                    if c_note in BINDING_USABLE and r_note in BINDING_USABLE
                     else "family_member_missing"
                 )
                 bind_stats[note] = bind_stats.get(note, 0) + 1
@@ -390,20 +438,59 @@ def main() -> int:
                     f'<label>Notas<textarea name="notes" rows="3"></textarea></label>'
                     f"</form></section>"
                 )
-                if note == "exact":
+                bind_state = note if note == "family_binding_ok" else "missing_capture"
+                task_manifest.append(
+                    {
+                        "task_id": task["id"],
+                        "task_kind": "cvm_ri_family_pair",
+                        "batch": task.get("batch"),
+                        "protocol_version": _PROTOCOL_VERSION,
+                        "instrument_version": _INSTRUMENT_VERSION,
+                        "binding_state": bind_state,
+                        "required_fields": ["family_judgment"],
+                        "cvm_id": task.get("cvm_id"),
+                        "ri_id": task.get("ri_id"),
+                        "cvm_run_id": task.get("cvm_run_id"),
+                        "ri_run_id": task.get("ri_run_id"),
+                        "cvm_binding": c_note,
+                        "ri_binding": r_note,
+                    }
+                )
+                if bind_state == "family_binding_ok":
                     ready += 1
                 else:
                     blocked += 1
                 continue
             row, note = _resolve_row(task, csv_index)
             bind_stats[note] = bind_stats.get(note, 0) + 1
-            if note in {"exact", "exact_single_occurrence"}:
+            kind = task_kind_for(task)
+            obs_run = (row or {}).get("_run_id") or task.get("run_id")
+            obs_sha = (row or {}).get("_text_sha256") or task.get("text_sha256")
+            task_manifest.append(
+                {
+                    "task_id": task["id"],
+                    "task_kind": kind,
+                    "batch": task.get("batch"),
+                    "protocol_version": _PROTOCOL_VERSION,
+                    "instrument_version": _INSTRUMENT_VERSION,
+                    "record_id": task["id"],
+                    "run_id": obs_run,
+                    "text_sha256": obs_sha,
+                    "binding_state": note,
+                    "required_fields": list(TASK_CONTRACTS[kind]["required_fields"]),
+                }
+            )
+            if note in BINDING_USABLE:
                 ready += 1
             else:
                 blocked += 1
-            sections.append(_render_task(task, row, note))
+            if kind == "cvm_pdf_partial":
+                sections.append(_render_partial_task(task, row, note))
+            else:
+                sections.append(_render_task(task, row, note))
 
     storage_key = f"fsl_human_review_{_INSTRUMENT_VERSION}"
+    immutable_js = json.dumps(sorted(IMMUTABLE_EXPORT_KEYS | {"task_kind"}))
     page = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -417,6 +504,9 @@ def main() -> int:
   </style>
   <script>
   const STORAGE_KEY = "{storage_key}";
+  const IMMUTABLE = new Set({immutable_js});
+  const INSTRUMENT = "{_INSTRUMENT_VERSION}";
+  const PROTOCOL = "{_PROTOCOL_VERSION}";
   function loadDrafts() {{
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
@@ -426,8 +516,9 @@ def main() -> int:
       const row = data[form.dataset.taskId];
       if (!row) return;
       Object.entries(row).forEach(([k,v]) => {{
+        if (IMMUTABLE.has(k)) return;
         const el = form.elements.namedItem(k);
-        if (el) el.value = v;
+        if (el && !el.dataset.immutable) el.value = v;
       }});
     }});
   }}
@@ -462,11 +553,26 @@ def main() -> int:
       try {{
         const payload = JSON.parse(reader.result);
         const rows = payload.responses || payload;
-        const map = {{}};
-        rows.forEach(r => {{ if (r.id) map[r.id] = r; }});
+        let applied = 0, rejected = 0;
+        const map = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{{}}');
+        rows.forEach(r => {{
+          if (!r.id) {{ rejected++; return; }}
+          const form = document.querySelector(`form[data-task-id="${{r.id}}"]`);
+          if (!form) {{ rejected++; return; }}
+          if (r.protocol && r.protocol !== PROTOCOL) {{ rejected++; return; }}
+          if (r.instrument && r.instrument !== INSTRUMENT) {{ rejected++; return; }}
+          const tid = form.dataset.taskId;
+          map[tid] = map[tid] || {{}};
+          Object.entries(r).forEach(([k,v]) => {{
+            if (IMMUTABLE.has(k)) return;
+            const el = form.elements.namedItem(k);
+            if (el && !el.dataset.immutable) {{ el.value = v; map[tid][k] = v; }}
+          }});
+          applied++;
+        }});
         localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-        loadDrafts();
-        alert('Importado: ' + rows.length + ' registros');
+        saveDrafts();
+        alert('Importado: ' + applied + ' ok, ' + rejected + ' rejeitados');
       }} catch (e) {{ alert('JSON inválido'); }}
     }};
     reader.readAsText(file);
@@ -501,7 +607,10 @@ def main() -> int:
         "tasks_ready_exact_binding": ready,
         "tasks_blocked": blocked,
         "binding_stats": bind_stats,
+        "tasks": task_manifest,
+        "n_tasks": len(task_manifest),
         "package_sha256": hashlib.sha256((PROJECT_ROOT / args.package).read_bytes()).hexdigest(),
+        "html_sha256": hashlib.sha256(index_path.read_bytes()).hexdigest(),
         "export": "Exportar JSON com protocol e instrument version; reimportar restaura rascunho",
     }
     args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
