@@ -18,6 +18,7 @@ from modules.scrapers.campaign.loader import (
     load_campaign,
     write_run_manifest,
 )
+from modules.scrapers.campaign.coverage_consolidation import summarize_operational_with_state
 from modules.scrapers.cli.matrix_run import (
     RunLockHandle,
     acquire_run_lock,
@@ -345,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
             summary = merge_matrix_summaries(existing, partial)
             merged_entries = summary.get("entries") or []
             summary["operational_this_run"] = operational_this_run
-            summary["operational"] = summarize_operational(
+            summary["operational"] = summarize_operational_with_state(
                 merged_entries,
                 cells_planned=int(summary.get("cells_planned") or matrix_cells_planned),
             )

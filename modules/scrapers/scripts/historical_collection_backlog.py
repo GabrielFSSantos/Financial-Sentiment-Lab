@@ -20,6 +20,12 @@ from typing import Any, Iterator
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.campaign.coverage_consolidation import (
+    disposition_for_coverage,
+    filter_entries_for_job,
+    consolidate_coverage_from_cells,
+    validate_run_manifest,
+)
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
@@ -172,74 +178,57 @@ def assess_run_coverage(
             "operational_disposition": "awaiting_validation",
         }
 
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    op = summary.get("operational") or {}
-    op_state = str(op.get("state") or "").strip()
-    entries = [
-        e
-        for e in summary.get("entries") or []
-        if isinstance(e, dict) and str(e.get("site")) == source
-    ]
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {
+            "coverage_state": "evidence_missing",
+            "operational_disposition": "awaiting_validation",
+        }
+
+    try:
+        manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {
+            "coverage_state": "evidence_missing",
+            "operational_disposition": "awaiting_validation",
+        }
+    if not isinstance(manifest_data, dict):
+        return {
+            "coverage_state": "evidence_missing",
+            "operational_disposition": "awaiting_validation",
+        }
+    manifest_err = validate_run_manifest(manifest_data, campaign_id=_CAMPAIGN_ID, run_id=run_id)
+    if manifest_err:
+        return {
+            "coverage_state": "evidence_missing",
+            "operational_disposition": "awaiting_validation",
+        }
+
+    all_entries = [e for e in summary.get("entries") or [] if isinstance(e, dict)]
+    entries = filter_entries_for_job(
+        all_entries, source=source, since=since, until=until
+    )
+    if not entries:
+        entries = [e for e in all_entries if str(e.get("site") or "") == source]
     if not entries:
         return {
             "coverage_state": "evidence_missing",
             "operational_disposition": "awaiting_validation",
         }
 
-    cov_counts: dict[str, int] = {}
-    added = 0
-    for e in entries:
-        cov = str(e.get("coverage_status") or op_state or "unknown")
-        cov_counts[cov] = cov_counts.get(cov, 0) + 1
-        added += int(e.get("added_rows") or 0)
-
-    manifest_data: dict[str, Any] = {}
-    try:
-        manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        manifest_data = {}
-    if str(manifest_data.get("campaign_id") or "") not in {"", _CAMPAIGN_ID}:
-        return {
-            "coverage_state": "evidence_missing",
-            "operational_disposition": "awaiting_validation",
-        }
-
-    rows = logical_csv_record_count(run_id, source)
-    if rows is None:
-        rows = added
-
-    if op_state == "complete_for_defined_routes":
-        cov = "complete_for_defined_routes"
-        disp = "terminal_for_current_scope"
-    elif op_state in _STATES_NEED_WORK:
-        cov = op_state
-        disp = (
-            "needs_discovery_diagnosis"
-            if op_state in {"no_candidates_found", "discovery_incomplete"}
-            else "needs_recovery"
-            if op_state == "recovery_incomplete"
-            else "needs_retry"
-        )
-    elif all(int(e.get("added_rows") or 0) == 0 for e in entries):
-        if cov_counts.get("no_candidates_found", 0) == len(entries):
-            cov = "no_candidates_verified_under_routes"
-            disp = "needs_discovery_diagnosis"
-        else:
-            cov = "no_candidates_unverified"
-            disp = "awaiting_validation"
-    elif rows and rows > 0:
-        cov = "partial_window_coverage" if len(entries) < 3 else "discovery_incomplete"
-        if op_state:
-            cov = op_state
-        disp = "awaiting_validation" if cov == "complete_for_defined_routes" else "needs_retry"
-    else:
-        cov = str(max(cov_counts, key=cov_counts.get)) if cov_counts else "evidence_missing"
-        disp = "awaiting_validation"
+    op = summary.get("operational") or {}
+    op_state = str(op.get("state") or "").strip()
+    cov = consolidate_coverage_from_cells(entries)
+    if op_state and op_state == cov:
+        pass
+    elif not op_state and cov == "evidence_missing":
+        cov = consolidate_coverage_from_cells(entries)
 
     if cov == "no_candidates_found":
         cov = "no_candidates_verified_under_routes"
-        disp = "needs_discovery_diagnosis"
 
+    disp = disposition_for_coverage(cov)
     return {"coverage_state": cov, "operational_disposition": disp}
 
 
@@ -705,9 +694,10 @@ def main() -> int:
                 existing = _load_backlog(out) if out.is_file() else {"jobs": []}
                 payload = merge_generate_jobs(existing, payload)
             atomic_save_backlog(out, payload)
-        snap = PROJECT_ROOT / f"docs/research_trail/historical_collection_backlog_snapshot_{datetime.now(_TZ).strftime('%Y%m%d')}.json"
-        if out == _OPERATIONAL:
-            shutil.copy2(out, snap)
+            if out == _OPERATIONAL:
+                stamp = datetime.now(_TZ).strftime("%Y%m%d_%H%M%S")
+                snap = PROJECT_ROOT / f"docs/research_trail/historical_collection_backlog_snapshot_{stamp}.json"
+                shutil.copy2(out, snap)
         print(out)
         print(json.dumps({"jobs": len(payload["jobs"])}, indent=2))
         return 0

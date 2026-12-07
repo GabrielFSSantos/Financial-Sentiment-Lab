@@ -86,7 +86,7 @@ def audit_csv_file(
     win0 = _parse_date(window_since or "")
     win1 = _parse_date(window_until or "")
 
-    header_guess = physical_lines - len(rows) - 1
+    multiline_extra_physical_lines = max(0, physical_lines - len(rows) - 1)
 
     for i, row in enumerate(rows):
         rid = str(row.get("id") or "").strip()
@@ -131,7 +131,7 @@ def audit_csv_file(
         "file_sha256": file_sha256,
         "physical_lines_nonempty": physical_lines,
         "logical_records": len(rows),
-        "header_lines_estimate": max(0, header_guess),
+        "multiline_extra_physical_lines": multiline_extra_physical_lines,
         "distinct_ids": len(set(ids)),
         "distinct_urls_normalized": len(set(urls)),
         "distinct_text_sha256": len(set(text_hashes)),
