@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import uuid
+
+import yaml
 from calendar import monthrange
 from contextlib import contextmanager
 from datetime import date, datetime
@@ -441,6 +443,77 @@ def generate_jobs(
     }
 
 
+def _campaign_site_ids() -> tuple[str, ...]:
+    raw = yaml.safe_load(_CAMPAIGN_YAML.read_text(encoding="utf-8"))
+    sites = raw.get("sites") or []
+    return tuple(str(s) for s in sites)
+
+
+def generate_full_recollection_jobs(
+    *,
+    collection_round: str,
+    campaign_revision: str,
+    sources: set[str] | None,
+    run_stamp: str | None = None,
+) -> dict[str, Any]:
+    """Gera jobs trimestrais para toda a janela da campanha, independente da matriz B.9."""
+    stamp = run_stamp or datetime.now(_TZ).strftime("%Y%m%d")
+    end = _campaign_effective_until()
+    start_year, end_year = _CAMPAIGN_SINCE.year, end.year
+    site_ids = _campaign_site_ids()
+    jobs: list[dict[str, Any]] = []
+    for year in range(start_year, end_year + 1):
+        for qn in range(1, 5):
+            since, until = _quarter_bounds(year, qn)
+            clipped = clip_window_to_campaign(since, until)
+            if not clipped:
+                continue
+            since, until = clipped
+            ql = f"{year}-Q{qn}"
+            for src in site_ids:
+                if sources and src not in sources:
+                    continue
+                run_id = f"wave_cand_{collection_round}_{src}_{ql.lower().replace('-', '')}_{stamp}"
+                pri = _SOURCE_PRIORITY.get(src, 80)
+                jobs.append(
+                    {
+                        "job_id": f"{src}::{ql}::{collection_round}",
+                        "campaign_id": _CAMPAIGN_ID,
+                        "collection_round": collection_round,
+                        "campaign_revision": campaign_revision,
+                        "source": src,
+                        "interval_label": ql,
+                        "since": since,
+                        "until": until,
+                        "run_id": run_id,
+                        "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+                        "exit_mode": "lenient",
+                        "purpose": "journalistic_provisional"
+                        if src in _JOURNALISTIC
+                        else "institutional_provisional",
+                        "priority": pri,
+                        "execution_state": "queued",
+                        "coverage_state": "pending",
+                        "operational_disposition": "needs_retry",
+                        "attempts": 0,
+                        "cells_targeted": 3,
+                        "cell_states_before": ["full_recollection_planned"],
+                        "attempt_history": [],
+                        "sort_key": (year * 10 + qn, pri, src),
+                    }
+                )
+    jobs.sort(key=lambda j: j.get("sort_key", (9999, 999, "")))
+    return {
+        "schema_version": "historical_collection_backlog_v2",
+        "generated_at": _now_iso(),
+        "collection_round": collection_round,
+        "campaign_revision": campaign_revision,
+        "effective_until": end.isoformat(),
+        "matrix_hash": None,
+        "jobs": jobs,
+    }
+
+
 def _attempt_log_path(run_id: str, attempt: int) -> Path:
     return (
         PROJECT_ROOT
@@ -662,12 +735,19 @@ def main() -> int:
         default="2023-Q2,2023-Q4,2023-Q1",
     )
     g.add_argument("--sources", type=str, default="", help="Filtrar fontes na geração (vírgula)")
+    gf = sub.add_parser("generate-full", help="Fila integral campanha (ignora matriz histórica)")
+    gf.add_argument("--out", type=Path, required=True)
+    gf.add_argument("--collection-round", default="full_recollection_b11")
+    gf.add_argument("--campaign-revision", default="b11_20261207")
+    gf.add_argument("--run-stamp", default=None)
+    gf.add_argument("--sources", type=str, default="", help="Filtrar fontes (vírgula)")
     r = sub.add_parser("run")
     r.add_argument("--backlog", type=Path, default=None)
     r.add_argument("--max-jobs", type=int, default=1)
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--sources", type=str, default="", help="Filtrar fontes na execução (vírgula)")
-    sub.add_parser("status")
+    st = sub.add_parser("status")
+    st.add_argument("--backlog", type=Path, default=None)
     rec = sub.add_parser("reconcile")
     rec.add_argument("--backlog", type=Path, default=None)
     mig = sub.add_parser("migrate")
@@ -700,6 +780,18 @@ def main() -> int:
                 shutil.copy2(out, snap)
         print(out)
         print(json.dumps({"jobs": len(payload["jobs"])}, indent=2))
+        return 0
+    if args.cmd == "generate-full":
+        src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
+        payload = generate_full_recollection_jobs(
+            collection_round=args.collection_round,
+            campaign_revision=args.campaign_revision,
+            sources=src_set,
+            run_stamp=args.run_stamp,
+        )
+        atomic_save_backlog(args.out, payload)
+        print(args.out)
+        print(json.dumps({"jobs": len(payload["jobs"]), "collection_round": args.collection_round}, indent=2))
         return 0
     if args.cmd == "run":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None

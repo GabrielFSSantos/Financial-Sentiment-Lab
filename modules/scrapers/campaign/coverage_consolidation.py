@@ -65,26 +65,35 @@ def cell_coverage_status(entry: Mapping[str, Any]) -> str:
     return COVERAGE_NOT_EXECUTED
 
 
+_COVERAGE_PRIORITY: dict[str, int] = {
+    "failed_extraction": 0,
+    COVERAGE_RECOVERY_INCOMPLETE: 1,
+    COVERAGE_DISCOVERY_INCOMPLETE: 2,
+    "partial_window_coverage": 3,
+    "partial_limit_reached": 3,
+    "partial_current_period": 3,
+    COVERAGE_NO_CANDIDATES: 4,
+    "no_candidates_verified_under_routes": 4,
+    COVERAGE_NOT_EXECUTED: 5,
+    "evidence_missing": 6,
+    COVERAGE_COMPLETE_ROUTES: 100,
+}
+
+
 def consolidate_coverage_from_cells(entries: list[Mapping[str, Any]]) -> str:
-    """Estado agregado = pior cobertura entre células verificadas."""
+    """Estado agregado = pior cobertura entre células verificadas (ordem determinística)."""
     if not entries:
         return "evidence_missing"
-    statuses = [cell_coverage_status(e) for e in entries]
+    statuses = sorted(
+        {cell_coverage_status(e) for e in entries},
+        key=lambda s: _COVERAGE_PRIORITY.get(s, 50),
+    )
     if all(s == COVERAGE_COMPLETE_ROUTES for s in statuses):
         return COVERAGE_COMPLETE_ROUTES
-    if any(s == COVERAGE_DISCOVERY_INCOMPLETE for s in statuses):
-        return COVERAGE_DISCOVERY_INCOMPLETE
-    if any(s == COVERAGE_RECOVERY_INCOMPLETE for s in statuses):
-        return COVERAGE_RECOVERY_INCOMPLETE
-    if all(s == COVERAGE_NO_CANDIDATES for s in statuses):
-        return "no_candidates_verified_under_routes"
-    if any(s == COVERAGE_NO_CANDIDATES for s in statuses):
-        return COVERAGE_DISCOVERY_INCOMPLETE
-    if any(s in {"partial_window_coverage", "partial_limit_reached", "partial_current_period"} for s in statuses):
-        return "partial_window_coverage"
-    if any(s == "failed_extraction" for s in statuses):
-        return COVERAGE_RECOVERY_INCOMPLETE
-    return statuses[0] if statuses else "evidence_missing"
+    worst = statuses[0]
+    if worst == COVERAGE_COMPLETE_ROUTES and len(statuses) > 1:
+        return statuses[1]
+    return worst
 
 
 def disposition_for_coverage(coverage_state: str) -> str:
@@ -121,6 +130,9 @@ def validate_run_manifest(manifest: Mapping[str, Any], *, campaign_id: str, run_
         return "manifest_empty"
     if str(manifest.get("campaign_id") or "") != campaign_id:
         return "campaign_id_mismatch"
-    if str(manifest.get("run_id") or "") not in {"", run_id} and str(manifest.get("run_id")) != run_id:
+    manifest_run = str(manifest.get("run_id") or "").strip()
+    if not manifest_run:
+        return "run_id_missing"
+    if manifest_run != run_id:
         return "run_id_mismatch"
     return None

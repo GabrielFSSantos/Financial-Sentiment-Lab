@@ -1,0 +1,31 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v2",
+  "wave": "B.11",
+  "updated_at": "2026-12-07T10:05:00-03:00",
+  "git_implementation_sha": "pending_push",
+  "prior_remote_head": "99ebc150e33617964a644a6172b68b88c912e7e4",
+  "scope_realigned": "full_recollection_sabesp_collectors",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision": "b11_20261207",
+  "backlog_full_jobs": 266,
+  "backlog_full_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b11_20261207.json",
+  "legacy_backlog_reconcile_coverage_complete_jobs": 9,
+  "audits": {
+    "2023-Q1": "docs/research_trail/audit_journalistic_2023q1_b11_20261207.json",
+    "2023-Q4": "docs/research_trail/audit_journalistic_2023q4_b11_20261207.json"
+  },
+  "tests_pytest_offline": "391 passed",
+  "active_collection": {
+    "backlog": "historical_collection_backlog_full_b11.json",
+    "example_job": "sabesp_ri::2022-Q3::full_recollection_b11",
+    "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207"
+  },
+  "pending": [
+    "testes rede 14 fontes",
+    "corpus consolidado pós-recoleta",
+    "sentinelas ampliados",
+    "CVM sidecar precedence",
+    "matriz B.11 pós-execução"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "p8_build_inputs_errata_v1",
+  "build_id": "p8_provisional_b10_20261207",
+  "cause": "manifesto B.10 utilizou finalidades journalistic_historical* e source g1 inexistente no CSV; materializador exige journalistic_provisional para evidência url_attempts.",
+  "remediation": [
+    "materialize_expansion_p8 aceita alias de finalidade jornalística",
+    "p8_build_inputs_b10 corrigido com purpose journalistic_provisional e g1_economia",
+    "não reexecutar build B.10 como baseline; usar collection_round full_recollection_b11"
+  ],
+  "corrected_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b10_20261207.json"
+}

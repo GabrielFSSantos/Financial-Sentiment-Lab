@@ -11,6 +11,8 @@ sector:
 entities_profile:
   config: configs/entities.yaml
 discovery:
+  query_policy: campaign_target_only
+  queries_version: sabesp_target_queries_b11
   queries:
     - Sabesp
     - SBSP3
@@ -20,9 +22,13 @@ discovery:
     - Arsesp Sabesp
     - interrupção Sabesp
     - greve Sabesp
+    - privatização Sabesp
+    - saneamento básico Sabesp
+campaign_revision: b11_20261207
+collection_round: full_recollection_b11
 run_defaults:
   since: "2022-05-02"
-  until: "2026-12-06"
+  until: "2026-12-07"
   planned_end: "2026-12-31"
   effective_end_note: Dezembro/2026 é mês parcial até a data de corte executada (America/Sao_Paulo).
   collection_mode: strict
@@ -48,8 +54,8 @@ sites:
   - cetesb
   - mp_sp
   - cvm_ipe
-queries_version: sabesp_expansion_v1
 document_views_version: document_views_v1
+acceptance_rules_version: document_acceptance_b11
 decision_refs:
   - DR-040
   - DR-039

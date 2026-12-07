@@ -22,6 +22,7 @@ class CampaignSpec:
     sites: tuple[str, ...]
     entities_config: Path | None
     discovery_queries: tuple[str, ...]
+    discovery_query_policy: str
     sector_id: str
 
     @property
@@ -54,10 +55,14 @@ def load_campaign(path: Path) -> CampaignSpec:
 
     discovery = raw.get("discovery") or {}
     queries: tuple[str, ...] = ()
+    discovery_query_policy = "merge_append"
     if isinstance(discovery, Mapping):
         q = discovery.get("queries")
         if isinstance(q, list) and q:
             queries = tuple(str(x) for x in q)
+        policy = str(discovery.get("query_policy") or "").strip()
+        if policy:
+            discovery_query_policy = policy
 
     sector = raw.get("sector") or {}
     sector_id = "default"
@@ -73,6 +78,7 @@ def load_campaign(path: Path) -> CampaignSpec:
         sites=sites,
         entities_config=entities_path,
         discovery_queries=queries,
+        discovery_query_policy=discovery_query_policy,
         sector_id=sector_id,
     )
 
@@ -119,8 +125,11 @@ def apply_campaign_to_overlay(
             continue
         scraping = dict(site.get("scraping") or {})
         site_queries = list(scraping.get("search_queries") or [])
+        policy = campaign.discovery_query_policy or "merge_append"
         if scraping.get("preserve_site_queries_only"):
             merged_queries = site_queries or list(campaign.discovery_queries)
+        elif policy in {"campaign_only", "campaign_target_only", "replace"}:
+            merged_queries = list(campaign.discovery_queries)
         elif site_queries:
             merged_queries = list(
                 dict.fromkeys(site_queries + [q for q in campaign.discovery_queries if q not in site_queries])

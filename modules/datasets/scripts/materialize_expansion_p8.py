@@ -33,6 +33,15 @@ from modules.scrapers.benchmark.cvm_sidecar_evidence import (
 from modules.datasets.p8_ri_evidence import link_ri_csv_row, load_ri_sidecar_index, structural_status_from_ri_meta
 from modules.scrapers.benchmark.families import reconcile_cvm_ri_families
 from modules.scrapers.campaign.target_pertinence import classify_campaign_row
+
+_JOURNALISTIC_PURPOSES = frozenset(
+    {
+        "journalistic_provisional",
+        "journalistic_historical",
+        "journalistic_context",
+        "journalistic_historical_b6",
+    }
+)
 from modules.scrapers.schema.csv import normalize_url
 
 _CAMPAIGN = "sabesp_expansao_2026"
@@ -196,7 +205,7 @@ def main() -> int:
                         link_method = smethod
             elif not body:
                 structural = "empty_body"
-            elif spec.get("purpose") == "journalistic_provisional" and spec.get("state") in eligible_states:
+            elif str(spec.get("purpose") or "") in _JOURNALISTIC_PURPOSES and spec.get("state") in eligible_states:
                 from modules.datasets.p8_journalistic_evidence import (
                     structural_status_for_journalistic_row,
                 )

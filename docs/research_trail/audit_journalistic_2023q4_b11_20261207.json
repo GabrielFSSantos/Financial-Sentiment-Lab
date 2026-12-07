@@ -1,0 +1,145 @@
+{
+  "schema_version": "journalistic_quarter_audit_v1",
+  "generated_at": "2026-12-07T10:02:25.915291-03:00",
+  "quarter": "2023-Q4",
+  "window": {
+    "since": "2023-10-01",
+    "until": "2023-12-31"
+  },
+  "runs": [
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_infomoney_2023q4_20261206",
+      "source": "infomoney",
+      "window_since": "2023-10-01",
+      "window_until": "2023-12-31",
+      "csv_path": "infomoney.csv",
+      "file_sha256": "6d66e29db8ce9ad1004b30ef08dd28a8410da1c9493cfe8fcc4dc48827b717eb",
+      "physical_lines_nonempty": 2347,
+      "logical_records": 104,
+      "multiline_extra_physical_lines": 2242,
+      "distinct_ids": 104,
+      "distinct_urls_normalized": 104,
+      "distinct_text_sha256": 103,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 104,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-10": 29,
+        "2023-11": 41,
+        "2023-12": 34
+      },
+      "by_empresa_top20": {
+        "Sabesp": 79,
+        "Copasa": 23,
+        "Sanepar": 2
+      },
+      "dedupe_keys_distinct": 104,
+      "coverage_state": "complete_for_defined_routes",
+      "execution_state": "exited"
+    },
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_money_times_2023q4_20261206",
+      "source": "money_times",
+      "window_since": "2023-10-01",
+      "window_until": "2023-12-31",
+      "csv_path": "money_times.csv",
+      "file_sha256": "d52796d3a839d024b2d691c01276fa8db183b965c7811a2a3d8d0274347fa0ec",
+      "physical_lines_nonempty": 1980,
+      "logical_records": 125,
+      "multiline_extra_physical_lines": 1854,
+      "distinct_ids": 125,
+      "distinct_urls_normalized": 125,
+      "distinct_text_sha256": 125,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 125,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-10": 37,
+        "2023-11": 40,
+        "2023-12": 48
+      },
+      "by_empresa_top20": {
+        "Sabesp": 92,
+        "Copasa": 28,
+        "Sanepar": 5
+      },
+      "dedupe_keys_distinct": 125,
+      "coverage_state": "complete_for_defined_routes",
+      "execution_state": "exited"
+    },
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_exame_2023q4_20261206",
+      "source": "exame",
+      "window_since": "2023-10-01",
+      "window_until": "2023-12-31",
+      "csv_path": "exame.csv",
+      "file_sha256": "b8912981ba9f7744ac29e56c69feec1e33c09d4fcb71147baf688f11ebd239f3",
+      "physical_lines_nonempty": 1487,
+      "logical_records": 127,
+      "multiline_extra_physical_lines": 1359,
+      "distinct_ids": 127,
+      "distinct_urls_normalized": 127,
+      "distinct_text_sha256": 127,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 127,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-10": 34,
+        "2023-11": 56,
+        "2023-12": 37
+      },
+      "by_empresa_top20": {
+        "Sabesp": 122,
+        "Copasa": 3,
+        "Sanepar": 2
+      },
+      "dedupe_keys_distinct": 127,
+      "coverage_state": "complete_for_defined_routes",
+      "execution_state": "exited"
+    }
+  ],
+  "summary_table": [
+    {
+      "source": "infomoney",
+      "run_id": "wave_b_backlog_infomoney_2023q4_20261206",
+      "logical_records": 104,
+      "distinct_ids": 104,
+      "distinct_text_sha256": 103,
+      "coverage_state": "complete_for_defined_routes"
+    },
+    {
+      "source": "money_times",
+      "run_id": "wave_b_backlog_money_times_2023q4_20261206",
+      "logical_records": 125,
+      "distinct_ids": 125,
+      "distinct_text_sha256": 125,
+      "coverage_state": "complete_for_defined_routes"
+    },
+    {
+      "source": "exame",
+      "run_id": "wave_b_backlog_exame_2023q4_20261206",
+      "logical_records": 127,
+      "distinct_ids": 127,
+      "distinct_text_sha256": 127,
+      "coverage_state": "complete_for_defined_routes"
+    }
+  ]
+}

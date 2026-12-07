@@ -46,77 +46,77 @@
       "source": "infomoney",
       "period": "2023-Q2",
       "required": true,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "money_times_sabesp_2023_q2_20261207",
       "source": "money_times",
       "period": "2023-Q2",
       "required": true,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "exame_sabesp_2023_q2_20261207",
       "source": "exame",
       "period": "2023-Q2",
       "required": true,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "infomoney_sabesp_2023_q4_20261207",
       "source": "infomoney",
       "period": "2023-Q4",
       "required": false,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "money_times_sabesp_2023_q4_20261207",
       "source": "money_times",
       "period": "2023-Q4",
       "required": false,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "exame_sabesp_2023_q4_20261207",
       "source": "exame",
       "period": "2023-Q4",
       "required": false,
-      "purpose": "journalistic_historical"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "wave_b_ninja_ap_2023",
       "source": "midia_ninja",
       "period": "2023",
       "required": false,
-      "purpose": "journalistic_context"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "wave_b_ninja_ap_2023",
       "source": "agencia_publica",
       "period": "2023",
       "required": false,
-      "purpose": "journalistic_context"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "wave_b6_historical_20261206",
-      "source": "g1",
+      "source": "g1_economia",
       "period": "historical_b6",
       "required": true,
-      "purpose": "journalistic_historical_b6"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "wave_b6_historical_20261206",
       "source": "valor",
       "period": "historical_b6",
       "required": true,
-      "purpose": "journalistic_historical_b6"
+      "purpose": "journalistic_provisional"
     },
     {
       "run_id": "wave_b6_historical_20261206",
       "source": "agencia_brasil",
       "period": "historical_b6",
       "required": true,
-      "purpose": "journalistic_historical_b6"
+      "purpose": "journalistic_provisional"
     }
   ]
 }

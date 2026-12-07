@@ -1,0 +1,24 @@
+{
+  "schema_version": "collection_execution_manifest_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "campaign_revision": "b11_20261207",
+  "collection_round": "full_recollection_b11",
+  "purpose": "candidate_corpus_recollection",
+  "promote_automatically": false,
+  "temporal": {
+    "since": "2022-05-02",
+    "planned_end": "2026-12-31",
+    "effective_until": "2026-12-07",
+    "timezone": "America/Sao_Paulo"
+  },
+  "rules_versions": {
+    "discovery_queries": "sabesp_target_queries_b11",
+    "discovery_query_policy": "campaign_target_only",
+    "document_acceptance": "document_acceptance_b11",
+    "pertinence": "target_pertinence_v2"
+  },
+  "git_baseline_l2": "99ebc150e33617964a644a6172b68b88c912e7e4",
+  "backlog_operational_legacy": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+  "backlog_full_recollection": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "notes": "Congelamento operacional B.11 — não implica aceitação científica independente (acceptance_manifest frozen_at permanece null)."
+}

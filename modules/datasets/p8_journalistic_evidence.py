@@ -85,9 +85,22 @@ def load_url_attempt_index(*, campaign_id: str, run_id: str) -> dict[str, dict[s
                 rid = str(row.get("record_id") or "").strip()
                 url_key = normalize_url(str(row.get("url") or ""))
                 if rid:
-                    by_record[f"id:{rid}"] = row
+                    key = f"id:{rid}"
+                    prev = by_record.get(key)
+                    if prev and (
+                        prev.get("outcome") != row.get("outcome")
+                        or prev.get("text_sha256") != row.get("text_sha256")
+                    ):
+                        row = {**row, "supersedes": prev.get("attempt_id"), "attempt_conflict": True}
+                    by_record[key] = row
                 if url_key:
-                    by_record[f"url:{url_key}"] = row
+                    ukey = f"url:{url_key}"
+                    prev_u = by_record.get(ukey)
+                    if prev_u and prev_u.get("record_id") != rid:
+                        row_u = {**row, "url_binding_conflict": True}
+                        by_record[ukey] = row_u
+                    else:
+                        by_record[ukey] = row
     _ATTEMPT_CACHE[key] = by_record
     return by_record
 
@@ -129,6 +142,8 @@ def structural_status_for_journalistic_row(
         url=url,
     )
     if attempt:
+        if attempt.get("attempt_conflict") or attempt.get("url_binding_conflict"):
+            return "journalistic_provisional_unverified_window", "url_attempt_binding_conflict"
         outcome = str(attempt.get("outcome") or "")
         att_rid = str(attempt.get("record_id") or "").strip()
         if record_id and att_rid and att_rid != record_id:

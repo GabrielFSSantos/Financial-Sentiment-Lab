@@ -60,6 +60,7 @@ def test_manifest_validation() -> None:
         == "campaign_id_mismatch"
     )
     assert validate_run_manifest({"campaign_id": "c", "run_id": "r"}, campaign_id="c", run_id="r") is None
+    assert validate_run_manifest({"campaign_id": "c"}, campaign_id="c", run_id="r") == "run_id_missing"
 
 
 def test_filter_entries_overlap_quarter_job() -> None:
