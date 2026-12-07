@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 from calendar import monthrange
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -37,6 +37,66 @@ def _attempt_covers_window(since: str, until: str, win_since: str, win_until: st
     a0, a1 = date.fromisoformat(since[:10]), date.fromisoformat(until[:10])
     b0, b1 = date.fromisoformat(win_since[:10]), date.fromisoformat(win_until[:10])
     return a0 <= b0 and a1 >= b1
+
+
+def _clip_interval(
+    since: str, until: str, win_since: str, win_until: str
+) -> tuple[date, date] | None:
+    a0, a1 = date.fromisoformat(since[:10]), date.fromisoformat(until[:10])
+    b0, b1 = date.fromisoformat(win_since[:10]), date.fromisoformat(win_until[:10])
+    c0, c1 = max(a0, b0), min(a1, b1)
+    if c0 > c1:
+        return None
+    return c0, c1
+
+
+def _merge_date_intervals(intervals: list[tuple[date, date]]) -> list[tuple[date, date]]:
+    if not intervals:
+        return []
+    sorted_iv = sorted(intervals, key=lambda x: x[0])
+    merged: list[tuple[date, date]] = [sorted_iv[0]]
+    for start, end in sorted_iv[1:]:
+        last_start, last_end = merged[-1]
+        if start <= last_end + timedelta(days=1):
+            merged[-1] = (last_start, max(last_end, end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def _union_covers_nominal_window(
+    attempts: list[dict[str, Any]],
+    *,
+    win_since: str,
+    win_until: str,
+) -> bool:
+    b0 = date.fromisoformat(win_since[:10])
+    b1 = date.fromisoformat(win_until[:10])
+    intervals: list[tuple[date, date]] = []
+    for att in attempts:
+        entry = att.get("entry") or {}
+        if str(entry.get("status") or "") != "ok":
+            continue
+        if str(entry.get("coverage_status") or "") != COVERAGE_COMPLETE_ROUTES:
+            continue
+        since = str(entry.get("since") or "")
+        until = str(entry.get("until") or "")
+        if not since or not until:
+            continue
+        clipped = _clip_interval(since, until, win_since, win_until)
+        if clipped:
+            intervals.append(clipped)
+    if not intervals:
+        return False
+    merged = _merge_date_intervals(intervals)
+    return len(merged) == 1 and merged[0][0] <= b0 and merged[0][1] >= b1
+
+
+def _run_recency_bonus(run_id: str) -> float:
+    m = re.search(r"_(\d{8})$", str(run_id))
+    if not m:
+        return 0.0
+    return int(m.group(1)) / 1e10
 
 
 def _attempt_signature(run_id: str, entry: dict[str, Any]) -> tuple[str, str, str]:
@@ -174,7 +234,13 @@ def _attempts_for_cell(
     return merged
 
 
-def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[str, Any]:
+def _consolidate_cell(
+    attempts: list[dict[str, Any]],
+    *,
+    future: bool,
+    win_since: str = "",
+    win_until: str = "",
+) -> dict[str, Any]:
     if future:
         return {
             "consolidated_state": "future_period",
@@ -211,12 +277,20 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
         )
         if purpose in {"journalistic_provisional", "institutional_cvm", "institutional_ri"}:
             score += 0.1
+        score += _run_recency_bonus(str(att.get("run_id") or ""))
+        if "resume" in str(att.get("run_id") or ""):
+            score += 0.05
         if best is None or score > best[0]:
             best = (score, att, cov, status)
     assert best is not None
     _, chosen, cov, status = best
     covers_nominal = bool(chosen.get("_covers_nominal_window"))
-    if cov == COVERAGE_COMPLETE_ROUTES and status == "ok" and covers_nominal:
+    union_covers = (
+        _union_covers_nominal_window(attempts, win_since=win_since, win_until=win_until)
+        if win_since and win_until
+        else False
+    )
+    if cov == COVERAGE_COMPLETE_ROUTES and status == "ok" and (covers_nominal or union_covers):
         state = "complete_for_defined_routes"
     elif cov == COVERAGE_COMPLETE_ROUTES and status == "ok":
         state = "partial_window_coverage"
@@ -237,6 +311,7 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
         "last_status": status,
         "last_coverage_status": cov or None,
         "added_rows": (chosen.get("entry") or {}).get("added_rows"),
+        "union_interval_coverage": union_covers if win_since and win_until else None,
     }
 
 
@@ -267,7 +342,12 @@ def build_matrix(*, reference_today: date | None = None) -> dict[str, Any]:
                 att["_covers_nominal_window"] = (
                     _attempt_covers_window(s, u, win_since, win_until) if s and u else False
                 )
-            consolidated = _consolidate_cell(attempts, future=bool(win["future_period"]))
+            consolidated = _consolidate_cell(
+                attempts,
+                future=bool(win["future_period"]),
+                win_since=win_since,
+                win_until=win_until,
+            )
             row = {
                 "source": site,
                 "year": win["year"],

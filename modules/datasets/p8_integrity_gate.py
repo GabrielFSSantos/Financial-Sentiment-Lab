@@ -53,8 +53,8 @@ def run_p8_integrity_gate(
         if not (build_dir / name).is_file():
             errors.append(f"artefato ausente: {name}")
 
-    if manifest.get("promote_automatically") is True:
-        errors.append("promote_automatically deve ser false")
+    if manifest.get("promote_automatically") is not False:
+        errors.append("promote_automatically deve ser explicitamente false")
 
     inv_n = 0
     inv_path = build_dir / "inventory.jsonl"

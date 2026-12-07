@@ -74,8 +74,12 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="Permite sobrescrever diretório de build existente")
     parser.add_argument("--skip-gate", action="store_true")
     args = parser.parse_args()
+    if not args.inputs_manifest.is_absolute():
+        args.inputs_manifest = (PROJECT_ROOT / args.inputs_manifest).resolve()
+    if not Path(args.out_dir).is_absolute():
+        args.out_dir = (PROJECT_ROOT / args.out_dir).as_posix()
 
-    out_dir = PROJECT_ROOT / args.out_dir
+    out_dir = Path(args.out_dir)
     if out_dir.is_dir() and (out_dir / "manifest.json").is_file() and not args.force:
         print(
             json.dumps(
@@ -132,6 +136,16 @@ def main() -> int:
                 {"input_key": spec["input_key"], "action": "skip", "reason": spec.get("state")}
             )
             continue
+        if not spec.get("required") and spec.get("state") not in eligible_states:
+            ledger.append(
+                {
+                    "input_key": spec["input_key"],
+                    "action": "skip",
+                    "reason": "optional_input_rejected",
+                    "state": spec.get("state"),
+                }
+            )
+            continue
         if spec.get("required") and spec.get("state") not in eligible_states:
             if not args.allow_partial_input:
                 ledger.append(
@@ -175,11 +189,18 @@ def main() -> int:
                         link_method = smethod
             elif not body:
                 structural = "empty_body"
-            elif (
-                spec.get("purpose") == "journalistic_provisional"
-                and spec.get("state") in eligible_states
-            ):
-                structural = "journalistic_provisional_persisted"
+            elif spec.get("purpose") == "journalistic_provisional" and spec.get("state") in eligible_states:
+                from modules.datasets.p8_journalistic_evidence import (
+                    structural_status_for_journalistic_row,
+                )
+
+                structural, link_method = structural_status_for_journalistic_row(
+                    campaign_id=str(build_spec.get("campaign_id") or "sabesp_expansao_2026"),
+                    run_id=str(spec["run_id"]),
+                    source=site_key,
+                    row_date_raw=str(row.get("data") or ""),
+                    body=body,
+                )
             elif (
                 site_key == "sabesp_ri"
                 and spec.get("purpose") == "institutional_ri"
@@ -469,10 +490,21 @@ def main() -> int:
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    gate = {"skipped": True}
-    if not args.skip_gate:
-        gate = run_p8_integrity_gate(build_dir=staging, manifest=manifest)
-    if not gate.get("ok", True):
+    if args.skip_gate:
+        gate = {"gate": "p8_integrity", "ok": False, "skipped": True, "diagnostic_only": True}
+        (staging / "gate_report.json").write_text(
+            json.dumps(gate, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        manifest["p8_state"] = "diagnostic_unvalidated"
+        manifest["gate"] = gate
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        print(json.dumps({"diagnostic_staging": str(staging), "gate": gate}, indent=2))
+        return 0
+
+    gate = run_p8_integrity_gate(build_dir=staging, manifest=manifest)
+    if not gate.get("ok"):
         print(json.dumps({"error": "gate_failed", "staging": str(staging), "gate": gate}, indent=2))
         return 3
 

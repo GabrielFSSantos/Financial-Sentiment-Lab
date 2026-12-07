@@ -1,0 +1,21 @@
+{
+  "schema_version": "p6_readiness_matrix_v1",
+  "generated_at": "2026-12-06T22:50:00-03:00",
+  "note": "Métricas independentes só quando há referência humana; sem aprovação científica automática.",
+  "sources": [
+    {"source": "g1_economia", "discovery": "partial", "recovery": "partial", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "valor", "discovery": "partial", "recovery": "partial", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "money_times", "discovery": "q3_routes_ok", "recovery": "provisional", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "infomoney", "discovery": "q3_routes_ok", "recovery": "provisional", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "exame", "discovery": "q3_routes_ok", "recovery": "provisional", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "agencia_brasil", "discovery": "blocked_q3", "recovery": "minimal", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "unknown", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "midia_ninja", "discovery": "partial", "recovery": "minimal_q3", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "agencia_publica", "discovery": "blocked_q3", "recovery": "minimal", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "unknown", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "sabesp_noticias", "discovery": "not_executed_bulk", "recovery": "not_executed_bulk", "extraction": "not_executed_bulk", "pertinence": "frozen_pending_evaluation", "temporal": "not_executed_bulk", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "not_started"},
+    {"source": "sabesp_ri", "discovery": "partial", "recovery": "provisional", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "arsesp", "discovery": "partial", "recovery": "partial", "extraction": "assisted_dev", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"},
+    {"source": "cetesb", "discovery": "not_executed_bulk", "recovery": "not_executed_bulk", "extraction": "not_executed_bulk", "pertinence": "frozen_pending_evaluation", "temporal": "not_executed_bulk", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "not_started"},
+    {"source": "mpsp", "discovery": "not_executed_bulk", "recovery": "not_executed_bulk", "extraction": "not_executed_bulk", "pertinence": "frozen_pending_evaluation", "temporal": "not_executed_bulk", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "not_started"},
+    {"source": "cvm_ipe", "discovery": "partial", "recovery": "provisional", "extraction": "assisted_sidecar", "pertinence": "frozen_pending_evaluation", "temporal": "partial", "independent_benchmark": "reserved", "human_reference": "frozen_pending_evaluation", "state": "development"}
+  ]
+}

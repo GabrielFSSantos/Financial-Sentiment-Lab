@@ -1,0 +1,79 @@
+{
+  "schema_version": "journalistic_run_reconciliation_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "csv_basename": "g1.csv",
+  "runs": [
+    "wave_b_journalistic_provisional_2023q3_20261211",
+    "wave_b_journalistic_g1_2023q3_20261211",
+    "wave_b_journalistic_g1_resume_2023q3_20261207"
+  ],
+  "counts": {
+    "union_distinct_ids": 56,
+    "per_run_ids": {
+      "wave_b_journalistic_provisional_2023q3_20261211": 56,
+      "wave_b_journalistic_g1_2023q3_20261211": 56,
+      "wave_b_journalistic_g1_resume_2023q3_20261207": 56
+    },
+    "text_hash_conflicts": 4
+  },
+  "new_ids_vs_first_run": {
+    "wave_b_journalistic_g1_2023q3_20261211": [],
+    "wave_b_journalistic_g1_resume_2023q3_20261207": []
+  },
+  "text_conflicts": [
+    {
+      "id": "g1_economia_52df994f3460",
+      "runs": [
+        "wave_b_journalistic_provisional_2023q3_20261211",
+        "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207"
+      ],
+      "text_sha256_by_run": {
+        "wave_b_journalistic_provisional_2023q3_20261211": "84edd7cb803a2794f92c24a11ea62163848059ae3f5b106f9873495233df8c64",
+        "wave_b_journalistic_g1_2023q3_20261211": "968331b181f6ec62443a456b5e3b87bdce7ed0ef9280f0919bfc6026679abcfc",
+        "wave_b_journalistic_g1_resume_2023q3_20261207": "968331b181f6ec62443a456b5e3b87bdce7ed0ef9280f0919bfc6026679abcfc"
+      }
+    },
+    {
+      "id": "g1_economia_8eff7a47c0bc",
+      "runs": [
+        "wave_b_journalistic_provisional_2023q3_20261211",
+        "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207"
+      ],
+      "text_sha256_by_run": {
+        "wave_b_journalistic_provisional_2023q3_20261211": "778518bc1b652b6cd82303a54166788f4761e3137ea96c959f563a749e3fd61a",
+        "wave_b_journalistic_g1_2023q3_20261211": "778518bc1b652b6cd82303a54166788f4761e3137ea96c959f563a749e3fd61a",
+        "wave_b_journalistic_g1_resume_2023q3_20261207": "3f348e1c8d7f5f8abfec16c680f7f484d69338d28102d5436112455132106e43"
+      }
+    },
+    {
+      "id": "g1_economia_9b8311e5cdab",
+      "runs": [
+        "wave_b_journalistic_provisional_2023q3_20261211",
+        "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207"
+      ],
+      "text_sha256_by_run": {
+        "wave_b_journalistic_provisional_2023q3_20261211": "f387eb6e28661c97281189a7ae7c2191bf47b5478c213f90a9a8fa32d948f55e",
+        "wave_b_journalistic_g1_2023q3_20261211": "f387eb6e28661c97281189a7ae7c2191bf47b5478c213f90a9a8fa32d948f55e",
+        "wave_b_journalistic_g1_resume_2023q3_20261207": "f53ed32eb4a56eef5bc4ea4497c72554f84bad6449842d7658063ac310759fab"
+      }
+    },
+    {
+      "id": "g1_economia_c43750239e88",
+      "runs": [
+        "wave_b_journalistic_provisional_2023q3_20261211",
+        "wave_b_journalistic_g1_2023q3_20261211",
+        "wave_b_journalistic_g1_resume_2023q3_20261207"
+      ],
+      "text_sha256_by_run": {
+        "wave_b_journalistic_provisional_2023q3_20261211": "2f6486152f6afdffda8d7bea5cfd3ed9b9086a1228fb47788f2c928dd37de0cc",
+        "wave_b_journalistic_g1_2023q3_20261211": "ec883e95f546a3a6bb308260f973cacd0c1628d8911d9138855b8ee2bca07218",
+        "wave_b_journalistic_g1_resume_2023q3_20261207": "ec883e95f546a3a6bb308260f973cacd0c1628d8911d9138855b8ee2bca07218"
+      }
+    }
+  ],
+  "preferred_run_id": "wave_b_journalistic_provisional_2023q3_20261211",
+  "preference_reason": "max_recency_suffix_then_row_count"
+}

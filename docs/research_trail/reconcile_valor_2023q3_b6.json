@@ -1,0 +1,26 @@
+{
+  "schema_version": "journalistic_run_reconciliation_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "csv_basename": "valor.csv",
+  "runs": [
+    "wave_b_journalistic_provisional_2023q3_20261211",
+    "wave_b_journalistic_valor_2023q3_20261211",
+    "wave_b_journalistic_valor_resume_2023q3_20261207"
+  ],
+  "counts": {
+    "union_distinct_ids": 58,
+    "per_run_ids": {
+      "wave_b_journalistic_provisional_2023q3_20261211": 58,
+      "wave_b_journalistic_valor_2023q3_20261211": 58,
+      "wave_b_journalistic_valor_resume_2023q3_20261207": 58
+    },
+    "text_hash_conflicts": 0
+  },
+  "new_ids_vs_first_run": {
+    "wave_b_journalistic_valor_2023q3_20261211": [],
+    "wave_b_journalistic_valor_resume_2023q3_20261207": []
+  },
+  "text_conflicts": [],
+  "preferred_run_id": "wave_b_journalistic_provisional_2023q3_20261211",
+  "preference_reason": "max_recency_suffix_then_row_count"
+}

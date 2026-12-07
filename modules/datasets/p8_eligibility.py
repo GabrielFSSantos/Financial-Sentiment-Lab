@@ -14,6 +14,7 @@ _CVM_STRUCTURAL_OK = frozenset(
 )
 _STRUCTURAL_OK_NON_CVM = frozenset(
     {
+        "journalistic_window_evidence_ok",
         "journalistic_provisional_persisted",
         "institutional_ri_persisted",
     }

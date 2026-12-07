@@ -4,8 +4,8 @@
   "scope": "development_benchmark_and_materialization",
   "purpose": "fail_closed_development_exclusion",
   "issuer": "harness/stages/formation/scripts/emit_protection_freshness_attestation.py",
-  "issued_at": "2026-12-06T22:20:11.191170-03:00",
-  "expires_at": null,
+  "issued_at": "2026-12-06T22:45:36.799160-03:00",
+  "expires_at": "2027-01-05T22:45:36.799160-03:00",
   "protection_manifest_sha256": "cef56cd691553f964edbc4ddc0701076dd61866bfd805e12b8f0ca262e4727a4",
   "validation_result": "ok",
   "source_hashes": {
@@ -15,5 +15,6 @@
     "strict_corpus_sha256": "57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96"
   },
   "revoked": false,
-  "superseded_by": null
+  "superseded_by": null,
+  "validity_policy": "issuer_ttl_days=30"
 }

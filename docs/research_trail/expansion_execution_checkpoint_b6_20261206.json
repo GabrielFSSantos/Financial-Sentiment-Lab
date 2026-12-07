@@ -1,0 +1,34 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.6",
+  "generated_at": "2026-12-06T22:48:00-03:00",
+  "git_head_l2": "ffd25b67d3bbdbc5609beb855a2379282cfb3e3c",
+  "reconciliation_2023_q3": {
+    "g1": "docs/research_trail/reconcile_g1_2023q3_b6.json",
+    "valor": "docs/research_trail/reconcile_valor_2023q3_b6.json",
+    "finding": "Retomadas B.5 não acrescentaram IDs distintos; 17 registros/célula foram reprocessamento. G1: 4 conflitos de hash textual entre run provisional e runs posteriores."
+  },
+  "coverage_matrix": {
+    "b5_snapshot": "docs/research_trail/global_coverage_matrix_b5_20261207.json",
+    "b6_recalc": "docs/research_trail/global_coverage_matrix_b6_20261206.json",
+    "algorithm_delta": "união de intervalos adjacentes; desempate por recência de run_id e retomadas resume"
+  },
+  "backlog": {
+    "path": "docs/research_trail/historical_collection_backlog_b6.json",
+    "jobs_total": 41,
+    "completed_first_batch": 2,
+    "completed_sources": ["agencia_brasil", "agencia_publica"],
+    "completed_period": "2023-Q2"
+  },
+  "p8_build": {
+    "build_id": "p8_provisional_b6_20261206",
+    "inputs": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b6_20261206.json",
+    "promote_automatically": false
+  },
+  "pending_b6": [
+    "Correções de descoberta G1/Valor/AB/AP/NINJA com sentinelas e testes de rede",
+    "Instrumento humano B.6 (famílias com formulário e capturas parciais)",
+    "Execução do backlog restante (39 jobs enfileirados)",
+    "Fortalecimento completo gate P8 e sidecars CVM conforme checklist B.6.5–B.6.11"
+  ]
+}
