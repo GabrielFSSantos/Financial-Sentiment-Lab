@@ -1,0 +1,35 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.12",
+  "recorded_at": "2026-12-07T10:36:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision": "b12_20261207",
+  "implementation_commit_l2": "458168c",
+  "temporal_cut": "2026-12-07",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "jobs_total": 266,
+    "nominal_cells": 784,
+    "snapshot_execution": {
+      "queued": 263,
+      "running": 1,
+      "exited": 2
+    }
+  },
+  "deliverables": {
+    "execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b12_20261207.json",
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b12_recoleta_20261207.json",
+    "source_validation": "docs/research_trail/source_validation_b12_20261207.md"
+  },
+  "gates": {
+    "pytest_offline": "394 passed (not network)",
+    "audit_project": "146 OK",
+    "harness_gate": "OK após remoção __pycache__ rotulação"
+  },
+  "active_collection": {
+    "job_id": "infomoney::2022-Q2::full_recollection_b11",
+    "run_id": "wave_cand_full_recollection_b11_infomoney_2022q2_20261207",
+    "supervisor_pid": 95533
+  },
+  "notes": "Correções M1/M7 principais em código; testes live sistemáticos das 14 fontes continuam em paralelo à recoleta."
+}

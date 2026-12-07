@@ -218,7 +218,7 @@ sites:
       sitemap_supplement: true
       sitemap_index_url: https://agenciabrasil.ebc.com.br/sitemap.xml
       sitemap_paginated_index: true
-      sitemap_max_pages: 24
+      sitemap_max_pages: 16
       sitemap_require_term_in_url: false
       link_selector: "a[href*='/noticia/']"
       body_selector: ".region-content p, main .field-item p"

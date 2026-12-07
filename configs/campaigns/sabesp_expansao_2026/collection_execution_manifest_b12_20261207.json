@@ -1,0 +1,25 @@
+{
+  "schema_version": "collection_execution_manifest_v2",
+  "campaign_id": "sabesp_expansao_2026",
+  "campaign_revision": "b12_20261207",
+  "collection_round": "full_recollection_b11",
+  "prior_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b11_20261207.json",
+  "implementation_commit_l2": "pending_push",
+  "purpose": "candidate_corpus_recollection",
+  "promote_automatically": false,
+  "temporal": {
+    "since": "2022-05-02",
+    "planned_end": "2026-12-31",
+    "effective_until": "2026-12-07",
+    "timezone": "America/Sao_Paulo",
+    "frozen_at": "2026-12-07T10:15:00-03:00"
+  },
+  "rules_versions": {
+    "discovery_queries": "sabesp_target_queries_b11",
+    "discovery_query_policy": "campaign_target_only",
+    "document_acceptance": "document_acceptance_b12",
+    "pertinence": "target_pertinence_v2_1"
+  },
+  "backlog_primary": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "notes": "B.12: fila protegida contra overwrite; run_manifest com collection_round; matriz filtrada por rodada."
+}

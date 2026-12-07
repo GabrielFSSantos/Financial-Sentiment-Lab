@@ -53,19 +53,19 @@ def classify_campaign_row(
             "note": "multientidade_com_sabesp_substantiva",
         }
 
-    if emp_target or body_sabesp:
-        if not body_sabesp and emp_target:
-            return {
-                "pertinence_disposition": "inconclusive",
-                "review_bucket": "pertinence_review",
-                "target_view_eligible": "false",
-                "note": "empresa_csv_sabesp_sem_corpo_substantivo",
-            }
+    if body_sabesp and not body_other:
         return {
             "pertinence_disposition": "target_substantive",
             "review_bucket": "target_view_ok",
             "target_view_eligible": "true",
             "note": "heuristica_substantiva_corpo",
+        }
+    if emp_target and not body_sabesp:
+        return {
+            "pertinence_disposition": "inconclusive",
+            "review_bucket": "pertinence_review",
+            "target_view_eligible": "false",
+            "note": "empresa_csv_sabesp_sem_corpo_substantivo",
         }
 
     if body_other:

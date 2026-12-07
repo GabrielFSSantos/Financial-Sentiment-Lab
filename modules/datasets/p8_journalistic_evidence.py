@@ -85,14 +85,14 @@ def load_url_attempt_index(*, campaign_id: str, run_id: str) -> dict[str, dict[s
                 rid = str(row.get("record_id") or "").strip()
                 url_key = normalize_url(str(row.get("url") or ""))
                 if rid:
-                    key = f"id:{rid}"
-                    prev = by_record.get(key)
+                    record_key = f"id:{rid}"
+                    prev = by_record.get(record_key)
                     if prev and (
                         prev.get("outcome") != row.get("outcome")
                         or prev.get("text_sha256") != row.get("text_sha256")
                     ):
                         row = {**row, "supersedes": prev.get("attempt_id"), "attempt_conflict": True}
-                    by_record[key] = row
+                    by_record[record_key] = row
                 if url_key:
                     ukey = f"url:{url_key}"
                     prev_u = by_record.get(ukey)

@@ -1036,7 +1036,47 @@ def _drupal_fulltext(
     report.stop_reason = stop_reason or (
         "drupal_fulltext_exhausted" if report.routes_exhausted else "drupal_fulltext_cap"
     )
+    _merge_sitemap_supplement(
+        scraping=scraping,
+        queries=queries,
+        timeout=timeout,
+        hits=hits,
+        seen=seen,
+        report=report,
+    )
     return hits, report
+
+
+def _merge_sitemap_supplement(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    hits: list[SearchHit],
+    seen: set[str],
+    report: DiscoveryReport,
+) -> None:
+    """Anexa URLs do sitemap quando configurado (comum em portais Drupal)."""
+    if not scraping.get("sitemap_supplement"):
+        return
+    since_date = _parse_iso_date(str(scraping.get("listing_since", scraping.get("sitemap_since", ""))[:10]))
+    until_date = _parse_iso_date(str(scraping.get("listing_until", scraping.get("sitemap_until", ""))[:10]))
+    extra = _sitemap_query(scraping=scraping, queries=queries, timeout=timeout)
+    added = 0
+    for hit in extra:
+        if hit.url in seen:
+            continue
+        item_date = _date_from_article_url(hit.url) or _parse_iso_date((hit.published or "")[:10])
+        if item_date and since_date and item_date < since_date:
+            continue
+        if item_date and until_date and item_date > until_date:
+            continue
+        seen.add(hit.url)
+        hits.append(hit)
+        added += 1
+    report.routes.append("sitemap_supplement")
+    if added:
+        report.urls_found = len(hits)
 
 
 def _rss_feed(
@@ -1180,18 +1220,14 @@ def _html_listing(
                 stopped_no_progress = True
                 break
     if scraping.get("sitemap_supplement"):
-        extra = _sitemap_query(scraping=scraping, queries=queries, timeout=timeout)
-        for hit in extra:
-            if hit.url in seen:
-                continue
-            item_date = _date_from_article_url(hit.url) or _parse_iso_date((hit.published or "")[:10])
-            if item_date and since_date and item_date < since_date:
-                continue
-            if item_date and until_date and item_date > until_date:
-                continue
-            seen.add(hit.url)
-            hits.append(hit)
-        report.routes.append("sitemap_supplement")
+        _merge_sitemap_supplement(
+            scraping=scraping,
+            queries=queries,
+            timeout=timeout,
+            hits=hits,
+            seen=seen,
+            report=report,
+        )
     finalize_discovery_report(
         report,
         hits,
