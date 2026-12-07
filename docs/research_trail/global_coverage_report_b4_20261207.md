@@ -8,7 +8,8 @@
 
 ### `agencia_brasil`
 - complete_for_defined_routes: 12
-- not_executed: 44
+- no_candidates_found: 5
+- not_executed: 39
 
 ### `agencia_publica`
 - complete_for_defined_routes: 14
@@ -16,8 +17,8 @@
 - not_executed: 33
 
 ### `arsesp`
-- candidates_none_eligible: 12
-- discovery_incomplete: 12
+- candidates_none_eligible: 11
+- discovery_incomplete: 13
 - not_executed: 32
 
 ### `cetesb`
@@ -30,16 +31,16 @@
 - recovery_incomplete: 5
 
 ### `exame`
-- complete_for_defined_routes: 15
-- not_executed: 41
+- complete_for_defined_routes: 17
+- not_executed: 39
 
 ### `g1_economia`
 - discovery_incomplete: 3
 - not_executed: 53
 
 ### `infomoney`
-- complete_for_defined_routes: 3
-- not_executed: 53
+- complete_for_defined_routes: 6
+- not_executed: 50
 
 ### `midia_ninja`
 - complete_for_defined_routes: 18
@@ -47,16 +48,16 @@
 - not_executed: 33
 
 ### `money_times`
-- complete_for_defined_routes: 3
-- not_executed: 53
+- complete_for_defined_routes: 6
+- not_executed: 50
 
 ### `mp_sp`
 - discovery_incomplete: 12
 - not_executed: 44
 
 ### `sabesp_noticias`
-- complete_for_defined_routes: 1
 - not_executed: 55
+- partial_window_coverage: 1
 
 ### `sabesp_ri`
 - complete_for_defined_routes: 10

@@ -1,0 +1,143 @@
+{
+  "schema_version": "journalistic_q2_audit_bundle_v1",
+  "generated_at": "2026-12-07T00:21:56.506066-03:00",
+  "window": {
+    "since": "2023-04-01",
+    "until": "2023-06-30"
+  },
+  "runs": [
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "source": "infomoney",
+      "window_since": "2023-04-01",
+      "window_until": "2023-06-30",
+      "csv_path": "infomoney.csv",
+      "file_sha256": "3645591764ea1d2d93e86343a5ca6bdd129fc1e968697156311145e575bc8491",
+      "physical_lines_nonempty": 1592,
+      "logical_records": 50,
+      "header_lines_estimate": 1541,
+      "distinct_ids": 50,
+      "distinct_urls_normalized": 50,
+      "distinct_text_sha256": 50,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 50,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-04": 17,
+        "2023-05": 24,
+        "2023-06": 9
+      },
+      "by_empresa_top20": {
+        "Sabesp": 44,
+        "Copasa": 4,
+        "Sanepar": 2
+      },
+      "dedupe_keys_distinct": 50
+    },
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "source": "money_times",
+      "window_since": "2023-04-01",
+      "window_until": "2023-06-30",
+      "csv_path": "money_times.csv",
+      "file_sha256": "9c6368da8a2746bbc39568190c0ba21843fe5d2e5790296fb56fa7453116f73b",
+      "physical_lines_nonempty": 721,
+      "logical_records": 56,
+      "header_lines_estimate": 664,
+      "distinct_ids": 56,
+      "distinct_urls_normalized": 56,
+      "distinct_text_sha256": 56,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 56,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-04": 24,
+        "2023-05": 17,
+        "2023-06": 15
+      },
+      "by_empresa_top20": {
+        "Sabesp": 38,
+        "Copasa": 11,
+        "Sanepar": 7
+      },
+      "dedupe_keys_distinct": 56
+    },
+    {
+      "schema_version": "scrape_csv_run_audit_v1",
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "source": "exame",
+      "window_since": "2023-04-01",
+      "window_until": "2023-06-30",
+      "csv_path": "exame.csv",
+      "file_sha256": "207e90fa0fc46e3c1f76523239dbf4947ac668452a7e3414a7cb08c30957a624",
+      "physical_lines_nonempty": 291,
+      "logical_records": 21,
+      "header_lines_estimate": 269,
+      "distinct_ids": 21,
+      "distinct_urls_normalized": 21,
+      "distinct_text_sha256": 21,
+      "duplicate_id_count": 0,
+      "invalid_row_reports": 0,
+      "invalid_samples": [],
+      "empty_body_count": 0,
+      "title_only_count": 0,
+      "in_window_count": 21,
+      "out_window_count": 0,
+      "by_month": {
+        "2023-04": 13,
+        "2023-05": 4,
+        "2023-06": 4
+      },
+      "by_empresa_top20": {
+        "Sabesp": 20,
+        "Sanepar": 1
+      },
+      "dedupe_keys_distinct": 21
+    }
+  ],
+  "summary_table": [
+    {
+      "source": "infomoney",
+      "physical_lines_nonempty": 1592,
+      "logical_records": 50,
+      "distinct_ids": 50,
+      "distinct_urls_normalized": 50,
+      "distinct_text_sha256": 50,
+      "invalid_row_reports": 0,
+      "out_window_count": 0
+    },
+    {
+      "source": "money_times",
+      "physical_lines_nonempty": 721,
+      "logical_records": 56,
+      "distinct_ids": 56,
+      "distinct_urls_normalized": 56,
+      "distinct_text_sha256": 56,
+      "invalid_row_reports": 0,
+      "out_window_count": 0
+    },
+    {
+      "source": "exame",
+      "physical_lines_nonempty": 291,
+      "logical_records": 21,
+      "distinct_ids": 21,
+      "distinct_urls_normalized": 21,
+      "distinct_text_sha256": 21,
+      "invalid_row_reports": 0,
+      "out_window_count": 0
+    }
+  ]
+}

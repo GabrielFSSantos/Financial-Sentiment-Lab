@@ -1,0 +1,74 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.8",
+  "generated_at": "2026-12-07T00:28:00-03:00",
+  "git_head_l2_reference": "pending_commit",
+  "csv_audit_q2": {
+    "artifact": "docs/research_trail/audit_journalistic_2023q2_b8_20261207.json",
+    "finding": "contagens por linha física superestimam registros; corpos multilinha em CSV",
+    "logical_records": {
+      "infomoney": 50,
+      "money_times": 56,
+      "exame": 21
+    },
+    "physical_lines_nonempty": {
+      "infomoney": 1592,
+      "money_times": 721,
+      "exame": 291
+    },
+    "coverage": "discovery_incomplete nas três runs"
+  },
+  "backlog": {
+    "operational": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+    "snapshot_pre_q4": "docs/research_trail/historical_collection_backlog_operational_snapshot_20261207_pre_q4.json",
+    "engineering": [
+      "logical_csv_record_count via read_csv",
+      "lock O_EXCL supervisor",
+      "persistência atômica com tmp UUID",
+      "reconcile/generate sob lock",
+      "limite _MAX_ATTEMPTS_PER_JOB=5",
+      "jobs interrupted reenfileiráveis"
+    ],
+    "status_at_checkpoint": {
+      "exited": 5,
+      "queued": 35,
+      "running": 1,
+      "running_job": "infomoney::2023-Q4"
+    }
+  },
+  "matrix": {
+    "b7": "docs/research_trail/global_coverage_matrix_b7_20261206.json",
+    "b8": "docs/research_trail/global_coverage_matrix_b8_20261207.json",
+    "state_counts_b8": {
+      "complete_for_defined_routes": 93,
+      "partial_window_coverage": 1,
+      "discovery_incomplete": 43,
+      "recovery_incomplete": 7,
+      "no_candidates_found": 19,
+      "candidates_none_eligible": 11,
+      "not_executed": 610
+    }
+  },
+  "p6_readiness": "docs/research_trail/p6_readiness_by_source_b8_20261207.json",
+  "p8": {
+    "last_materialized": "p8_provisional_b6_20261206",
+    "b8_materialize": "pendente — exige evidência individual e gate reforçado"
+  },
+  "collections_active": {
+    "batch": "2023-Q4 infomoney,money_times,exame",
+    "log": "/tmp/fsl_b8_q4_batch.log",
+    "supervisor_pid_reference": 79744
+  },
+  "pending_b8_into_b9": [
+    "Concluir lote Q4 e executar Q1 (6 jobs jornalísticos)",
+    "Retomar discovery_incomplete Q2 com subdivisão temporal",
+    "CVM e Sabesp RI no backlog",
+    "Sentinelas AB/AP/G1/Valor/NINJA",
+    "Evidência documental individual no materializador P8",
+    "Gate P8 com testes negativos",
+    "Instrumento humano B.8 (missing_capture, famílias CVM–RI)",
+    "Materializar p8_provisional_b8 após gate",
+    "Investigar quatro conflitos G1 Q3"
+  ],
+  "continuity_prompt_wave": "B.9 — documento de continuidade da onda seguinte (repositório operacional privado do pesquisador)"
+}

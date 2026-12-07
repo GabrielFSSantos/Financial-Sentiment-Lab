@@ -1,0 +1,160 @@
+{
+  "schema_version": "p6_readiness_matrix_v2",
+  "generated_at": "2026-12-07T00:22:01.654259-03:00",
+  "source_manifest": "configs/campaigns/sabesp_expansao_2026/benchmark/acceptance_manifest.yaml",
+  "metrics_thresholds": {
+    "extraction": {
+      "precision_min": 0.95,
+      "recall_min": 0.95,
+      "f1_min": 0.95
+    },
+    "pertinence": {
+      "precision_min": 0.9,
+      "recall_min": 0.9,
+      "f1_min": 0.9
+    },
+    "critical_cases_pass_rate": 1.0
+  },
+  "sources": [
+    {
+      "source": "g1_economia",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "infomoney",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "money_times",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "valor",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "exame",
+      "development_status": "frozen_dev_partial",
+      "acceptance_status": "prospective_not_independent",
+      "acceptance_scientific_state": "prospective_not_independent",
+      "independence_proven": null,
+      "human_reference": "prospective_not_independent",
+      "benchmark_evidence": null,
+      "note": "independência não comprovada — ver benchmark_exposure_expansion_20261209.json"
+    },
+    {
+      "source": "agencia_brasil",
+      "development_status": "partial",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": "CSV piloto vazio — sentinela única no manifesto anterior"
+    },
+    {
+      "source": "midia_ninja",
+      "development_status": "frozen_dev_partial",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "agencia_publica",
+      "development_status": "frozen_dev_partial",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "sabesp_ri",
+      "development_status": "frozen_dev_partial",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": "docs/research_trail/wave_b_ri_identity_revalidated_20261206.json",
+      "note": null
+    },
+    {
+      "source": "arsesp",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "cetesb",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "mp_sp",
+      "development_status": "not_documented",
+      "acceptance_status": "not_documented",
+      "acceptance_scientific_state": null,
+      "independence_proven": null,
+      "human_reference": "not_documented",
+      "benchmark_evidence": null,
+      "note": null
+    },
+    {
+      "source": "cvm_ipe",
+      "development_status": "frozen_dev_partial",
+      "acceptance_status": "frozen_pending_evaluation",
+      "acceptance_scientific_state": "frozen_pending_evaluation",
+      "independence_proven": false,
+      "human_reference": "frozen_pending_evaluation",
+      "benchmark_evidence": "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json",
+      "note": "painel reservado Q2 — independência e métricas editoriais pendentes"
+    }
+  ]
+}
