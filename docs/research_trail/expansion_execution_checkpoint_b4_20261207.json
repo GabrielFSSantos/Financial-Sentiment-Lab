@@ -2,7 +2,7 @@
   "schema_version": "expansion_execution_checkpoint_v1",
   "wave": "B.4",
   "generated_at": "2026-12-07T00:00:00-03:00",
-  "git_reference_l2": "pending_commit",
+  "git_reference_l2": "a9451c41207a3227a18c36ed357b2feefdb37110",
   "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b3_20261206.json",
   "p8_build": {
     "build_id": "p8_provisional_b4_20261207",
