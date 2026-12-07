@@ -5,13 +5,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
+import tempfile
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from modules.datasets.p8_eligibility import assess_automated_eligibility
 from modules.datasets.p8_integrity_gate import run_p8_integrity_gate
 from modules.datasets.p8_materialize_inputs import _load_csv, load_build_inputs, resolve_all_inputs, sha_file
 from modules.datasets.document_views import classify_document_view
@@ -27,7 +30,7 @@ from modules.scrapers.schema.csv import normalize_url
 _CAMPAIGN = "sabesp_expansao_2026"
 _DEFAULT_INPUTS = (
     PROJECT_ROOT
-    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b2_20261212.json"
+    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b3_20261206.json"
 )
 _OFFICIAL_V2 = (
     PROJECT_ROOT / "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv"
@@ -53,24 +56,12 @@ def _pick_text_representative(members: list[dict[str, Any]]) -> str:
     return min(members, key=rank)["id"]
 
 
-def _is_quarantined(*, site_key: str, structural: str, body: str) -> str | None:
-    if structural in {"pdf_partial_revalidation", "empty_body"}:
-        return structural
-    if site_key == "cvm_ipe" and "partial" in structural:
-        return structural
-    if site_key == "cvm_ipe" and structural == "pdf_not_in_revalidation_index":
-        return None
-    if not body and site_key not in {"cvm_ipe"}:
-        return "empty_body"
-    return None
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--build-id", default="p8_provisional_b2_20261212")
+    parser.add_argument("--build-id", default="p8_provisional_b3_20261206")
     parser.add_argument(
         "--out-dir",
-        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b2_20261212",
+        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b3_20261206",
     )
     parser.add_argument("--inputs-manifest", type=Path, default=_DEFAULT_INPUTS)
     parser.add_argument("--allow-partial-input", action="store_true")
@@ -100,7 +91,9 @@ def main() -> int:
         print(json.dumps({"error": "missing_required_inputs", "inputs": missing_required}, indent=2))
         return 2
 
-    by_stable, by_record = load_merged_revalidation_index(_REVALIDATION, _COLLECTION)
+    by_stable, by_record, index_conflicts = load_merged_revalidation_index(
+        _REVALIDATION, _COLLECTION
+    )
     cvm_runs = sorted({e["run_id"] for e in input_meta if e["source"] == "cvm_ipe"})
     ri_runs = sorted({e["run_id"] for e in input_meta if e["source"] == "sabesp_ri"})
     family_reg = reconcile_cvm_ri_families(cvm_runs=cvm_runs, ri_runs=ri_runs)
@@ -114,7 +107,9 @@ def main() -> int:
     records: list[dict[str, Any]] = []
     ledger: list[dict[str, Any]] = []
     quarantine: list[dict[str, Any]] = []
+    structural_review: list[dict[str, Any]] = []
     quarantine_ids: set[str] = set()
+    review_ids: set[str] = set()
 
     eligible_states = {
         "eligible_for_provisional_build",
@@ -141,14 +136,15 @@ def main() -> int:
             url = row.get("url", "")
             body = (row.get("noticia") or "").strip()
             structural = "unknown"
+            link_method = ""
             if site_key == "cvm_ipe":
-                doc, _meth = link_csv_row_to_revalidation(
+                doc, link_method = link_csv_row_to_revalidation(
                     row_id=str(rid),
                     url=str(url),
                     by_record_id=by_record,
                     by_stable=by_stable,
                 )
-                structural = structural_status_from_revalidation(doc)
+                structural = structural_status_from_revalidation(doc, link_method=link_method)
                 if structural == "pdf_revalidation_unlinked":
                     structural = "pdf_not_in_revalidation_index"
             elif not body:
@@ -172,20 +168,47 @@ def main() -> int:
                 "family_id": fam_by_member.get(str(rid)),
                 "document_view": view.value,
                 "structural": structural,
+                "link_method": link_method or None,
                 "text_storage": f"inline://{text_sha}" if body else None,
                 "body": body,
                 "states": {
                     "recovery": "persisted_csv",
+                    "structural_integrity": "pending",
                     "scientific_acceptance": "not_approved",
                     "exposure": "provisional_collection",
                 },
             }
-            q_reason = _is_quarantined(site_key=site_key, structural=structural, body=body)
-            if q_reason:
+            decision = assess_automated_eligibility(
+                source=site_key,
+                structural=structural,
+                link_method=link_method or None,
+                body=body,
+                document_view=view.value,
+            )
+            rec["states"]["structural_integrity"] = decision.structural_state
+            rec["states"]["editorial_completeness"] = decision.editorial_state
+            if decision.quarantine_reason:
                 quarantine.append(
-                    {"id": rid, "reason": q_reason, "run_id": spec["run_id"], "source": site_key}
+                    {
+                        "id": rid,
+                        "reason": decision.quarantine_reason,
+                        "run_id": spec["run_id"],
+                        "source": site_key,
+                    }
                 )
                 quarantine_ids.add(str(rid))
+            elif decision.structural_review_reason:
+                structural_review.append(
+                    {
+                        "id": rid,
+                        "reason": decision.structural_review_reason,
+                        "run_id": spec["run_id"],
+                        "source": site_key,
+                        "structural": structural,
+                        "link_method": link_method or None,
+                    }
+                )
+                review_ids.add(str(rid))
             records.append(rec)
             ledger.append(
                 {
@@ -193,11 +216,19 @@ def main() -> int:
                     "action": "include_inventory",
                     "run_id": spec["run_id"],
                     "source": site_key,
-                    "quarantined": bool(q_reason),
+                    "quarantined": str(rid) in quarantine_ids,
+                    "structural_review": str(rid) in review_ids,
+                    "eligible_automated": decision.eligible_for_dataset
+                    and str(rid) not in quarantine_ids
+                    and str(rid) not in review_ids,
                 }
             )
 
-    eligible_records = [r for r in records if str(r["id"]) not in quarantine_ids]
+    eligible_records = [
+        r
+        for r in records
+        if str(r["id"]) not in quarantine_ids and str(r["id"]) not in review_ids
+    ]
 
     text_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for rec in eligible_records:
@@ -254,38 +285,40 @@ def main() -> int:
     for rec in eligible_records:
         layers[str(rec["document_view"])] += 1
 
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix="p8_staging_", dir=out_dir.parent))
 
-    inv_path = out_dir / "inventory.jsonl"
-    with inv_path.open("w", encoding="utf-8") as handle:
+    with (staging / "inventory.jsonl").open("w", encoding="utf-8") as handle:
         for rec in records:
             slim = {k: v for k, v in rec.items() if k != "body"}
             handle.write(json.dumps(slim, ensure_ascii=False) + "\n")
 
-    ds_path = out_dir / "dataset.jsonl"
-    with ds_path.open("w", encoding="utf-8") as handle:
+    with (staging / "dataset.jsonl").open("w", encoding="utf-8") as handle:
         for rec in eligible_records:
             handle.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    with (out_dir / "eligible_dataset.jsonl").open("w", encoding="utf-8") as handle:
+    with (staging / "eligible_dataset.jsonl").open("w", encoding="utf-8") as handle:
         for rec in eligible_records:
             handle.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    (out_dir / "deduplicated_view.jsonl").write_text(
+    (staging / "deduplicated_view.jsonl").write_text(
         "\n".join(json.dumps(x, ensure_ascii=False) for x in dedup_view) + ("\n" if dedup_view else ""),
         encoding="utf-8",
     )
-    (out_dir / "families.json").write_text(
+    (staging / "families.json").write_text(
         json.dumps(family_reg, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    with (out_dir / "inclusion_ledger.jsonl").open("w", encoding="utf-8") as handle:
+    with (staging / "inclusion_ledger.jsonl").open("w", encoding="utf-8") as handle:
         for row in ledger:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
-    with (out_dir / "quarantine.jsonl").open("w", encoding="utf-8") as handle:
+    with (staging / "quarantine.jsonl").open("w", encoding="utf-8") as handle:
         for row in quarantine:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with (staging / "structural_review.jsonl").open("w", encoding="utf-8") as handle:
+        for row in structural_review:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    input_manifest_path = out_dir / "input_runs_manifest.json"
+    input_manifest_path = staging / "input_runs_manifest.json"
     input_manifest_path.write_text(
         json.dumps(
             {
@@ -301,9 +334,10 @@ def main() -> int:
     )
 
     quality = {
-        "schema_version": "p8_quality_v2",
+        "schema_version": "p8_quality_v3",
         "inventory_physical_records": len(records),
         "eligible_physical_records": len(eligible_records),
+        "structural_review_count": len(structural_review),
         "distinct_ids_inventory": len({r["id"] for r in records}),
         "distinct_ids_eligible": len({r["id"] for r in eligible_records}),
         "distinct_text_sha256_eligible": len(
@@ -316,23 +350,31 @@ def main() -> int:
             for r in records
             if r["source"] == "cvm_ipe" and "not_in_revalidation" in str(r["structural"])
         ),
+        "cvm_index_conflicts": len(index_conflicts),
         "layers_eligible": dict(layers),
-        "dataset_semantics": "dataset.jsonl contém apenas registros elegíveis (fora da quarentena)",
+        "dataset_semantics": (
+            "dataset.jsonl = elegíveis automatizados (exclui quarentena e revisão estrutural)"
+        ),
+        "global_coverage_ref": "docs/research_trail/global_coverage_matrix_b3_20261206.json",
     }
-    (out_dir / "quality_report.json").write_text(
+    (staging / "quality_report.json").write_text(
         json.dumps(quality, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    (out_dir / "comparison_official_v2.json").write_text(
+    (staging / "comparison_official_v2.json").write_text(
         json.dumps(comparison, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
     manifest = {
-        "schema_version": "expansion_p8_v3",
+        "schema_version": "expansion_p8_v4",
         "build_id": args.build_id,
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "promote_automatically": False,
         "p8_state": "dataset_materialized",
-        "prior_builds": ["p8_partial_20261210", "p8_provisional_20261211"],
+        "prior_builds": [
+            "p8_partial_20261210",
+            "p8_provisional_20261211",
+            "p8_provisional_b2_20261212",
+        ],
         "build_contract": {
             "purpose": build_spec.get("purpose"),
             "require_official_v2_comparison": bool(build_spec.get("require_official_v2_comparison", True)),
@@ -341,6 +383,7 @@ def main() -> int:
         "counts": {
             "inventory_physical_records": len(records),
             "eligible_physical_records": len(eligible_records),
+            "structural_review_count": len(structural_review),
             "physical_records": len(eligible_records),
             "distinct_ids": len({r["id"] for r in eligible_records}),
             "distinct_text_sha256": quality["distinct_text_sha256_eligible"],
@@ -364,21 +407,31 @@ def main() -> int:
         "families.json",
         "inclusion_ledger.jsonl",
         "quarantine.jsonl",
+        "structural_review.jsonl",
         "input_runs_manifest.json",
         "quality_report.json",
         "comparison_official_v2.json",
     ):
-        artifact_sha[name] = sha_file(out_dir / name)
+        artifact_sha[name] = sha_file(staging / name)
     manifest["artifact_sha256"] = artifact_sha
-    manifest_path = out_dir / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    (staging / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     gate = {"skipped": True}
     if not args.skip_gate:
-        gate = run_p8_integrity_gate(build_dir=out_dir, manifest=manifest)
+        gate = run_p8_integrity_gate(build_dir=staging, manifest=manifest)
+    if not gate.get("ok", True):
+        print(json.dumps({"error": "gate_failed", "staging": str(staging), "gate": gate}, indent=2))
+        return 3
+
+    if out_dir.exists():
+        raise SystemExit(f"refusing to publish over existing build: {out_dir}")
+    shutil.move(str(staging), str(out_dir))
+    manifest_path = out_dir / "manifest.json"
     print(manifest_path)
     print(json.dumps({"counts": manifest["counts"], "gate_ok": gate.get("ok")}, indent=2))
-    return 0 if gate.get("ok", True) else 3
+    return 0
 
 
 if __name__ == "__main__":

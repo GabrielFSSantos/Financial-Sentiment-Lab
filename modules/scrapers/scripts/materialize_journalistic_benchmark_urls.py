@@ -16,10 +16,8 @@ import yaml
 
 import hashlib
 
-from modules.datasets.benchmark_protection import (
-    exclusion_reason,
-    load_protection_manifest,
-)
+from modules.datasets.benchmark_protection import BenchmarkProtectionError, exclusion_reason
+from modules.datasets.protection_load import load_protection_for_development
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.portal_hosts import portal_key_for_url
 
@@ -68,9 +66,26 @@ def main() -> int:
         default="configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json",
         type=Path,
     )
+    parser.add_argument(
+        "--skip-freshness",
+        action="store_true",
+        help="Somente offline/CI sem fontes formation",
+    )
     args = parser.parse_args()
 
-    protection = load_protection_manifest(PROJECT_ROOT / args.protection_manifest, required=True)
+    manifest_path = PROJECT_ROOT / args.protection_manifest
+    try:
+        protection = load_protection_for_development(
+            manifest_path,
+            require_freshness=not args.skip_freshness,
+        )
+    except BenchmarkProtectionError:
+        if args.skip_freshness:
+            from modules.datasets.benchmark_protection import load_protection_manifest
+
+            protection = load_protection_manifest(manifest_path, required=True)
+        else:
+            raise
     rows = _load_rows(PROJECT_ROOT / args.strict_csv)
     by_portal: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:

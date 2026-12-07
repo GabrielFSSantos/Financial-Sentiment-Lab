@@ -43,6 +43,7 @@ def run_p8_integrity_gate(
         "families.json",
         "inclusion_ledger.jsonl",
         "quarantine.jsonl",
+        "structural_review.jsonl",
         "input_runs_manifest.json",
         "manifest.json",
         "quality_report.json",
@@ -79,6 +80,10 @@ def run_p8_integrity_gate(
     overlap_q = quarantine_ids & dataset_ids
     if overlap_q:
         errors.append(f"dataset contém {len(overlap_q)} IDs em quarentena")
+    review_ids = _load_jsonl_ids(build_dir / "structural_review.jsonl")
+    overlap_r = review_ids & dataset_ids
+    if overlap_r:
+        errors.append(f"dataset contém {len(overlap_r)} IDs em revisão estrutural")
 
     contract = manifest.get("build_contract") or {}
     require_cmp = bool(contract.get("require_official_v2_comparison", False))

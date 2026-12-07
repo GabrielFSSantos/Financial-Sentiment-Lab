@@ -69,9 +69,10 @@ def _collection_row_to_revalidation_doc(row: dict[str, Any]) -> dict[str, Any]:
 
 def load_merged_revalidation_index(
     *paths: Path,
-) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, str]]]:
     """Mescla revalidação PDF histórica com coleções vinculadas por record_id."""
     merged_docs: dict[str, dict[str, Any]] = {}
+    conflicts: list[dict[str, str]] = []
     for path in paths:
         if not path.is_file():
             continue
@@ -83,6 +84,17 @@ def load_merged_revalidation_index(
                 if not rid:
                     continue
                 doc = _collection_row_to_revalidation_doc(row)
+                prior = merged_docs.get(rid)
+                if prior and prior.get("stable_id") and doc.get("stable_id"):
+                    if str(prior.get("stable_id")) != str(doc.get("stable_id")):
+                        conflicts.append(
+                            {
+                                "record_id": rid,
+                                "path": path.as_posix(),
+                                "reason": "stable_id_conflict",
+                            }
+                        )
+                        continue
                 merged_docs[rid] = doc
             continue
         for doc in data.get("documents") or []:
@@ -91,14 +103,21 @@ def load_merged_revalidation_index(
                 continue
             enriched = dict(doc)
             enriched["expected_record_id"] = record_id_from_stable_id(sid)
-            merged_docs[enriched["expected_record_id"]] = enriched
+            rid = enriched["expected_record_id"]
+            prior = merged_docs.get(rid)
+            if prior and str(prior.get("stable_id", "")) != sid:
+                conflicts.append(
+                    {"record_id": rid, "path": path.as_posix(), "reason": "stable_id_conflict"}
+                )
+                continue
+            merged_docs[rid] = enriched
     by_stable: dict[str, dict[str, Any]] = {}
     by_record_id: dict[str, dict[str, Any]] = {}
     for rid, doc in merged_docs.items():
         if doc.get("stable_id"):
             by_stable[str(doc["stable_id"])] = doc
         by_record_id[rid] = doc
-    return by_stable, by_record_id
+    return by_stable, by_record_id, conflicts
 
 
 def link_csv_row_to_revalidation(
@@ -125,7 +144,13 @@ def link_csv_row_to_revalidation(
     return None, "unlinked"
 
 
-def structural_status_from_revalidation(doc: dict[str, Any] | None) -> str:
+def structural_status_from_revalidation(
+    doc: dict[str, Any] | None,
+    *,
+    link_method: str = "",
+) -> str:
+    if link_method == "rad_protocol_hint_unconfirmed":
+        return "identity_unconfirmed"
     if not doc:
         return "pdf_revalidation_unlinked"
     st = str(doc.get("status", ""))
@@ -176,7 +201,9 @@ def build_link_report(
                     "stable_id": (doc or {}).get("stable_id"),
                     "protocol": (doc or {}).get("protocol"),
                     "delivery_date": (doc or {}).get("delivery_date"),
-                    "structural_revalidation": structural_status_from_revalidation(doc),
+                    "structural_revalidation": structural_status_from_revalidation(
+                        doc, link_method=method
+                    ),
                     "documental_len": (doc or {}).get("documental_len"),
                 }
             )

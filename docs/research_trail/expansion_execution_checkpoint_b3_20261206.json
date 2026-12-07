@@ -1,0 +1,34 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v5",
+  "generated_at": "2026-12-06T21:20:00-03:00",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b2_20261212.json",
+  "wave": "B.3",
+  "global_coverage_matrix": "docs/research_trail/global_coverage_matrix_b3_20261206.json",
+  "nominal_cells": 784,
+  "p8_build": "p8_provisional_b3_20261206",
+  "p8_counts": {
+    "inventory": 431,
+    "eligible_automated": 253,
+    "structural_review_cvm": 178,
+    "quarantine": 0
+  },
+  "cvm_diagnosis": "docs/research_trail/cvm_structural_diagnosis_b3_20261206.json",
+  "collections_new": {
+    "infomoney_2023q3": "wave_b_journalistic_infomoney_2023q3_20261206",
+    "exame_2023q3": "wave_b_journalistic_exame_2023q3_20261206"
+  },
+  "human_review": {
+    "instrument_v3_preserved": "outputs/human_review/instrument_20261212/index.html",
+    "instrument_b3": "outputs/human_review/instrument_20261206_b3/index.html",
+    "manifest_b3": "docs/research_trail/human_review_instrument_manifest_20261206_b3.json",
+    "ready_exact": 201,
+    "blocked": 7
+  },
+  "harness_gate": "run-gate.sh 2x exit 0; PYTHONPYCACHEPREFIX no pycache harness",
+  "pending": [
+    "Evidência estrutural CVM por run para 178 pendentes",
+    "Coletas AB/NINJA/AP e retomadas matriz 2023-Q3",
+    "Build P8 sucessor com InfoMoney/Exame quando estáveis",
+    "7 tarefas humanas bloqueadas (família/partial capture)"
+  ]
+}

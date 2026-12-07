@@ -175,6 +175,7 @@ def _extra_batches() -> dict[str, list[dict]]:
         docs = {d["id"]: d for d in json.loads(cvm_rev.read_text(encoding="utf-8")).get("documents") or []}
         for pid in _PARTIAL_CVM:
             doc = docs.get(pid) or {}
+            body_hint = doc.get("documental_len")
             batches["lote_4_cvm_pdf_parcial"].append(
                 {
                     "id": pid,
@@ -182,13 +183,15 @@ def _extra_batches() -> dict[str, list[dict]]:
                     "batch": "lote_4_cvm_pdf_parcial",
                     "url": doc.get("url") or "",
                     "run_id": "wave_b_provisional_cvm_q1_20261209",
-                    "text_sha256": None,
+                    "text_sha256": doc.get("text_sha256"),
                     "task_kind": "cvm_pdf_partial",
+                    "documental_len": body_hint,
                 }
             )
     freeze_path = PROJECT_ROOT / "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json"
     if freeze_path.is_file():
         freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+        acceptance_run = str(freeze.get("acceptance_run") or "wave_b_provisional_cvm_q2_20261210")
         for doc in (freeze.get("documents") or []):
             batches["lote_5_cvm_reserva_aceitacao"].append(
                 {
@@ -196,7 +199,8 @@ def _extra_batches() -> dict[str, list[dict]]:
                     "source": "cvm_reserved_acceptance",
                     "batch": "lote_5_cvm_reserva_aceitacao",
                     "url": doc.get("url") or "",
-                    "run_id": "wave_b_provisional_cvm_q2_20261210",
+                    "run_id": acceptance_run,
+                    "text_sha256": doc.get("text_sha256"),
                 }
             )
     return batches

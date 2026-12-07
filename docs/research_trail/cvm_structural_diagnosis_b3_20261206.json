@@ -1,0 +1,1929 @@
+{
+  "schema_version": "cvm_structural_diagnosis_v1",
+  "inventory": "data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b2_20261212/inventory.jsonl",
+  "cvm_records": 213,
+  "counts_by_diagnosis": {
+    "pdf_complete_revalidation": 35,
+    "evidence_missing": 178
+  },
+  "index_conflicts": [],
+  "documents": [
+    {
+      "id": "cvm_ipe_b0d1c6eae1e7",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE250420240104530311-63",
+      "stable_id": "ipe_01444325042024010453031163_1"
+    },
+    {
+      "id": "cvm_ipe_c84fb59f9499",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290120240104532013-94",
+      "stable_id": "ipe_01444329012024010453201394_1"
+    },
+    {
+      "id": "cvm_ipe_da7659d58112",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290120240104532014-13",
+      "stable_id": "ipe_01444329012024010453201413_1"
+    },
+    {
+      "id": "cvm_ipe_ee629d05dbfc",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290120240104532013-90",
+      "stable_id": "ipe_01444329012024010453201390_1"
+    },
+    {
+      "id": "cvm_ipe_574c2e9c3cbf",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290120240104532013-95",
+      "stable_id": "ipe_01444329012024010453201395_1"
+    },
+    {
+      "id": "cvm_ipe_259972325fcd",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE211220230104529311-60",
+      "stable_id": "ipe_01444321122023010452931160_1"
+    },
+    {
+      "id": "cvm_ipe_697fa0e1f17d",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE211220230104529311-83",
+      "stable_id": "ipe_01444321122023010452931183_1"
+    },
+    {
+      "id": "cvm_ipe_043ce3c0f1d3",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290120240104532013-92",
+      "stable_id": "ipe_01444329012024010453201392_1"
+    },
+    {
+      "id": "cvm_ipe_49ecfeb4c5f7",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE011220230104530103-98",
+      "stable_id": "ipe_01444301122023010453010398_1"
+    },
+    {
+      "id": "cvm_ipe_93a13fff09d8",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE230320230104533711-50",
+      "stable_id": "ipe_01444323032023010453371150_1"
+    },
+    {
+      "id": "cvm_ipe_486e512fcd8c",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290220240104535112-82",
+      "stable_id": "ipe_01444329022024010453511282_1"
+    },
+    {
+      "id": "cvm_ipe_2c8beb5a7c70",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE150220240104533705-88",
+      "stable_id": "ipe_01444315022024010453370588_1"
+    },
+    {
+      "id": "cvm_ipe_151203243b79",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE010120240104533004-62",
+      "stable_id": "ipe_01444301012024010453300462_1"
+    },
+    {
+      "id": "cvm_ipe_821910fd83d3",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE100420240104537105-10",
+      "stable_id": "ipe_01444310042024010453710510_1"
+    },
+    {
+      "id": "cvm_ipe_e3d2e16f7831",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE110420240104537105-53",
+      "stable_id": "ipe_01444311042024010453710553_1"
+    },
+    {
+      "id": "cvm_ipe_3d42324a5edd",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE110420240204537204-91",
+      "stable_id": "ipe_01444311042024020453720491_2"
+    },
+    {
+      "id": "cvm_ipe_9ab4138443df",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE100420240104537105-01",
+      "stable_id": "ipe_01444310042024010453710501_1"
+    },
+    {
+      "id": "cvm_ipe_b689903aeb88",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE110420240104537105-43",
+      "stable_id": "ipe_01444311042024010453710543_1"
+    },
+    {
+      "id": "cvm_ipe_35bb4708212d",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE110420240104537204-87",
+      "stable_id": "ipe_01444311042024010453720487_1"
+    },
+    {
+      "id": "cvm_ipe_4ce91f920ba0",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE250420240104537314-49",
+      "stable_id": "ipe_01444325042024010453731449_1"
+    },
+    {
+      "id": "cvm_ipe_ea6026c2f097",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE250420240104537314-28",
+      "stable_id": "ipe_01444325042024010453731428_1"
+    },
+    {
+      "id": "cvm_ipe_f18b31fc749c",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE250420240104537314-32",
+      "stable_id": "ipe_01444325042024010453731432_1"
+    },
+    {
+      "id": "cvm_ipe_96a004b5157e",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE120320240104536310-80",
+      "stable_id": "ipe_01444312032024010453631080_1"
+    },
+    {
+      "id": "cvm_ipe_a5040e7af9e2",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE311220230104537212-61",
+      "stable_id": "ipe_01444331122023010453721261_1"
+    },
+    {
+      "id": "cvm_ipe_f101f1e21a13",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE311220230104537214-30",
+      "stable_id": "ipe_01444331122023010453721430_1"
+    },
+    {
+      "id": "cvm_ipe_537d87ff5df9",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE060320240104535712-01",
+      "stable_id": "ipe_01444306032024010453571201_1"
+    },
+    {
+      "id": "cvm_ipe_32dbf2a7e3cb",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE040320240104535513-66",
+      "stable_id": "ipe_01444304032024010453551366_1"
+    },
+    {
+      "id": "cvm_ipe_f84b023f385b",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE290220240104535513-64",
+      "stable_id": "ipe_01444329022024010453551364_1"
+    },
+    {
+      "id": "cvm_ipe_e8d5e52b7851",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE210320240104537314-33",
+      "stable_id": "ipe_01444321032024010453731433_1"
+    },
+    {
+      "id": "cvm_ipe_9a8f067cc0c7",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE210320240104537213-60",
+      "stable_id": "ipe_01444321032024010453721360_1"
+    },
+    {
+      "id": "cvm_ipe_7a43a5e569d5",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE150320240104537314-39",
+      "stable_id": "ipe_01444315032024010453731439_1"
+    },
+    {
+      "id": "cvm_ipe_8a59bcd250a4",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE220320240104537314-41",
+      "stable_id": "ipe_01444322032024010453731441_1"
+    },
+    {
+      "id": "cvm_ipe_785ca2b82d75",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE210320240104537314-32",
+      "stable_id": "ipe_01444321032024010453731432_1"
+    },
+    {
+      "id": "cvm_ipe_36aed6a48a04",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE210320240104537213-57",
+      "stable_id": "ipe_01444321032024010453721357_1"
+    },
+    {
+      "id": "cvm_ipe_d7137d4657dc",
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "link_method": "record_id_stable_hash",
+      "structural": "pdf_complete_revalidation",
+      "diagnosis": "pdf_complete_revalidation",
+      "protocol_hint": "014443IPE010220240104535704-96",
+      "stable_id": "ipe_01444301022024010453570496_1"
+    },
+    {
+      "id": "cvm_ipe_dc98cd36ae3d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1a685d6e223f",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_8f455b3c4230",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_37a328177e9b",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_22f43e0bfa26",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_83eadaff7d82",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_007eb54a6932",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_144d05bc48ca",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d22aad1911f2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_8f1dc1f28609",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3952ff5cc802",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_27a0599d33ca",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_62ea3c847a27",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_4752d4be19e3",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0b3e12dc2915",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_627a8f51ce7a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1cbc6ae11a78",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1c189c751b1e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_76a380f996e6",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0e653bf70db0",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_503769f7d6a5",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3ece8eb15fa8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_8d99b5d41cc7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_044ec6d95cbf",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a025cb9485af",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_099dd32650d7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_fba7ed0af9f8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_2ab4d00759ce",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0298b54e415a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_ed435942cf78",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f7367de4718d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e9427fe7778a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a9d8d2505f7d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c1a1d71cfdd2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_aec3d7cf52e3",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_fdbfeb66faf2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b53f60a06ed9",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_970129a8ea11",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d86424bfd469",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b2d8c1040c21",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c761a0db9ce9",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_66845554c05e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c34f3e9a4a12",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c73d2de6df8c",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_9fd16addd23e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_ac698780803a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_885fa446f4c7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_32ff6006b717",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_85c27441ffd5",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a094f0c4cd28",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e48305c0bd30",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_cec147eb1601",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_8f82bac76d03",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_521431f19cce",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_69eae2066f3a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_cc0a0c01490f",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_84263dc89b39",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a66fc6e0bda8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_34e595e09681",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_98093414ec2d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a827e840f80e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_928da7556737",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_bfab55376bce",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_9bf41b25a8d5",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c869ed2ed10d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e63b280132b9",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a1ec3d43fe64",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f7cbe2503187",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a7ba2f019bf8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_aab068181170",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_180ea84ef443",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d2649df8eb3e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_6a83d8732a15",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_4d1e6fc9ee81",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_59ee4add6ab1",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_bfea24270f74",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_edad96e723da",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0c59ff2f716c",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1659c1be100e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_086d646481ea",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a9694092bb40",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d1f6f467ad6e",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e3ff61a6f800",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_77c04d47550d",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_969932d33d26",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3424e70a421f",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0a2e24388374",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_7f6004894e38",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_712935ff6e4b",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_54529d2f7eec",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_55d6bbb1ce45",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_87bcd41a91d7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_00b11c981a80",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_eb3253e58b85",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d9698e821a36",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_207f424a3420",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_4c64cc551349",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_936a27ae9ac6",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_26e83ee03abc",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_5f58ed581850",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0ca61edbc26c",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b564c2b75fd2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_5055484d7c02",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f17e1cd873b7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3c074df3d073",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_bb9e1095d06a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e0b4479d1825",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_2eabb9b7e46f",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_7072b6c3427a",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_392d168a2815",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_4bd63c6daa84",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_fea46bf4fe62",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_ec013d476c37",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_da90ad434181",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e720694c2ecb",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_01cfe8ef8400",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_00eb94c56aa8",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_dfad2e710fa2",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_ecae2bd98356",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_88dc11a09ab6",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_df4e6365f4cb",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_d079ac506cd7",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_943f07500b0b",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_754ae51687a4",
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b72f82ac87af",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_28c3931cf10f",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0b49f590af11",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_32d22856bb1d",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_02cb1b900dc3",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_027d3735af49",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_65313c406e9b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_345bb5cb9f87",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_be459a039c6c",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_087fae5de412",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b177ec220c6b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_2f7f0aa5868a",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a1ace842f9ea",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_9f18422398da",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_2b0f2b9631f4",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_6dbb42ebb4b8",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_4d95ec77ff42",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_8ad27211828b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_17561fab2b69",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1a2468cacf8d",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_941c78586cdc",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_2023fb244d27",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_6ffd36498eab",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a143a7134be5",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_bb0ea38c1a44",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_cf0e99b2aa7e",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3c0ca7a34183",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e6ec9d50c86b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b44101897c7c",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_e899afade34b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_de868ceda0f1",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_952fe534987e",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_856e70f13082",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a620c4207ad5",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f7be6b1ae40a",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_a96da2446f1e",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_147d1394cf80",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f843314a612e",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_6996e78775bf",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_cd95f7d2e218",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_adf13096121e",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_630e14a42df1",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_b6a54562b6f4",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_c055ff0cc0ae",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_6bb1e7d37cdf",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_594a1ed2da9b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_1302ac5155c1",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_f0a8e07aa8fa",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_74b0a771cb2b",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_3a4611884859",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_0e9f592e0dcd",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_eaf0ad6dd65a",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_637bcd5e0695",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    },
+    {
+      "id": "cvm_ipe_77aa54b192d1",
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "link_method": "unlinked",
+      "structural": "pdf_not_in_revalidation_index",
+      "diagnosis": "evidence_missing",
+      "protocol_hint": null,
+      "stable_id": null
+    }
+  ]
+}

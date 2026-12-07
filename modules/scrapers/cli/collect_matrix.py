@@ -351,10 +351,26 @@ def main(argv: list[str] | None = None) -> int:
             )
             atomic_write_json(summary_path, summary)
             planned, finished = _planned_cells(sites, windows, completed, log)
-            sci_incomplete = int(summary.get("operational", {}).get("cells_discovery_incomplete", 0))
+            op = summary.get("operational") or {}
+            sci_incomplete = int(op.get("cells_discovery_incomplete", 0))
             cell_errors = any(e.get("status") == "error" for e in log)
+            scope_logged = int(op.get("cells_logged", 0))
+            scope_planned = int(op.get("cells_planned_scope") or summary.get("cells_planned") or 0)
+            summary["certification_scope"] = {
+                "mode": args.exit_mode,
+                "call_sites": sites,
+                "call_windows": len(windows),
+                "matrix_scope": summary.get("matrix_scope"),
+            }
             if args.exit_mode == "strict":
                 if finished < planned or cell_errors or sci_incomplete > 0:
+                    exit_code = max(exit_code, 1)
+                if scope_planned and scope_logged < scope_planned:
+                    exit_code = max(exit_code, 1)
+                hist_errors = any(
+                    e.get("status") == "error" for e in (summary.get("entries") or [])
+                )
+                if hist_errors:
                     exit_code = max(exit_code, 1)
             elif cell_errors:
                 exit_code = max(exit_code, 1)
