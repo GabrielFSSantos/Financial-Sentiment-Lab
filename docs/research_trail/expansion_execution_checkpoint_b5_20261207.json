@@ -1,0 +1,68 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.5",
+  "generated_at": "2026-12-06T22:21:00-03:00",
+  "git_reference_l2": "pending_push",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b4_20261207.json",
+  "git_tracking": {
+    "ahead_resolved": true,
+    "note": "origin/main atualizado via git fetch HTTPS; divergência ahead 33/34 era ref local obsoleta (SSH)"
+  },
+  "security": {
+    "gitleaks_git": 0,
+    "gitleaks_no_git_b4_findings": 58,
+    "classification": "docs/research_trail/gitleaks_classification_b5_20261207.json"
+  },
+  "p8_build": {
+    "build_id": "p8_provisional_b5_20261207",
+    "inputs_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b5_20261207.json",
+    "inventory_physical_records": 558,
+    "eligible_physical_records": 558,
+    "structural_review_count": 0,
+    "promote_automatically": false
+  },
+  "collections_2023_q3": {
+    "wave_b_journalistic_agencia_brasil_2023q3_20261207": {
+      "rows": 0,
+      "cells": 3,
+      "exit": 0,
+      "diagnosis": "no_candidates_under_routes_executed"
+    },
+    "wave_b_journalistic_agencia_publica_2023q3_20261207": {
+      "rows": 0,
+      "cells": 3,
+      "exit": 0
+    },
+    "wave_b_journalistic_midia_ninja_2023q3_20261207": {
+      "rows": 3,
+      "cells": 3,
+      "exit": 0
+    },
+    "wave_b_journalistic_g1_resume_2023q3_20261207": {
+      "status": "in_progress_or_pending_at_checkpoint"
+    },
+    "wave_b_journalistic_valor_resume_2023q3_20261207": {
+      "status": "in_progress_or_pending_at_checkpoint"
+    }
+  },
+  "global_coverage_matrix": {
+    "path": "docs/research_trail/global_coverage_matrix_b5_20261207.json",
+    "complete_for_defined_routes": 85,
+    "partial_window_coverage": 1,
+    "discovery_incomplete": 42,
+    "recovery_incomplete": 7,
+    "no_candidates_found": 17,
+    "candidates_none_eligible": 12,
+    "not_executed": 620,
+    "delta_complete_vs_b4": -1,
+    "delta_complete_reason": "correção partial_window_coverage (não preservação artificial de 86)"
+  },
+  "human_review": {
+    "instrument": "outputs/human_review/instrument_20261207_b5/index.html",
+    "manifest": "docs/research_trail/human_review_instrument_manifest_20261207_b5.json",
+    "tasks_ready": 206,
+    "tasks_blocked": 2,
+    "usage": "docs/research_trail/human_review_usage_b5_20261207.md"
+  },
+  "p6_state": "frozen_pending_evaluation"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "gitleaks_classification_v1",
+  "generated_at": "2026-12-06T22:20:00-03:00",
+  "context": "Onda B.5 — classificação segura (sem valores de segredo)",
+  "scopes": {
+    "git_tracked_repo": {
+      "command": "gitleaks detect --source Financial-Sentiment-Lab --redact",
+      "findings": 0,
+      "classification": "clean"
+    },
+    "no_git_worktree_b4": {
+      "command": "gitleaks detect --no-git (relatório B.4)",
+      "findings_reported": 58,
+      "note": "Inclui venv, outputs locais, caches e artefatos não publicados; não equivale ao histórico Git"
+    }
+  },
+  "no_git_inference": {
+    "synthetic_or_fixture": "maioria das regras genéricas em arquivos .py/.json de teste",
+    "local_outputs": "CSV/logs de scrape sob outputs/ e data/campaigns (não versionados)",
+    "hash_like_false_positive": "SHA256 hex em manifests e sidecars",
+    "published_in_git": 0,
+    "credential_real_confirmed": 0,
+    "pending_manual_review": 0
+  },
+  "canonical_gate": "gitleaks detect no modo required no pipeline de audit do projeto (ver scripts/audit_project.sh)"
+}

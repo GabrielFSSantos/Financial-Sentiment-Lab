@@ -5,33 +5,83 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.benchmark.cvm_identity import record_id_from_stable_id
 from modules.scrapers.schema.document_meta import default_sidecar_path
 
 
-def _iter_sidecar_lines(path: Path):
+@dataclass(frozen=True)
+class SidecarLineError:
+    path: str
+    line_number: int
+    error_type: str
+
+
+_SIDECAR_PARSE_ERRORS: list[SidecarLineError] = []
+
+
+def load_sidecar_parse_errors() -> list[SidecarLineError]:
+    return list(_SIDECAR_PARSE_ERRORS)
+
+
+def _iter_sidecar_lines(path: Path) -> Iterator[dict[str, Any]]:
     if not path.is_file():
         return
+    rel = path.relative_to(PROJECT_ROOT).as_posix()
     with path.open(encoding="utf-8") as handle:
-        for line in handle:
+        for line_no, line in enumerate(handle, start=1):
             line = line.strip()
             if not line:
                 continue
             try:
-                yield json.loads(line)
+                payload = json.loads(line)
             except json.JSONDecodeError:
+                _SIDECAR_PARSE_ERRORS.append(
+                    SidecarLineError(path=rel, line_number=line_no, error_type="json_decode")
+                )
                 continue
+            if isinstance(payload, dict):
+                yield payload
+
+
+def _rank_sidecar_candidate(
+    meta: dict[str, Any],
+    *,
+    run_id: str,
+    body_text_sha256: str | None,
+) -> tuple[int, str]:
+    same_run = str(meta.get("_sidecar_run_id")) == run_id
+    rank = 0 if same_run else 2
+    ext = meta.get("extraction") or {}
+    st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
+    if st == "complete":
+        rank -= 1
+    side_hash = str(meta.get("text_sha256") or "").strip()
+    if body_text_sha256:
+        if side_hash and side_hash == body_text_sha256:
+            rank -= 2
+        elif side_hash and side_hash != body_text_sha256:
+            rank += 10
+    protocol = str(meta.get("protocol") or "").strip()
+    if protocol:
+        rank -= 0  # tie-breaker applied in sort key below
+    return rank, side_hash
 
 
 def load_cvm_sidecar_index(
     *,
     campaign_id: str,
     run_ids: set[str] | None = None,
+    reset_parse_errors: bool = True,
 ) -> dict[str, list[dict[str, Any]]]:
     """Índice record_id → entradas de sidecar (pode haver mais de uma run)."""
+    global _SIDECAR_PARSE_ERRORS
+    if reset_parse_errors:
+        _SIDECAR_PARSE_ERRORS = []
     by_record: dict[str, list[dict[str, Any]]] = defaultdict(list)
     meta_root = (
         PROJECT_ROOT
@@ -82,16 +132,48 @@ def link_csv_row_to_sidecar(
     entries = sidecar_index.get(rid) or []
     if not entries:
         return None, "sidecar_missing"
-    preferred = [e for e in entries if str(e.get("_sidecar_run_id")) == run_id]
-    pool = preferred or entries
-    if len(pool) > 1 and run_id:
-        pool = preferred
+
+    ranked = sorted(
+        entries,
+        key=lambda m: (
+            _rank_sidecar_candidate(m, run_id=run_id, body_text_sha256=body_text_sha256)[0],
+            str(m.get("protocol") or ""),
+            str(m.get("_sidecar_run_id") or ""),
+        ),
+    )
+    pool = [e for e in ranked if str(e.get("_sidecar_run_id")) == run_id] or ranked
+
+    # detect hash conflicts among pool
+    if body_text_sha256:
+        hashes = {
+            str(e.get("text_sha256") or "").strip()
+            for e in pool
+            if str(e.get("text_sha256") or "").strip()
+        }
+        if len(hashes) > 1:
+            return None, "text_sha256_conflict"
+        if hashes and body_text_sha256 not in hashes:
+            return None, "text_sha256_conflict"
+
     chosen = pool[0]
+    if len(pool) > 1:
+        proto = str(chosen.get("protocol") or "")
+        if any(str(e.get("protocol") or "") != proto for e in pool[1:]):
+            return None, "sidecar_identity_conflict"
+
+    same_run = str(chosen.get("_sidecar_run_id")) == run_id
+    method = "record_id_sidecar_same_run" if same_run else "record_id_sidecar_other_run"
     if body_text_sha256:
         side_hash = str(chosen.get("text_sha256") or "").strip()
-        if side_hash and side_hash != body_text_sha256:
+        if not side_hash:
+            return None, "text_sha256_missing_on_sidecar"
+        if side_hash != body_text_sha256:
             return None, "text_sha256_conflict"
-    method = "record_id_sidecar_same_run" if preferred else "record_id_sidecar_other_run"
+    stable = str(chosen.get("stable_id") or "").strip()
+    if stable:
+        expected = record_id_from_stable_id(stable)
+        if expected != rid:
+            return None, "stable_id_record_mismatch"
     return chosen, method
 
 

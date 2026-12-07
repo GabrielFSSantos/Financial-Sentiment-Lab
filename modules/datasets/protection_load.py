@@ -5,9 +5,12 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from modules.datasets.benchmark_protection import (
     BenchmarkProtectionError,
@@ -56,21 +59,71 @@ def validate_protection_freshness_attestation(
         raise BenchmarkProtectionError("schema da atestação deve ser protection_freshness_attestation_v1")
     if payload.get("revoked"):
         raise BenchmarkProtectionError("atestação revogada")
+    if payload.get("superseded_by"):
+        raise BenchmarkProtectionError("atestação substituída por versão mais recente")
+    for field in ("campaign_id", "scope", "purpose", "issuer", "issued_at"):
+        if not str(payload.get(field) or "").strip():
+            raise BenchmarkProtectionError(f"campo obrigatório ausente na atestação: {field}")
     expected_manifest = _sha256_file(manifest_path)
     declared_manifest = str(payload.get("protection_manifest_sha256") or "").strip().lower()
     if not declared_manifest or declared_manifest != expected_manifest:
         raise BenchmarkProtectionError("atestação não corresponde ao manifesto de proteção atual")
     if str(payload.get("campaign_id") or "").strip() != str(prot.raw.get("campaign_id") or "").strip():
         raise BenchmarkProtectionError("campaign_id da atestação diverge do manifesto")
-    purpose = str(payload.get("purpose") or "").strip()
-    if purpose and purpose != str(prot.purpose or "").strip():
+    if str(payload.get("purpose") or "").strip() != str(prot.purpose or "").strip():
         raise BenchmarkProtectionError("purpose da atestação diverge do manifesto")
     result = str(payload.get("validation_result") or "").strip().lower()
     if result not in {"ok", "passed"}:
         raise BenchmarkProtectionError("validation_result da atestação deve ser ok ou passed")
     source_hashes = payload.get("source_hashes")
-    if source_hashes is not None and not isinstance(source_hashes, dict):
-        raise BenchmarkProtectionError("source_hashes deve ser objeto quando presente")
+    if not isinstance(source_hashes, dict) or not source_hashes:
+        raise BenchmarkProtectionError("source_hashes obrigatório na atestação")
+    _validate_attestation_timestamps(payload)
+    _validate_attestation_source_hashes(source_hashes, prot=prot)
+
+
+def _validate_attestation_timestamps(payload: dict[str, Any]) -> None:
+    issued_raw = str(payload.get("issued_at") or "").strip()
+    try:
+        issued = datetime.fromisoformat(issued_raw.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise BenchmarkProtectionError("issued_at inválido na atestação") from exc
+    now = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    if issued.tzinfo is None:
+        issued = issued.replace(tzinfo=ZoneInfo("America/Sao_Paulo"))
+    if issued > now:
+        raise BenchmarkProtectionError("issued_at no futuro")
+    expires_raw = str(payload.get("expires_at") or "").strip()
+    if expires_raw:
+        try:
+            expires = datetime.fromisoformat(expires_raw.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise BenchmarkProtectionError("expires_at inválido na atestação") from exc
+        if expires.tzinfo is None:
+            expires = expires.replace(tzinfo=ZoneInfo("America/Sao_Paulo"))
+        if expires < now:
+            raise BenchmarkProtectionError("atestação expirada")
+
+
+def _validate_attestation_source_hashes(
+    source_hashes: dict[str, Any],
+    *,
+    prot: ProtectionManifest,
+) -> None:
+    _hex64 = re.compile(r"^[a-f0-9]{64}$")
+    field_map = {
+        "official_sampling_manifest_sha256": None,
+        "exposure_registry_sha256": None,
+        "holdout_news_ids_sha256": None,
+        "strict_corpus_sha256": None,
+    }
+    for key in field_map:
+        declared = str(source_hashes.get(key) or prot.raw.get(key) or "").strip().lower()
+        if not declared or not _hex64.match(declared):
+            raise BenchmarkProtectionError(f"hash ausente ou inválido na atestação: {key}")
+        manifest_declared = str(prot.raw.get(key) or "").strip().lower()
+        if manifest_declared and declared != manifest_declared:
+            raise BenchmarkProtectionError(f"hash diverge do manifesto de proteção: {key}")
 
 
 def default_freshness_sources() -> ProtectionFreshnessSources | None:

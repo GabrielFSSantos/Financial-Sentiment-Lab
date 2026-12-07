@@ -36,7 +36,7 @@ from modules.scrapers.schema.csv import normalize_url
 _CAMPAIGN = "sabesp_expansao_2026"
 _DEFAULT_INPUTS = (
     PROJECT_ROOT
-    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b4_20261207.json"
+    / "configs/campaigns/sabesp_expansao_2026/datasets/p8_build_inputs_b5_20261207.json"
 )
 _OFFICIAL_V2 = (
     PROJECT_ROOT / "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv"
@@ -64,10 +64,10 @@ def _pick_text_representative(members: list[dict[str, Any]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--build-id", default="p8_provisional_b4_20261207")
+    parser.add_argument("--build-id", default="p8_provisional_b5_20261207")
     parser.add_argument(
         "--out-dir",
-        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b4_20261207",
+        default="data/campaigns/sabesp_expansao_2026/datasets/candidates/p8_provisional_b5_20261207",
     )
     parser.add_argument("--inputs-manifest", type=Path, default=_DEFAULT_INPUTS)
     parser.add_argument("--allow-partial-input", action="store_true")
@@ -406,7 +406,7 @@ def main() -> int:
         "dataset_semantics": (
             "dataset.jsonl = elegíveis automatizados (exclui quarentena e revisão estrutural)"
         ),
-        "global_coverage_ref": "docs/research_trail/global_coverage_matrix_b4_20261207.json",
+        "global_coverage_ref": "docs/research_trail/global_coverage_matrix_b5_20261207.json",
     }
     (staging / "quality_report.json").write_text(
         json.dumps(quality, indent=2, ensure_ascii=False), encoding="utf-8"

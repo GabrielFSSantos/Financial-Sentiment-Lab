@@ -45,10 +45,15 @@ def _attempt_signature(run_id: str, entry: dict[str, Any]) -> tuple[str, str, st
     return run_id, since, until
 
 
-def _fix_windows(start: date, end: date) -> list[dict[str, Any]]:
+def _fix_windows(
+    start: date,
+    end: date,
+    *,
+    today: date | None = None,
+) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     y, m = start.year, start.month
-    today = _today_sp()
+    today = today or _today_sp()
     while (y, m) <= (end.year, end.month):
         last = monthrange(y, m)[1]
         w_start = date(y, m, 1)
@@ -210,8 +215,11 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
             best = (score, att, cov, status)
     assert best is not None
     _, chosen, cov, status = best
-    if cov == COVERAGE_COMPLETE_ROUTES and status == "ok":
+    covers_nominal = bool(chosen.get("_covers_nominal_window"))
+    if cov == COVERAGE_COMPLETE_ROUTES and status == "ok" and covers_nominal:
         state = "complete_for_defined_routes"
+    elif cov == COVERAGE_COMPLETE_ROUTES and status == "ok":
+        state = "partial_window_coverage"
     elif status == "error":
         state = "partial_failed_cells"
     elif cov:
@@ -232,14 +240,14 @@ def _consolidate_cell(attempts: list[dict[str, Any]], *, future: bool) -> dict[s
     }
 
 
-def build_matrix() -> dict[str, Any]:
+def build_matrix(*, reference_today: date | None = None) -> dict[str, Any]:
     campaign = load_campaign(_CAMPAIGN_YAML)
     defaults = campaign.run_defaults
     since = date.fromisoformat(str(defaults.get("since", "2022-05-02"))[:10])
     planned_end = date.fromisoformat(str(defaults.get("planned_end", "2026-12-31"))[:10])
     sites = list(campaign.sites)
     cell_index = _index_cell_artifacts(campaign)
-    windows = _fix_windows(since, planned_end)
+    windows = _fix_windows(since, planned_end, today=reference_today)
     cells: list[dict[str, Any]] = []
     summary_by_source: dict[str, dict[str, int]] = {}
     summary_by_year: dict[str, dict[str, int]] = {}

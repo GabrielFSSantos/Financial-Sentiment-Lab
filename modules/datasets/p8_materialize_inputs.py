@@ -72,6 +72,9 @@ def resolve_input_entry(spec: dict[str, Any], *, campaign: str) -> dict[str, Any
     elif not run_manifest_path.is_file():
         entry["state"] = "metadata_incomplete"
         entry["row_count"] = 0
+    elif not matrix_path.is_file():
+        entry["state"] = "metadata_incomplete"
+        entry["row_count"] = len(_load_csv(csv_path)) if csv_path.is_file() else 0
     else:
         entry["row_count"] = len(_load_csv(csv_path))
         if err_cells:

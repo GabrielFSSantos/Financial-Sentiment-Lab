@@ -60,6 +60,38 @@ def _load_capture_index(*, allowed_runs: set[str]) -> dict[str, dict[str, str]]:
     return index
 
 
+def _text_sha_for_id_run(index: dict[str, dict[str, str]], rid: str, run_id: str) -> str | None:
+    matches = [row for key, row in index.items() if key.startswith(f"{rid}|{run_id}|")]
+    if len(matches) == 1:
+        return str(matches[0].get("_text_sha256") or "") or None
+    return None
+
+
+def _text_sha_from_cvm_sidecar(record_id: str, run_id: str) -> str | None:
+    sidecar = (
+        PROJECT_ROOT
+        / f"outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/{run_id}/cvm_ipe_document_meta.jsonl"
+    )
+    if not sidecar.is_file():
+        return None
+    for line in sidecar.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if str(row.get("record_id") or "") == record_id:
+            sha = str(row.get("text_sha256") or "").strip()
+            return sha or None
+        quarantine_id = f"quarantine_{record_id.removeprefix('cvm_ipe_')}"
+        if str(row.get("record_id") or "") == quarantine_id:
+            sha = str(row.get("text_sha256") or "").strip()
+            return sha or None
+    return None
+
+
 def _resolve_row(task: dict, index: dict[str, dict[str, str]]) -> tuple[dict | None, str]:
     rid = task["id"]
     run_id = task.get("run_id") or task.get("preferred_run_id")
@@ -69,9 +101,19 @@ def _resolve_row(task: dict, index: dict[str, dict[str, str]]) -> tuple[dict | N
         if row:
             return row, "exact"
     if run_id and not ref_sha:
-        for key, row in index.items():
-            if key.startswith(f"{rid}|{run_id}|"):
-                return row, "run_hash_unspecified"
+        inferred = _text_sha_for_id_run(index, str(rid), str(run_id))
+        if inferred:
+            row = index.get(f"{rid}|{run_id}|{inferred}")
+            if row:
+                return row, "exact"
+        matches = [row for key, row in index.items() if key.startswith(f"{rid}|{run_id}|")]
+        if len(matches) == 1:
+            return matches[0], "exact_single_occurrence"
+        side_sha = _text_sha_from_cvm_sidecar(str(rid), str(run_id))
+        if side_sha:
+            row = index.get(f"{rid}|{run_id}|{side_sha}")
+            if row:
+                return row, "exact"
     return None, "missing_capture"
 
 
@@ -176,14 +218,16 @@ def _extra_batches() -> dict[str, list[dict]]:
         for pid in _PARTIAL_CVM:
             doc = docs.get(pid) or {}
             body_hint = doc.get("documental_len")
+            run_partial = "wave_b_provisional_cvm_q1_20261209"
+            tsha = doc.get("text_sha256") or _text_sha_from_cvm_sidecar(str(pid), run_partial)
             batches["lote_4_cvm_pdf_parcial"].append(
                 {
                     "id": pid,
                     "source": "cvm_ipe",
                     "batch": "lote_4_cvm_pdf_parcial",
                     "url": doc.get("url") or "",
-                    "run_id": "wave_b_provisional_cvm_q1_20261209",
-                    "text_sha256": doc.get("text_sha256"),
+                    "run_id": run_partial,
+                    "text_sha256": tsha,
                     "task_kind": "cvm_pdf_partial",
                     "documental_len": body_hint,
                 }
@@ -240,6 +284,7 @@ def main() -> int:
     exame_by_id = {r["id"]: r for r in exame.get("records") or []}
     inv_by_id = _load_inventory_by_id(PROJECT_ROOT / args.inventory)
     allowed_runs = {str(r.get("run_id")) for r in inv_by_id.values() if r.get("run_id")}
+    runs_root = PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/scrapers/runs"
     allowed_runs.update(
         {
             "wave_b_ninja_ap_2023",
@@ -248,6 +293,8 @@ def main() -> int:
             "wave_b_provisional_cvm_q2_20261210",
         }
     )
+    if runs_root.is_dir():
+        allowed_runs.update(p.name for p in runs_root.iterdir() if p.is_dir())
     csv_index = _load_capture_index(allowed_runs=allowed_runs)
 
     batches: dict[str, list[dict]] = {
@@ -292,15 +339,33 @@ def main() -> int:
         sections.append(f"<h1>{batch_name}</h1>")
         for task in tasks:
             if task.get("task_kind") == "cvm_ri_family_pair":
-                c_row, c_note = _resolve_row(
-                    {"id": task["cvm_id"], "run_id": task.get("cvm_run_id")},
-                    csv_index,
+                c_task = {
+                    "id": task["cvm_id"],
+                    "run_id": task.get("cvm_run_id"),
+                    "text_sha256": task.get("cvm_text_sha256")
+                    or _text_sha_for_id_run(
+                        csv_index, str(task["cvm_id"]), str(task.get("cvm_run_id"))
+                    )
+                    or _text_sha_from_cvm_sidecar(
+                        str(task["cvm_id"]), str(task.get("cvm_run_id"))
+                    ),
+                }
+                r_task = {
+                    "id": task["ri_id"],
+                    "run_id": task.get("ri_run_id"),
+                    "text_sha256": task.get("ri_text_sha256")
+                    or _text_sha_for_id_run(
+                        csv_index, str(task["ri_id"]), str(task.get("ri_run_id"))
+                    ),
+                }
+                c_row, c_note = _resolve_row(c_task, csv_index)
+                r_row, r_note = _resolve_row(r_task, csv_index)
+                ok_notes = {"exact", "exact_single_occurrence"}
+                note = (
+                    "exact"
+                    if c_note in ok_notes and r_note in ok_notes
+                    else "family_member_missing"
                 )
-                r_row, r_note = _resolve_row(
-                    {"id": task["ri_id"], "run_id": task.get("ri_run_id")},
-                    csv_index,
-                )
-                note = "exact" if c_note == "exact" and r_note == "exact" else "family_member_missing"
                 bind_stats[note] = bind_stats.get(note, 0) + 1
                 sections.append(
                     f"<section><h2>Família {html.escape(task['id'])}</h2>"
@@ -317,7 +382,7 @@ def main() -> int:
                 continue
             row, note = _resolve_row(task, csv_index)
             bind_stats[note] = bind_stats.get(note, 0) + 1
-            if note == "exact":
+            if note in {"exact", "exact_single_occurrence"}:
                 ready += 1
             else:
                 blocked += 1

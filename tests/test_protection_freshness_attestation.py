@@ -22,7 +22,17 @@ def test_attestation_rejects_wrong_manifest_hash(tmp_path) -> None:
                 "schema_version": "protection_freshness_attestation_v1",
                 "protection_manifest_sha256": "0" * 64,
                 "campaign_id": prot.raw.get("campaign_id"),
+                "scope": "development_benchmark_and_materialization",
+                "purpose": prot.purpose,
+                "issuer": "test",
+                "issued_at": "2026-01-01T00:00:00-03:00",
                 "validation_result": "ok",
+                "source_hashes": {
+                    "official_sampling_manifest_sha256": "a" * 64,
+                    "exposure_registry_sha256": "b" * 64,
+                    "holdout_news_ids_sha256": "c" * 64,
+                    "strict_corpus_sha256": "d" * 64,
+                },
             }
         ),
         encoding="utf-8",
