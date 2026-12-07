@@ -30,7 +30,9 @@ from modules.scrapers.benchmark.cvm_sidecar_evidence import (
     structural_status_from_sidecar,
     text_sha256_from_body,
 )
+from modules.datasets.p8_ri_evidence import link_ri_csv_row, load_ri_sidecar_index, structural_status_from_ri_meta
 from modules.scrapers.benchmark.families import reconcile_cvm_ri_families
+from modules.scrapers.campaign.target_pertinence import classify_campaign_row
 from modules.scrapers.schema.csv import normalize_url
 
 _CAMPAIGN = "sabesp_expansao_2026"
@@ -109,6 +111,9 @@ def main() -> int:
         campaign_id=_CAMPAIGN, run_ids=set(cvm_runs)
     )
     ri_runs = sorted({e["run_id"] for e in input_meta if e["source"] == "sabesp_ri"})
+    ri_sidecar_index = load_ri_sidecar_index(
+        campaign_id=_CAMPAIGN, run_ids=set(ri_runs)
+    )
     family_reg = reconcile_cvm_ri_families(cvm_runs=cvm_runs, ri_runs=ri_runs)
     fam_by_member: dict[str, str] = {}
     for fam in family_reg.get("families") or []:
@@ -121,8 +126,10 @@ def main() -> int:
     ledger: list[dict[str, Any]] = []
     quarantine: list[dict[str, Any]] = []
     structural_review: list[dict[str, Any]] = []
+    pertinence_review: list[dict[str, Any]] = []
     quarantine_ids: set[str] = set()
     review_ids: set[str] = set()
+    pertinence_review_ids: set[str] = set()
 
     eligible_states = {
         "eligible_for_provisional_build",
@@ -203,12 +210,18 @@ def main() -> int:
                     record_id=str(rid),
                     url=url,
                 )
-            elif (
-                site_key == "sabesp_ri"
-                and spec.get("purpose") == "institutional_ri"
-                and spec.get("state") in eligible_states
-            ):
-                structural = "institutional_ri_persisted"
+            elif site_key == "sabesp_ri" and spec.get("purpose") == "institutional_ri":
+                body_hash = text_sha256_from_body(body) if body else None
+                rmeta, rmethod = link_ri_csv_row(
+                    record_id=str(rid),
+                    run_id=str(spec["run_id"]),
+                    sidecar_index=ri_sidecar_index,
+                    body_text_sha256=body_hash,
+                )
+                structural = structural_status_from_ri_meta(rmeta)
+                link_method = rmethod
+                if rmethod == "text_sha256_conflict":
+                    structural = "institutional_ri_text_hash_conflict"
             else:
                 structural = "unknown"
             text_sha = hashlib.sha256(body.encode()).hexdigest() if body else ""
@@ -247,6 +260,23 @@ def main() -> int:
                 body=body,
                 document_view=view.value,
             )
+            pert_meta: dict[str, str] | None = None
+            if site_key in {
+                "infomoney",
+                "money_times",
+                "exame",
+                "g1_economia",
+                "valor",
+                "midia_ninja",
+                "agencia_brasil",
+                "agencia_publica",
+            }:
+                pert_meta = classify_campaign_row(
+                    empresa=str(row.get("empresa") or ""),
+                    body=body,
+                )
+                rec["pertinence_disposition"] = pert_meta["pertinence_disposition"]
+                rec["pertinence_bucket"] = pert_meta["review_bucket"]
             rec["states"]["structural_integrity"] = decision.structural_state
             rec["states"]["editorial_completeness"] = decision.editorial_state
             if decision.quarantine_reason:
@@ -271,6 +301,21 @@ def main() -> int:
                     }
                 )
                 review_ids.add(str(rid))
+            elif (
+                decision.eligible_for_dataset
+                and pert_meta
+                and pert_meta.get("target_view_eligible") == "false"
+            ):
+                pertinence_review.append(
+                    {
+                        "id": rid,
+                        "reason": pert_meta.get("pertinence_disposition"),
+                        "run_id": spec["run_id"],
+                        "source": site_key,
+                        "note": pert_meta.get("note"),
+                    }
+                )
+                pertinence_review_ids.add(str(rid))
             records.append(rec)
             ledger.append(
                 {
@@ -282,14 +327,17 @@ def main() -> int:
                     "structural_review": str(rid) in review_ids,
                     "eligible_automated": decision.eligible_for_dataset
                     and str(rid) not in quarantine_ids
-                    and str(rid) not in review_ids,
+                    and str(rid) not in review_ids
+                    and str(rid) not in pertinence_review_ids,
                 }
             )
 
     eligible_records = [
         r
         for r in records
-        if str(r["id"]) not in quarantine_ids and str(r["id"]) not in review_ids
+        if str(r["id"]) not in quarantine_ids
+        and str(r["id"]) not in review_ids
+        and str(r["id"]) not in pertinence_review_ids
     ]
 
     text_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -379,6 +427,9 @@ def main() -> int:
     with (staging / "structural_review.jsonl").open("w", encoding="utf-8") as handle:
         for row in structural_review:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with (staging / "pertinence_review.jsonl").open("w", encoding="utf-8") as handle:
+        for row in pertinence_review:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     input_manifest_path = staging / "input_runs_manifest.json"
     input_manifest_path.write_text(
@@ -400,6 +451,7 @@ def main() -> int:
         "inventory_physical_records": len(records),
         "eligible_physical_records": len(eligible_records),
         "structural_review_count": len(structural_review),
+        "pertinence_review_count": len(pertinence_review),
         "distinct_ids_inventory": len({r["id"] for r in records}),
         "distinct_ids_eligible": len({r["id"] for r in eligible_records}),
         "distinct_text_sha256_eligible": len(
@@ -458,6 +510,7 @@ def main() -> int:
             "inventory_physical_records": len(records),
             "eligible_physical_records": len(eligible_records),
             "structural_review_count": len(structural_review),
+            "pertinence_review_count": len(pertinence_review),
             "physical_records": len(eligible_records),
             "distinct_ids": len({r["id"] for r in eligible_records}),
             "distinct_text_sha256": quality["distinct_text_sha256_eligible"],
@@ -482,6 +535,7 @@ def main() -> int:
         "inclusion_ledger.jsonl",
         "quarantine.jsonl",
         "structural_review.jsonl",
+        "pertinence_review.jsonl",
         "input_runs_manifest.json",
         "quality_report.json",
         "comparison_official_v2.json",

@@ -1,0 +1,122 @@
+{
+  "schema_version": "p8_build_inputs_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "purpose": "provisional_expansion_wave_b10",
+  "require_official_v2_comparison": true,
+  "promote_automatically": false,
+  "notes": "B.10: RI sidecar individual, pertinência na view Sabesp, evidência jornalística sem run_cell_eligible.",
+  "inputs": [
+    {
+      "run_id": "wave_b_provisional_cvm_q1_20261209",
+      "source": "cvm_ipe",
+      "period": "2024-Q1",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_q2_20261210",
+      "source": "cvm_ipe",
+      "period": "2024-Q2",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_2024q3_20261211",
+      "source": "cvm_ipe",
+      "period": "2024-Q3",
+      "required": true,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_provisional_cvm_2024q4_20261211",
+      "source": "cvm_ipe",
+      "period": "2024-Q4",
+      "required": false,
+      "purpose": "institutional_cvm"
+    },
+    {
+      "run_id": "wave_b_ri_identity_revalidated_20261206",
+      "source": "sabesp_ri",
+      "period": "historical_revalidated",
+      "required": true,
+      "purpose": "institutional_ri"
+    },
+    {
+      "run_id": "infomoney_sabesp_2023_q2_20261207",
+      "source": "infomoney",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "money_times_sabesp_2023_q2_20261207",
+      "source": "money_times",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "exame_sabesp_2023_q2_20261207",
+      "source": "exame",
+      "period": "2023-Q2",
+      "required": true,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "infomoney_sabesp_2023_q4_20261207",
+      "source": "infomoney",
+      "period": "2023-Q4",
+      "required": false,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "money_times_sabesp_2023_q4_20261207",
+      "source": "money_times",
+      "period": "2023-Q4",
+      "required": false,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "exame_sabesp_2023_q4_20261207",
+      "source": "exame",
+      "period": "2023-Q4",
+      "required": false,
+      "purpose": "journalistic_historical"
+    },
+    {
+      "run_id": "wave_b_ninja_ap_2023",
+      "source": "midia_ninja",
+      "period": "2023",
+      "required": false,
+      "purpose": "journalistic_context"
+    },
+    {
+      "run_id": "wave_b_ninja_ap_2023",
+      "source": "agencia_publica",
+      "period": "2023",
+      "required": false,
+      "purpose": "journalistic_context"
+    },
+    {
+      "run_id": "wave_b6_historical_20261206",
+      "source": "g1",
+      "period": "historical_b6",
+      "required": true,
+      "purpose": "journalistic_historical_b6"
+    },
+    {
+      "run_id": "wave_b6_historical_20261206",
+      "source": "valor",
+      "period": "historical_b6",
+      "required": true,
+      "purpose": "journalistic_historical_b6"
+    },
+    {
+      "run_id": "wave_b6_historical_20261206",
+      "source": "agencia_brasil",
+      "period": "historical_b6",
+      "required": true,
+      "purpose": "journalistic_historical_b6"
+    }
+  ]
+}

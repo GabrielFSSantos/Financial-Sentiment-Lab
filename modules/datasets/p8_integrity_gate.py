@@ -14,6 +14,15 @@ def _sha_file(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _manifest_int(counts: dict[str, Any], key: str) -> int:
+    if key not in counts:
+        return -1
+    raw = counts.get(key)
+    if raw is None:
+        return -1
+    return int(raw)
+
+
 def _load_jsonl_ids(path: Path) -> set[str]:
     ids: set[str] = set()
     if not path.is_file():
@@ -44,6 +53,7 @@ def run_p8_integrity_gate(
         "inclusion_ledger.jsonl",
         "quarantine.jsonl",
         "structural_review.jsonl",
+        "pertinence_review.jsonl",
         "input_runs_manifest.json",
         "manifest.json",
         "quality_report.json",
@@ -67,8 +77,10 @@ def run_p8_integrity_gate(
         ds_n = sum(1 for _ in ds_path.open(encoding="utf-8"))
 
     counts = manifest.get("counts") or {}
-    declared_eligible = int(counts.get("eligible_physical_records") or counts.get("physical_records") or -1)
-    declared_inv = int(counts.get("inventory_physical_records") or -1)
+    declared_eligible = _manifest_int(counts, "eligible_physical_records")
+    if declared_eligible < 0:
+        declared_eligible = _manifest_int(counts, "physical_records")
+    declared_inv = _manifest_int(counts, "inventory_physical_records")
 
     if declared_inv >= 0 and inv_n != declared_inv:
         errors.append(f"inventory.jsonl linhas={inv_n} != manifest inventory_physical_records={declared_inv}")
@@ -84,6 +96,10 @@ def run_p8_integrity_gate(
     overlap_r = review_ids & dataset_ids
     if overlap_r:
         errors.append(f"dataset contém {len(overlap_r)} IDs em revisão estrutural")
+    pert_ids = _load_jsonl_ids(build_dir / "pertinence_review.jsonl")
+    overlap_p = pert_ids & dataset_ids
+    if overlap_p:
+        errors.append(f"dataset contém {len(overlap_p)} IDs em revisão de pertinência")
 
     contract = manifest.get("build_contract") or {}
     require_cmp = bool(contract.get("require_official_v2_comparison", False))
@@ -122,6 +138,9 @@ def run_p8_integrity_gate(
         overlap_er = eligible_ids & review_ids
         if overlap_er:
             errors.append(f"eligible_dataset contém {len(overlap_er)} IDs em revisão estrutural")
+        overlap_ep = eligible_ids & pert_ids
+        if overlap_ep:
+            errors.append(f"eligible_dataset contém {len(overlap_ep)} IDs em revisão de pertinência")
 
     return {
         "gate": "p8_integrity",

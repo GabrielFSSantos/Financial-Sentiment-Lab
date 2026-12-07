@@ -13,7 +13,9 @@ _CVM_STRUCTURAL_OK = frozenset(
     }
 )
 _JOURNALISTIC_STRUCTURAL_OK = frozenset({"journalistic_window_evidence_ok"})
-_JOURNALISTIC_LINK_OK = frozenset({"run_cell_eligible", "url_outcome_eligible"})
+_JOURNALISTIC_LINK_OK = frozenset({"url_outcome_eligible"})
+_RI_STRUCTURAL_OK = frozenset({"institutional_ri_document_complete"})
+_RI_LINK_OK = frozenset({"ri_document_meta_same_run"})
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,9 @@ def assess_automated_eligibility(
         quarantine = structural
     elif structural == "journalistic_window_evidence_ok":
         if link_method not in _JOURNALISTIC_LINK_OK:
+            structural_review = "insufficient_individual_evidence"
+    elif structural == "institutional_ri_document_complete":
+        if link_method not in _RI_LINK_OK:
             structural_review = "insufficient_individual_evidence"
     elif structural in {"journalistic_provisional_persisted", "institutional_ri_persisted"}:
         structural_review = "insufficient_individual_evidence"
