@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
 
-_INSTRUMENT_VERSION = "human_review_instrument_v3"
+_INSTRUMENT_VERSION = "human_review_instrument_v4_b9"
 _PROTOCOL_VERSION = "benchmark_human_review_protocol_v1"
 
 
@@ -293,8 +293,6 @@ def main() -> int:
             "wave_b_provisional_cvm_q2_20261210",
         }
     )
-    if runs_root.is_dir():
-        allowed_runs.update(p.name for p in runs_root.iterdir() if p.is_dir())
     csv_index = _load_capture_index(allowed_runs=allowed_runs)
 
     batches: dict[str, list[dict]] = {
@@ -367,13 +365,30 @@ def main() -> int:
                     else "family_member_missing"
                 )
                 bind_stats[note] = bind_stats.get(note, 0) + 1
+                c_body = html.escape((c_row or {}).get("noticia") or "")
+                r_body = html.escape((r_row or {}).get("noticia") or "")
+                tid = html.escape(task["id"])
                 sections.append(
-                    f"<section><h2>Família {html.escape(task['id'])}</h2>"
-                    f"<p>Vínculo: {html.escape(note)}</p>"
+                    f'<section class="task" data-task-kind="family">'
+                    f"<h2>Família {tid}</h2>"
+                    f"<p>Vínculo automático: <code>{html.escape(note)}</code></p>"
                     f"<h3>CVM {html.escape(str(task.get('cvm_id')))}</h3>"
-                    f"<pre>{html.escape(((c_row or {}).get('noticia') or '')[:2000])}</pre>"
+                    f'<pre class="body">{c_body}</pre>'
                     f"<h3>RI {html.escape(str(task.get('ri_id')))}</h3>"
-                    f"<pre>{html.escape(((r_row or {}).get('noticia') or '')[:2000])}</pre></section>"
+                    f'<pre class="body">{r_body}</pre>'
+                    f'<form data-task-id="{tid}">'
+                    f'<input type="hidden" name="task_kind" value="cvm_ri_family_pair" />'
+                    f'<label>Julgamento da família<select name="family_judgment" required>'
+                    f'<option value="">—</option>'
+                    f'<option value="same_document">Mesmo documento</option>'
+                    f'<option value="mirror">Espelhamento</option>'
+                    f'<option value="distinct_versions">Versões distintas</option>'
+                    f'<option value="substantive_difference">Diferença substantiva</option>'
+                    f'<option value="incorrect_association">Associação incorreta</option>'
+                    f'<option value="doubt">Dúvida</option>'
+                    f"</select></label>"
+                    f'<label>Notas<textarea name="notes" rows="3"></textarea></label>'
+                    f"</form></section>"
                 )
                 if note == "exact":
                     ready += 1
