@@ -7,7 +7,25 @@
   "supervisor_pid": 164902,
   "live_baseline": "scrapers_live_results_b19_20261208.json",
   "live_directed": "scrapers_live_results_b20_20261208.json",
+  "implementation_commits": {
+    "l2": "bb2476cdd714999aeb96be40a5ba9cdef48e0275",
+    "harness": "0df82d3d1646b90be69132f59e8e8c1371b3f535",
+    "prior_l2_chain": ["17c9e4a", "5abd030"]
+  },
   "pytest_offline": {"passed": 430, "skipped": 7},
+  "gates": {
+    "audit_project": "146 OK (logs/audit/audit_project_20261208_183130.log)",
+    "harness_run_gate": "OK HARNESS_GITLEAKS_MODE=required post-publicação ~18:42 BRT"
+  },
+  "queue_snapshot_post_publish": {
+    "recorded_at": "2026-12-08T18:45:00-03:00",
+    "exited": 96,
+    "queued": 169,
+    "running": 1,
+    "running_job": "sabesp_noticias::2023-Q1 attempt 002 (partial_limit_reached)",
+    "supervisor_pid": 164902,
+    "m6_g1_valor_agencia_publica": "pendente — aguardar running=0 sem supervisor concorrente"
+  },
   "ocr_984465": {"directed_eligible": false, "blocker": "tesseract_not_in_path"},
   "promote_automatically": false
 }
