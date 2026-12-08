@@ -29,6 +29,7 @@ from modules.scrapers.campaign.coverage_consolidation import (
     consolidate_coverage_from_cells,
     validate_run_manifest,
 )
+from modules.scrapers.campaign.coverage_status import COVERAGE_RECOVERY_INCOMPLETE
 from modules.scrapers.campaign.time_windows import month_window_count
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
@@ -334,6 +335,17 @@ def assess_run_coverage(
 
     if cov == "no_candidates_found":
         cov = "no_candidates_verified_under_routes"
+
+    if cov in {"no_candidates_found", "no_candidates_verified_under_routes"}:
+        from modules.scrapers.campaign.csv_run_audit import audit_csv_file, resolve_run_csv
+
+        csv_path = resolve_run_csv(campaign_id=_CAMPAIGN_ID, run_id=run_id, source=source)
+        audit = audit_csv_file(csv_path, window_since=since, window_until=until)
+        persisted = int(audit.get("logical_records") or 0)
+        if audit.get("error"):
+            pass
+        elif persisted > 0:
+            cov = COVERAGE_RECOVERY_INCOMPLETE
 
     disp = disposition_for_coverage(cov)
     return {"coverage_state": cov, "operational_disposition": disp}

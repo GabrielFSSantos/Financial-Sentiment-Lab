@@ -14,6 +14,26 @@ _TICKER_LIST_CONTEXT = re.compile(
     r"\b(ibovespa|carteira\s+teorica|composi[cç][aã]o\s+do\s+ibovespa|pap[eé]is\s+que\s+subiram|pap[eé]is\s+que\s+cairam)\b",
     re.I,
 )
+_COMPANY_ROSTER = re.compile(
+    r"\b(petrobras|vale|itau|bradesco|ambev|weg|bbdc\d|petr\d|vale\d|"
+    r"sabesp|copasa|sanepar|sbsp3)\b(?:\s*[,;/]|\s+e\s+|\s+&\s+)",
+    re.I,
+)
+_RELATED_BLOCK = re.compile(
+    r"\b(leia\s+tamb[eé]m|not[ií]cias\s+relacionadas|veja\s+tamb[eé]m)\b",
+    re.I,
+)
+_OPERATIONAL_THEME = re.compile(
+    r"\b(abastecimento|interrup[cç][aã]o|falta\s+d[e']?\s+[aá]gua|qualidade\s+da\s+[aá]gua|"
+    r"vazamento|obra|manuten[cç][aã]o|investimento|tarifa|reajuste|privatiza[cç][aã]o|"
+    r"fiscaliza[cç][aã]o|san[cç][aã]o|multa|acidente|esgoto|saneamento)\b",
+    re.I,
+)
+_FINANCIAL_SUBSTANTIVE = re.compile(
+    r"\b(lucro|preju[ií]zo|receita|ebitda|dividendo|resultado|balan[cç]o|"
+    r"aumento\s+de\s+capital|oferta\s+p[uú]blica)\b",
+    re.I,
+)
 
 
 def classify_campaign_row(
@@ -29,9 +49,22 @@ def classify_campaign_row(
     title_text = titulo or ""
     title_substantive = bool(_SABESP_SUBSTANTIVE.search(title_text))
     body_substantive = bool(_SABESP_SUBSTANTIVE.search(body_text))
+    if body_substantive and _COMPANY_ROSTER.search(body_text):
+        if not _OPERATIONAL_THEME.search(body_text) and not _FINANCIAL_SUBSTANTIVE.search(
+            body_text
+        ):
+            body_substantive = False
+    related_match = _RELATED_BLOCK.search(body_text)
+    if body_substantive and related_match:
+        tail = body_text.split(related_match.group(), 1)[-1]
+        if _SABESP_SUBSTANTIVE.search(tail) and not _OPERATIONAL_THEME.search(body_text):
+            body_substantive = False
     body_ticker_only = bool(_SBSP3_TICKER.search(body_text)) and not body_substantive
     title_ticker_only = bool(_SBSP3_TICKER.search(title_text)) and not title_substantive
-    body_sabesp = body_substantive or (body_ticker_only and title_substantive)
+    ticker_with_finance = (body_ticker_only or title_ticker_only) and _FINANCIAL_SUBSTANTIVE.search(
+        body_text or title_text
+    )
+    body_sabesp = body_substantive or (body_ticker_only and title_substantive) or ticker_with_finance
     body_other = bool(_OTHER_UTILITIES.search(body_text))
     emp_target = emp.lower() == target_entity.lower()
     emp_other = emp.lower() in {"copasa", "sanepar"}
@@ -63,6 +96,16 @@ def classify_campaign_row(
             "review_bucket": "exclude_target_view",
             "target_view_eligible": "false",
             "note": "empresa_csv_outra_utilidade_sem_sabesp_no_corpo",
+        }
+
+    if body_other and body_sabesp and not body_substantive and not _OPERATIONAL_THEME.search(
+        body_text
+    ):
+        return {
+            "pertinence_disposition": "incidental_mention",
+            "review_bucket": "pertinence_review",
+            "target_view_eligible": "false",
+            "note": "outra_entidade_principal_mencao_lateral_sabesp",
         }
 
     if body_sabesp and body_other:

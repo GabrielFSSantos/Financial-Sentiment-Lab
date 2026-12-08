@@ -1,0 +1,77 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.16",
+  "recorded_at": "2026-12-08T14:31:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b14_20261208",
+  "implementation_commits_l2": [],
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b15_20261208.json",
+  "inventory_rules_version": "recollection_inventory_b16_20261208",
+  "temporal_cut": "2026-12-07",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "jobs_total": 266,
+    "snapshot_b16_inventory_cut": {
+      "exited": 61,
+      "queued": 203,
+      "interrupted": 1,
+      "running": 1,
+      "running_job": "cvm_ipe::2023-Q1::full_recollection_b11"
+    }
+  },
+  "deliverables": {
+    "full_recollection_inventory": "docs/research_trail/full_recollection_inventory_b16_20261208_143050.json",
+    "full_recollection_inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b16_20261208_143050.json",
+    "full_recollection_quality_report": "docs/research_trail/full_recollection_quality_report_b16_20261208_143050.md",
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b16_recoleta_20261208_143050.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b16_recoleta_20261208_143050.md",
+    "benchmark_b14_errata": "docs/research_trail/benchmark_inventory_b14_errata_20261208.md",
+    "p8_partial_manifest_preserved": "docs/research_trail/p8_partial_materialization_manifest_b14_20261208.json"
+  },
+  "comparison_b15_b16_inventory": {
+    "b15_reported": {
+      "occurrences": 1200,
+      "distinct_text_sha256_global": 1199,
+      "pertinent_heuristic": 1189,
+      "pertinence_review": 10,
+      "quarantine_column": 0
+    },
+    "b16_audited_cut": {
+      "occurrences_in_jobs": 2805,
+      "distinct_record_ids_global": 2805,
+      "distinct_text_sha256_global": 2803,
+      "pertinent_terminal": 2665,
+      "pertinence_review": 72,
+      "exclude_other_entity": 5,
+      "exclude_incidental": 63,
+      "quarantine_documental": 0
+    },
+    "drivers": [
+      "61 jobs exited vs 25 no corte B.15 (money_times, exame, cvm_ipe)",
+      "regras B.16 separam exclusão other_entity vs quarentena documental",
+      "unicidade global por conjunto, não soma por trimestre",
+      "janela temporal clipada por job na dedupe"
+    ]
+  },
+  "coverage_matrix_states_b16": {
+    "complete_for_defined_routes": 182,
+    "partial_limit_reached": 5,
+    "recovery_incomplete": 7,
+    "no_candidates_found": 1,
+    "partial_window_coverage": 3,
+    "not_executed": 586
+  },
+  "gates": {
+    "pytest_offline": "413 passed, 7 skipped (not network)",
+    "audit_project": "146 OK",
+    "harness_gate": "OK (run-gate.sh exit 0; aviso __pycache__ rotulacao local)",
+    "pytest_live_scrapers": "não executado — supervisor 144048 + collect_matrix ativo; janela segura pendente"
+  },
+  "operations": {
+    "supervisor_preserved": "loop externo PID 144048",
+    "reconcile": "não executado neste corte — coleta ativa",
+    "promote_automatically": false,
+    "p8_new_materialization": false
+  },
+  "notes": "Inventário v2 com integridade básica vs comprovada (P8 evidence), disposições terminais, universos globais; RI Q3 reconcile parcial via CSV persistido em assess_run_coverage."
+}

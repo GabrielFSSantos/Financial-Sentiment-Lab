@@ -27,6 +27,11 @@ def main() -> int:
     parser.add_argument("--collection-round", default="full_recollection_b11")
     parser.add_argument("--stamp", default=None, help="Sufixo YYYYMMDD_HHMMSS (default: agora)")
     parser.add_argument(
+        "--wave",
+        default="B16",
+        help="Rótulo da onda para nomes padrão e relatório (ex.: B16, B.16).",
+    )
+    parser.add_argument(
         "--json-out",
         type=Path,
         default=None,
@@ -42,10 +47,20 @@ def main() -> int:
     args = parser.parse_args()
 
     stamp = args.stamp or datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y%m%d_%H%M%S")
+    wave_slug = str(args.wave).lower().replace(".", "")
     base = PROJECT_ROOT / "docs/research_trail"
-    json_out = args.json_out or base / f"full_recollection_inventory_b15_{stamp}.json"
-    summary_out = args.summary_out or base / f"full_recollection_inventory_summary_b15_{stamp}.json"
-    quality_md = args.quality_md_out or base / f"full_recollection_quality_report_b15_{stamp}.md"
+    json_out = args.json_out or base / f"full_recollection_inventory_{wave_slug}_{stamp}.json"
+    summary_out = (
+        args.summary_out or base / f"full_recollection_inventory_summary_{wave_slug}_{stamp}.json"
+    )
+    quality_md = (
+        args.quality_md_out or base / f"full_recollection_quality_report_{wave_slug}_{stamp}.md"
+    )
+
+    targets = (json_out, summary_out, quality_md)
+    for path in targets:
+        if path.exists() and path.stat().st_size > 0:
+            raise SystemExit(f"recusa sobrescrever artefato existente: {path}")
 
     payload = build_full_recollection_inventory(
         backlog_path=args.backlog,
@@ -53,7 +68,10 @@ def main() -> int:
         exclude_running=not args.include_running,
     )
     summary = build_summary(payload)
-    md = render_quality_report_md(payload)
+    wave_label = str(args.wave)
+    if wave_label.upper().startswith("B") and "." not in wave_label:
+        wave_label = f"B.{wave_label.lstrip('Bb')}"
+    md = render_quality_report_md(payload, wave=wave_label)
 
     for path, content in (
         (json_out, json.dumps(payload, ensure_ascii=False, indent=2) + "\n"),
@@ -61,10 +79,8 @@ def main() -> int:
         (quality_md, md + "\n"),
     ):
         path.parent.mkdir(parents=True, exist_ok=True)
-        if path.exists() and path.stat().st_size > 0:
-            raise SystemExit(f"recusa sobrescrever artefato existente: {path}")
         path.write_text(content, encoding="utf-8")
-        print(path.relative_to(PROJECT_ROOT))
+        print(path.resolve().relative_to(PROJECT_ROOT.resolve()))
 
     print(json.dumps(summary.get("totals", {}), indent=2, ensure_ascii=False))
     return 0

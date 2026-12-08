@@ -1,10 +1,23 @@
 """Inventário exclusivo da recoleta full_recollection_b11."""
 
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from modules.scrapers.campaign.target_pertinence import classify_campaign_row
 from modules.scrapers.recollection.inventory import (
+    _merge_job_documents,
+    _row_in_window,
     build_full_recollection_inventory,
     build_summary,
     campaign_source_keys,
+    terminal_disposition,
 )
+from modules.scrapers.schema.csv import CORPUS_COLUMNS, write_csv
 
 
 def test_campaign_has_fourteen_sources() -> None:
@@ -13,9 +26,145 @@ def test_campaign_has_fourteen_sources() -> None:
 
 def test_build_inventory_has_all_source_slots() -> None:
     payload = build_full_recollection_inventory(backlog_path=None, exclude_running=False)
-    assert payload["schema_version"] == "full_recollection_inventory_v1"
+    assert payload["schema_version"] == "full_recollection_inventory_v2"
     assert len(payload["sources_expected"]) == 14
     assert len(payload["by_source"]) == 14
+    assert "global_metrics" in payload
     summary = build_summary(payload)
-    assert summary["schema_version"] == "full_recollection_inventory_summary_v1"
+    assert summary["schema_version"] == "full_recollection_inventory_summary_v2"
     assert "inventory_sha256" in summary
+    assert "global_universes" in summary
+
+
+def test_terminal_disposition_other_entity_not_quarantine() -> None:
+    pert = classify_campaign_row(empresa="Copasa", body="Copasa lucrou no trimestre.")
+    td = terminal_disposition(
+        integrity_basic="structurally_ok",
+        integrity_proven="journalistic_provisional_unverified_window",
+        pertinence=pert,
+    )
+    assert td == "exclude_other_entity"
+
+
+def test_row_in_window_invalid_date() -> None:
+    ok, flag = _row_in_window(
+        {"data": "not-a-date", "noticia": "x"},
+        "2022-05-01",
+        "2022-06-30",
+    )
+    assert not ok
+    assert flag == "invalid_date"
+
+
+def test_merge_job_documents_dedupes_across_runs(tmp_path: Path, monkeypatch) -> None:
+    import modules.scrapers.recollection.inventory as inv
+
+    campaign = "sabesp_expansao_2026"
+    source = "money_times"
+    run_a = "wave_test_run_a"
+    run_b = "wave_test_run_b_succ_b16_20261208"
+    rows = [
+        {
+            "id": "mt_shared_1",
+            "data": "2023-04-10",
+            "empresa": "Sabesp",
+            "setor": "",
+            "ticker": "",
+            "titulo": "Sabesp anuncia obras",
+            "noticia": "A Sabesp anunciou investimentos em manutenção da rede.",
+            "fonte": source,
+            "url": "https://example.test/a",
+        }
+    ]
+
+    def fake_resolve(*, campaign_id: str, run_id: str, source: str) -> Path:
+        root = tmp_path / "data/campaigns" / campaign_id / "scrapers/runs" / run_id / "raw"
+        root.mkdir(parents=True, exist_ok=True)
+        path = root / f"{source}.csv"
+        write_csv(path, rows)
+        return path
+
+    monkeypatch.setattr(inv, "resolve_run_csv", fake_resolve)
+    monkeypatch.setattr(inv, "_CAMPAIGN", campaign)
+
+    merged = _merge_job_documents(
+        run_ids=[run_a, run_b],
+        source=source,
+        since="2023-04-01",
+        until="2023-06-30",
+        ri_index={},
+        cvm_index={},
+    )
+    assert merged["occurrences_all_runs"] == 2
+    assert merged["distinct_dedupe_keys"] == 1
+    assert merged["exclude_other_entity"] == 0
+
+
+def test_merge_skips_out_of_window(tmp_path: Path, monkeypatch) -> None:
+    import modules.scrapers.recollection.inventory as inv
+
+    campaign = "sabesp_expansao_2026"
+    source = "exame"
+    run_id = "wave_test_exame"
+    rows = [
+        {
+            "id": "ex_1",
+            "data": "2021-01-01",
+            "empresa": "Sabesp",
+            "setor": "",
+            "ticker": "",
+            "titulo": "Antiga",
+            "noticia": "A Sabesp em 2021.",
+            "fonte": source,
+            "url": "https://example.test/old",
+        },
+        {
+            "id": "ex_2",
+            "data": "2023-05-01",
+            "empresa": "Sabesp",
+            "setor": "",
+            "ticker": "",
+            "titulo": "Nova",
+            "noticia": "A Sabesp investiu em obras de saneamento.",
+            "fonte": source,
+            "url": "https://example.test/new",
+        },
+    ]
+
+    def fake_resolve(*, campaign_id: str, run_id: str, source: str) -> Path:
+        root = tmp_path / "data/campaigns" / campaign_id / "scrapers/runs" / run_id / "raw"
+        root.mkdir(parents=True, exist_ok=True)
+        path = root / f"{source}.csv"
+        write_csv(path, rows)
+        return path
+
+    monkeypatch.setattr(inv, "resolve_run_csv", fake_resolve)
+    monkeypatch.setattr(inv, "_CAMPAIGN", campaign)
+
+    merged = _merge_job_documents(
+        run_ids=[run_id],
+        source=source,
+        since="2023-04-01",
+        until="2023-06-30",
+        ri_index={},
+        cvm_index={},
+    )
+    assert merged["occurrences_all_runs"] == 1
+    assert merged["rows_skipped_out_of_window"] == 1
+
+
+def test_summary_does_not_sum_distinct_ids_globally() -> None:
+    payload = build_full_recollection_inventory(backlog_path=None, exclude_running=False)
+    summary = build_summary(payload)
+    gm = summary.get("global_universes") or {}
+    by = summary.get("by_source") or {}
+    summed_ids = sum(int(r.get("distinct_ids") or 0) for r in by.values() if not r.get("jobs_not_applicable"))
+    if summed_ids and gm.get("distinct_record_ids"):
+        assert gm["distinct_record_ids"] <= summed_ids
+
+
+def test_sabesp_list_incidental_pertinence() -> None:
+    body = "Petrobras, Vale, Sabesp e Itaú aparecem na lista de destaques do dia."
+    out = classify_campaign_row(empresa="Outro", body=body)
+    assert out["pertinence_disposition"] in {"incidental_mention", "inconclusive"}
+    assert out["target_view_eligible"] == "false"

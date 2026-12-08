@@ -269,17 +269,17 @@ def patch_run_manifest_fields(
         return False
     if not isinstance(data, dict):
         return False
-    changed = False
+    fields_added: dict[str, Any] = {}
     if collection_round and not data.get("collection_round"):
         data["collection_round"] = collection_round
-        changed = True
+        fields_added["collection_round"] = collection_round
     if campaign_revision and not data.get("campaign_revision"):
         data["campaign_revision"] = campaign_revision
-        changed = True
+        fields_added["campaign_revision"] = campaign_revision
     if backlog_job_id and not data.get("backlog_job_id"):
         data["backlog_job_id"] = backlog_job_id
-        changed = True
-    if not changed:
+        fields_added["backlog_job_id"] = backlog_job_id
+    if not fields_added:
         return False
     from datetime import datetime, timezone
 
@@ -287,15 +287,9 @@ def patch_run_manifest_fields(
     attest: dict[str, Any] = {
         "patched_at": datetime.now(timezone.utc).isoformat(),
         "prior_manifest_sha256": prior_sha,
-        "fields_added": {},
+        "fields_added": fields_added,
         "source": "patch_run_manifest_fields",
     }
-    if collection_round and data.get("collection_round") == collection_round:
-        attest["fields_added"]["collection_round"] = collection_round
-    if campaign_revision and data.get("campaign_revision") == campaign_revision:
-        attest["fields_added"]["campaign_revision"] = campaign_revision
-    if backlog_job_id and data.get("backlog_job_id") == backlog_job_id:
-        attest["fields_added"]["backlog_job_id"] = backlog_job_id
     history = data.get("manifest_patch_attestations")
     if not isinstance(history, list):
         history = []

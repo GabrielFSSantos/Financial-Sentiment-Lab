@@ -6,23 +6,44 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, field
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    link_csv_row_to_sidecar,
+    load_cvm_sidecar_index,
+    structural_status_from_sidecar,
+    text_sha256_from_body,
+)
 from modules.scrapers.campaign.csv_run_audit import audit_csv_file, resolve_run_csv
 from modules.scrapers.campaign.loader import read_run_manifest
 from modules.scrapers.campaign.target_pertinence import classify_campaign_row
-from modules.scrapers.schema.csv import dedupe_key, read_csv
+from modules.datasets.p8_journalistic_evidence import structural_status_for_journalistic_row
+from modules.datasets.p8_ri_evidence import (
+    link_ri_csv_row,
+    load_ri_sidecar_index,
+    structural_status_from_ri_meta,
+)
+from modules.scrapers.schema.csv import dedupe_key, normalize_url, read_csv
 
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b16_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
+_INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
+_PROVEN_STRUCTURAL = frozenset(
+    {
+        "journalistic_window_evidence_ok",
+        "institutional_ri_document_complete",
+        "pdf_complete_sidecar",
+    }
+)
 
 
 def campaign_source_keys() -> tuple[str, ...]:
@@ -43,12 +64,39 @@ class RunLineage:
     is_running_backlog: bool = False
 
 
+@dataclass
+class _SourceUniverse:
+    occurrences: int = 0
+    record_ids: set[str] = field(default_factory=set)
+    dedupe_keys: set[str] = field(default_factory=set)
+    url_keys: set[str] = field(default_factory=set)
+    text_shas: set[str] = field(default_factory=set)
+    structural_basic_ok: int = 0
+    integrity_proven: int = 0
+    eligible_target: int = 0
+    pertinence_review: int = 0
+    exclude_other_entity: int = 0
+    exclude_incidental: int = 0
+    quarantine_documental: int = 0
+    jobs_audited: int = 0
+
+
+def _parse_row_date(raw: str) -> date | None:
+    text = (raw or "").strip()[:10]
+    if len(text) < 10:
+        return None
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
 def _successor_rank(run_id: str) -> tuple[int, str]:
     m = _SUCCESSOR_RE.search(run_id)
     if m:
         wave = m.group(1)
         stamp = m.group(2)
-        wave_ord = {"b13": 1, "b14": 2, "b15": 3}.get(wave, 0)
+        wave_ord = {"b13": 1, "b14": 2, "b15": 3, "b16": 4}.get(wave, 0)
         return (wave_ord, stamp)
     return (0, run_id)
 
@@ -93,22 +141,52 @@ def iter_manifest_runs(
     return rows
 
 
+def _lineage_runs_for_job(
+    job: dict[str, Any],
+    lineage: list[RunLineage],
+    *,
+    manifest_run_ids: set[str],
+) -> list[str]:
+    """Runs elegíveis: mesmo job_id indexado; predecessores declarados com manifesto válido."""
+    jid = str(job.get("job_id") or "")
+    source = str(job.get("source") or "")
+    preferred = str(job.get("run_id") or "").strip()
+    ids: set[str] = set()
+    for row in lineage:
+        if row.source and row.source != source:
+            continue
+        if row.job_id and row.job_id != jid:
+            continue
+        if row.run_id in manifest_run_ids:
+            ids.add(row.run_id)
+    for link in job.get("run_lineage") or []:
+        if not isinstance(link, dict):
+            continue
+        for key in ("predecessor_run_id", "successor_run_id"):
+            rid = str(link.get(key) or "").strip()
+            if rid and rid in manifest_run_ids:
+                ids.add(rid)
+    if preferred and preferred in manifest_run_ids:
+        ids.add(preferred)
+    return sorted(ids, key=lambda r: (_successor_rank(r), r))
+
+
 def _canonical_run_for_job(
     job: dict[str, Any],
     lineage: list[RunLineage],
+    *,
+    eligible_run_ids: list[str],
 ) -> str | None:
     preferred = str(job.get("run_id") or "").strip()
-    candidates = list(lineage)
-    if not candidates:
-        return preferred or None
-    candidate_ids = {c.run_id for c in candidates}
-    if preferred and preferred in candidate_ids:
+    if preferred and preferred in eligible_run_ids:
         return preferred
-    ordered = sorted((c.run_id for c in candidates), key=_successor_rank, reverse=True)
-    return ordered[0] if ordered else None
+    if not eligible_run_ids:
+        return preferred or None
+    ordered = sorted(eligible_run_ids, key=_successor_rank, reverse=True)
+    return ordered[0]
 
 
-def _row_integrity(row: dict[str, str]) -> str:
+def _row_integrity_basic(row: dict[str, str]) -> str:
     body = (row.get("noticia") or "").strip()
     title = (row.get("titulo") or "").strip()
     if not body:
@@ -120,14 +198,98 @@ def _row_integrity(row: dict[str, str]) -> str:
     return "structurally_ok"
 
 
-def _classify_row(row: dict[str, str]) -> dict[str, str]:
+def _row_integrity_proven(
+    *,
+    source: str,
+    run_id: str,
+    row: dict[str, str],
+    ri_index: dict[str, dict[str, Any]],
+    cvm_index: dict[str, list[dict[str, Any]]],
+) -> tuple[str, str | None]:
     body = str(row.get("noticia") or "")
-    titulo = str(row.get("titulo") or "")
+    rid = str(row.get("id") or "").strip()
+    body_sha = text_sha256_from_body(body) if body.strip() else None
+    if source == "sabesp_ri":
+        meta, link = link_ri_csv_row(
+            record_id=rid,
+            run_id=run_id,
+            sidecar_index=ri_index,
+            body_text_sha256=body_sha,
+        )
+        return structural_status_from_ri_meta(meta), link
+    if source == "cvm_ipe":
+        meta, link = link_csv_row_to_sidecar(
+            record_id=rid,
+            run_id=run_id,
+            sidecar_index=cvm_index,
+            body_text_sha256=body_sha,
+        )
+        return structural_status_from_sidecar(meta), link
+    structural, link = structural_status_for_journalistic_row(
+        campaign_id=_CAMPAIGN,
+        run_id=run_id,
+        source=source,
+        row_date_raw=str(row.get("data") or ""),
+        body=body,
+        record_id=rid or None,
+        url=str(row.get("url") or "") or None,
+    )
+    return structural, link
+
+
+def _classify_row(row: dict[str, str]) -> dict[str, str]:
     return classify_campaign_row(
         empresa=str(row.get("empresa") or ""),
-        body=body,
-        titulo=titulo,
+        body=str(row.get("noticia") or ""),
+        titulo=str(row.get("titulo") or ""),
     )
+
+
+def terminal_disposition(
+    *,
+    integrity_basic: str,
+    integrity_proven: str,
+    pertinence: dict[str, str],
+) -> str:
+    disp = pertinence.get("pertinence_disposition") or ""
+    bucket = pertinence.get("review_bucket") or ""
+    if integrity_basic == "empty_body":
+        return "document_invalid_empty"
+    if integrity_basic == "title_only":
+        return "structural_review_title_only"
+    if "quarantine" in integrity_proven:
+        return "quarantine_documental"
+    if disp == "other_entity_primary":
+        return "exclude_other_entity"
+    if disp == "incidental_mention":
+        return "exclude_incidental"
+    if bucket == "pertinence_review":
+        return "pertinence_review"
+    if integrity_proven in _PROVEN_STRUCTURAL and bucket == "target_view_ok":
+        return "eligible_proven"
+    if integrity_basic == "structurally_ok" and bucket == "target_view_ok":
+        return "eligible_basic_unproven"
+    if integrity_proven not in _PROVEN_STRUCTURAL and integrity_basic == "structurally_ok":
+        if "partial" in integrity_proven or "provisional" in integrity_proven:
+            return "structural_review_extraction"
+        if integrity_proven not in {"", "structurally_ok"}:
+            return "structural_review_evidence"
+    if bucket == "exclude_target_view":
+        return "exclude_pertinence"
+    return "pertinence_review"
+
+
+def _row_in_window(row: dict[str, str], since: str, until: str) -> tuple[bool, str]:
+    win0, win1 = _parse_row_date(since), _parse_row_date(until)
+    raw = str(row.get("data") or "").strip()
+    if not raw:
+        return True, "missing_date"
+    d = _parse_row_date(raw)
+    if d is None:
+        return False, "invalid_date"
+    if win0 and win1 and not (win0 <= d <= win1):
+        return False, "out_of_window"
+    return True, "in_window"
 
 
 def _merge_job_documents(
@@ -136,9 +298,12 @@ def _merge_job_documents(
     source: str,
     since: str,
     until: str,
+    ri_index: dict[str, dict[str, Any]],
+    cvm_index: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
     by_dedupe: dict[str, dict[str, Any]] = {}
     occurrences = 0
+    skipped_window = 0
     for run_id in run_ids:
         path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
         if not path.is_file():
@@ -148,54 +313,113 @@ def _merge_job_documents(
         except OSError:
             continue
         for row in rows:
+            in_win, win_flag = _row_in_window(row, since, until)
+            if not in_win:
+                if win_flag == "out_of_window":
+                    skipped_window += 1
+                continue
             occurrences += 1
             key = dedupe_key(row) or f"id:{row.get('id')}"
-            prev = by_dedupe.get(key)
+            basic = _row_integrity_basic(row)
+            proven, proof_link = _row_integrity_proven(
+                source=source,
+                run_id=run_id,
+                row=row,
+                ri_index=ri_index,
+                cvm_index=cvm_index,
+            )
+            pert = _classify_row(row)
+            terminal = terminal_disposition(
+                integrity_basic=basic,
+                integrity_proven=proven,
+                pertinence=pert,
+            )
+            rank = _successor_rank(run_id)
             entry = {
                 "record_id": row.get("id"),
                 "url": row.get("url"),
                 "run_id": run_id,
-                "integrity": _row_integrity(row),
-                "pertinence": _classify_row(row),
+                "window_flag": win_flag,
+                "integrity_basic": basic,
+                "integrity_proven": proven,
+                "integrity_proof_link": proof_link,
+                "pertinence": pert,
+                "terminal_disposition": terminal,
+                "_run_rank": rank,
             }
-            if prev is None or run_id > prev.get("run_id", ""):
+            prev = by_dedupe.get(key)
+            if prev is None or rank > prev.get("_run_rank", (0, "")):
                 by_dedupe[key] = entry
-    merged = list(by_dedupe.values())
-    pert = Counter()
-    integrity = Counter()
-    for item in merged:
-        integrity[item["integrity"]] += 1
-        pert[item["pertinence"]["pertinence_disposition"]] += 1
-    eligible = sum(
-        1
-        for item in merged
-        if item["integrity"] == "structurally_ok"
-        and item["pertinence"].get("target_view_eligible") == "true"
-    )
-    review = sum(
-        1
-        for item in merged
-        if item["pertinence"].get("review_bucket") == "pertinence_review"
-    )
-    quarantine = sum(
-        1
-        for item in merged
-        if item["pertinence"].get("review_bucket") == "exclude_target_view"
-    )
+            elif rank == prev.get("_run_rank") and run_id != prev.get("run_id"):
+                entry["lineage_conflict"] = True
+                prev["lineage_conflict"] = True
+    merged = []
+    for item in by_dedupe.values():
+        item.pop("_run_rank", None)
+        merged.append(item)
+    terminals = Counter(i["terminal_disposition"] for i in merged)
+    basic_ctr = Counter(i["integrity_basic"] for i in merged)
+    proven_ctr = Counter(i["integrity_proven"] for i in merged)
     return {
         "occurrences_all_runs": occurrences,
+        "rows_skipped_out_of_window": skipped_window,
         "distinct_dedupe_keys": len(merged),
-        "structurally_ok": integrity.get("structurally_ok", 0),
-        "empty_body": integrity.get("empty_body", 0),
-        "title_only": integrity.get("title_only", 0),
-        "pertinent_target_view": eligible,
-        "pertinence_review": review,
-        "quarantine_exclude": quarantine,
-        "pertinence_counts": dict(pert),
-        "integrity_counts": dict(integrity),
+        "structurally_ok": basic_ctr.get("structurally_ok", 0),
+        "integrity_proven_count": sum(1 for i in merged if i["integrity_proven"] in _PROVEN_STRUCTURAL),
+        "pertinent_target_view": terminals.get("eligible_proven", 0) + terminals.get("eligible_basic_unproven", 0),
+        "pertinent_proven_only": terminals.get("eligible_proven", 0),
+        "pertinence_review": terminals.get("pertinence_review", 0)
+        + terminals.get("structural_review_evidence", 0)
+        + terminals.get("structural_review_extraction", 0)
+        + terminals.get("structural_review_title_only", 0),
+        "exclude_other_entity": terminals.get("exclude_other_entity", 0),
+        "exclude_incidental": terminals.get("exclude_incidental", 0),
+        "quarantine_documental": terminals.get("quarantine_documental", 0)
+        + terminals.get("document_invalid_empty", 0),
+        "terminal_disposition_counts": dict(terminals),
+        "integrity_basic_counts": dict(basic_ctr),
+        "integrity_proven_counts": dict(proven_ctr),
+        "pertinence_counts": dict(Counter(i["pertinence"]["pertinence_disposition"] for i in merged)),
         "run_ids_merged": run_ids,
         "window_since": since,
         "window_until": until,
+        "rules_version": _INVENTORY_RULES_VERSION,
+    }
+
+
+def _universe_to_source_row(u: _SourceUniverse, *, not_applicable: bool) -> dict[str, Any]:
+    if not_applicable:
+        return {
+            "occurrences": 0,
+            "distinct_ids": None,
+            "distinct_urls": None,
+            "distinct_texts": None,
+            "distinct_dedupe_keys": None,
+            "structurally_ok": 0,
+            "integrity_proven": 0,
+            "pertinent_sabesp": 0,
+            "pertinence_review": 0,
+            "exclude_other_entity": 0,
+            "exclude_incidental": 0,
+            "quarantine": 0,
+            "jobs_audited": 0,
+            "jobs_not_applicable": "não apurado",
+        }
+    return {
+        "occurrences": u.occurrences,
+        "distinct_ids": len(u.record_ids),
+        "distinct_urls": len(u.url_keys),
+        "distinct_texts": len(u.text_shas),
+        "distinct_dedupe_keys": len(u.dedupe_keys),
+        "structurally_ok": u.structural_basic_ok,
+        "integrity_proven": u.integrity_proven,
+        "pertinent_sabesp": u.eligible_target,
+        "pertinence_review": u.pertinence_review,
+        "exclude_other_entity": u.exclude_other_entity,
+        "exclude_incidental": u.exclude_incidental,
+        "quarantine": u.quarantine_documental,
+        "jobs_audited": u.jobs_audited,
+        "jobs_not_applicable": None,
     }
 
 
@@ -209,6 +433,16 @@ def build_full_recollection_inventory(
     sources = campaign_source_keys()
     backlog_jobs = _load_backlog_jobs(backlog_path)
     manifest_runs = iter_manifest_runs(collection_round=collection_round)
+    manifest_run_ids = {r.run_id for r in manifest_runs}
+
+    ri_index = load_ri_sidecar_index(
+        campaign_id=_CAMPAIGN,
+        run_ids=manifest_run_ids,
+    )
+    cvm_index = load_cvm_sidecar_index(
+        campaign_id=_CAMPAIGN,
+        run_ids=manifest_run_ids,
+    )
 
     by_job: dict[str, list[RunLineage]] = defaultdict(list)
     for run in manifest_runs:
@@ -222,6 +456,12 @@ def build_full_recollection_inventory(
                 running_jobs.add(jid)
 
     job_reports: list[dict[str, Any]] = []
+    source_universes: dict[str, _SourceUniverse] = {s: _SourceUniverse() for s in sources}
+    global_ids: set[str] = set()
+    global_dedupe: set[str] = set()
+    global_urls: set[str] = set()
+    global_texts: set[str] = set()
+
     for jid, job in sorted(backlog_jobs.items()):
         if job.get("collection_round") != collection_round:
             continue
@@ -251,21 +491,25 @@ def build_full_recollection_inventory(
                 }
             )
             continue
-        run_ids_lineage = sorted({r.run_id for r in lineage})
-        canonical = _canonical_run_for_job(job, lineage)
+        run_ids_lineage = _lineage_runs_for_job(
+            job, lineage, manifest_run_ids=manifest_run_ids
+        )
+        canonical = _canonical_run_for_job(
+            job, lineage, eligible_run_ids=run_ids_lineage
+        )
         if not canonical:
             continue
         since = str(job.get("since") or "")[:10]
         until = str(job.get("until") or "")[:10]
-        csv_path = resolve_run_csv(
-            campaign_id=_CAMPAIGN, run_id=canonical, source=source
-        )
+        csv_path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=canonical, source=source)
         audit = audit_csv_file(csv_path, window_since=since, window_until=until)
         merged = _merge_job_documents(
             run_ids=run_ids_lineage or [canonical],
             source=source,
             since=since,
             until=until,
+            ri_index=ri_index,
+            cvm_index=cvm_index,
         )
         job_reports.append(
             {
@@ -283,93 +527,108 @@ def build_full_recollection_inventory(
                 "dedupe_merge": merged,
             }
         )
+        uni = source_universes.setdefault(source, _SourceUniverse())
+        uni.jobs_audited += 1
+        uni.occurrences += int(merged.get("occurrences_all_runs") or 0)
+        uni.structural_basic_ok += int(merged.get("structurally_ok") or 0)
+        uni.integrity_proven += int(merged.get("integrity_proven_count") or 0)
+        uni.eligible_target += int(merged.get("pertinent_target_view") or 0)
+        uni.pertinence_review += int(merged.get("pertinence_review") or 0)
+        uni.exclude_other_entity += int(merged.get("exclude_other_entity") or 0)
+        uni.exclude_incidental += int(merged.get("exclude_incidental") or 0)
+        uni.quarantine_documental += int(merged.get("quarantine_documental") or 0)
 
-    source_table: dict[str, dict[str, Any]] = {}
-    for src in sources:
-        source_table[src] = {
-            "occurrences": 0,
-            "distinct_ids": 0,
-            "distinct_texts": 0,
-            "structurally_ok": 0,
-            "pertinent_sabesp": 0,
-            "pertinence_review": 0,
-            "quarantine": 0,
-            "jobs_audited": 0,
-            "jobs_not_applicable": "não apurado",
-        }
-
-    global_dedupe: dict[str, dict[str, Any]] = {}
     for report in job_reports:
         if report.get("skipped") or not report.get("dedupe_merge"):
             continue
         src = str(report["source"])
-        dm = report["dedupe_merge"]
-        ca = report.get("csv_audit") or {}
-        bucket = source_table.setdefault(src, {})
-        bucket["jobs_audited"] = int(bucket.get("jobs_audited") or 0) + 1
-        bucket["occurrences"] = int(bucket.get("occurrences") or 0) + int(
-            dm.get("occurrences_all_runs") or 0
-        )
-        bucket["structurally_ok"] = int(bucket.get("structurally_ok") or 0) + int(
-            dm.get("structurally_ok") or 0
-        )
-        bucket["pertinent_sabesp"] = int(bucket.get("pertinent_sabesp") or 0) + int(
-            dm.get("pertinent_target_view") or 0
-        )
-        bucket["pertinence_review"] = int(bucket.get("pertinence_review") or 0) + int(
-            dm.get("pertinence_review") or 0
-        )
-        bucket["quarantine"] = int(bucket.get("quarantine_exclude") or 0) + int(
-            dm.get("quarantine_exclude") or 0
-        )
-        if ca.get("distinct_ids") is not None:
-            bucket["distinct_ids"] = int(bucket.get("distinct_ids") or 0) + int(
-                ca.get("distinct_ids") or 0
-            )
-        if ca.get("distinct_text_sha256") is not None:
-            bucket["distinct_texts"] = int(bucket.get("distinct_texts") or 0) + int(
-                ca.get("distinct_text_sha256") or 0
-            )
-        bucket["jobs_not_applicable"] = None
-
-        path = resolve_run_csv(
+        since = str(report.get("since") or "")
+        until = str(report.get("until") or "")
+        uni = source_universes.setdefault(src, _SourceUniverse())
+        csv_p = resolve_run_csv(
             campaign_id=_CAMPAIGN,
             run_id=str(report["canonical_run_id"]),
             source=src,
         )
-        if path.is_file():
-            try:
-                for row in read_csv(path):
-                    key = f"{src}::{dedupe_key(row) or row.get('id')}"
-                    global_dedupe[key] = {
-                        "source": src,
-                        "job_id": report["job_id"],
-                        "run_id": report["canonical_run_id"],
-                    }
-            except OSError:
-                pass
+        if not csv_p.is_file():
+            continue
+        try:
+            rows = read_csv(csv_p)
+        except OSError:
+            continue
+        for row in rows:
+            in_win, _ = _row_in_window(row, since, until)
+            if not in_win:
+                continue
+            rid = str(row.get("id") or "").strip()
+            dkey = dedupe_key(row) or (f"id:{rid}" if rid else "")
+            if rid:
+                uni.record_ids.add(f"{src}::{rid}")
+                global_ids.add(f"{src}::{rid}")
+            if dkey:
+                uni.dedupe_keys.add(f"{src}::{dkey}")
+                global_dedupe.add(f"{src}::{dkey}")
+            url_norm = normalize_url(str(row.get("url") or ""))
+            if url_norm:
+                uni.url_keys.add(url_norm)
+                global_urls.add(url_norm)
+            body = (row.get("noticia") or "").strip()
+            if body:
+                digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+                uni.text_shas.add(digest)
+                global_texts.add(digest)
 
-    for src in sources:
-        if source_table[src]["jobs_audited"] == 0:
-            source_table[src]["jobs_not_applicable"] = "não apurado"
+    source_table = {
+        s: _universe_to_source_row(
+            source_universes[s], not_applicable=source_universes[s].jobs_audited == 0
+        )
+        for s in sources
+    }
+
+    global_metrics = {
+        "occurrences_in_audited_jobs": sum(
+            int((report.get("dedupe_merge") or {}).get("occurrences_all_runs") or 0)
+            for report in job_reports
+            if report.get("dedupe_merge")
+        ),
+        "distinct_record_ids": len(global_ids),
+        "distinct_dedupe_keys": len(global_dedupe),
+        "distinct_urls_normalized": len(global_urls),
+        "distinct_text_sha256": len(global_texts),
+        "eligible_terminal_from_jobs": sum(
+            int((report.get("dedupe_merge") or {}).get("pertinent_target_view") or 0)
+            for report in job_reports
+            if report.get("dedupe_merge")
+        ),
+        "integrity_proven_from_jobs": sum(
+            int((report.get("dedupe_merge") or {}).get("integrity_proven_count") or 0)
+            for report in job_reports
+            if report.get("dedupe_merge")
+        ),
+    }
 
     payload = {
-        "schema_version": "full_recollection_inventory_v1",
+        "schema_version": "full_recollection_inventory_v2",
         "generated_at": generated_at,
         "timezone": "America/Sao_Paulo",
         "campaign_id": _CAMPAIGN,
         "collection_round": collection_round,
+        "inventory_rules_version": _INVENTORY_RULES_VERSION,
         "temporal_cut_note": "Janela por job clipada ao backlog; corte operacional 2026-12-07",
         "sources_expected": list(sources),
         "manifest_runs_indexed": len(manifest_runs),
         "running_jobs_excluded": sorted(running_jobs),
         "jobs": job_reports,
         "by_source": source_table,
+        "global_metrics": global_metrics,
         "global_distinct_dedupe_keys": len(global_dedupe),
         "provenance": {
-            "backlog": backlog_path.relative_to(PROJECT_ROOT).as_posix()
-            if backlog_path and backlog_path.is_file()
-            else None,
+            "backlog": (
+                backlog_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+                if backlog_path and backlog_path.is_file()
+                and backlog_path.resolve().is_relative_to(PROJECT_ROOT.resolve())
+                else (backlog_path.as_posix() if backlog_path else None)
+            ),
             "manifest_filter": f"run_manifest.collection_round=={collection_round}",
         },
     }
@@ -378,73 +637,84 @@ def build_full_recollection_inventory(
 
 def build_summary(payload: dict[str, Any]) -> dict[str, Any]:
     by_source = payload.get("by_source") or {}
-    totals = Counter()
+    gm = payload.get("global_metrics") or {}
+    totals_occ = Counter()
     for row in by_source.values():
-        for key in (
-            "occurrences",
-            "distinct_ids",
-            "distinct_texts",
-            "structurally_ok",
-            "pertinent_sabesp",
-            "pertinence_review",
-            "quarantine",
-        ):
-            totals[key] += int(row.get(key) or 0)
+        if row.get("jobs_not_applicable"):
+            continue
+        totals_occ["occurrences"] += int(row.get("occurrences") or 0)
+        totals_occ["structurally_ok"] += int(row.get("structurally_ok") or 0)
+        totals_occ["integrity_proven"] += int(row.get("integrity_proven") or 0)
+        totals_occ["pertinent_sabesp"] += int(row.get("pertinent_sabesp") or 0)
+        totals_occ["pertinence_review"] += int(row.get("pertinence_review") or 0)
+        totals_occ["exclude_other_entity"] += int(row.get("exclude_other_entity") or 0)
+        totals_occ["exclude_incidental"] += int(row.get("exclude_incidental") or 0)
+        totals_occ["quarantine"] += int(row.get("quarantine") or 0)
     return {
-        "schema_version": "full_recollection_inventory_summary_v1",
+        "schema_version": "full_recollection_inventory_summary_v2",
         "generated_at": payload.get("generated_at"),
         "collection_round": payload.get("collection_round"),
+        "inventory_rules_version": payload.get("inventory_rules_version"),
         "sources_with_jobs_audited": sum(
             1 for r in by_source.values() if int(r.get("jobs_audited") or 0) > 0
         ),
-        "totals": dict(totals),
+        "totals": dict(totals_occ),
+        "global_universes": gm,
         "by_source": by_source,
-        "global_distinct_dedupe_keys": payload.get("global_distinct_dedupe_keys"),
+        "global_distinct_dedupe_keys": gm.get("distinct_dedupe_keys")
+        or payload.get("global_distinct_dedupe_keys"),
         "inventory_sha256": hashlib.sha256(
             json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
         ).hexdigest(),
     }
 
 
-def render_quality_report_md(payload: dict[str, Any], *, wave: str = "B.15") -> str:
+def render_quality_report_md(payload: dict[str, Any], *, wave: str = "B.16") -> str:
     summary = build_summary(payload)
+    gm = summary.get("global_universes") or {}
     lines = [
         f"# Relatório de qualidade — recoleta `{payload.get('collection_round')}` ({wave})",
         "",
         f"Gerado em: {payload.get('generated_at')} ({payload.get('timezone')}).",
+        f"Versão das regras: `{payload.get('inventory_rules_version')}`.",
         "",
         "## Tabela por fonte (14 canais)",
         "",
-        "| Fonte | Ocorrências | IDs distintos | Textos distintos | Íntegros | Pertinentes Sabesp | Revisão | Quarentena |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Fonte | Ocorrências | IDs distintos | Textos distintos | Íntegros (básico) | Comprovados | Pertinentes | Revisão | Excl. outra ent. | Quarentena doc. |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for src in payload.get("sources_expected") or []:
         row = (payload.get("by_source") or {}).get(src) or {}
         if row.get("jobs_not_applicable"):
-            lines.append(
-                f"| {src} | — | — | — | — | — | — | — |"
-            )
+            lines.append(f"| {src} | — | — | — | — | — | — | — | — | — |")
             continue
         lines.append(
             f"| {src} | {row.get('occurrences', 0)} | {row.get('distinct_ids', 0)} | "
             f"{row.get('distinct_texts', 0)} | {row.get('structurally_ok', 0)} | "
-            f"{row.get('pertinent_sabesp', 0)} | {row.get('pertinence_review', 0)} | "
+            f"{row.get('integrity_proven', 0)} | {row.get('pertinent_sabesp', 0)} | "
+            f"{row.get('pertinence_review', 0)} | {row.get('exclude_other_entity', 0)} | "
             f"{row.get('quarantine', 0)} |"
         )
     lines.extend(
         [
             "",
-            "## Totais",
+            "## Universos globais (não somar por trimestre)",
             "",
-            f"- Chaves dedupe globais (canônicas): {summary.get('global_distinct_dedupe_keys')}",
-            f"- Runs com manifesto na rodada: {payload.get('manifest_runs_indexed')}",
-            f"- Jobs em execução excluídos: {len(payload.get('running_jobs_excluded') or [])}",
+            f"- Ocorrências em jobs auditados: {gm.get('occurrences_in_audited_jobs')}",
+            f"- IDs distintos globais: {gm.get('distinct_record_ids')}",
+            f"- Chaves dedupe globais: {gm.get('distinct_dedupe_keys')}",
+            f"- Textos distintos (SHA-256): {gm.get('distinct_text_sha256')}",
+            f"- Integridade comprovada (jobs): {gm.get('integrity_proven_from_jobs')}",
             "",
-            "## Errata inventário B.14",
+            "## Errata B.15",
+            "",
+            "Contagens `distinct_ids`/`distinct_texts` somadas por trimestre no B.15 superestimavam "
+            "unicidade global; exclusões `other_entity_primary` não apareciam na coluna quarentena.",
+            "",
+            "## Errata inventário B.14 (benchmark)",
             "",
             "O arquivo `benchmark_inventory_individual_b14_20261208.json` reflete o benchmark "
-            "de desenvolvimento (214 registros em runs históricas), **não** o acumulado da recoleta "
-            "`full_recollection_b11`.",
+            "de desenvolvimento (214 registros), **não** a recoleta `full_recollection_b11`.",
             "",
         ]
     )
