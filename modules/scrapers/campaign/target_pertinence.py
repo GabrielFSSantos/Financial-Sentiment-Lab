@@ -49,15 +49,15 @@ def classify_campaign_row(
     title_text = titulo or ""
     title_substantive = bool(_SABESP_SUBSTANTIVE.search(title_text))
     body_substantive = bool(_SABESP_SUBSTANTIVE.search(body_text))
-    if body_substantive and _COMPANY_ROSTER.search(body_text):
-        if not _OPERATIONAL_THEME.search(body_text) and not _FINANCIAL_SUBSTANTIVE.search(
-            body_text
-        ):
-            body_substantive = False
     related_match = _RELATED_BLOCK.search(body_text)
     if body_substantive and related_match:
         tail = body_text.split(related_match.group(), 1)[-1]
         if _SABESP_SUBSTANTIVE.search(tail) and not _OPERATIONAL_THEME.search(body_text):
+            body_substantive = False
+    if body_substantive and _COMPANY_ROSTER.search(body_text):
+        if not _OPERATIONAL_THEME.search(body_text) and not _FINANCIAL_SUBSTANTIVE.search(
+            body_text
+        ):
             body_substantive = False
     body_ticker_only = bool(_SBSP3_TICKER.search(body_text)) and not body_substantive
     title_ticker_only = bool(_SBSP3_TICKER.search(title_text)) and not title_substantive

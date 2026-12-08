@@ -9,6 +9,7 @@ from modules.scrapers.schema.csv import (
     dedupe_records,
     normalize_title,
     normalize_url,
+    url_identity_key,
 )
 from modules.scrapers.schema.entities import match_entity
 
@@ -59,6 +60,13 @@ def test_dedupe_records_by_id() -> None:
 
 def test_normalize_url_strips_query_and_trailing_slash() -> None:
     assert normalize_url("HTTPS://Valor.Globo.com/foo/?utm=1#x") == "https://valor.globo.com/foo"
+
+
+def test_url_identity_key_preserves_cvm_rad_query() -> None:
+    a = "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?numProtocolo=1"
+    b = "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?numProtocolo=2"
+    assert url_identity_key(a) != url_identity_key(b)
+    assert url_identity_key(a) != normalize_url(a)
 
 
 def test_dedupe_key_preserves_cvm_rad_query() -> None:

@@ -37,6 +37,24 @@ def load_ri_sidecar_index(
             meta = dict(meta)
             meta["_sidecar_run_id"] = run_id
             prev = index.get(rid)
+            if prev is not None:
+                prev_hash = str(prev.get("text_sha256") or "").strip()
+                new_hash = str(meta.get("text_sha256") or "").strip()
+                if prev_hash and new_hash and prev_hash != new_hash:
+                    conflict = {
+                        **prev,
+                        "sidecar_identity_conflict": True,
+                        "conflict_with_run_id": run_id,
+                    }
+                    index[rid] = conflict
+                    continue
+                if (
+                    str(prev.get("_sidecar_run_id") or "") != run_id
+                    and prev_hash
+                    and new_hash
+                    and prev_hash == new_hash
+                ):
+                    continue
             if prev is None or str(prev.get("_sidecar_run_id")) != run_id:
                 index[rid] = meta
     return index
@@ -64,6 +82,8 @@ def link_ri_csv_row(
     meta = sidecar_index.get(record_id)
     if meta is None:
         return None, "ri_sidecar_missing"
+    if meta.get("sidecar_identity_conflict"):
+        return None, "ri_sidecar_identity_conflict"
     if str(meta.get("_sidecar_run_id") or "") != run_id:
         return meta, "ri_sidecar_run_mismatch"
     side_hash = str(meta.get("text_sha256") or "").strip()

@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 
 from modules.scrapers.scripts.historical_collection_backlog import (
+    _MAX_ATTEMPTS_PER_JOB,
+    apply_max_attempt_disposition,
     assess_run_coverage,
     atomic_save_backlog,
     clip_window_to_campaign,
@@ -134,6 +136,17 @@ def test_dry_run_does_not_mutate_backlog_file(tmp_path: Path, monkeypatch) -> No
     run_jobs(backlog_path=backlog, max_jobs=1, dry_run=True, sources={"infomoney"})
     digest_after = hashlib.sha256(backlog.read_bytes()).hexdigest()
     assert digest_before == digest_after
+
+
+def test_max_attempts_recovery_incomplete_needs_discovery() -> None:
+    job = {
+        "attempts": _MAX_ATTEMPTS_PER_JOB,
+        "coverage_state": "recovery_incomplete",
+        "operational_disposition": "needs_recovery",
+    }
+    apply_max_attempt_disposition(job)
+    assert job["operational_disposition"] == "needs_discovery_diagnosis"
+    assert job.get("recovery_exhausted") is True
 
 
 def test_agencia_brasil_q2_backlog_run_classified() -> None:

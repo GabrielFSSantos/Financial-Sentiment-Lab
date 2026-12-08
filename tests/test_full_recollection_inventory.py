@@ -15,9 +15,27 @@ from modules.scrapers.recollection.inventory import (
     build_full_recollection_inventory,
     build_summary,
     campaign_source_keys,
+    job_in_inventory_view,
     terminal_disposition,
 )
 from modules.scrapers.schema.csv import CORPUS_COLUMNS, write_csv
+
+
+def test_job_inventory_views() -> None:
+    complete = {
+        "execution_state": "exited",
+        "coverage_state": "complete_for_defined_routes",
+        "operational_disposition": "terminal_for_current_scope",
+    }
+    partial = {
+        "execution_state": "exited",
+        "coverage_state": "recovery_incomplete",
+        "operational_disposition": "needs_recovery",
+    }
+    assert job_in_inventory_view(complete, "operational")
+    assert job_in_inventory_view(complete, "candidate")
+    assert job_in_inventory_view(partial, "candidate")
+    assert not job_in_inventory_view(partial, "operational")
 
 
 def test_campaign_has_fourteen_sources() -> None:
@@ -30,6 +48,9 @@ def test_build_inventory_has_all_source_slots() -> None:
     assert len(payload["sources_expected"]) == 14
     assert len(payload["by_source"]) == 14
     assert "global_metrics" in payload
+    assert "inventory_views" in payload
+    assert "candidate" in payload["inventory_views"]
+    assert "operational" in payload["inventory_views"]
     summary = build_summary(payload)
     assert summary["schema_version"] == "full_recollection_inventory_summary_v2"
     assert "inventory_sha256" in summary

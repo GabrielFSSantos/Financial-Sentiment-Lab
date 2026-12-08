@@ -34,6 +34,20 @@ def normalize_url(url: str) -> str:
     return urlunparse((scheme, netloc, path, "", "", ""))
 
 
+def url_identity_key(url: str) -> str:
+    """Chave de identidade de URL alinhada a ``dedupe_key`` (preserva query CVM RAD)."""
+    raw = str(url or "").strip()
+    if not raw:
+        return ""
+    parsed = urlparse(raw)
+    netloc = parsed.netloc.lower()
+    if netloc.endswith("rad.cvm.gov.br") and parsed.query:
+        scheme = parsed.scheme.lower() or "https"
+        path = parsed.path.rstrip("/") or "/"
+        return urlunparse((scheme, netloc, path, "", parsed.query, ""))
+    return normalize_url(raw)
+
+
 def normalize_title(title: str) -> str:
     collapsed = _WHITESPACE_PATTERN.sub(" ", str(title or "").strip().lower())
     return collapsed

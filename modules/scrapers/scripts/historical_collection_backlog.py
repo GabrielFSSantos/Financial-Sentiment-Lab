@@ -42,6 +42,9 @@ from modules.scrapers.campaign.loader import (
 )
 
 _MAX_ATTEMPTS_PER_JOB = 5
+_RECOVERY_EXHAUSTED_NOTE = (
+    "max_attempts_exhausted; recovery_incomplete requer diagnóstico direcionado (não re-tentativa cega)"
+)
 _EXIT_CONFIG_INCOMPATIBLE = 4
 _B14_REVISION = "b14_20261208"
 _LEGACY_CAMPAIGN_REVISIONS = frozenset(
@@ -248,6 +251,26 @@ def logical_csv_record_count(run_id: str, source: str) -> int | None:
         return len(read_csv(path))
     except (csv.Error, UnicodeDecodeError, OSError):
         return None
+
+
+def apply_max_attempt_disposition(job: dict[str, Any]) -> None:
+    """Após esgotar tentativas, classificar para recuperação direcionada."""
+    attempts = int(job.get("attempts") or 0)
+    if attempts < _MAX_ATTEMPTS_PER_JOB:
+        return
+    cov = str(job.get("coverage_state") or "")
+    disp = str(job.get("operational_disposition") or "")
+    if cov == COVERAGE_RECOVERY_INCOMPLETE or disp == "needs_recovery":
+        job["operational_disposition"] = "needs_discovery_diagnosis"
+        job["recovery_exhausted"] = True
+        job.setdefault("recovery_diagnosis_note", _RECOVERY_EXHAUSTED_NOTE)
+    elif cov != "complete_for_defined_routes" and disp in {
+        "needs_retry",
+        "needs_recovery",
+        "awaiting_validation",
+    }:
+        job["operational_disposition"] = "needs_discovery_diagnosis"
+        job["recovery_exhausted"] = True
 
 
 def assess_run_coverage(
@@ -955,6 +978,8 @@ def run_jobs(
             ):
                 job["operational_disposition"] = job.get("operational_disposition") or "needs_retry"
                 job["execution_state"] = "queued"
+            else:
+                apply_max_attempt_disposition(job)
             if job["attempt_history"] and job["attempt_history"][-1].get("attempt_id") == attempt_id:
                 job["attempt_history"][-1].update(
                     {
@@ -1030,6 +1055,7 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
             cells_expected=int(job.get("cells_targeted") or 0) or None,
         )
         job.update(cov)
+        apply_max_attempt_disposition(job)
         job["updated_at"] = _now_iso()
     data["reconciled_at"] = _now_iso()
     atomic_save_backlog(backlog_path, data)

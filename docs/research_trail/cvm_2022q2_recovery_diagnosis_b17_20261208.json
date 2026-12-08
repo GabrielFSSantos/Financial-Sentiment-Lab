@@ -1,0 +1,28 @@
+{
+  "schema_version": "cvm_recovery_diagnosis_v1",
+  "wave": "B.17",
+  "job_id": "cvm_ipe::2022-Q2::full_recollection_b11",
+  "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+  "attempts": 5,
+  "final_disposition": "needs_discovery_diagnosis",
+  "recovery_exhausted": true,
+  "finding": "Cinco tentativas idênticas (exit 0) não reduziram urls_unresolved na célula 2022-05; causa estrutural em PDF parcial/quarentena, não falha de descoberta.",
+  "cell_2022_05": {
+    "coverage_status": "recovery_incomplete",
+    "url_outcomes": {"eligible": 15, "partial": 1},
+    "recovery_summary": {"urls_unresolved": 1, "pdfs_complete": 15}
+  },
+  "cell_2022_06": {
+    "coverage_status": "complete_for_defined_routes",
+    "url_outcomes": {"eligible": 11}
+  },
+  "directed_recovery_target": {
+    "record_id": "quarantine_ipe_01444324052022020447050828_2",
+    "protocol": "014443IPE240520220204470508-28",
+    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=984465&numSequencia=509199&numVersao=2",
+    "extraction_status": "partial",
+    "page_issue": "página 23 scanned_likely sem camada de texto",
+    "recommended_action": "OCR direcionado ou re-fetch RAD numProtocolo=984465; não repetir collect_matrix cego"
+  },
+  "attempt_003_regression": "fetch_error transitório em 1 URL (urls_unresolved=2) revertido nas tentativas 4-5"
+}

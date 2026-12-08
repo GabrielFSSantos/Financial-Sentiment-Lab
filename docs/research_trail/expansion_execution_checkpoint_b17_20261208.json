@@ -1,0 +1,70 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.17",
+  "recorded_at": "2026-12-08T15:10:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b14_20261208",
+  "implementation_commits_l2": [],
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b16_20261208.json",
+  "inventory_rules_version": "recollection_inventory_b17_20261208",
+  "temporal_cut": "2026-12-08",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "snapshot_b17": {
+      "exited": 69,
+      "queued": 196,
+      "interrupted": 1,
+      "running": 0,
+      "supervisor": "pausado para janela live; retomar loop único após B.17"
+    }
+  },
+  "deliverables": {
+    "full_recollection_inventory": "docs/research_trail/full_recollection_inventory_b17_20261208_150222.json",
+    "full_recollection_inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b17_20261208_150222.json",
+    "full_recollection_quality_report": "docs/research_trail/full_recollection_quality_report_b17_20261208_150222.md",
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b17_recoleta_20261208_150222.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b17_recoleta_20261208_150222.md",
+    "cvm_recovery_diagnosis": "docs/research_trail/cvm_2022q2_recovery_diagnosis_b17_20261208.json",
+    "p8_partial_manifest_preserved": "docs/research_trail/p8_partial_materialization_manifest_b14_20261208.json"
+  },
+  "comparison_b16_b17_inventory": {
+    "b16_audited_cut": {
+      "occurrences_in_jobs": 2805,
+      "pertinent_terminal": 2665,
+      "pertinence_review": 72
+    },
+    "b17_cut_stamp_150222": {
+      "occurrences_in_jobs": 3052,
+      "pertinent_terminal": 2887,
+      "pertinence_review": 97,
+      "cvm_distinct_urls_identity": 318,
+      "inventory_views": "candidate + operational em payload v2"
+    },
+    "drivers": [
+      "mais jobs CVM/Exame exited sem redownload integral dos 3 financeiros",
+      "url_identity_key corrige contagem RAD CVM (≠ normalize_url)",
+      "apply_max_attempt_disposition bloqueia re-tentativa cega pós 5"
+    ]
+  },
+  "coverage_matrix_states_b17": {
+    "complete_for_defined_routes": 194,
+    "partial_limit_reached": 5,
+    "recovery_incomplete": 16,
+    "no_candidates_found": 1,
+    "partial_window_coverage": 3,
+    "not_executed": 565
+  },
+  "gates": {
+    "pytest_offline": "417 passed, 7 skipped (not network)",
+    "audit_project": "146 OK (logs/audit/audit_project_20261208_151255.log)",
+    "harness_gate": "OK 2026-12-08 ~15:18 BRT (gitleaks required; aviso LuaLaTeX dev-runtime)",
+    "pytest_live_scrapers": "SCRAPERS_LIVE=1 — logs /tmp/fsl-live-*-b17-* (exame falhou smoke mar/2024)"
+  },
+  "operations": {
+    "supervisor_preserved": "único loop; pausado 2026-12-08 ~15:02 após job CVM",
+    "reconcile": "executado com inventory_rules b17",
+    "promote_automatically": false,
+    "p8_new_materialization": false
+  },
+  "notes": "CVM 2022-Q2 attempt 005: 1 PDF parcial/quarentena; diagnóstico direcionado protocolo 984465. RI/sabesp_ sidecar conflicts fail-closed."
+}

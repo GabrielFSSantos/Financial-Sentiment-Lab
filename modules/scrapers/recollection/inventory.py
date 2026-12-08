@@ -28,12 +28,12 @@ from modules.datasets.p8_ri_evidence import (
     load_ri_sidecar_index,
     structural_status_from_ri_meta,
 )
-from modules.scrapers.schema.csv import dedupe_key, normalize_url, read_csv
+from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b16_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b17_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -96,9 +96,25 @@ def _successor_rank(run_id: str) -> tuple[int, str]:
     if m:
         wave = m.group(1)
         stamp = m.group(2)
-        wave_ord = {"b13": 1, "b14": 2, "b15": 3, "b16": 4}.get(wave, 0)
+        wave_ord = {"b13": 1, "b14": 2, "b15": 3, "b16": 4, "b17": 5}.get(wave, 0)
         return (wave_ord, stamp)
     return (0, run_id)
+
+
+def job_in_inventory_view(job: dict[str, Any], view: str) -> bool:
+    """``operational``: jobs com cobertura terminal; ``candidate``: qualquer exited auditável."""
+    state = str(job.get("execution_state") or "")
+    if view == "candidate":
+        return state == "exited"
+    if view == "operational":
+        if state != "exited":
+            return False
+        cov = str(job.get("coverage_state") or "")
+        disp = str(job.get("operational_disposition") or "")
+        if cov == "complete_for_defined_routes":
+            return True
+        return disp == "terminal_for_current_scope"
+    return state == "exited"
 
 
 def _load_backlog_jobs(backlog_path: Path | None) -> dict[str, dict[str, Any]]:
@@ -456,11 +472,19 @@ def build_full_recollection_inventory(
                 running_jobs.add(jid)
 
     job_reports: list[dict[str, Any]] = []
-    source_universes: dict[str, _SourceUniverse] = {s: _SourceUniverse() for s in sources}
-    global_ids: set[str] = set()
-    global_dedupe: set[str] = set()
-    global_urls: set[str] = set()
-    global_texts: set[str] = set()
+    source_universes_candidate: dict[str, _SourceUniverse] = {s: _SourceUniverse() for s in sources}
+    source_universes_operational: dict[str, _SourceUniverse] = {
+        s: _SourceUniverse() for s in sources
+    }
+    global_ids_candidate: set[str] = set()
+    global_dedupe_candidate: set[str] = set()
+    global_urls_candidate: set[str] = set()
+    global_texts_candidate: set[str] = set()
+    global_ids_operational: set[str] = set()
+    global_dedupe_operational: set[str] = set()
+    global_urls_operational: set[str] = set()
+    global_texts_operational: set[str] = set()
+    reconciled_job_ids: list[str] = []
 
     for jid, job in sorted(backlog_jobs.items()):
         if job.get("collection_round") != collection_round:
@@ -520,6 +544,7 @@ def build_full_recollection_inventory(
                 "until": until,
                 "execution_state": job.get("execution_state"),
                 "coverage_state": job.get("coverage_state"),
+                "operational_disposition": job.get("operational_disposition"),
                 "canonical_run_id": canonical,
                 "lineage_run_ids": run_ids_lineage,
                 "campaign_revision": job.get("campaign_revision"),
@@ -527,16 +552,38 @@ def build_full_recollection_inventory(
                 "dedupe_merge": merged,
             }
         )
-        uni = source_universes.setdefault(source, _SourceUniverse())
-        uni.jobs_audited += 1
-        uni.occurrences += int(merged.get("occurrences_all_runs") or 0)
-        uni.structural_basic_ok += int(merged.get("structurally_ok") or 0)
-        uni.integrity_proven += int(merged.get("integrity_proven_count") or 0)
-        uni.eligible_target += int(merged.get("pertinent_target_view") or 0)
-        uni.pertinence_review += int(merged.get("pertinence_review") or 0)
-        uni.exclude_other_entity += int(merged.get("exclude_other_entity") or 0)
-        uni.exclude_incidental += int(merged.get("exclude_incidental") or 0)
-        uni.quarantine_documental += int(merged.get("quarantine_documental") or 0)
+        if job_in_inventory_view(job, "operational"):
+            reconciled_job_ids.append(jid)
+        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in (
+            (
+                "candidate",
+                source_universes_candidate,
+                global_ids_candidate,
+                global_dedupe_candidate,
+                global_urls_candidate,
+                global_texts_candidate,
+            ),
+            (
+                "operational",
+                source_universes_operational,
+                global_ids_operational,
+                global_dedupe_operational,
+                global_urls_operational,
+                global_texts_operational,
+            ),
+        ):
+            if not job_in_inventory_view(job, view):
+                continue
+            uni = uni_map.setdefault(source, _SourceUniverse())
+            uni.jobs_audited += 1
+            uni.occurrences += int(merged.get("occurrences_all_runs") or 0)
+            uni.structural_basic_ok += int(merged.get("structurally_ok") or 0)
+            uni.integrity_proven += int(merged.get("integrity_proven_count") or 0)
+            uni.eligible_target += int(merged.get("pertinent_target_view") or 0)
+            uni.pertinence_review += int(merged.get("pertinence_review") or 0)
+            uni.exclude_other_entity += int(merged.get("exclude_other_entity") or 0)
+            uni.exclude_incidental += int(merged.get("exclude_incidental") or 0)
+            uni.quarantine_documental += int(merged.get("quarantine_documental") or 0)
 
     for report in job_reports:
         if report.get("skipped") or not report.get("dedupe_merge"):
@@ -544,7 +591,7 @@ def build_full_recollection_inventory(
         src = str(report["source"])
         since = str(report.get("since") or "")
         until = str(report.get("until") or "")
-        uni = source_universes.setdefault(src, _SourceUniverse())
+        backlog_job = backlog_jobs.get(str(report.get("job_id") or ""), {})
         csv_p = resolve_run_csv(
             campaign_id=_CAMPAIGN,
             run_id=str(report["canonical_run_id"]),
@@ -556,55 +603,113 @@ def build_full_recollection_inventory(
             rows = read_csv(csv_p)
         except OSError:
             continue
-        for row in rows:
-            in_win, _ = _row_in_window(row, since, until)
-            if not in_win:
+        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in (
+            (
+                "candidate",
+                source_universes_candidate,
+                global_ids_candidate,
+                global_dedupe_candidate,
+                global_urls_candidate,
+                global_texts_candidate,
+            ),
+            (
+                "operational",
+                source_universes_operational,
+                global_ids_operational,
+                global_dedupe_operational,
+                global_urls_operational,
+                global_texts_operational,
+            ),
+        ):
+            if not job_in_inventory_view(backlog_job or report, view):
                 continue
-            rid = str(row.get("id") or "").strip()
-            dkey = dedupe_key(row) or (f"id:{rid}" if rid else "")
-            if rid:
-                uni.record_ids.add(f"{src}::{rid}")
-                global_ids.add(f"{src}::{rid}")
-            if dkey:
-                uni.dedupe_keys.add(f"{src}::{dkey}")
-                global_dedupe.add(f"{src}::{dkey}")
-            url_norm = normalize_url(str(row.get("url") or ""))
-            if url_norm:
-                uni.url_keys.add(url_norm)
-                global_urls.add(url_norm)
-            body = (row.get("noticia") or "").strip()
-            if body:
-                digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
-                uni.text_shas.add(digest)
-                global_texts.add(digest)
+            uni = uni_map.setdefault(src, _SourceUniverse())
+            for row in rows:
+                in_win, _ = _row_in_window(row, since, until)
+                if not in_win:
+                    continue
+                rid = str(row.get("id") or "").strip()
+                dkey = dedupe_key(row) or (f"id:{rid}" if rid else "")
+                if rid:
+                    uni.record_ids.add(f"{src}::{rid}")
+                    g_ids.add(f"{src}::{rid}")
+                if dkey:
+                    uni.dedupe_keys.add(f"{src}::{dkey}")
+                    g_dedupe.add(f"{src}::{dkey}")
+                url_key = url_identity_key(str(row.get("url") or ""))
+                if url_key:
+                    uni.url_keys.add(url_key)
+                    g_urls.add(url_key)
+                body = (row.get("noticia") or "").strip()
+                if body:
+                    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+                    uni.text_shas.add(digest)
+                    g_texts.add(digest)
 
-    source_table = {
-        s: _universe_to_source_row(
-            source_universes[s], not_applicable=source_universes[s].jobs_audited == 0
-        )
-        for s in sources
-    }
-
-    global_metrics = {
-        "occurrences_in_audited_jobs": sum(
+    def _pack_view(
+        uni_map: dict[str, _SourceUniverse],
+        g_ids: set[str],
+        g_dedupe: set[str],
+        g_urls: set[str],
+        g_texts: set[str],
+        *,
+        view: str,
+    ) -> dict[str, Any]:
+        table = {
+            s: _universe_to_source_row(uni_map[s], not_applicable=uni_map[s].jobs_audited == 0)
+            for s in sources
+        }
+        eligible_sum = sum(int(r.get("pertinent_sabesp") or 0) for r in table.values())
+        proven_sum = sum(int(r.get("integrity_proven") or 0) for r in table.values())
+        occ_sum = sum(
             int((report.get("dedupe_merge") or {}).get("occurrences_all_runs") or 0)
             for report in job_reports
             if report.get("dedupe_merge")
-        ),
-        "distinct_record_ids": len(global_ids),
-        "distinct_dedupe_keys": len(global_dedupe),
-        "distinct_urls_normalized": len(global_urls),
-        "distinct_text_sha256": len(global_texts),
-        "eligible_terminal_from_jobs": sum(
-            int((report.get("dedupe_merge") or {}).get("pertinent_target_view") or 0)
-            for report in job_reports
-            if report.get("dedupe_merge")
-        ),
-        "integrity_proven_from_jobs": sum(
-            int((report.get("dedupe_merge") or {}).get("integrity_proven_count") or 0)
-            for report in job_reports
-            if report.get("dedupe_merge")
-        ),
+            and job_in_inventory_view(
+                backlog_jobs.get(str(report.get("job_id") or ""), report), view
+            )
+        )
+        return {
+            "by_source": table,
+            "global_metrics": {
+                "occurrences_in_audited_jobs": occ_sum,
+                "distinct_record_ids": len(g_ids),
+                "distinct_dedupe_keys": len(g_dedupe),
+                "distinct_urls_identity": len(g_urls),
+                "distinct_text_sha256": len(g_texts),
+                "eligible_terminal_from_jobs": eligible_sum,
+                "integrity_proven_from_jobs": proven_sum,
+            },
+        }
+
+    candidate_view = _pack_view(
+        source_universes_candidate,
+        global_ids_candidate,
+        global_dedupe_candidate,
+        global_urls_candidate,
+        global_texts_candidate,
+        view="candidate",
+    )
+    operational_view = _pack_view(
+        source_universes_operational,
+        global_ids_operational,
+        global_dedupe_operational,
+        global_urls_operational,
+        global_texts_operational,
+        view="operational",
+    )
+    source_table = candidate_view["by_source"]
+    global_metrics = dict(candidate_view["global_metrics"])
+    global_metrics["distinct_urls_normalized"] = global_metrics.get("distinct_urls_identity")
+
+    cvm_candidate = candidate_view["by_source"].get("cvm_ipe") or {}
+    cvm_operational = operational_view["by_source"].get("cvm_ipe") or {}
+    cvm_matrix_gap = {
+        "candidate_distinct_dedupe_keys": cvm_candidate.get("distinct_dedupe_keys"),
+        "operational_distinct_dedupe_keys": cvm_operational.get("distinct_dedupe_keys"),
+        "candidate_jobs_audited": cvm_candidate.get("jobs_audited"),
+        "operational_jobs_audited": cvm_operational.get("jobs_audited"),
+        "note": "Matriz mensal CVM agrega células; inventário dedupe por job — comparar via views.",
     }
 
     payload = {
@@ -621,7 +726,13 @@ def build_full_recollection_inventory(
         "jobs": job_reports,
         "by_source": source_table,
         "global_metrics": global_metrics,
-        "global_distinct_dedupe_keys": len(global_dedupe),
+        "global_distinct_dedupe_keys": global_metrics.get("distinct_dedupe_keys"),
+        "inventory_views": {
+            "candidate": candidate_view,
+            "operational": operational_view,
+        },
+        "reconciled_job_ids": sorted(set(reconciled_job_ids)),
+        "source_matrix_reconcile": {"cvm_ipe": cvm_matrix_gap},
         "provenance": {
             "backlog": (
                 backlog_path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
