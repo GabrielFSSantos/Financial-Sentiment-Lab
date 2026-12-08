@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import pytest
@@ -12,6 +14,7 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     atomic_save_backlog,
     clip_window_to_campaign,
     merge_generate_jobs,
+    run_jobs,
 )
 
 
@@ -94,6 +97,43 @@ def test_merge_preserves_completed_job() -> None:
     by_id = {j["job_id"]: j for j in merged["jobs"]}
     assert by_id["infomoney::2023-Q2"]["run_id"] == "wave_old"
     assert "exame::2023-Q2" in by_id
+
+
+def test_dry_run_does_not_mutate_backlog_file(tmp_path: Path, monkeypatch) -> None:
+    backlog = tmp_path / "backlog.json"
+    payload = {
+        "schema_version": "historical_collection_backlog_v2",
+        "jobs": [
+            {
+                "job_id": "infomoney::2023-Q1",
+                "execution_state": "queued",
+                "coverage_state": "pending",
+                "operational_disposition": "needs_retry",
+                "attempt_history": [],
+                "attempts": 0,
+                "source": "infomoney",
+                "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+                "run_id": "wave_dry_run_test",
+                "since": "2023-01-01",
+                "until": "2023-03-31",
+                "campaign_revision": "b11_20261207",
+                "sort_key": (0, 10, "infomoney"),
+            }
+        ],
+    }
+    atomic_save_backlog(backlog, payload, backup=False)
+    digest_before = hashlib.sha256(backlog.read_bytes()).hexdigest()
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.prepare_job_run_identity",
+        lambda job: None,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.backlog_supervisor_lock",
+        lambda **kwargs: nullcontext({"pid": 1}),
+    )
+    run_jobs(backlog_path=backlog, max_jobs=1, dry_run=True, sources={"infomoney"})
+    digest_after = hashlib.sha256(backlog.read_bytes()).hexdigest()
+    assert digest_before == digest_after
 
 
 def test_agencia_brasil_q2_backlog_run_classified() -> None:

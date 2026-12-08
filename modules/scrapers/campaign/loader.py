@@ -250,6 +250,44 @@ def read_run_manifest(run_root: Path) -> dict[str, Any] | None:
     return manifest
 
 
+def patch_run_manifest_fields(
+    run_root: Path,
+    *,
+    collection_round: str | None = None,
+    campaign_revision: str | None = None,
+    backlog_job_id: str | None = None,
+) -> bool:
+    """Preenche campos ausentes no manifesto sem apagar linhagem existente."""
+    import json
+
+    path = run_root / "run_manifest.json"
+    if not path.is_file():
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return False
+    if not isinstance(data, dict):
+        return False
+    changed = False
+    if collection_round and not data.get("collection_round"):
+        data["collection_round"] = collection_round
+        changed = True
+    if campaign_revision and not data.get("campaign_revision"):
+        data["campaign_revision"] = campaign_revision
+        changed = True
+    if backlog_job_id and not data.get("backlog_job_id"):
+        data["backlog_job_id"] = backlog_job_id
+        changed = True
+    if not changed:
+        return False
+    from datetime import datetime, timezone
+
+    data["manifest_patched_at"] = datetime.now(timezone.utc).isoformat()
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return True
+
+
 def git_execution_identity(project_root: Path | None = None) -> dict[str, Any]:
     """Commit e sujeira da árvore no momento da execução."""
     import subprocess

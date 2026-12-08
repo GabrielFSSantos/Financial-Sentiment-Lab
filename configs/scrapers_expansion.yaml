@@ -285,6 +285,8 @@ sites:
       listing_urls:
         - https://www.sabesp.com.br/a-sabesp/central-noticias/noticias
         - https://www.sabesp.com.br/a-sabesp/central-noticias/utilidade-publica
+      listing_max_pages: 40
+      listing_page_param: page
       link_selector: 'a[href*="/central-noticias/"]'
       # Slugs atuais não trazem DD-MM-YYYY na URL; data vem da página (SabespPortalScraper).
       article_url_pattern: "central-noticias/(noticias|utilidade-publica)/[^/?#]+"

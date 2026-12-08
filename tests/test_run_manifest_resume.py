@@ -65,8 +65,8 @@ def test_fork_successor_run_updates_job() -> None:
         config_sha256="newsha",
         reason="config_sha256_incompatible",
     )
-    assert job["run_id"].startswith("wave_base_succ_b13_")
-    assert job["campaign_revision"] == "b13_20261208"
+    assert job["run_id"].startswith("wave_base_succ_b14_")
+    assert job["campaign_revision"] == "b14_20261208"
     assert job["run_lineage"][0]["predecessor_run_id"] == "wave_base"
 
 

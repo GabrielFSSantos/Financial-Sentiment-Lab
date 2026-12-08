@@ -400,9 +400,16 @@ def build_matrix(
     ).hexdigest()
     payload["matrix_cells_content_sha256"] = cells_digest
     evidence_files: list[dict[str, str]] = []
-    reports_root = PROJECT_ROOT / str(load_campaign(_CAMPAIGN_YAML).paths.get("scrape_reports"))
+    campaign = load_campaign(_CAMPAIGN_YAML)
+    reports_root = PROJECT_ROOT / str(campaign.paths.get("scrape_reports"))
+    runs_root = PROJECT_ROOT / str(campaign.paths.get("runs_root"))
     if reports_root.is_dir():
         for summary in sorted(reports_root.glob("*/matrix_summary.json")):
+            run_id = summary.parent.name
+            if collection_round:
+                run_manifest = read_run_manifest(runs_root / run_id)
+                if not run_manifest or run_manifest.get("collection_round") != collection_round:
+                    continue
             rel = summary.relative_to(PROJECT_ROOT).as_posix()
             evidence_files.append({"path": rel, "sha256": hashlib.sha256(summary.read_bytes()).hexdigest()})
     payload["evidence_manifest_sha256"] = hashlib.sha256(

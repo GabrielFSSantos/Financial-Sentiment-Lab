@@ -1,0 +1,35 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.14",
+  "recorded_at": "2026-12-08T10:35:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b14_20261208",
+  "implementation_commit_l2": "pending_commit",
+  "temporal_cut": "2026-12-07",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "jobs_total": 266,
+    "nominal_cells": 784,
+    "note": "Arquivo operacional mutável — não versionado no git"
+  },
+  "deliverables": {
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b14_recoleta_20261208.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b14_recoleta_20261208.md",
+    "benchmark_inventory": "docs/research_trail/benchmark_inventory_individual_b14_20261208.json",
+    "p8_partial_manifest": "docs/research_trail/p8_partial_materialization_manifest_b14_20261208.json"
+  },
+  "gates": {
+    "pytest_offline": "404 passed (not network) após fixes B.14",
+    "audit_project": "pendente nesta rodada",
+    "harness_gate": "pendente nesta rodada",
+    "gitleaks": "required",
+    "pytest_live_scrapers": "em execução SCRAPERS_LIVE=1"
+  },
+  "operations": {
+    "supervisor_b14": "nohup loop historical_collection_backlog run --max-jobs 6",
+    "supervisor_log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/supervisor_b14_20261208.log",
+    "playwright_browsers_path": "$HOME/.cache/ms-playwright",
+    "manifest_backfill": "collection_round em runs legadas via reconcile"
+  },
+  "notes": "Dry-run não persiste fila; lock bloqueia segundo supervisor se collect_matrix sobrevivente; listagem Sabesp Notícias paginada (playwright_listing); runs sucessoras _succ_b14_; matriz evidence_files filtrada por collection_round."
+}

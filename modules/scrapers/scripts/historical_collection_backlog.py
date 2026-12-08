@@ -35,12 +35,16 @@ from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
 from modules.scrapers.campaign.loader import (
     campaign_fingerprint,
     load_campaign,
+    patch_run_manifest_fields,
     probe_run_manifest,
 )
 
 _MAX_ATTEMPTS_PER_JOB = 5
 _EXIT_CONFIG_INCOMPATIBLE = 4
-_B13_REVISION = "b13_20261208"
+_B14_REVISION = "b14_20261208"
+_LEGACY_CAMPAIGN_REVISIONS = frozenset(
+    {"", "b11_20261207", "b12_20261207", "b13_20261208"}
+)
 
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN_ID = "sabesp_expansao_2026"
@@ -114,6 +118,79 @@ def _pid_alive(pid: int) -> bool:
         return True
     except OSError:
         return False
+
+
+def _find_collect_matrix_pid(run_id: str) -> int | None:
+    """Localiza subprocesso collect_matrix sobrevivente (start_new_session)."""
+    if not run_id.strip():
+        return None
+    proc_root = Path("/proc")
+    if not proc_root.is_dir():
+        return None
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        cmdline_path = entry / "cmdline"
+        try:
+            raw = cmdline_path.read_bytes()
+        except OSError:
+            continue
+        cmdline = raw.replace(b"\0", b" ").decode("utf-8", errors="ignore")
+        if "collect_matrix" not in cmdline or run_id not in cmdline:
+            continue
+        if _pid_alive(pid):
+            return pid
+    return None
+
+
+def _alive_collect_matrix_any() -> list[int]:
+    """PIDs de collect_matrix ativos no host (evita supervisor concorrente)."""
+    proc_root = Path("/proc")
+    if not proc_root.is_dir():
+        return []
+    alive: list[int] = []
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        try:
+            raw = (entry / "cmdline").read_bytes()
+        except OSError:
+            continue
+        cmdline = raw.replace(b"\0", b" ").decode("utf-8", errors="ignore")
+        if "collect_matrix" in cmdline and _pid_alive(pid):
+            alive.append(pid)
+    return alive
+
+
+def _recover_running_job_state(job: dict[str, Any]) -> None:
+    """phase=starting sem PID — tenta reatar a subprocesso ou marca interrupção."""
+    if job.get("execution_state") != "running":
+        return
+    pid = job.get("pid")
+    run_id = str(job.get("run_id") or "")
+    if pid and _pid_alive(int(pid)):
+        return
+    recovered = _find_collect_matrix_pid(run_id)
+    if recovered:
+        job["pid"] = recovered
+        if job.get("attempt_history"):
+            last = job["attempt_history"][-1]
+            if last.get("phase") == "starting":
+                last["phase"] = "running"
+                last["recovered_pid"] = recovered
+        return
+    job["execution_state"] = "interrupted"
+    job["operational_disposition"] = "needs_retry"
+    job["pid"] = None
+    job["updated_at"] = _now_iso()
+    if job.get("attempt_history"):
+        last = job["attempt_history"][-1]
+        if last.get("phase") == "starting" and last.get("finished_at") is None:
+            last["finished_at"] = job["updated_at"]
+            last["exit_code"] = None
+            last["phase"] = "orphan_starting"
 
 
 def _campaign_effective_until() -> date:
@@ -358,6 +435,12 @@ def backlog_supervisor_lock(*, expected_host: str | None = None) -> Iterator[dic
         if ex_host == host and ex_pid and _pid_alive(ex_pid):
             raise RuntimeError(f"backlog lock ativo: host={ex_host} pid={ex_pid}") from exc
         if ex_host == host and ex_pid and not _pid_alive(ex_pid):
+            survivors = _alive_collect_matrix_any()
+            if survivors:
+                raise RuntimeError(
+                    "collect_matrix ativo sem supervisor de fila "
+                    f"(pids={survivors}); aguarde conclusão antes de novo run"
+                ) from exc
             _LOCK.unlink(missing_ok=True)
             fd = os.open(_LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -577,7 +660,7 @@ def _fork_successor_run(
 ) -> None:
     old_run_id = str(job["run_id"])
     stamp = datetime.now(_TZ).strftime("%Y%m%d")
-    new_run_id = f"{old_run_id}_succ_b13_{stamp}"
+    new_run_id = f"{old_run_id}_succ_b14_{stamp}"
     runs_parent = _job_run_root(job).parent
     while (runs_parent / new_run_id).exists():
         new_run_id = f"{old_run_id}_succ_{uuid.uuid4().hex[:8]}"
@@ -592,7 +675,7 @@ def _fork_successor_run(
         }
     )
     job["run_id"] = new_run_id
-    job["campaign_revision"] = _B13_REVISION
+    job["campaign_revision"] = _B14_REVISION
     job["operational_disposition"] = "needs_retry"
     job["execution_state"] = "queued"
 
@@ -626,9 +709,19 @@ def prepare_job_run_identity(job: dict[str, Any]) -> str | None:
         "failed",
         "interrupted",
     }:
-        if rev in {"", "b11_20261207", "b12_20261207"}:
-            job["campaign_revision"] = _B13_REVISION
+        if rev in _LEGACY_CAMPAIGN_REVISIONS:
+            job["campaign_revision"] = _B14_REVISION
     return None
+
+
+def _backfill_run_manifest_from_job(job: dict[str, Any]) -> bool:
+    run_root = _job_run_root(job)
+    return patch_run_manifest_fields(
+        run_root,
+        collection_round=str(job.get("collection_round") or "") or None,
+        campaign_revision=str(job.get("campaign_revision") or "") or None,
+        backlog_job_id=str(job.get("job_id") or "") or None,
+    )
 
 
 def _attempt_log_path(run_id: str, attempt: int) -> Path:
@@ -649,16 +742,42 @@ def run_jobs(
         data = _load_backlog(backlog_path)
         jobs: list[dict[str, Any]] = data.get("jobs") or []
 
+        recovery_dirty = False
         for j in jobs:
-            if j.get("execution_state") == "running" and j.get("pid"):
-                pid = int(j["pid"])
+            if j.get("execution_state") != "running":
+                continue
+            j_host = str(j.get("host") or "")
+            if j_host and j_host != _hostname():
+                continue
+            before = (j.get("execution_state"), j.get("pid"), j.get("operational_disposition"))
+            _recover_running_job_state(j)
+            after = (j.get("execution_state"), j.get("pid"), j.get("operational_disposition"))
+            if before != after:
+                recovery_dirty = True
+        if recovery_dirty and not dry_run:
+            atomic_save_backlog(backlog_path, data)
+
+        if not dry_run:
+            for j in jobs:
+                if j.get("execution_state") != "running":
+                    continue
                 j_host = str(j.get("host") or "")
                 if j_host and j_host != _hostname():
                     continue
-                if not _pid_alive(pid):
-                    j["execution_state"] = "interrupted"
-                    j["operational_disposition"] = "needs_retry"
-                    j["updated_at"] = _now_iso()
+                pid = j.get("pid")
+                if pid and _pid_alive(int(pid)):
+                    print(
+                        json.dumps(
+                            {
+                                "blocked": "job_already_running",
+                                "job_id": j.get("job_id"),
+                                "pid": pid,
+                                "run_id": j.get("run_id"),
+                            },
+                            indent=2,
+                        )
+                    )
+                    return 0
 
         def _job_runnable(j: dict[str, Any]) -> bool:
             if j.get("operational_disposition") in {
@@ -721,7 +840,8 @@ def run_jobs(
             blocked = prepare_job_run_identity(job)
             if blocked:
                 job["updated_at"] = _now_iso()
-                atomic_save_backlog(backlog_path, data)
+                if not dry_run:
+                    atomic_save_backlog(backlog_path, data)
                 continue
 
             cmd[cmd.index("--run-id") + 1] = str(job["run_id"])
@@ -734,7 +854,6 @@ def run_jobs(
 
             if dry_run:
                 print("DRY-RUN", " ".join(cmd))
-                atomic_save_backlog(backlog_path, data)
                 started += 1
                 continue
 
@@ -865,6 +984,8 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
     for job in data.get("jobs") or []:
         if not job.get("run_id"):
             continue
+        if job.get("collection_round"):
+            _backfill_run_manifest_from_job(job)
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:
             if job.get("execution_state") in {"queued", "running"}:
                 job["coverage_state"] = "pending"

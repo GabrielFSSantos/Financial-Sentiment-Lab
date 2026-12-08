@@ -1347,51 +1347,65 @@ def _playwright_listing(
         str(s).strip("/")
         for s in (pseudo.get("listing_exclude_index_slugs") or ("noticias", "utilidade-publica"))
     )
+    listing_max_pages = max(1, int(pseudo.get("listing_max_pages", 1)))
+    page_param = str(pseudo.get("listing_page_param", "page")).strip() or "page"
 
     for list_url in list_urls:
-        if not str(list_url).strip():
+        route = str(list_url).strip()
+        if not route:
             continue
-        try:
-            listing_html = fetch_page_html(str(list_url).strip(), timeout=timeout, wait_ms=wait_ms)
-        except Exception as exc:
-            logger.warning("Falha playwright listing %s: %s", list_url, exc)
-            continue
-        soup = parse_html(listing_html)
-        for anchor in soup.select(link_selector):
-            href = anchor.get("href")
-            if not href:
+        page_urls: list[str] = []
+        for page_idx in range(1, listing_max_pages + 1):
+            if page_idx == 1:
+                page_urls.append(route)
+            else:
+                sep = "&" if "?" in route else "?"
+                page_urls.append(f"{route}{sep}{page_param}={page_idx}")
+        for page_idx, listing_page_url in enumerate(page_urls, start=1):
+            try:
+                listing_html = fetch_page_html(listing_page_url, timeout=timeout, wait_ms=wait_ms)
+            except Exception as exc:
+                logger.warning("Falha playwright listing %s: %s", listing_page_url, exc)
                 continue
-            link = href.strip()
-            if not link.startswith("http"):
-                link = urljoin(base_url or str(list_url), link)
-            slug = link.rstrip("/").split("/")[-1]
-            if slug in listing_end_slugs:
-                continue
-            if link in seen:
-                continue
-            if any(token in link for token in exclude):
-                continue
-            if pattern is not None and not pattern.search(link):
-                continue
-            title_raw = anchor.get_text(" ", strip=True)
-            title = title_raw.lower()
-            link_l = link.lower()
-            if query_terms:
-                in_url = any(t in link_l for t in query_terms)
-                in_title = any(t in title for t in query_terms)
-                if match_in_url_only and not in_url:
+            soup = parse_html(listing_html)
+            hits_before_page = len(hits)
+            for anchor in soup.select(link_selector):
+                href = anchor.get("href")
+                if not href:
                     continue
-                if not match_in_url_only and not (in_url or in_title):
+                link = href.strip()
+                if not link.startswith("http"):
+                    link = urljoin(base_url or route, link)
+                slug = link.rstrip("/").split("/")[-1]
+                if slug in listing_end_slugs:
                     continue
-            item_date = _date_from_article_url(link)
-            if not pseudo.get("listing_skip_url_date_filter"):
-                if item_date and since_date and item_date < since_date:
+                if link in seen:
                     continue
-                if item_date and until_date and item_date > until_date:
+                if any(token in link for token in exclude):
                     continue
-            seen.add(link)
-            published = item_date.isoformat() if item_date else ""
-            hits.append(SearchHit(url=link, title=title_raw, published=published))
+                if pattern is not None and not pattern.search(link):
+                    continue
+                title_raw = anchor.get_text(" ", strip=True)
+                title = title_raw.lower()
+                link_l = link.lower()
+                if query_terms:
+                    in_url = any(t in link_l for t in query_terms)
+                    in_title = any(t in title for t in query_terms)
+                    if match_in_url_only and not in_url:
+                        continue
+                    if not match_in_url_only and not (in_url or in_title):
+                        continue
+                item_date = _date_from_article_url(link)
+                if not pseudo.get("listing_skip_url_date_filter"):
+                    if item_date and since_date and item_date < since_date:
+                        continue
+                    if item_date and until_date and item_date > until_date:
+                        continue
+                seen.add(link)
+                published = item_date.isoformat() if item_date else ""
+                hits.append(SearchHit(url=link, title=title_raw, published=published))
+            if page_idx > 1 and len(hits) == hits_before_page:
+                break
     return hits
 
 
