@@ -1384,10 +1384,11 @@ def _playwright_listing(
                 if not match_in_url_only and not (in_url or in_title):
                     continue
             item_date = _date_from_article_url(link)
-            if item_date and since_date and item_date < since_date:
-                continue
-            if item_date and until_date and item_date > until_date:
-                continue
+            if not pseudo.get("listing_skip_url_date_filter"):
+                if item_date and since_date and item_date < since_date:
+                    continue
+                if item_date and until_date and item_date > until_date:
+                    continue
             seen.add(link)
             published = item_date.isoformat() if item_date else ""
             hits.append(SearchHit(url=link, title=title_raw, published=published))

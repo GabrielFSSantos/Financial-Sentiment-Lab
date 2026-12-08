@@ -1,0 +1,139 @@
+{
+  "windows_tested": [
+    [
+      "2023-01-01",
+      "2023-01-31"
+    ],
+    [
+      "2024-03-01",
+      "2024-03-31"
+    ]
+  ],
+  "sites": [
+    {
+      "site": "agencia_brasil",
+      "search_strategy": "drupal_fulltext",
+      "best_hits": 19,
+      "best_window": [
+        "2023-01-01",
+        "2023-01-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "agencia_publica",
+      "search_strategy": "wordpress_api",
+      "best_hits": 1,
+      "best_window": [
+        "2024-03-01",
+        "2024-03-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "g1_economia",
+      "search_strategy": "playwright",
+      "best_hits": 27,
+      "best_window": [
+        "2023-01-01",
+        "2023-01-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "valor",
+      "search_strategy": "playwright",
+      "best_hits": 54,
+      "best_window": [
+        "2024-03-01",
+        "2024-03-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "midia_ninja",
+      "search_strategy": "wordpress_api",
+      "best_hits": 0,
+      "best_window": null,
+      "discovery_ok": false
+    },
+    {
+      "site": "sabesp_noticias",
+      "search_strategy": "playwright_listing",
+      "best_hits": 0,
+      "best_window": null,
+      "discovery_ok": false
+    },
+    {
+      "site": "arsesp",
+      "search_strategy": "route_listing",
+      "best_hits": 2,
+      "best_window": [
+        "2023-01-01",
+        "2023-01-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "cetesb",
+      "search_strategy": "route_listing",
+      "best_hits": 22,
+      "best_window": [
+        "2023-01-01",
+        "2023-01-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "mp_sp",
+      "search_strategy": "route_listing",
+      "best_hits": 0,
+      "best_window": null,
+      "discovery_ok": false
+    },
+    {
+      "site": "infomoney",
+      "search_strategy": "wordpress_api",
+      "best_hits": 41,
+      "best_window": [
+        "2024-03-01",
+        "2024-03-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "money_times",
+      "search_strategy": "wordpress_api",
+      "best_hits": 43,
+      "best_window": [
+        "2024-03-01",
+        "2024-03-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "exame",
+      "search_strategy": "wordpress_api",
+      "best_hits": 52,
+      "best_window": [
+        "2024-03-01",
+        "2024-03-31"
+      ],
+      "discovery_ok": true
+    },
+    {
+      "site": "sabesp_ri",
+      "search_strategy": "mziq_filemanager",
+      "best_hits": 0,
+      "best_window": null,
+      "discovery_ok": false
+    },
+    {
+      "site": "cvm_ipe",
+      "search_strategy": "cvm_catalog",
+      "best_hits": 0,
+      "best_window": null,
+      "discovery_ok": false
+    }
+  ]
+}

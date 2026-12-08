@@ -286,8 +286,14 @@ sites:
         - https://www.sabesp.com.br/a-sabesp/central-noticias/noticias
         - https://www.sabesp.com.br/a-sabesp/central-noticias/utilidade-publica
       link_selector: 'a[href*="/central-noticias/"]'
-      article_url_pattern: "central-noticias/(noticias|utilidade-publica)/.+-\\d{2}-\\d{2}-\\d{4}"
+      # Slugs atuais não trazem DD-MM-YYYY na URL; data vem da página (SabespPortalScraper).
+      article_url_pattern: "central-noticias/(noticias|utilidade-publica)/[^/?#]+"
+      listing_exclude_index_slugs:
+        - noticias
+        - utilidade-publica
+        - contatos-assessoria-imprensa
       listing_ignore_queries: true
+      listing_skip_url_date_filter: true
       body_selector: "main .content p, main p"
       min_article_chars: 20
       search_queries:

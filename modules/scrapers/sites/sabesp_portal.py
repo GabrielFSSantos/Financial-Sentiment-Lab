@@ -26,12 +26,12 @@ class SabespPortalScraper(SiteScraper):
         return super()._fetch_article(hit, prefetched_html=html, **kwargs)
 
     def _extract_date(self, soup, article_url: str, until_date) -> str:
-        slug_date = self._date_from_slug(article_url)
-        if slug_date:
-            return slug_date
-        node = soup.select_one(".date, time[datetime]")
-        if node is not None:
-            raw = str(node.get("datetime") or node.get_text(" ", strip=True))
+        """Prefer metadado editorial da página; sufixo DD-MM-YYYY no slug pode ser falso positivo."""
+        for selector in ("time[datetime]", ".date time[datetime]", ".date"):
+            node = soup.select_one(selector)
+            if node is None:
+                continue
+            raw = str(node.get("datetime") or node.get("content") or node.get_text(" ", strip=True))
             parsed = parse_date(raw)
             if parsed:
                 return parsed
@@ -39,6 +39,9 @@ class SabespPortalScraper(SiteScraper):
             if match:
                 d, m, y = match.groups()
                 return f"{y}-{m}-{d}"
+        slug_date = self._date_from_slug(article_url)
+        if slug_date:
+            return slug_date
         return super()._extract_date(soup, article_url, until_date)
 
     @staticmethod

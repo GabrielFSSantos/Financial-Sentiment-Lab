@@ -84,21 +84,21 @@ sources:
     adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: arsesp
     status: enabled_pilot
-    discovery_routes: [playwright_search]
+    discovery_routes: [route_listing, playwright_search]
   - source_id: cetesb
     display_name: CETESB
     group: institutional_public
     adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: cetesb
     status: enabled_pilot
-    discovery_routes: [playwright_search]
+    discovery_routes: [route_listing, playwright_search]
   - source_id: mp_sp
     display_name: Ministério Público de São Paulo
     group: institutional_public
     adapter: modules.scrapers.sites.institutional_public.InstitutionalPublicScraper
     scrapers_key: mp_sp
     status: enabled_pilot
-    discovery_routes: [playwright_search]
+    discovery_routes: [route_listing, playwright_search]
   - source_id: cvm_ipe
     display_name: CVM/IPE
     group: regulated_distribution
