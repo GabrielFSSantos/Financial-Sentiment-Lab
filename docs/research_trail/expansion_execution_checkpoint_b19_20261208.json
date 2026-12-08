@@ -9,8 +9,8 @@
     "l2_b18_impl": "9df7379"
   },
   "implementation_commits": {
-    "l2": "pending_publish",
-    "harness": "pending_publish"
+    "l2": "5abd030",
+    "harness": "21e68d6"
   },
   "supervisor_pid": 164902,
   "backlog": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
