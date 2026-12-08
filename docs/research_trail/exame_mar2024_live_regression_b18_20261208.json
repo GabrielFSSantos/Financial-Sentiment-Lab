@@ -1,0 +1,19 @@
+{
+  "schema_version": "exame_live_regression_v1",
+  "wave": "B.18",
+  "window": ["2024-03-01", "2024-03-31"],
+  "baseline_run_id": "wave_cand_full_recollection_b11_exame_2024q1_20261207",
+  "baseline_eligible_in_window": 20,
+  "live_failure_b17": {
+    "test": "tests/test_scrapers_live.py::test_site_live_smoke_api[exame]",
+    "log": "/tmp/fsl-live-exame-b17-20261208_150517.log",
+    "symptom": "0 registros elegíveis"
+  },
+  "root_cause": "O teste live instanciava SiteScraper genérico em vez do adapter ExameScraper declarado em configs/scrapers_expansion.yaml; sem fallback WP-API por slug, extrações HTML bloqueadas zeram a lista mesmo com descoberta WordPress ok.",
+  "fix": "tests/scrapers_live_support.make_site_scraper usa import_scraper(site.adapter); test_scrapers_live.py e test_scrapers_live_fronts_cd.py atualizados.",
+  "retest_live": {
+    "adapter": "modules.scrapers.sites.exame.ExameScraper",
+    "eligible": 20,
+    "method": "SCRAPERS_LIVE=1 diagnóstico direto B.18 (≈128s)"
+  }
+}

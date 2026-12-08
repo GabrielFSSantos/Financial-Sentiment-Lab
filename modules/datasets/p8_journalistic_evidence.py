@@ -149,6 +149,15 @@ def structural_status_for_journalistic_row(
         if record_id and att_rid and att_rid != record_id:
             return "journalistic_provisional_unverified_window", "url_attempt_record_id_mismatch"
         if outcome == "eligible":
+            from modules.scrapers.benchmark.cvm_sidecar_evidence import text_sha256_from_body
+
+            body_sha = text_sha256_from_body(body)
+            att_sha = str(attempt.get("text_sha256") or "").strip()
+            if att_sha and att_sha != body_sha:
+                return (
+                    "journalistic_provisional_unverified_window",
+                    "url_attempt_text_sha256_mismatch",
+                )
             return "journalistic_window_evidence_ok", "url_outcome_eligible"
         if outcome in {"title_only", "body_missing", "partial_body", "shell_no_content", "quality_rejected"}:
             return "journalistic_provisional_unverified_window", f"url_outcome_{outcome}"

@@ -1,0 +1,84 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.18",
+  "recorded_at": "2026-12-08T15:55:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b14_20261208",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b17_20261208.json",
+  "inventory_stamp": "20261208_155233",
+  "temporal_cut": "2026-12-08",
+  "temporal_cut_note": "Fila e inventário B.17 declaravam 2026-12-07 em manifestos herdados; reconcile B.18 mantém corte 08/12/2026 sem coletar datas futuras.",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "snapshot_b18": {
+      "exited": 71,
+      "queued": 193,
+      "interrupted": 1,
+      "running": 1,
+      "supervisor": "preservado PID 164902; sem segundo supervisor",
+      "running_job": "cvm_ipe::2025-Q2 (supervisor avançou após 2024-Q2 attempt 005)"
+    },
+    "delta_from_b17_publish": {
+      "exited": "+2",
+      "queued": "-2"
+    }
+  },
+  "deliverables": {
+    "full_recollection_inventory": "docs/research_trail/full_recollection_inventory_b18_20261208_155233.json",
+    "full_recollection_inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b18_20261208_155233.json",
+    "full_recollection_quality_report": "docs/research_trail/full_recollection_quality_report_b18_20261208_155233.md",
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b18_recoleta_20261208_155233.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b18_recoleta_20261208_155233.md",
+    "cvm_984465_directed_recovery": "docs/research_trail/cvm_984465_directed_recovery_b18_20261208.json",
+    "exame_mar2024_regression": "docs/research_trail/exame_mar2024_live_regression_b18_20261208.json",
+    "directed_recovery_script": "modules/scrapers/scripts/run_cvm_directed_protocol_recovery.py"
+  },
+  "m2_cvm_984465": {
+    "outcome": "directed_eligible",
+    "reintegrated": true,
+    "extraction_status": "partial",
+    "documental_text_len": 7803,
+    "refetch_same_bytes": true,
+    "ocr_blocker": "tesseract_not_in_path",
+    "page_23": "scanned_likely",
+    "install_note": "Instalar tesseract no WSL externo (sem sudo no terminal Cursor); opcional pdf2image+poppler para OCR via venv."
+  },
+  "m3_exame": {
+    "root_cause": "SiteScraper genérico no pytest live vs ExameScraper no pipeline",
+    "retest_eligible_mar2024": 20
+  },
+  "m4_live_tests": {
+    "change": "Conectividade vs descoberta positiva; assert_positive_discovery; adapters via import_scraper"
+  },
+  "inventory_delta_b17_b18": {
+    "b17_stamp_150222_occurrences": 3052,
+    "b18_stamp_155233_occurrences": 3231,
+    "drivers": [
+      "reintegração CSV/sidecar protocolo 984465",
+      "+2 jobs exited no supervisor",
+      "canonical_run_for_job fail-closed quando run_id do job ∉ linhagem"
+    ]
+  },
+  "non_financial_inventory": {
+    "g1_economia": "0 jobs exited — coleta supervisor em curso",
+    "valor": "0 jobs exited",
+    "agencia_brasil": "0",
+    "agencia_publica": "0",
+    "arsesp": "0",
+    "cetesb": "0",
+    "sabesp_noticias": "sabesp_noticias::2022-Q3 interrupted — retomada após validação paginação",
+    "midia_ninja": "0",
+    "mp_sp": "0"
+  },
+  "gates": {
+    "pytest_offline": "419 passed, 7 skipped (not network)",
+    "audit_project": "146 OK (logs/audit/audit_project_20261208_155526.log)",
+    "pytest_live_exame": "passed — /tmp/fsl-live-exame-b18-20261208_155800.log",
+    "scrapers_live_results": "docs/research_trail/scrapers_live_results_b18_20261208.json",
+    "promote_automatically": false
+  },
+  "operations": {
+    "supervisor_preserved": true,
+    "blind_cvm_quarter_retry": false
+  }
+}

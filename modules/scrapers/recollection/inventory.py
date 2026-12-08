@@ -198,6 +198,8 @@ def _canonical_run_for_job(
         return preferred
     if not eligible_run_ids:
         return preferred or None
+    if preferred:
+        return None
     ordered = sorted(eligible_run_ids, key=_successor_rank, reverse=True)
     return ordered[0]
 

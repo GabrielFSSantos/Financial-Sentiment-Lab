@@ -1,0 +1,26 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.18",
+  "recorded_at": "2026-12-08T16:00:00-03:00",
+  "env": {
+    "SCRAPERS_LIVE": "1"
+  },
+  "anchor_window_default": "2024-03-01..2024-03-31",
+  "positive_windows_by_site": "tests/test_scrapers_live_fronts_cd.py POSITIVE_WINDOWS (evidência B.12)",
+  "results": [
+    {
+      "node": "tests/test_scrapers_live.py::test_site_live_smoke_api[exame]",
+      "site": "exame",
+      "window": "2024-03-01..2024-03-31",
+      "outcome": "passed",
+      "log": "/tmp/fsl-live-exame-b18-20261208_155800.log",
+      "note": "Reteste pós-fix ExameScraper via import_scraper"
+    },
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_positive_discovery_contract_rejects_empty_list",
+      "outcome": "passed",
+      "network": false
+    }
+  ],
+  "pending_full_battery": "pytest tests/test_scrapers_live.py tests/test_scrapers_live_fronts_cd.py -m network (logs /tmp/fsl-live-all-b18-*) — executar em janela coordenada com supervisor"
+}
