@@ -1,0 +1,43 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.19",
+  "recorded_at": "2026-12-08T17:47:00-03:00",
+  "env": {
+    "SCRAPERS_LIVE": "1",
+    "PLAYWRIGHT_BROWSERS_PATH": "$HOME/.cache/ms-playwright"
+  },
+  "execution": {
+    "command": "./venv/bin/python -m pytest tests/test_scrapers_live.py tests/test_scrapers_live_fronts_cd.py -m network",
+    "log": "/tmp/fsl-live-all-b19-20261208_165527.log",
+    "duration_s": 3082.45,
+    "pytest_exit": 1,
+    "shell_exit": 0,
+    "summary": "17 passed, 3 failed, 3 skipped, 1 deselected"
+  },
+  "failures": [
+    {
+      "node": "test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "cause": "0 registros em 2023-01-01..2023-01-31"
+    },
+    {
+      "node": "test_fronts_cd_live_discovery_positive[arsesp]",
+      "cause": "0 registros em 2023-01-01..2023-01-31"
+    },
+    {
+      "node": "test_fronts_cd_live_discovery_positive[cetesb]",
+      "cause": "0 registros em 2023-01-01..2023-01-31"
+    }
+  ],
+  "skipped": [
+    "test_fronts_cd_live_positive_pending[midia_ninja]",
+    "test_fronts_cd_live_positive_pending[mp_sp]",
+    "test_fronts_cd_live_positive_pending[sabesp_noticias]"
+  ],
+  "passed_highlights": [
+    "infomoney, money_times, exame (API smoke)",
+    "valor, g1_economia (playwright smoke)",
+    "connectivity: all 9 fronts_cd sites",
+    "discovery_positive: g1_economia, valor, agencia_publica"
+  ],
+  "note": "Conectividade OK não implica descoberta positiva jan/2023 para agência/arsesp/cetesb."
+}

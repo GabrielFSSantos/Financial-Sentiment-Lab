@@ -39,9 +39,11 @@
   },
   "gates": {
     "pytest_offline_not_network": "427 passed, 7 skipped",
-    "audit_project": "146 OK",
-    "harness_run_gate": "OK gitleaks required",
-    "live_b19_log_glob": "/tmp/fsl-live-all-b19-*"
+    "audit_project": "146 OK (audit_project_20261208_164431.log, 164918.log)",
+    "harness_run_gate": "OK HARNESS_GITLEAKS_MODE=required (2026-12-08 ~16:58 BRT)",
+    "live_b19_primary_log": "/tmp/fsl-live-all-b19-20261208_165527.log",
+    "live_b19_status": "concluída PYTEST_EXIT=1 (17 passed, 3 failed discovery jan/2023, 3 skipped pending)",
+    "scrapers_live_results": "docs/research_trail/scrapers_live_results_b19_20261208.json"
   },
   "queue_snapshot": {
     "exited": 90,
@@ -49,5 +51,14 @@
     "running": 1,
     "interrupted": 1,
     "recovery_incomplete_jobs": 21
+  },
+  "queue_snapshot_post_publish_followup": {
+    "recorded_at": "2026-12-08T17:20:00-03:00",
+    "exited": 93,
+    "queued": 172,
+    "running": 1,
+    "interrupted": 0,
+    "running_job": "sabesp_noticias::2022-Q3 (attempt 002; ex-job interrupted retomado)",
+    "supervisor_pid": 164902
   }
 }
