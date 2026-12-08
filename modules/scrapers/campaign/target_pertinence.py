@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 
-_SABESP_BODY = re.compile(
-    r"\b(sabesp|companhia\s+de\s+saneamento\s+b[aá]sico\s+do\s+estado\s+de\s+s[aã]o\s+paulo|sbsp3)\b",
+_SABESP_SUBSTANTIVE = re.compile(
+    r"\b(sabesp|companhia\s+de\s+saneamento\s+b[aá]sico\s+do\s+estado\s+de\s+s[aã]o\s+paulo)\b",
     re.I,
 )
+_SBSP3_TICKER = re.compile(r"\bsbsp3\b", re.I)
 _OTHER_UTILITIES = re.compile(r"\b(copasa|csmg3|sanepar|sapr3|sapr4)\b", re.I)
 _TICKER_LIST_CONTEXT = re.compile(
     r"\b(ibovespa|carteira\s+teorica|composi[cç][aã]o\s+do\s+ibovespa|pap[eé]is\s+que\s+subiram|pap[eé]is\s+que\s+cairam)\b",
@@ -24,12 +25,14 @@ def classify_campaign_row(
     """Retorna disposição compatível com integração P8."""
     emp = (empresa or "").strip()
     body_text = body or ""
-    body_sabesp = bool(_SABESP_BODY.search(body_text))
+    body_substantive = bool(_SABESP_SUBSTANTIVE.search(body_text))
+    body_ticker_only = bool(_SBSP3_TICKER.search(body_text)) and not body_substantive
+    body_sabesp = body_substantive or body_ticker_only
     body_other = bool(_OTHER_UTILITIES.search(body_text))
     emp_target = emp.lower() == target_entity.lower()
     emp_other = emp.lower() in {"copasa", "sanepar"}
 
-    if _TICKER_LIST_CONTEXT.search(body_text) and not body_sabesp:
+    if _TICKER_LIST_CONTEXT.search(body_text) and (body_ticker_only or not body_substantive):
         return {
             "pertinence_disposition": "incidental_mention",
             "review_bucket": "pertinence_review",

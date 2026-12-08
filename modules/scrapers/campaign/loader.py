@@ -162,9 +162,17 @@ def write_run_manifest(
     backlog_job_id: str | None = None,
     run_purpose: str | None = None,
     git_commit: str | None = None,
+    git_dirty: bool | None = None,
 ) -> Path:
     import json
     from datetime import datetime, timezone
+
+    if git_commit is None or git_dirty is None:
+        ident = git_execution_identity()
+        if git_commit is None:
+            git_commit = str(ident.get("git_commit") or "unknown")
+        if git_dirty is None:
+            git_dirty = bool(ident.get("git_dirty"))
 
     manifest = {
         "run_id": run_id,
@@ -183,6 +191,7 @@ def write_run_manifest(
         "backlog_job_id": backlog_job_id,
         "run_purpose": run_purpose,
         "git_commit": git_commit,
+        "git_dirty": git_dirty,
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
     path = run_root / "run_manifest.json"
@@ -199,17 +208,106 @@ def write_run_manifest(
     return path
 
 
-def read_run_manifest(run_root: Path) -> dict[str, Any] | None:
+def _run_root_has_resume_artifacts(run_root: Path) -> bool:
+    if not run_root.is_dir():
+        return False
+    markers = (
+        run_root / "attempts.jsonl",
+        run_root / "scrapers_overlay.yaml",
+        run_root / ".scrape_state.json",
+    )
+    if any(p.is_file() for p in markers):
+        return True
+    url_attempts = run_root / "url_attempts"
+    if url_attempts.is_dir() and any(url_attempts.iterdir()):
+        return True
+    raw = run_root / "raw"
+    return raw.is_dir() and any(raw.iterdir())
+
+
+def probe_run_manifest(run_root: Path) -> tuple[str, dict[str, Any] | None]:
+    """Estado do manifesto: missing, missing_with_artifacts, corrupt, valid."""
     import json
 
     path = run_root / "run_manifest.json"
     if not path.is_file():
-        return None
+        if _run_root_has_resume_artifacts(run_root):
+            return "missing_with_artifacts", None
+        return "missing", None
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
+        return "corrupt", None
+    if not isinstance(data, dict):
+        return "corrupt", None
+    return "valid", data
+
+
+def read_run_manifest(run_root: Path) -> dict[str, Any] | None:
+    status, manifest = probe_run_manifest(run_root)
+    if status != "valid":
         return None
-    return data if isinstance(data, dict) else None
+    return manifest
+
+
+def git_execution_identity(project_root: Path | None = None) -> dict[str, Any]:
+    """Commit e sujeira da árvore no momento da execução."""
+    import subprocess
+
+    root = project_root or PROJECT_ROOT
+    try:
+        commit = (
+            subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                cwd=root,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+            .strip()
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        commit = "unknown"
+    dirty = False
+    try:
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"],
+                cwd=root,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        dirty = False
+    return {"git_commit": commit, "git_dirty": dirty}
+
+
+def resume_preflight_exit_code(
+    run_root: Path,
+    *,
+    campaign_id: str,
+    config_sha256: str,
+    collection_round: str | None = None,
+    campaign_revision: str | None = None,
+) -> int | None:
+    """None se OK; 4=config incompatível; 5=manifesto inválido/ausente com artefatos; 1=outros."""
+    status, manifest = probe_run_manifest(run_root)
+    if status == "corrupt":
+        return 5
+    if status == "missing_with_artifacts":
+        return 5
+    if status == "missing":
+        return None
+    assert manifest is not None
+    if manifest.get("campaign_id") != campaign_id:
+        return 1
+    if manifest.get("config_sha256") != config_sha256:
+        return 4
+    if collection_round and manifest.get("collection_round") not in {None, collection_round}:
+        return 1
+    if campaign_revision and manifest.get("campaign_revision") not in {None, campaign_revision}:
+        return 1
+    return None
 
 
 def assert_resume_compatible(
@@ -220,25 +318,22 @@ def assert_resume_compatible(
     collection_round: str | None = None,
     campaign_revision: str | None = None,
 ) -> None:
-    manifest = read_run_manifest(run_root)
-    if manifest is None:
+    code = resume_preflight_exit_code(
+        run_root,
+        campaign_id=campaign_id,
+        config_sha256=config_sha256,
+        collection_round=collection_round,
+        campaign_revision=campaign_revision,
+    )
+    if code is None:
         return
-    if manifest.get("campaign_id") != campaign_id:
-        raise SystemExit(
-            f"run_manifest campanha {manifest.get('campaign_id')!r} "
-            f"incompatível com {campaign_id!r}"
-        )
-    if manifest.get("config_sha256") != config_sha256:
-        raise SystemExit(
-            "run_manifest config_sha256 não confere com a configuração atual"
-        )
-    if collection_round and manifest.get("collection_round") not in {None, collection_round}:
-        raise SystemExit(
-            f"run_manifest collection_round {manifest.get('collection_round')!r} "
-            f"incompatível com {collection_round!r}"
-        )
-    if campaign_revision and manifest.get("campaign_revision") not in {None, campaign_revision}:
-        raise SystemExit(
-            f"run_manifest campaign_revision {manifest.get('campaign_revision')!r} "
-            f"incompatível com {campaign_revision!r}"
-        )
+    if code == 4:
+        raise SystemExit("run_manifest config_sha256 não confere com a configuração atual")
+    if code == 5:
+        st, _ = probe_run_manifest(run_root)
+        raise SystemExit(f"run_manifest inválido ou ausente ({st}) com artefatos de run existentes")
+    _, manifest = probe_run_manifest(run_root)
+    cid = manifest.get("campaign_id") if manifest else None
+    raise SystemExit(
+        f"run_manifest campanha {cid!r} incompatível com {campaign_id!r}"
+    )

@@ -12,9 +12,10 @@ import yaml
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.loader import (
     apply_campaign_to_overlay,
-    assert_resume_compatible,
     campaign_fingerprint,
+    git_execution_identity,
     load_campaign,
+    resume_preflight_exit_code,
     write_run_manifest,
 )
 from modules.scrapers.campaign.coverage_consolidation import summarize_operational_with_state
@@ -144,13 +145,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    assert_resume_compatible(
+    preflight = resume_preflight_exit_code(
         run_root,
         campaign_id=campaign.campaign_id,
         config_sha256=config_sha,
         collection_round=args.collection_round,
         campaign_revision=args.campaign_revision,
     )
+    if preflight is not None:
+        if preflight == 4:
+            print("run_manifest config_sha256 não confere com a configuração atual", flush=True)
+        elif preflight == 5:
+            print(
+                "run_manifest inválido ou ausente com artefatos de run existentes",
+                flush=True,
+            )
+        else:
+            print("run_manifest incompatível com retomada", flush=True)
+        return preflight
     expansion_mode = campaign.campaign_id == "sabesp_expansao_2026"
     completed = load_completed_cells(
         attempts_path,
@@ -198,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
             except PlaywrightRuntimeError as exc:
                 playwright_blocked = True
                 print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
+        exec_id = git_execution_identity()
         write_run_manifest(
             run_root,
             campaign=campaign,
@@ -214,6 +227,8 @@ def main(argv: list[str] | None = None) -> int:
             campaign_revision=args.campaign_revision,
             backlog_job_id=args.backlog_job_id,
             run_purpose=args.run_purpose,
+            git_commit=str(exec_id.get("git_commit") or "unknown"),
+            git_dirty=bool(exec_id.get("git_dirty")),
         )
         for site_key in sites:
             for w_since, w_until in windows:

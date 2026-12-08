@@ -18,7 +18,7 @@ from calendar import monthrange
 from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, Mapping
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
@@ -32,8 +32,15 @@ from modules.scrapers.campaign.time_windows import month_window_count
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
+from modules.scrapers.campaign.loader import (
+    campaign_fingerprint,
+    load_campaign,
+    probe_run_manifest,
+)
 
 _MAX_ATTEMPTS_PER_JOB = 5
+_EXIT_CONFIG_INCOMPATIBLE = 4
+_B13_REVISION = "b13_20261208"
 
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN_ID = "sabesp_expansao_2026"
@@ -350,7 +357,13 @@ def backlog_supervisor_lock(*, expected_host: str | None = None) -> Iterator[dic
             raise RuntimeError(f"backlog lock em outro host: {ex_host}") from exc
         if ex_host == host and ex_pid and _pid_alive(ex_pid):
             raise RuntimeError(f"backlog lock ativo: host={ex_host} pid={ex_pid}") from exc
-        raise RuntimeError("backlog lock órfão ou concorrente; resolva manualmente") from exc
+        if ex_host == host and ex_pid and not _pid_alive(ex_pid):
+            _LOCK.unlink(missing_ok=True)
+            fd = os.open(_LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps(meta, indent=2))
+        else:
+            raise RuntimeError("backlog lock órfão ou concorrente; resolva manualmente") from exc
     try:
         yield meta
     finally:
@@ -538,6 +551,86 @@ def generate_full_recollection_jobs(
     }
 
 
+def _job_config_sha256(job: Mapping[str, Any]) -> str:
+    cfg_path = PROJECT_ROOT / str(job["config"])
+    campaign = load_campaign(cfg_path)
+    defaults = campaign.run_defaults
+    scrapers_yaml = PROJECT_ROOT / str(
+        defaults.get("scrapers_config", "configs/scrapers_expansion.yaml")
+    )
+    return campaign_fingerprint(campaign=campaign, scrapers_config=scrapers_yaml)
+
+
+def _job_run_root(job: Mapping[str, Any]) -> Path:
+    return (
+        PROJECT_ROOT
+        / f"data/campaigns/{_CAMPAIGN_ID}/scrapers/runs/{job['run_id']}"
+    )
+
+
+def _fork_successor_run(
+    job: dict[str, Any],
+    *,
+    prior_config_sha256: str | None,
+    config_sha256: str,
+    reason: str,
+) -> None:
+    old_run_id = str(job["run_id"])
+    stamp = datetime.now(_TZ).strftime("%Y%m%d")
+    new_run_id = f"{old_run_id}_succ_b13_{stamp}"
+    runs_parent = _job_run_root(job).parent
+    while (runs_parent / new_run_id).exists():
+        new_run_id = f"{old_run_id}_succ_{uuid.uuid4().hex[:8]}"
+    job.setdefault("run_lineage", []).append(
+        {
+            "predecessor_run_id": old_run_id,
+            "successor_run_id": new_run_id,
+            "reason": reason,
+            "prior_config_sha256": prior_config_sha256,
+            "config_sha256": config_sha256,
+            "forked_at": _now_iso(),
+        }
+    )
+    job["run_id"] = new_run_id
+    job["campaign_revision"] = _B13_REVISION
+    job["operational_disposition"] = "needs_retry"
+    job["execution_state"] = "queued"
+
+
+def prepare_job_run_identity(job: dict[str, Any]) -> str | None:
+    """Alinha run_id à config atual; retorna código de bloqueio terminal, se houver."""
+    config_sha = _job_config_sha256(job)
+    run_root = _job_run_root(job)
+    status, manifest = probe_run_manifest(run_root)
+    if status == "corrupt":
+        job["operational_disposition"] = "manifest_corrupt"
+        job["execution_state"] = "failed"
+        return "manifest_corrupt"
+    if status == "missing_with_artifacts":
+        job["operational_disposition"] = "manifest_missing_with_artifacts"
+        job["execution_state"] = "failed"
+        return "manifest_missing_with_artifacts"
+    if status == "valid" and manifest and str(manifest.get("config_sha256") or "") != config_sha:
+        _fork_successor_run(
+            job,
+            prior_config_sha256=str(manifest.get("config_sha256") or "") or None,
+            config_sha256=config_sha,
+            reason="config_sha256_incompatible",
+        )
+        return None
+    cov = str(job.get("coverage_state") or "")
+    exec_state = str(job.get("execution_state") or "")
+    rev = str(job.get("campaign_revision") or "")
+    if cov != "complete_for_defined_routes" and exec_state in {
+        "queued",
+        "failed",
+        "interrupted",
+    }:
+        if rev in {"", "b11_20261207", "b12_20261207"}:
+            job["campaign_revision"] = _B13_REVISION
+    return None
+
+
 def _attempt_log_path(run_id: str, attempt: int) -> Path:
     return (
         PROJECT_ROOT
@@ -568,6 +661,12 @@ def run_jobs(
                     j["updated_at"] = _now_iso()
 
         def _job_runnable(j: dict[str, Any]) -> bool:
+            if j.get("operational_disposition") in {
+                "manifest_corrupt",
+                "manifest_missing_with_artifacts",
+                "config_incompatible_blocked",
+            }:
+                return False
             if int(j.get("attempts") or 0) >= _MAX_ATTEMPTS_PER_JOB:
                 return False
             if sources and str(j.get("source")) not in sources:
@@ -619,18 +718,50 @@ def run_jobs(
                 cmd.extend(["--backlog-job-id", str(job["job_id"])])
             if job.get("purpose"):
                 cmd.extend(["--run-purpose", str(job["purpose"])])
+            blocked = prepare_job_run_identity(job)
+            if blocked:
+                job["updated_at"] = _now_iso()
+                atomic_save_backlog(backlog_path, data)
+                continue
+
+            cmd[cmd.index("--run-id") + 1] = str(job["run_id"])
+            if job.get("campaign_revision"):
+                try:
+                    rev_i = cmd.index("--campaign-revision")
+                    cmd[rev_i + 1] = str(job["campaign_revision"])
+                except ValueError:
+                    cmd.extend(["--campaign-revision", str(job["campaign_revision"])])
+
             if dry_run:
                 print("DRY-RUN", " ".join(cmd))
+                atomic_save_backlog(backlog_path, data)
                 started += 1
                 continue
 
             attempt = int(job.get("attempts") or 0) + 1
-            job["attempts"] = attempt
-            job["execution_state"] = "running"
             attempt_id = f"{job['job_id']}::{attempt}::{uuid.uuid4().hex[:8]}"
             log_path = _attempt_log_path(str(job["run_id"]), attempt)
             log_path.parent.mkdir(parents=True, exist_ok=True)
+            job["attempts"] = attempt
+            job["execution_state"] = "running"
             job["started_at"] = _now_iso()
+            job["pid"] = None
+            job["host"] = _hostname()
+            job["current_attempt_id"] = attempt_id
+            job["log"] = log_path.relative_to(PROJECT_ROOT).as_posix()
+            job["attempt_history"].append(
+                {
+                    "attempt_id": attempt_id,
+                    "run_id": job["run_id"],
+                    "started_at": job.get("started_at"),
+                    "finished_at": None,
+                    "exit_code": None,
+                    "log": job.get("log"),
+                    "phase": "starting",
+                }
+            )
+            atomic_save_backlog(backlog_path, data)
+
             with log_path.open("wb") as logf:
                 env = os.environ.copy()
                 env["PYTHONPYCACHEPREFIX"] = env.get("PYTHONPYCACHEPREFIX", "/tmp/fsl-pyc")
@@ -643,27 +774,35 @@ def run_jobs(
                     env=env,
                 )
             job["pid"] = proc.pid
-            job["host"] = _hostname()
-            job["current_attempt_id"] = attempt_id
-            job["log"] = log_path.relative_to(PROJECT_ROOT).as_posix()
             atomic_save_backlog(backlog_path, data)
 
             proc.wait()
             exit_code = proc.returncode
+            config_forked = False
+            if exit_code == _EXIT_CONFIG_INCOMPATIBLE:
+                job["attempts"] = max(0, int(job.get("attempts") or 1) - 1)
+                prepare_job_run_identity(job)
+                config_forked = True
+                job["execution_state"] = "queued"
+                job["operational_disposition"] = "needs_retry"
             job["exit_code"] = exit_code
             job["finished_at"] = _now_iso()
             job["pid"] = None
-            job["execution_state"] = "exited" if exit_code == 0 else "failed"
-            cov = assess_run_coverage(
-                run_id=str(job["run_id"]),
-                source=str(job["source"]),
-                since=str(job["since"]),
-                until=str(job["until"]),
-                exit_code=exit_code,
-                cells_expected=int(job.get("cells_targeted") or 0) or None,
-            )
-            job.update(cov)
-            if exit_code != 0 and attempt < _MAX_ATTEMPTS_PER_JOB:
+            if not config_forked:
+                job["execution_state"] = "exited" if exit_code == 0 else "failed"
+            if not config_forked:
+                cov = assess_run_coverage(
+                    run_id=str(job["run_id"]),
+                    source=str(job["source"]),
+                    since=str(job["since"]),
+                    until=str(job["until"]),
+                    exit_code=exit_code,
+                    cells_expected=int(job.get("cells_targeted") or 0) or None,
+                )
+                job.update(cov)
+            if config_forked:
+                pass
+            elif exit_code != 0 and attempt < _MAX_ATTEMPTS_PER_JOB:
                 job["operational_disposition"] = "needs_retry"
                 job["execution_state"] = "queued"
             elif (
@@ -672,18 +811,30 @@ def run_jobs(
             ):
                 job["operational_disposition"] = job.get("operational_disposition") or "needs_retry"
                 job["execution_state"] = "queued"
-            job["attempt_history"].append(
-                {
-                    "attempt_id": attempt_id,
-                    "run_id": job["run_id"],
-                    "started_at": job.get("started_at"),
-                    "finished_at": job.get("finished_at"),
-                    "exit_code": exit_code,
-                    "log": job.get("log"),
-                    "coverage_state": job.get("coverage_state"),
-                    "operational_disposition": job.get("operational_disposition"),
-                }
-            )
+            if job["attempt_history"] and job["attempt_history"][-1].get("attempt_id") == attempt_id:
+                job["attempt_history"][-1].update(
+                    {
+                        "finished_at": job.get("finished_at"),
+                        "exit_code": exit_code,
+                        "coverage_state": job.get("coverage_state"),
+                        "operational_disposition": job.get("operational_disposition"),
+                        "phase": "finished",
+                    }
+                )
+            else:
+                job["attempt_history"].append(
+                    {
+                        "attempt_id": attempt_id,
+                        "run_id": job["run_id"],
+                        "started_at": job.get("started_at"),
+                        "finished_at": job.get("finished_at"),
+                        "exit_code": exit_code,
+                        "log": job.get("log"),
+                        "coverage_state": job.get("coverage_state"),
+                        "operational_disposition": job.get("operational_disposition"),
+                        "phase": "finished",
+                    }
+                )
             job["updated_at"] = _now_iso()
             atomic_save_backlog(backlog_path, data)
             started += 1
@@ -840,17 +991,21 @@ def main() -> int:
         return 0
     if args.cmd == "generate-full":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
-        if args.out.is_file() and not args.force:
-            raise SystemExit(
-                f"recusa: {args.out} já existe; use --force para migração explícita"
-            )
-        payload = generate_full_recollection_jobs(
-            collection_round=args.collection_round,
-            campaign_revision=args.campaign_revision,
-            sources=src_set,
-            run_stamp=args.run_stamp,
-        )
         with backlog_supervisor_lock():
+            if args.out.is_file() and not args.force:
+                raise SystemExit(
+                    f"recusa: {args.out} já existe; use --force para migração explícita"
+                )
+            if args.out.is_file() and args.force:
+                stamp = datetime.now(_TZ).strftime("%Y%m%d_%H%M%S")
+                backup = args.out.with_name(f"{args.out.name}.pre_force_{stamp}")
+                shutil.copy2(args.out, backup)
+            payload = generate_full_recollection_jobs(
+                collection_round=args.collection_round,
+                campaign_revision=args.campaign_revision,
+                sources=src_set,
+                run_stamp=args.run_stamp,
+            )
             atomic_save_backlog(args.out, payload)
         print(args.out)
         nominal_cells = sum(int(j.get("cells_targeted") or 0) for j in payload["jobs"])

@@ -1,0 +1,30 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.13",
+  "recorded_at": "2026-12-08T10:05:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b13_20261208",
+  "temporal_cut": "2026-12-07",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "jobs_total": 266,
+    "nominal_cells": 784,
+    "note": "Arquivo operacional mutável — não versionado no git"
+  },
+  "deliverables": {
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b13_recoleta_20261208.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b13_recoleta_20261208.md"
+  },
+  "gates": {
+    "pytest_offline": "403 passed (not network)",
+    "audit_project": "146 OK",
+    "harness_gate": "OK após remoção __pycache__ rotulação",
+    "gitleaks": "8.21.2 required",
+    "pytest_live_scrapers": "pendente encerramento lote frente A ou reexecução explícita"
+  },
+  "operations": {
+    "front_a_batch": "nohup historical_collection_backlog run --max-jobs 6 --sources infomoney,money_times,exame",
+    "playwright_browsers_path": "$HOME/.cache/ms-playwright"
+  },
+  "notes": "Runs sucessoras por config_sha256; git_commit em run_manifest; pertinência SBSP3 em lista de papéis corrigida."
+}
