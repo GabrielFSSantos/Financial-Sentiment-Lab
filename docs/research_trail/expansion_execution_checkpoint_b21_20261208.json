@@ -13,9 +13,17 @@
     "valor": {"run_id": "wave_cand_full_recollection_b11_valor_2022q2_20261207", "csv_rows": 17},
     "agencia_publica": {"run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207", "csv_rows": 1}
   },
+  "queue_post_publish": {
+    "exited": 96,
+    "queued": 169,
+    "interrupted": 1,
+    "interrupted_job": "sabesp_noticias::2023-Q1::full_recollection_b11"
+  },
+  "ocr_984465": {"directed_eligible": false, "blocker": "tesseract_not_in_path"},
+  "promote_automatically": false,
   "gates": {
-    "audit_project": "146 OK",
+    "audit_project": "146 OK (logs/audit/audit_project_20261208_194555.log)",
     "pytest_offline": "438 passed, 7 skipped",
-    "harness_run_gate": "OK"
+    "harness_run_gate": "OK HARNESS_GITLEAKS_MODE=required ~19:54 BRT"
   }
 }

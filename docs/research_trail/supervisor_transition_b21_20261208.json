@@ -1,7 +1,7 @@
 {
   "schema_version": "supervisor_transition_log_v1",
   "wave": "B.21",
-  "generated_at": "2026-12-08T19:02:00-03:00",
+  "generated_at": "2026-12-08T19:50:00-03:00",
   "host": "afrodite-wsl",
   "initial_state": {
     "supervisor_pid": 164902,
@@ -22,6 +22,16 @@
       "action": "suspend_source",
       "source": "sabesp_noticias",
       "reason": "B.20 zero-row partial_limit_repeated; diagnóstico antes de retry cego"
+    },
+    {
+      "at": "2026-12-08T19:17:00-03:00",
+      "action": "legacy_launcher_absent",
+      "note": "PID 164902 e loop b17 resume ausentes; sem novo collect_matrix automático de sabesp_noticias"
+    },
+    {
+      "at": "2026-12-08T19:48:00-03:00",
+      "action": "reconcile",
+      "sabesp_noticias_2023q1": "interrupted attempts=3 coverage evidence_missing (partial_limit histórico preservado)"
     }
   ],
   "policy": {
