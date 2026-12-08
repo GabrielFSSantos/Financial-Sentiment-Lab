@@ -1,0 +1,173 @@
+{
+  "schema_version": "full_recollection_inventory_summary_v1",
+  "generated_at": "2026-12-08T11:24:35.672999-03:00",
+  "collection_round": "full_recollection_b11",
+  "sources_with_jobs_audited": 3,
+  "totals": {
+    "occurrences": 1200,
+    "distinct_ids": 1200,
+    "distinct_texts": 1199,
+    "structurally_ok": 1200,
+    "pertinent_sabesp": 1189,
+    "pertinence_review": 10,
+    "quarantine": 0
+  },
+  "by_source": {
+    "g1_economia": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "infomoney": {
+      "occurrences": 1055,
+      "distinct_ids": 1055,
+      "distinct_texts": 1054,
+      "structurally_ok": 1055,
+      "pertinent_sabesp": 1045,
+      "pertinence_review": 9,
+      "quarantine": 0,
+      "jobs_audited": 19,
+      "jobs_not_applicable": null
+    },
+    "money_times": {
+      "occurrences": 138,
+      "distinct_ids": 138,
+      "distinct_texts": 138,
+      "structurally_ok": 138,
+      "pertinent_sabesp": 137,
+      "pertinence_review": 1,
+      "quarantine": 0,
+      "jobs_audited": 4,
+      "jobs_not_applicable": null
+    },
+    "valor": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "exame": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "agencia_brasil": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "midia_ninja": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "agencia_publica": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "sabesp_noticias": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "sabesp_ri": {
+      "occurrences": 7,
+      "distinct_ids": 7,
+      "distinct_texts": 7,
+      "structurally_ok": 7,
+      "pertinent_sabesp": 7,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 2,
+      "jobs_not_applicable": null
+    },
+    "arsesp": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "cetesb": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "mp_sp": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "cvm_ipe": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    }
+  },
+  "global_distinct_dedupe_keys": 1200,
+  "inventory_sha256": "4560980e26dcd9fb61040df0c00637bb1b513db329449bdaa22d00b5125c4047"
+}

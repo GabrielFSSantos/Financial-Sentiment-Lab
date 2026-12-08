@@ -1,0 +1,1737 @@
+{
+  "schema_version": "full_recollection_inventory_v1",
+  "generated_at": "2026-12-08T11:24:35.672999-03:00",
+  "timezone": "America/Sao_Paulo",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "temporal_cut_note": "Janela por job clipada ao backlog; corte operacional 2026-12-07",
+  "sources_expected": [
+    "g1_economia",
+    "infomoney",
+    "money_times",
+    "valor",
+    "exame",
+    "agencia_brasil",
+    "midia_ninja",
+    "agencia_publica",
+    "sabesp_noticias",
+    "sabesp_ri",
+    "arsesp",
+    "cetesb",
+    "mp_sp",
+    "cvm_ipe"
+  ],
+  "manifest_runs_indexed": 30,
+  "running_jobs_excluded": [
+    "money_times::2023-Q2::full_recollection_b11"
+  ],
+  "jobs": [
+    {
+      "job_id": "infomoney::2022-Q2::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2022q2_20261207",
+        "wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "a8620fe7c72ff01449f7e68a8bb8792f93b2920fe54e361d4b1fa83d1e1a653e",
+        "physical_lines_nonempty": 425,
+        "logical_records": 11,
+        "multiline_extra_physical_lines": 413,
+        "distinct_ids": 11,
+        "distinct_urls_normalized": 11,
+        "distinct_text_sha256": 11,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 11,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-05": 8,
+          "2022-06": 3
+        },
+        "by_empresa_top20": {
+          "Sabesp": 11
+        },
+        "dedupe_keys_distinct": 11
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 11,
+        "distinct_dedupe_keys": 11,
+        "structurally_ok": 11,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 11,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 6,
+          "multi_entity_target_substantive": 5
+        },
+        "integrity_counts": {
+          "structurally_ok": 11
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2022q2_20261207",
+          "wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208"
+        ],
+        "window_since": "2022-05-02",
+        "window_until": "2022-06-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2022-Q3::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2022q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2022q3_20261207"
+      ],
+      "campaign_revision": "b11_20261207",
+      "csv_audit": {
+        "file_sha256": "2490090a22123ebe1f2047b520c6a93fb9c9b68fc79397780208415f7c6fcf6a",
+        "physical_lines_nonempty": 529,
+        "logical_records": 11,
+        "multiline_extra_physical_lines": 517,
+        "distinct_ids": 11,
+        "distinct_urls_normalized": 11,
+        "distinct_text_sha256": 11,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 11,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-07": 2,
+          "2022-08": 6,
+          "2022-09": 3
+        },
+        "by_empresa_top20": {
+          "Sabesp": 11
+        },
+        "dedupe_keys_distinct": 11
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 11,
+        "distinct_dedupe_keys": 11,
+        "structurally_ok": 11,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 11,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 9,
+          "multi_entity_target_substantive": 2
+        },
+        "integrity_counts": {
+          "structurally_ok": 11
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2022q3_20261207"
+        ],
+        "window_since": "2022-07-01",
+        "window_until": "2022-09-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2022-Q4::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2022q4_20261207_succ_b13_20261208",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2022q4_20261207",
+        "wave_cand_full_recollection_b11_infomoney_2022q4_20261207_succ_b13_20261208"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "02d85ada83eb9ddda22ea47ab3af7328e20ea49ca582f146b9a89d8aa255f29c",
+        "physical_lines_nonempty": 1711,
+        "logical_records": 46,
+        "multiline_extra_physical_lines": 1664,
+        "distinct_ids": 46,
+        "distinct_urls_normalized": 46,
+        "distinct_text_sha256": 46,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 46,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-10": 17,
+          "2022-11": 14,
+          "2022-12": 15
+        },
+        "by_empresa_top20": {
+          "Sabesp": 46
+        },
+        "dedupe_keys_distinct": 46
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 46,
+        "distinct_dedupe_keys": 46,
+        "structurally_ok": 46,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 46,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 30,
+          "multi_entity_target_substantive": 16
+        },
+        "integrity_counts": {
+          "structurally_ok": 46
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2022q4_20261207",
+          "wave_cand_full_recollection_b11_infomoney_2022q4_20261207_succ_b13_20261208"
+        ],
+        "window_since": "2022-10-01",
+        "window_until": "2022-12-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2023-Q1::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2023q1_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2023q1_20261207"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "bda1d43303313331ec0fa1b6c88bed15b487d000d1e9283be3359a154ff9db07",
+        "physical_lines_nonempty": 918,
+        "logical_records": 31,
+        "multiline_extra_physical_lines": 886,
+        "distinct_ids": 31,
+        "distinct_urls_normalized": 31,
+        "distinct_text_sha256": 31,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 31,
+        "out_window_count": 0,
+        "by_month": {
+          "2023-01": 8,
+          "2023-02": 7,
+          "2023-03": 16
+        },
+        "by_empresa_top20": {
+          "Sabesp": 31
+        },
+        "dedupe_keys_distinct": 31
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 31,
+        "distinct_dedupe_keys": 31,
+        "structurally_ok": 31,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 31,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 29,
+          "multi_entity_target_substantive": 2
+        },
+        "integrity_counts": {
+          "structurally_ok": 31
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2023q1_20261207"
+        ],
+        "window_since": "2023-01-01",
+        "window_until": "2023-03-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2023-Q2::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2023q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2023q2_20261207"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "565d91ef27b5ff452a1157f89aae10722fb780164881ce39c6897f90d975b8ba",
+        "physical_lines_nonempty": 1435,
+        "logical_records": 44,
+        "multiline_extra_physical_lines": 1390,
+        "distinct_ids": 44,
+        "distinct_urls_normalized": 44,
+        "distinct_text_sha256": 44,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 44,
+        "out_window_count": 0,
+        "by_month": {
+          "2023-04": 17,
+          "2023-05": 22,
+          "2023-06": 5
+        },
+        "by_empresa_top20": {
+          "Sabesp": 43,
+          "Sanepar": 1
+        },
+        "dedupe_keys_distinct": 44
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 44,
+        "distinct_dedupe_keys": 44,
+        "structurally_ok": 44,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 43,
+        "pertinence_review": 0,
+        "quarantine_exclude": 1,
+        "pertinence_counts": {
+          "target_substantive": 28,
+          "multi_entity_target_substantive": 15,
+          "other_entity_primary": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 44
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2023q2_20261207"
+        ],
+        "window_since": "2023-04-01",
+        "window_until": "2023-06-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2023-Q3::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2023q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2023q3_20261207"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "7f16e9a467d1284a755ff8c2cb7661acd2c639a4c508f062a2481b026db3b1e1",
+        "physical_lines_nonempty": 1329,
+        "logical_records": 43,
+        "multiline_extra_physical_lines": 1285,
+        "distinct_ids": 43,
+        "distinct_urls_normalized": 43,
+        "distinct_text_sha256": 43,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 43,
+        "out_window_count": 0,
+        "by_month": {
+          "2023-07": 12,
+          "2023-08": 20,
+          "2023-09": 11
+        },
+        "by_empresa_top20": {
+          "Sabesp": 43
+        },
+        "dedupe_keys_distinct": 43
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 43,
+        "distinct_dedupe_keys": 43,
+        "structurally_ok": 43,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 43,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 35,
+          "multi_entity_target_substantive": 8
+        },
+        "integrity_counts": {
+          "structurally_ok": 43
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2023q3_20261207"
+        ],
+        "window_since": "2023-07-01",
+        "window_until": "2023-09-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2023-Q4::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2023q4_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2023q4_20261207"
+      ],
+      "campaign_revision": "b13_20261208",
+      "csv_audit": {
+        "file_sha256": "9ca2b427f4e9db3c6c466563446f9ac46815683b794249b89ef5293b2d670b61",
+        "physical_lines_nonempty": 1982,
+        "logical_records": 79,
+        "multiline_extra_physical_lines": 1902,
+        "distinct_ids": 79,
+        "distinct_urls_normalized": 79,
+        "distinct_text_sha256": 78,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 79,
+        "out_window_count": 0,
+        "by_month": {
+          "2023-10": 23,
+          "2023-11": 28,
+          "2023-12": 28
+        },
+        "by_empresa_top20": {
+          "Sabesp": 79
+        },
+        "dedupe_keys_distinct": 79
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 79,
+        "distinct_dedupe_keys": 79,
+        "structurally_ok": 79,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 79,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "multi_entity_target_substantive": 6,
+          "target_substantive": 73
+        },
+        "integrity_counts": {
+          "structurally_ok": 79
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2023q4_20261207"
+        ],
+        "window_since": "2023-10-01",
+        "window_until": "2023-12-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2024-Q1::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2024q1_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2024q1_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "981f07db1014f1fa4f036a6d24fc9fbc7d3f1a55f73117d205fafbf71b4feb4c",
+        "physical_lines_nonempty": 802,
+        "logical_records": 49,
+        "multiline_extra_physical_lines": 752,
+        "distinct_ids": 49,
+        "distinct_urls_normalized": 49,
+        "distinct_text_sha256": 49,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 49,
+        "out_window_count": 0,
+        "by_month": {
+          "2024-01": 12,
+          "2024-02": 16,
+          "2024-03": 21
+        },
+        "by_empresa_top20": {
+          "Sabesp": 49
+        },
+        "dedupe_keys_distinct": 49
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 49,
+        "distinct_dedupe_keys": 49,
+        "structurally_ok": 49,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 48,
+        "pertinence_review": 1,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 45,
+          "multi_entity_target_substantive": 3,
+          "incidental_mention": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 49
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2024q1_20261207"
+        ],
+        "window_since": "2024-01-01",
+        "window_until": "2024-03-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2024-Q2::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2024q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2024q2_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "c2f7bd52025ce1c3ff5294568d7141092bde2c75e383a70af69e060b53ff5d34",
+        "physical_lines_nonempty": 1251,
+        "logical_records": 76,
+        "multiline_extra_physical_lines": 1174,
+        "distinct_ids": 76,
+        "distinct_urls_normalized": 76,
+        "distinct_text_sha256": 76,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 76,
+        "out_window_count": 0,
+        "by_month": {
+          "2024-04": 18,
+          "2024-05": 29,
+          "2024-06": 29
+        },
+        "by_empresa_top20": {
+          "Sabesp": 76
+        },
+        "dedupe_keys_distinct": 76
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 76,
+        "distinct_dedupe_keys": 76,
+        "structurally_ok": 76,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 75,
+        "pertinence_review": 1,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 71,
+          "multi_entity_target_substantive": 4,
+          "incidental_mention": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 76
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2024q2_20261207"
+        ],
+        "window_since": "2024-04-01",
+        "window_until": "2024-06-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2024-Q3::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2024q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2024q3_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "0357a47ade01fde35b9f7c560d63acdac8803ab778967bb742117fa5d5a14271",
+        "physical_lines_nonempty": 1106,
+        "logical_records": 68,
+        "multiline_extra_physical_lines": 1037,
+        "distinct_ids": 68,
+        "distinct_urls_normalized": 68,
+        "distinct_text_sha256": 68,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 68,
+        "out_window_count": 0,
+        "by_month": {
+          "2024-07": 35,
+          "2024-08": 20,
+          "2024-09": 13
+        },
+        "by_empresa_top20": {
+          "Sabesp": 68
+        },
+        "dedupe_keys_distinct": 68
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 68,
+        "distinct_dedupe_keys": 68,
+        "structurally_ok": 68,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 68,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 64,
+          "multi_entity_target_substantive": 4
+        },
+        "integrity_counts": {
+          "structurally_ok": 68
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2024q3_20261207"
+        ],
+        "window_since": "2024-07-01",
+        "window_until": "2024-09-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2024-Q4::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2024q4_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2024q4_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "ca7cfb3de88988db8d23667b9838d05db2fdf932d18eaec35850e00da39b2bff",
+        "physical_lines_nonempty": 893,
+        "logical_records": 55,
+        "multiline_extra_physical_lines": 837,
+        "distinct_ids": 55,
+        "distinct_urls_normalized": 55,
+        "distinct_text_sha256": 55,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 55,
+        "out_window_count": 0,
+        "by_month": {
+          "2024-10": 27,
+          "2024-11": 17,
+          "2024-12": 11
+        },
+        "by_empresa_top20": {
+          "Sabesp": 55
+        },
+        "dedupe_keys_distinct": 55
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 55,
+        "distinct_dedupe_keys": 55,
+        "structurally_ok": 55,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 52,
+        "pertinence_review": 3,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 50,
+          "multi_entity_target_substantive": 2,
+          "incidental_mention": 1,
+          "inconclusive": 2
+        },
+        "integrity_counts": {
+          "structurally_ok": 55
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2024q4_20261207"
+        ],
+        "window_since": "2024-10-01",
+        "window_until": "2024-12-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2025-Q1::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2025q1_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2025q1_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "ab6988ac43acda4cfb2d6cad52c3b3002293157731737a9a85b0e44734cd8e28",
+        "physical_lines_nonempty": 954,
+        "logical_records": 52,
+        "multiline_extra_physical_lines": 901,
+        "distinct_ids": 52,
+        "distinct_urls_normalized": 52,
+        "distinct_text_sha256": 52,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 52,
+        "out_window_count": 0,
+        "by_month": {
+          "2025-01": 25,
+          "2025-02": 12,
+          "2025-03": 15
+        },
+        "by_empresa_top20": {
+          "Sabesp": 52
+        },
+        "dedupe_keys_distinct": 52
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 52,
+        "distinct_dedupe_keys": 52,
+        "structurally_ok": 52,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 52,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 46,
+          "multi_entity_target_substantive": 6
+        },
+        "integrity_counts": {
+          "structurally_ok": 52
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2025q1_20261207"
+        ],
+        "window_since": "2025-01-01",
+        "window_until": "2025-03-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2025-Q2::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2025q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2025q2_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "e479f3555267bb09cd8704ca490f311cacdcf320556bd280e1f18111fd72484f",
+        "physical_lines_nonempty": 904,
+        "logical_records": 49,
+        "multiline_extra_physical_lines": 854,
+        "distinct_ids": 49,
+        "distinct_urls_normalized": 49,
+        "distinct_text_sha256": 49,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 49,
+        "out_window_count": 0,
+        "by_month": {
+          "2025-04": 18,
+          "2025-05": 24,
+          "2025-06": 7
+        },
+        "by_empresa_top20": {
+          "Sabesp": 49
+        },
+        "dedupe_keys_distinct": 49
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 49,
+        "distinct_dedupe_keys": 49,
+        "structurally_ok": 49,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 49,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 48,
+          "multi_entity_target_substantive": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 49
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2025q2_20261207"
+        ],
+        "window_since": "2025-04-01",
+        "window_until": "2025-06-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2025-Q3::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2025q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2025q3_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "a260a63a73b04b2f9c6b849cd63af231ee5a5902bafb8741a8b47c40380d1dbe",
+        "physical_lines_nonempty": 1310,
+        "logical_records": 75,
+        "multiline_extra_physical_lines": 1234,
+        "distinct_ids": 75,
+        "distinct_urls_normalized": 75,
+        "distinct_text_sha256": 75,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 75,
+        "out_window_count": 0,
+        "by_month": {
+          "2025-07": 15,
+          "2025-08": 39,
+          "2025-09": 21
+        },
+        "by_empresa_top20": {
+          "Sabesp": 75
+        },
+        "dedupe_keys_distinct": 75
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 75,
+        "distinct_dedupe_keys": 75,
+        "structurally_ok": 75,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 74,
+        "pertinence_review": 1,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "multi_entity_target_substantive": 5,
+          "target_substantive": 69,
+          "incidental_mention": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 75
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2025q3_20261207"
+        ],
+        "window_since": "2025-07-01",
+        "window_until": "2025-09-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2025-Q4::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2025q4_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "516a3e21f301d9569e4668d01efc87bebfd043e16b42018c5415ed3170dc379a",
+        "physical_lines_nonempty": 1450,
+        "logical_records": 75,
+        "multiline_extra_physical_lines": 1374,
+        "distinct_ids": 75,
+        "distinct_urls_normalized": 75,
+        "distinct_text_sha256": 75,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 75,
+        "out_window_count": 0,
+        "by_month": {
+          "2025-10": 27,
+          "2025-11": 22,
+          "2025-12": 26
+        },
+        "by_empresa_top20": {
+          "Sabesp": 75
+        },
+        "dedupe_keys_distinct": 75
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 75,
+        "distinct_dedupe_keys": 75,
+        "structurally_ok": 75,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 73,
+        "pertinence_review": 2,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 62,
+          "multi_entity_target_substantive": 11,
+          "incidental_mention": 2
+        },
+        "integrity_counts": {
+          "structurally_ok": 75
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2025q4_20261207"
+        ],
+        "window_since": "2025-10-01",
+        "window_until": "2025-12-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2026-Q1::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2026q1_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2026q1_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "6facee6aeb67f12906bdd3f253391a3151af71103e988aa2f618367c60de7af6",
+        "physical_lines_nonempty": 1325,
+        "logical_records": 71,
+        "multiline_extra_physical_lines": 1253,
+        "distinct_ids": 71,
+        "distinct_urls_normalized": 71,
+        "distinct_text_sha256": 71,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 71,
+        "out_window_count": 0,
+        "by_month": {
+          "2026-01": 25,
+          "2026-02": 18,
+          "2026-03": 28
+        },
+        "by_empresa_top20": {
+          "Sabesp": 71
+        },
+        "dedupe_keys_distinct": 71
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 71,
+        "distinct_dedupe_keys": 71,
+        "structurally_ok": 71,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 71,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "multi_entity_target_substantive": 10,
+          "target_substantive": 61
+        },
+        "integrity_counts": {
+          "structurally_ok": 71
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2026q1_20261207"
+        ],
+        "window_since": "2026-01-01",
+        "window_until": "2026-03-31"
+      }
+    },
+    {
+      "job_id": "infomoney::2026-Q2::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2026q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2026q2_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "afd400dc4823e73dcdfb58fe028bf61c86d3675ba4d193ce2f7b6591f81050a4",
+        "physical_lines_nonempty": 1510,
+        "logical_records": 77,
+        "multiline_extra_physical_lines": 1432,
+        "distinct_ids": 77,
+        "distinct_urls_normalized": 77,
+        "distinct_text_sha256": 77,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 77,
+        "out_window_count": 0,
+        "by_month": {
+          "2026-04": 27,
+          "2026-05": 27,
+          "2026-06": 23
+        },
+        "by_empresa_top20": {
+          "Sabesp": 77
+        },
+        "dedupe_keys_distinct": 77
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 77,
+        "distinct_dedupe_keys": 77,
+        "structurally_ok": 77,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 77,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 61,
+          "multi_entity_target_substantive": 16
+        },
+        "integrity_counts": {
+          "structurally_ok": 77
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2026q2_20261207"
+        ],
+        "window_since": "2026-04-01",
+        "window_until": "2026-06-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2026-Q3::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2026q3_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "70ae9f0a4f4c737513d57511e38958abd3e1dc494f9ae3cb4f34289803a28f04",
+        "physical_lines_nonempty": 1581,
+        "logical_records": 69,
+        "multiline_extra_physical_lines": 1511,
+        "distinct_ids": 69,
+        "distinct_urls_normalized": 69,
+        "distinct_text_sha256": 69,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 69,
+        "out_window_count": 0,
+        "by_month": {
+          "2026-07": 25,
+          "2026-08": 29,
+          "2026-09": 15
+        },
+        "by_empresa_top20": {
+          "Sabesp": 69
+        },
+        "dedupe_keys_distinct": 69
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 69,
+        "distinct_dedupe_keys": 69,
+        "structurally_ok": 69,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 69,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "multi_entity_target_substantive": 13,
+          "target_substantive": 56
+        },
+        "integrity_counts": {
+          "structurally_ok": 69
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2026q3_20261207"
+        ],
+        "window_since": "2026-07-01",
+        "window_until": "2026-09-30"
+      }
+    },
+    {
+      "job_id": "infomoney::2026-Q4::full_recollection_b11",
+      "source": "infomoney",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-07",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_infomoney_2026q4_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_infomoney_2026q4_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "84692119e9ebbce877eb8e3618734f5593f1f89deb80998cd19a0ed6254ec5a1",
+        "physical_lines_nonempty": 1755,
+        "logical_records": 74,
+        "multiline_extra_physical_lines": 1680,
+        "distinct_ids": 74,
+        "distinct_urls_normalized": 74,
+        "distinct_text_sha256": 74,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 74,
+        "out_window_count": 0,
+        "by_month": {
+          "2026-10": 36,
+          "2026-11": 30,
+          "2026-12": 8
+        },
+        "by_empresa_top20": {
+          "Sabesp": 74
+        },
+        "dedupe_keys_distinct": 74
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 74,
+        "distinct_dedupe_keys": 74,
+        "structurally_ok": 74,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 73,
+        "pertinence_review": 1,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 66,
+          "multi_entity_target_substantive": 7,
+          "incidental_mention": 1
+        },
+        "integrity_counts": {
+          "structurally_ok": 74
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_infomoney_2026q4_20261207"
+        ],
+        "window_since": "2026-10-01",
+        "window_until": "2026-12-07"
+      }
+    },
+    {
+      "job_id": "money_times::2022-Q2::full_recollection_b11",
+      "source": "money_times",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_money_times_2022q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_money_times_2022q2_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "1c8b0947929f0996469be4ae538ef2eb8ea3f674246a411e24edc74d99decd7a",
+        "physical_lines_nonempty": 189,
+        "logical_records": 10,
+        "multiline_extra_physical_lines": 178,
+        "distinct_ids": 10,
+        "distinct_urls_normalized": 10,
+        "distinct_text_sha256": 10,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 10,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-05": 8,
+          "2022-06": 2
+        },
+        "by_empresa_top20": {
+          "Sabesp": 10
+        },
+        "dedupe_keys_distinct": 10
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 10,
+        "distinct_dedupe_keys": 10,
+        "structurally_ok": 10,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 10,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 10
+        },
+        "integrity_counts": {
+          "structurally_ok": 10
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_money_times_2022q2_20261207"
+        ],
+        "window_since": "2022-05-02",
+        "window_until": "2022-06-30"
+      }
+    },
+    {
+      "job_id": "money_times::2022-Q3::full_recollection_b11",
+      "source": "money_times",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_money_times_2022q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_money_times_2022q3_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "0b2621781b6c03f165540745f26605f16ccf0adad97e155f427dd732889aefee",
+        "physical_lines_nonempty": 576,
+        "logical_records": 31,
+        "multiline_extra_physical_lines": 544,
+        "distinct_ids": 31,
+        "distinct_urls_normalized": 31,
+        "distinct_text_sha256": 31,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 31,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-07": 6,
+          "2022-08": 13,
+          "2022-09": 12
+        },
+        "by_empresa_top20": {
+          "Sabesp": 31
+        },
+        "dedupe_keys_distinct": 31
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 31,
+        "distinct_dedupe_keys": 31,
+        "structurally_ok": 31,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 31,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 26,
+          "multi_entity_target_substantive": 5
+        },
+        "integrity_counts": {
+          "structurally_ok": 31
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_money_times_2022q3_20261207"
+        ],
+        "window_since": "2022-07-01",
+        "window_until": "2022-09-30"
+      }
+    },
+    {
+      "job_id": "money_times::2022-Q4::full_recollection_b11",
+      "source": "money_times",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_money_times_2022q4_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_money_times_2022q4_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "db7ccaefd5da8a5a6117e2dba48f4c28bbed7b42acc828800a4e1e89592078e7",
+        "physical_lines_nonempty": 898,
+        "logical_records": 51,
+        "multiline_extra_physical_lines": 846,
+        "distinct_ids": 51,
+        "distinct_urls_normalized": 51,
+        "distinct_text_sha256": 51,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 51,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-10": 24,
+          "2022-11": 10,
+          "2022-12": 17
+        },
+        "by_empresa_top20": {
+          "Sabesp": 51
+        },
+        "dedupe_keys_distinct": 51
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 51,
+        "distinct_dedupe_keys": 51,
+        "structurally_ok": 51,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 51,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 45,
+          "multi_entity_target_substantive": 6
+        },
+        "integrity_counts": {
+          "structurally_ok": 51
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_money_times_2022q4_20261207"
+        ],
+        "window_since": "2022-10-01",
+        "window_until": "2022-12-31"
+      }
+    },
+    {
+      "job_id": "money_times::2023-Q1::full_recollection_b11",
+      "source": "money_times",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_money_times_2023q1_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_money_times_2023q1_20261207"
+      ],
+      "campaign_revision": "b14_20261208",
+      "csv_audit": {
+        "file_sha256": "85d27595a2f935a3e8c2e426fbb0996e03010853323c11209ee3f3e8593f8df2",
+        "physical_lines_nonempty": 705,
+        "logical_records": 46,
+        "multiline_extra_physical_lines": 658,
+        "distinct_ids": 46,
+        "distinct_urls_normalized": 46,
+        "distinct_text_sha256": 46,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 46,
+        "out_window_count": 0,
+        "by_month": {
+          "2023-01": 13,
+          "2023-02": 19,
+          "2023-03": 14
+        },
+        "by_empresa_top20": {
+          "Sabesp": 46
+        },
+        "dedupe_keys_distinct": 46
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 46,
+        "distinct_dedupe_keys": 46,
+        "structurally_ok": 46,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 45,
+        "pertinence_review": 1,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 42,
+          "incidental_mention": 1,
+          "multi_entity_target_substantive": 3
+        },
+        "integrity_counts": {
+          "structurally_ok": 46
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_money_times_2023q1_20261207"
+        ],
+        "window_since": "2023-01-01",
+        "window_until": "2023-03-31"
+      }
+    },
+    {
+      "job_id": "money_times::2023-Q2::full_recollection_b11",
+      "source": "money_times",
+      "interval_label": "2023-Q2",
+      "execution_state": "running",
+      "skipped": "active_backlog_job"
+    },
+    {
+      "job_id": "sabesp_noticias::2022-Q3::full_recollection_b11",
+      "source": "sabesp_noticias",
+      "execution_state": "interrupted",
+      "coverage_state": "partial_limit_reached",
+      "note": "sem_auditoria_corpus_sem_exited"
+    },
+    {
+      "job_id": "sabesp_ri::2022-Q2::full_recollection_b11",
+      "source": "sabesp_ri",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "execution_state": "exited",
+      "coverage_state": "recovery_incomplete",
+      "canonical_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207"
+      ],
+      "campaign_revision": "b11_20261207",
+      "csv_audit": {
+        "file_sha256": "281e05c3dddc971c52f2f6926c87dcf69d3cafae6bd7c103a7a8b374397a444b",
+        "physical_lines_nonempty": 333,
+        "logical_records": 4,
+        "multiline_extra_physical_lines": 328,
+        "distinct_ids": 4,
+        "distinct_urls_normalized": 4,
+        "distinct_text_sha256": 4,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 4,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-05": 3,
+          "2022-06": 1
+        },
+        "by_empresa_top20": {
+          "Sabesp": 4
+        },
+        "dedupe_keys_distinct": 4
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 4,
+        "distinct_dedupe_keys": 4,
+        "structurally_ok": 4,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 4,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 4
+        },
+        "integrity_counts": {
+          "structurally_ok": 4
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207"
+        ],
+        "window_since": "2022-05-02",
+        "window_until": "2022-06-30"
+      }
+    },
+    {
+      "job_id": "sabesp_ri::2022-Q3::full_recollection_b11",
+      "source": "sabesp_ri",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "execution_state": "exited",
+      "coverage_state": "no_candidates_verified_under_routes",
+      "canonical_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207",
+      "lineage_run_ids": [
+        "wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207"
+      ],
+      "campaign_revision": "b11_20261207",
+      "csv_audit": {
+        "file_sha256": "ef9d1f929d0b8efc828d54a1c3ecba260f41bd3b4ac04fdf641e60939a15aa95",
+        "physical_lines_nonempty": 106,
+        "logical_records": 3,
+        "multiline_extra_physical_lines": 102,
+        "distinct_ids": 3,
+        "distinct_urls_normalized": 3,
+        "distinct_text_sha256": 3,
+        "duplicate_id_count": 0,
+        "invalid_row_reports": 0,
+        "invalid_samples": [],
+        "empty_body_count": 0,
+        "title_only_count": 0,
+        "in_window_count": 3,
+        "out_window_count": 0,
+        "by_month": {
+          "2022-07": 1,
+          "2022-09": 2
+        },
+        "by_empresa_top20": {
+          "Sabesp": 3
+        },
+        "dedupe_keys_distinct": 3
+      },
+      "dedupe_merge": {
+        "occurrences_all_runs": 3,
+        "distinct_dedupe_keys": 3,
+        "structurally_ok": 3,
+        "empty_body": 0,
+        "title_only": 0,
+        "pertinent_target_view": 3,
+        "pertinence_review": 0,
+        "quarantine_exclude": 0,
+        "pertinence_counts": {
+          "target_substantive": 3
+        },
+        "integrity_counts": {
+          "structurally_ok": 3
+        },
+        "run_ids_merged": [
+          "wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207"
+        ],
+        "window_since": "2022-07-01",
+        "window_until": "2022-09-30"
+      }
+    }
+  ],
+  "by_source": {
+    "g1_economia": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "infomoney": {
+      "occurrences": 1055,
+      "distinct_ids": 1055,
+      "distinct_texts": 1054,
+      "structurally_ok": 1055,
+      "pertinent_sabesp": 1045,
+      "pertinence_review": 9,
+      "quarantine": 0,
+      "jobs_audited": 19,
+      "jobs_not_applicable": null
+    },
+    "money_times": {
+      "occurrences": 138,
+      "distinct_ids": 138,
+      "distinct_texts": 138,
+      "structurally_ok": 138,
+      "pertinent_sabesp": 137,
+      "pertinence_review": 1,
+      "quarantine": 0,
+      "jobs_audited": 4,
+      "jobs_not_applicable": null
+    },
+    "valor": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "exame": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "agencia_brasil": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "midia_ninja": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "agencia_publica": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "sabesp_noticias": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "sabesp_ri": {
+      "occurrences": 7,
+      "distinct_ids": 7,
+      "distinct_texts": 7,
+      "structurally_ok": 7,
+      "pertinent_sabesp": 7,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 2,
+      "jobs_not_applicable": null
+    },
+    "arsesp": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "cetesb": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "mp_sp": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    },
+    "cvm_ipe": {
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "distinct_texts": 0,
+      "structurally_ok": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "jobs_audited": 0,
+      "jobs_not_applicable": "não apurado"
+    }
+  },
+  "global_distinct_dedupe_keys": 1200,
+  "provenance": {
+    "backlog": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "manifest_filter": "run_manifest.collection_round==full_recollection_b11"
+  }
+}

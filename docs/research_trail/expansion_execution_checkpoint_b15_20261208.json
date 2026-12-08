@@ -1,0 +1,73 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.15",
+  "recorded_at": "2026-12-08T11:30:00-03:00",
+  "collection_round": "full_recollection_b11",
+  "campaign_revision_active": "b14_20261208",
+  "implementation_commit_l2": "8f77d55",
+  "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b14_20261208.json",
+  "temporal_cut": "2026-12-07",
+  "backlog": {
+    "path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+    "jobs_total": 266,
+    "baseline_b15_start": {
+      "exited": 24,
+      "queued": 240,
+      "interrupted": 1,
+      "running": 1
+    },
+    "snapshot_b15_close_inventory": {
+      "exited": 25,
+      "queued": 239,
+      "interrupted": 1,
+      "running": 1,
+      "running_job": "money_times::2023-Q2::full_recollection_b11"
+    },
+    "note": "Arquivo operacional mutável — não versionado no git"
+  },
+  "deliverables": {
+    "full_recollection_inventory": "docs/research_trail/full_recollection_inventory_b15_20261208_113000.json",
+    "full_recollection_inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b15_20261208_113000.json",
+    "full_recollection_quality_report": "docs/research_trail/full_recollection_quality_report_b15_20261208_113000.md",
+    "benchmark_b14_errata": "docs/research_trail/benchmark_inventory_b14_errata_20261208.md",
+    "coverage_matrix_recollection": "docs/research_trail/global_coverage_matrix_b15_recoleta_20261208_113100.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b15_recoleta_20261208_113100.md",
+    "p8_partial_manifest_preserved": "docs/research_trail/p8_partial_materialization_manifest_b14_20261208.json"
+  },
+  "gates": {
+    "pytest_offline": "407 passed, 7 skipped (not network)",
+    "audit_project": "146 OK",
+    "harness_gate": "OK (run-gate.sh, exit 0)",
+    "gitleaks": "required OK",
+    "pytest_live_scrapers": "não executado em B.15 — supervisor ativo com collect_matrix (Playwright); pytest B.14 prévio abortado/inconclusivo"
+  },
+  "operations": {
+    "supervisor_preserved": "loop externo PID 144048 (nohup) — não recriado",
+    "supervisor_log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/supervisor_b14_20261208.log",
+    "reconcile": "não executado — coleta legítima em andamento",
+    "playwright_browsers_path": "$HOME/.cache/ms-playwright"
+  },
+  "inventory_highlights": {
+    "sources_with_exited_jobs_audited": 3,
+    "totals_canonical_dedupe": {
+      "occurrences_in_lineage": 1200,
+      "global_distinct_dedupe_keys": 1200,
+      "pertinent_target_view_heuristic": 1189
+    },
+    "by_source_jobs_audited": {
+      "infomoney": 19,
+      "money_times": 4,
+      "sabesp_ri": 2
+    },
+    "benchmark_214_errata": "benchmark_inventory_individual_b14_20261208.json é desenvolvimento, não recoleta"
+  },
+  "coverage_matrix_states_b15": {
+    "complete_for_defined_routes": 69,
+    "partial_limit_reached": 5,
+    "recovery_incomplete": 1,
+    "no_candidates_found": 1,
+    "partial_window_coverage": 1,
+    "not_executed": 707
+  },
+  "notes": "Inventário exclusivo full_recollection_b11; paginação listing por fingerprint de página; pertinência reforçada (ticker sem substantivo → revisão); manifest_patch_attestations em patch_run_manifest_fields; ordem de lote favorece fontes com menos exited no mesmo trimestre; testes live isolados por overlay UUID."
+}
