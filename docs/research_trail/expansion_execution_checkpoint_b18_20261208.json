@@ -4,6 +4,8 @@
   "recorded_at": "2026-12-08T15:55:00-03:00",
   "collection_round": "full_recollection_b11",
   "campaign_revision_active": "b14_20261208",
+  "implementation_commits_l2": ["9df73791c976a1cef2b1f4d7ea3e888d0629a440"],
+  "implementation_commits_harness": ["d5e86d71cf8fe715162f296d7810446d0aba728f"],
   "prior_checkpoint": "docs/research_trail/expansion_execution_checkpoint_b17_20261208.json",
   "inventory_stamp": "20261208_155233",
   "temporal_cut": "2026-12-08",
@@ -17,6 +19,14 @@
       "running": 1,
       "supervisor": "preservado PID 164902; sem segundo supervisor",
       "running_job": "cvm_ipe::2025-Q2 (supervisor avançou após 2024-Q2 attempt 005)"
+    },
+    "snapshot_post_publish_followup": {
+      "recorded_at": "2026-12-08T16:05:00-03:00",
+      "exited": 73,
+      "queued": 191,
+      "running_job": "cvm_ipe::2026-Q1",
+      "supervisor_pid": 164902,
+      "note": "Fila avançou após materialização 155233; inventário permanece até próximo STAMP"
     },
     "delta_from_b17_publish": {
       "exited": "+2",
