@@ -28,10 +28,14 @@
     "no_second_supervisor": true,
     "explicit_sources_selection": ["g1_economia", "valor", "agencia_publica"]
   },
-  "pending": [
-    "Encerrar runner PID 293159 após collect_matrix 304233",
-    "Encerrar loop bash 164902",
-    "reconcile backlog",
-    "run max-jobs 1 por fonte G1/Valor/AP"
-  ]
+  "final_state": {
+    "supervisor_pid": null,
+    "backlog_lock": "released",
+    "reconcile_at": "2026-12-08T19:20:00-03:00",
+    "m1_runs": [
+      "g1_economia::2022-Q2 — 32 CSV rows",
+      "valor::2022-Q2 — 17 CSV rows",
+      "agencia_publica::2022-Q2 — 1 CSV row"
+    ]
+  }
 }
