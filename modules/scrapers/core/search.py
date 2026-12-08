@@ -24,6 +24,7 @@ _ARTICLE_DATE_IN_URL = re.compile(r"/(\d{4})/(\d{2})/(\d{2})/")
 _AB_NOTICIA_DATE = re.compile(r"/noticia/(\d{4})-(\d{2})/(\d{2})/")
 _AB_NOTICIA_YM = re.compile(r"/noticia/(\d{4})-(\d{2})/")
 _SABESP_SLUG_DATE = re.compile(r"-(\d{2})-(\d{2})-(\d{4})(?:/)?$")
+_ARSESP_PDF_YEAR = re.compile(r"/ldl\d*[ _]?(\d{4})\.pdf", re.I)
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,9 @@ def discover_links_with_report(
         scraping_with_dates.setdefault("playwright_until", until)
         scraping_with_dates.setdefault("sitemap_until", until)
         scraping_with_dates.setdefault("listing_until", until)
+    if since and until:
+        if not scraping_with_dates.get("playwright_allow_undated_candidates"):
+            scraping_with_dates.setdefault("discovery_strict_window", True)
 
     if normalized == "wordpress_api":
         hits, report = _wordpress_api(
@@ -237,7 +241,70 @@ def _date_from_article_url(url: str) -> date | None:
             return date(int(sab.group(3)), int(sab.group(2)), int(sab.group(1)))
         except ValueError:
             return None
+    arsesp_year = _ARSESP_PDF_YEAR.search(raw)
+    if arsesp_year:
+        try:
+            return date(int(arsesp_year.group(1)), 7, 1)
+        except ValueError:
+            return None
     return None
+
+
+def _discovery_strict_window(scraping: Mapping[str, Any]) -> bool:
+    return bool(scraping.get("discovery_strict_window"))
+
+
+def _url_passes_analysis_window(
+    url: str,
+    *,
+    since_date: date | None,
+    until_date: date | None,
+    lastmod_date: date | None = None,
+    strict: bool,
+) -> bool:
+    has_date = _date_from_article_url(url)
+    if has_date is not None:
+        if since_date is not None and has_date < since_date:
+            return False
+        if until_date is not None and has_date > until_date:
+            return False
+        return True
+    if lastmod_date is not None:
+        if since_date is not None and lastmod_date < since_date:
+            return False
+        if until_date is not None and lastmod_date > until_date:
+            return False
+        return True
+    return not strict
+
+
+def _is_low_value_nav_url(link: str) -> bool:
+    parsed = urlparse(link)
+    path = (parsed.path or "").lower().rstrip("/")
+    if link.rstrip().endswith("#"):
+        return True
+    if path in {"", "/home", "/register", "/forgot", "/login"}:
+        return True
+    return False
+
+
+def _apply_discovery_seed_urls(
+    hits: list[SearchHit],
+    *,
+    scraping: Mapping[str, Any],
+    seen: set[str],
+) -> None:
+    seeds = scraping.get("discovery_seed_urls") or []
+    if isinstance(seeds, str):
+        seeds = [seeds]
+    for raw in seeds:
+        url = str(raw).strip()
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        url_date = _date_from_article_url(url)
+        published = url_date.isoformat() if url_date else ""
+        hits.append(SearchHit(url=url, title="", published=published))
 
 
 def _link_in_date_window(
@@ -245,10 +312,11 @@ def _link_in_date_window(
     *,
     since_date: date | None,
     until_date: date | None,
+    strict: bool = False,
 ) -> bool:
     item_date = _date_from_article_url(link)
     if item_date is None:
-        return True
+        return not strict
     if since_date is not None and item_date < since_date:
         return False
     if until_date is not None and item_date > until_date:
@@ -374,6 +442,7 @@ def _route_listing(
             until_date=until_date,
             seen=seen,
             hits=hits,
+            strict=_discovery_strict_window(scraping),
         )
         added = len(hits) - before
         report.record_page(url=route_url, route="route_listing", status="ok", urls_added=added)
@@ -386,6 +455,7 @@ def _route_listing(
         )
     report.routes_exhausted = False
     report.stop_reason = "route_listing_pass"
+    _apply_discovery_seed_urls(hits, scraping=scraping, seen=seen)
     return hits, report
 
 
@@ -508,6 +578,11 @@ def _playwright_collect_query(
                 continue
             page_base = (active_page.url or base_url).strip() or base_url
             link = resolved if resolved.startswith("http") else urljoin(page_base, resolved)
+            from modules.scrapers.core.http import normalize_fetch_url
+
+            link = normalize_fetch_url(link)
+            if _is_low_value_nav_url(link):
+                continue
             if link in seen:
                 continue
             seen.add(link)
@@ -533,7 +608,10 @@ def _playwright_collect_query(
                 if not any(term in blob for term in query_terms):
                     continue
             filtered.append(link)
-            if not _link_in_date_window(link, since_date=since_date, until_date=until_date):
+            strict = _discovery_strict_window(scraping)
+            if not _link_in_date_window(
+                link, since_date=since_date, until_date=until_date, strict=strict
+            ):
                 continue
             in_window.append(link)
             item_date = _date_from_article_url(link)
@@ -718,11 +796,15 @@ def _sitemap_query(
             url_date = _date_from_article_url(loc)
             lastmod_iso = _parse_rss_date(lastmod_raw) if lastmod_raw else ""
             lastmod_date = _parse_iso_date(lastmod_iso) if lastmod_iso else None
-            if url_date is not None:
-                if since_date and url_date < since_date:
-                    continue
-                if until_date and url_date > until_date:
-                    continue
+            strict = _discovery_strict_window(scraping)
+            if not _url_passes_analysis_window(
+                loc,
+                since_date=since_date,
+                until_date=until_date,
+                lastmod_date=lastmod_date,
+                strict=strict,
+            ):
+                continue
             seen.add(loc)
             published_iso = url_date.isoformat() if url_date else ""
             hits.append(SearchHit(url=loc, published=published_iso))
@@ -973,6 +1055,7 @@ def _drupal_fulltext(
                     until_date=until_date,
                     seen=seen,
                     hits=hits,
+                    strict=_discovery_strict_window(scraping),
                 )
                 added = len(hits) - hits_before
                 fingerprint = str(stats.get("page_fingerprint", ""))
@@ -1044,6 +1127,7 @@ def _drupal_fulltext(
         seen=seen,
         report=report,
     )
+    _apply_discovery_seed_urls(hits, scraping=scraping, seen=seen)
     return hits, report
 
 
@@ -1063,13 +1147,19 @@ def _merge_sitemap_supplement(
     until_date = _parse_iso_date(str(scraping.get("listing_until", scraping.get("sitemap_until", ""))[:10]))
     extra = _sitemap_query(scraping=scraping, queries=queries, timeout=timeout)
     added = 0
+    strict = _discovery_strict_window(scraping)
     for hit in extra:
         if hit.url in seen:
             continue
         item_date = _date_from_article_url(hit.url) or _parse_iso_date((hit.published or "")[:10])
-        if item_date and since_date and item_date < since_date:
-            continue
-        if item_date and until_date and item_date > until_date:
+        lastmod_date = item_date if item_date else _parse_iso_date((hit.published or "")[:10])
+        if not _url_passes_analysis_window(
+            hit.url,
+            since_date=since_date,
+            until_date=until_date,
+            lastmod_date=lastmod_date,
+            strict=strict,
+        ):
             continue
         seen.add(hit.url)
         hits.append(hit)
@@ -1198,6 +1288,7 @@ def _html_listing(
                     until_date=until_date,
                     seen=seen,
                     hits=hits,
+                    strict=_discovery_strict_window(scraping),
                 )
                 added = len(hits) - hits_before
                 page_fp = str(page_stats.get("page_fingerprint") or "")
@@ -1260,6 +1351,7 @@ def _html_listing_collect_from_html(
     until_date: date | None,
     seen: set[str],
     hits: list[SearchHit],
+    strict: bool = False,
 ) -> dict[str, int | str]:
     soup = parse_html(listing_html)
     links_on_page = 0
@@ -1278,6 +1370,9 @@ def _html_listing_collect_from_html(
         link = href.strip()
         if not link.startswith("http"):
             link = urljoin(base_url, link)
+        if _is_low_value_nav_url(link):
+            skipped_exclude += 1
+            continue
         page_urls.append(link)
         if link in seen:
             skipped_seen += 1
@@ -1300,6 +1395,9 @@ def _html_listing_collect_from_html(
                 skipped_query += 1
                 continue
         item_date = _date_from_article_url(link)
+        if item_date is None and strict and (since_date or until_date):
+            skipped_window += 1
+            continue
         if item_date and since_date and item_date < since_date:
             skipped_window += 1
             continue

@@ -292,11 +292,13 @@ def terminal_disposition(
     return "pertinence_review"
 
 
-def _row_in_window(row: dict[str, str], since: str, until: str) -> tuple[bool, str]:
+def _row_in_window(
+    row: dict[str, str], since: str, until: str, *, allow_missing_date: bool = True
+) -> tuple[bool, str]:
     win0, win1 = _parse_row_date(since), _parse_row_date(until)
     raw = str(row.get("data") or "").strip()
     if not raw:
-        return True, "missing_date"
+        return (True, "missing_date") if allow_missing_date else (False, "missing_date")
     d = _parse_row_date(raw)
     if d is None:
         return False, "invalid_date"
@@ -627,9 +629,29 @@ def build_full_recollection_inventory(
                 continue
             uni = uni_map.setdefault(src, _SourceUniverse())
             for row in rows:
-                in_win, _ = _row_in_window(row, since, until)
+                allow_missing = view != "candidate"
+                in_win, _ = _row_in_window(
+                    row, since, until, allow_missing_date=allow_missing
+                )
                 if not in_win:
                     continue
+                if view == "candidate":
+                    basic = _row_integrity_basic(row)
+                    proven, _ = _row_integrity_proven(
+                        source=src,
+                        run_id=str(report["canonical_run_id"]),
+                        row=row,
+                        ri_index=ri_index,
+                        cvm_index=cvm_index,
+                    )
+                    pert = _classify_row(row)
+                    terminal = terminal_disposition(
+                        integrity_basic=basic,
+                        integrity_proven=proven,
+                        pertinence=pert,
+                    )
+                    if terminal != "eligible_proven":
+                        continue
                 rid = str(row.get("id") or "").strip()
                 dkey = dedupe_key(row) or (f"id:{rid}" if rid else "")
                 if rid:

@@ -118,6 +118,12 @@ def main() -> int:
     ocr_blocker = ocr_diag.get("blocker")
     enable_ocr = bool(args.enable_ocr and not ocr_blocker)
 
+    run_root = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{args.run_id}"
+    lock_path = run_root / ".run.lock"
+    lock_meta = _read_lock_meta(lock_path)
+    lock_pid = int(lock_meta.get("pid") or 0)
+    collector_active = lock_path.is_file() and pid_alive(lock_pid)
+
     if args.use_cache_bytes:
         raw = Path(args.use_cache_bytes).read_bytes()
         extracted = extract_pdf_text(raw, enable_ocr=enable_ocr)
@@ -125,8 +131,11 @@ def main() -> int:
     elif args.skip_network:
         cache_pdf = cache_dir / "pdfs" / args.stable_id
         pdfs = sorted(cache_pdf.glob("*.pdf")) if cache_pdf.is_dir() else []
-        if not pdfs:
-            print("Cache PDF ausente; use --use-cache-bytes ou refetch", file=sys.stderr)
+        if len(pdfs) != 1:
+            print(
+                f"Cache PDF ambíguo para {args.stable_id}: {len(pdfs)} arquivos",
+                file=sys.stderr,
+            )
             return 2
         raw = pdfs[0].read_bytes()
         extracted = extract_pdf_text(raw, enable_ocr=enable_ocr)
@@ -152,6 +161,12 @@ def main() -> int:
     record_id = f"cvm_ipe_{hashlib.sha256(args.stable_id.encode()).hexdigest()[:12]}"
 
     if args.revert_b18_partial_directed:
+        if collector_active:
+            print(
+                f"Coletor ativo (pid={lock_pid}) — recusa --revert antes de diagnóstico concluído",
+                file=sys.stderr,
+            )
+            return 3
         upsert_document_meta(
             sidecar,
             record_id,
@@ -209,12 +224,6 @@ def main() -> int:
 
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
 
-    run_root = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{args.run_id}"
-    lock_path = run_root / ".run.lock"
-    lock_meta = _read_lock_meta(lock_path)
-    lock_pid = int(lock_meta.get("pid") or 0)
-    collector_active = lock_path.is_file() and pid_alive(lock_pid)
-
     if args.apply and collector_active:
         print(
             f"Coletor ativo (pid={lock_pid}) em {run_root}; recusa persistência --apply",
@@ -246,7 +255,13 @@ def main() -> int:
                 "fonte": "CVM/IPE",
                 "url": args.url,
             }
-            append_records(csv_path, [row], prefer="longer_body")
+            existing = []
+            if csv_path.is_file():
+                from modules.scrapers.schema.csv import read_csv, write_csv
+
+                existing = [r for r in read_csv(csv_path) if str(r.get("id") or "") != record_id]
+                write_csv(csv_path, existing)
+            append_records(csv_path, [row])
             meta = {
                 "directed_recovery": True,
                 "directed_wave": args.wave,

@@ -1,0 +1,13 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.20",
+  "generated_at": "2026-12-08T18:30:00-03:00",
+  "inventory_stamp": "20261208_182841",
+  "coverage_matrix": "global_coverage_matrix_b20_recoleta_20261208_182841.json",
+  "supervisor_pid": 164902,
+  "live_baseline": "scrapers_live_results_b19_20261208.json",
+  "live_directed": "scrapers_live_results_b20_20261208.json",
+  "pytest_offline": {"passed": 430, "skipped": 7},
+  "ocr_984465": {"directed_eligible": false, "blocker": "tesseract_not_in_path"},
+  "promote_automatically": false
+}

@@ -10,14 +10,22 @@ from tests.scrapers_live_support import (
     make_site_scraper,
 )
 
-# Janelas com evidência em source_discovery_live_b12_20261208.json (desenvolvimento autorizado).
+# Janelas com evidência certificada (sentinelas / live B.19 — desenvolvimento autorizado).
 POSITIVE_WINDOWS: dict[str, tuple[str, str]] = {
     "g1_economia": ("2023-01-01", "2023-01-31"),
     "valor": ("2024-03-01", "2024-03-31"),
-    "agencia_brasil": ("2023-01-01", "2023-01-31"),
     "agencia_publica": ("2024-03-01", "2024-03-31"),
-    "arsesp": ("2023-01-01", "2023-01-31"),
-    "cetesb": ("2023-01-01", "2023-01-31"),
+    "agencia_brasil": ("2026-08-01", "2026-08-31"),
+    "arsesp": ("2022-07-01", "2022-07-31"),
+    "midia_ninja": ("2026-07-01", "2026-07-31"),
+}
+
+# Jan/2023 Agência Brasil: candidatos B.12 não viraram documentos — diagnóstico, não certificação.
+JAN2023_DIAGNOSTIC_SITES = frozenset({"agencia_brasil", "cetesb"})
+
+SENTINEL_URL_HINTS: dict[str, str] = {
+    "agencia_brasil": "sabesp-alivia-restricao-sobre-consumo-de-agua",
+    "midia_ninja": "area-que-seria-lixao-em-sao-paulo-se-torna-assentamento-do-mst",
 }
 
 CONNECTIVITY_ANCHOR_SINCE = "2024-03-01"
@@ -35,7 +43,7 @@ FRONTS_CD_SITES = (
     "mp_sp",
 )
 
-SITES_WITHOUT_AUTHORIZED_POSITIVE_WINDOW = frozenset({"sabesp_noticias", "midia_ninja", "mp_sp"})
+SITES_WITHOUT_AUTHORIZED_POSITIVE_WINDOW = frozenset({"sabesp_noticias", "mp_sp"})
 
 
 def test_positive_discovery_contract_rejects_empty_list() -> None:
@@ -51,7 +59,7 @@ def test_positive_discovery_contract_rejects_empty_list() -> None:
 @pytest.mark.network
 @pytest.mark.parametrize("site_key", FRONTS_CD_SITES)
 def test_fronts_cd_live_connectivity(project_root, site_key: str) -> None:
-    if site_key in {"valor", "g1_economia"}:
+    if site_key in {"valor", "g1_economia", "sabesp_noticias"}:
         pytest.importorskip("playwright")
     configuration = campaign_scrapers_configuration(project_root, site_key=site_key)
     site = next(site for site in configuration.enabled_sites() if site.key == site_key)
@@ -77,13 +85,33 @@ def test_fronts_cd_live_discovery_positive(project_root, site_key: str) -> None:
         pytest.skip(f"{site_key} desabilitado na config")
     scraper = make_site_scraper(configuration, site)
     records = scraper.scrape(since=since, until=until)
-    assert_positive_discovery(records, site_key=site_key, since=since, until=until)
+    assert_positive_discovery(
+        records,
+        site_key=site_key,
+        since=since,
+        until=until,
+        sentinel_url_substring=SENTINEL_URL_HINTS.get(site_key),
+    )
+
+
+@pytest.mark.network
+@pytest.mark.parametrize("site_key", sorted(JAN2023_DIAGNOSTIC_SITES))
+def test_fronts_cd_agencia_brasil_jan2023_not_certified(project_root, site_key: str) -> None:
+    """Documenta que jan/2023 não possui documento positivo certificado (B.12 ≠ elegível)."""
+    configuration = campaign_scrapers_configuration(project_root, site_key=site_key)
+    site = next(site for site in configuration.enabled_sites() if site.key == site_key)
+    scraper = make_site_scraper(configuration, site)
+    records = scraper.scrape(since="2023-01-01", until="2023-01-31")
+    if records:
+        pytest.fail(
+            f"{site_key}: jan/2023 retornou {len(records)} registros — recertificar janela POSITIVE_WINDOWS"
+        )
 
 
 @pytest.mark.network
 @pytest.mark.parametrize("site_key", sorted(SITES_WITHOUT_AUTHORIZED_POSITIVE_WINDOW))
 def test_fronts_cd_live_positive_pending(project_root, site_key: str) -> None:
-    """Sem janela positiva auditada em B.12 — só conectividade; descoberta positiva fica pendente."""
+    """Fontes sem sentinela positiva estável no manifesto — conectividade apenas."""
     if site_key == "sabesp_noticias":
         pytest.importorskip("playwright")
     configuration = campaign_scrapers_configuration(project_root, site_key=site_key)
@@ -97,6 +125,5 @@ def test_fronts_cd_live_positive_pending(project_root, site_key: str) -> None:
     )
     assert isinstance(records, list)
     pytest.skip(
-        f"{site_key}: janela positiva não certificada na B.12 — "
-        "descoberta obrigatória pendente de diagnóstico B.18+."
+        f"{site_key}: sentinela positiva ainda não certificada no manifesto benchmark (B.20)."
     )

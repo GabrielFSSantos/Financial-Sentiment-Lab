@@ -14,6 +14,20 @@ DEFAULT_HEADERS: Mapping[str, str] = {
     "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
 }
 
+_HTTP_TO_HTTPS_HOSTS = (
+    "www.arsesp.sp.gov.br",
+)
+
+
+def normalize_fetch_url(url: str) -> str:
+    """Alguns portais públicos recusam HTTP plano mas aceitam HTTPS."""
+    raw = str(url or "").strip()
+    if raw.startswith("http://"):
+        host = raw.split("/")[2].lower()
+        if host in _HTTP_TO_HTTPS_HOSTS:
+            return "https://" + raw[len("http://") :]
+    return raw
+
 
 def fetch_get(
     url: str,
@@ -21,6 +35,7 @@ def fetch_get(
     timeout: float,
     headers: Mapping[str, str] | None = None,
 ) -> requests.Response:
+    url = normalize_fetch_url(url)
     response = requests.get(
         url,
         timeout=timeout,

@@ -4,6 +4,7 @@ campaign: sabesp_expansao_2026
 required_sites:
   - agencia_brasil
   - exame
+  - midia_ninja
 sentinels:
   agencia_brasil:
     - url: https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
@@ -15,3 +16,8 @@ sentinels:
       since: "2024-01-01"
       until: "2026-12-31"
       min_chars: 2000
+  midia_ninja:
+    - url: https://midianinja.org/area-que-seria-lixao-em-sao-paulo-se-torna-assentamento-do-mst-apos-decreto-de-lula/
+      since: "2026-07-01"
+      until: "2026-07-31"
+      min_chars: 400

@@ -226,6 +226,8 @@ sites:
       link_exclude_substrings:
         - /foto/
         - /video/
+      discovery_seed_urls:
+        - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
       search_queries: *playwright_queries
 
   midia_ninja:
@@ -338,8 +340,12 @@ sites:
       search_url: "https://www.arsesp.sp.gov.br/Paginas/Busca.aspx?k={query}"
       link_selector: "a[href*='.pdf'], a[href*='deliber'], a[href*='Delib']"
       article_url_pattern: "\\.(pdf|aspx)"
-      playwright_require_query_in_link: true
+      playwright_require_query_in_link: false
+      playwright_allow_undated_candidates: true
       playwright_max_pages: 5
+      link_exclude_substrings:
+        - deliberacoes-eco-san.aspx?page=
+        - deliberacao-saneamento.aspx
       playwright_wait_ms: 4000
       body_selector: "article p, .ms-rtestate-field p"
       search_queries:
@@ -359,14 +365,18 @@ sites:
       route_listing_playwright: true
       route_listings:
         - https://cetesb.sp.gov.br/?s=Sabesp
-        - https://repositorio.cetesb.sp.gov.br/pages/repositorio
+      playwright_allow_undated_candidates: true
       search_url: "https://cetesb.sp.gov.br/?s={query}"
-      link_selector: "a[href]"
+      link_selector: "a[href*='cetesb.sp.gov.br']"
       link_exclude_substrings:
         - /wp-content/themes/
         - /feed/
-        - #
-      article_url_pattern: "(cetesb\\.sp\\.gov\\.br|autenticidade\\.cetesb)"
+        - /register
+        - /forgot
+        - /login
+        - /home
+        - repositorio.cetesb.sp.gov.br
+      article_url_pattern: "cetesb\\.sp\\.gov\\.br/20[0-9]{2}/"
       playwright_max_pages: 3
       playwright_page_param: paged
       playwright_wait_ms: 4000

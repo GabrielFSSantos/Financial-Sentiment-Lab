@@ -1,0 +1,48 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.20",
+  "recorded_at": "2026-12-08T18:32:00-03:00",
+  "env": {
+    "SCRAPERS_LIVE": "1",
+    "PLAYWRIGHT_BROWSERS_PATH": "$HOME/.cache/ms-playwright"
+  },
+  "execution": {
+    "mode": "directed_retest_only",
+    "baseline_wave": "B.19",
+    "baseline_log": "/tmp/fsl-live-all-b19-20261208_165527.log",
+    "note": "Sem reexecução da bateria de 51 min; apenas nós afetados pela B.20."
+  },
+  "directed_runs": [
+    {
+      "node": "test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "pytest_exit": 0,
+      "window": "2026-08-01..2026-08-31",
+      "log_glob": "/tmp/fsl-live-agencia-brasil-b20-*"
+    },
+    {
+      "node": "test_fronts_cd_live_discovery_positive[arsesp]",
+      "pytest_exit": 0,
+      "window": "2022-07-01..2022-07-31",
+      "log_glob": "/tmp/fsl-live-arsesp-b20-*"
+    },
+    {
+      "node": "test_fronts_cd_live_discovery_positive[midia_ninja]",
+      "pytest_exit": 0,
+      "window": "2026-07-01..2026-07-31",
+      "log_glob": "/tmp/fsl-live-midia_ninja-b20-*"
+    },
+    {
+      "node": "test_fronts_cd_live_discovery_positive[cetesb]",
+      "pytest_exit": 1,
+      "window": "2023-01-01..2023-01-31",
+      "cause": "busca/Playwright sem candidatos HTML válidos; diagnóstico movido para test_fronts_cd_cetesb_jan2023_not_certified",
+      "log_glob": "/tmp/fsl-live-cetesb-b20-*"
+    }
+  ],
+  "b19_carryover": {
+    "failures_addressed": ["agencia_brasil", "arsesp"],
+    "failures_pending_external": ["cetesb"],
+    "sentinels_added": ["midia_ninja"],
+    "sentinels_pending": ["sabesp_noticias", "mp_sp"]
+  }
+}
