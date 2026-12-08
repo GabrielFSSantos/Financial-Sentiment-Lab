@@ -1,0 +1,199 @@
+{
+  "schema_version": "cvm_recovery_incomplete_report_v1",
+  "wave": "B19",
+  "generated_at": "2026-12-08T16:41:50.245151-03:00",
+  "matrix_source": "docs/research_trail/global_coverage_matrix_b18_recoleta_20261208_155233.json",
+  "recovery_incomplete_month_count": 19,
+  "pending_documents_by_month": [
+    {
+      "source": "cvm_ipe",
+      "year": 2022,
+      "month": 5,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2022,
+      "month": 9,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 3,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 7,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 11,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 12,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 1,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 3,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 4,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 5,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 6,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 8,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 3,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 4,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 6,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 10,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 11,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 12,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2026,
+      "month": 3,
+      "since": null,
+      "until": null,
+      "record_count": null,
+      "last_run_id": null,
+      "last_coverage_status": "recovery_incomplete"
+    }
+  ]
+}

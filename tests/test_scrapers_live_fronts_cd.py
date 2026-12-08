@@ -39,7 +39,7 @@ SITES_WITHOUT_AUTHORIZED_POSITIVE_WINDOW = frozenset({"sabesp_noticias", "midia_
 
 
 def test_positive_discovery_contract_rejects_empty_list() -> None:
-    with pytest.raises(AssertionError, match="0 registros elegíveis"):
+    with pytest.raises(AssertionError, match=r"0 registros \(<1\)"):
         assert_positive_discovery(
             [],
             site_key="exame",

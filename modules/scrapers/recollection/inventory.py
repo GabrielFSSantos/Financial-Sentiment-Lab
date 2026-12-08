@@ -33,7 +33,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b17_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b19_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -102,9 +102,9 @@ def _successor_rank(run_id: str) -> tuple[int, str]:
 
 
 def job_in_inventory_view(job: dict[str, Any], view: str) -> bool:
-    """``operational``: jobs com cobertura terminal; ``candidate``: qualquer exited auditável."""
+    """``audited``/``candidate``: jobs ``exited``; ``operational``: cobertura terminal."""
     state = str(job.get("execution_state") or "")
-    if view == "candidate":
+    if view in {"candidate", "audited"}:
         return state == "exited"
     if view == "operational":
         if state != "exited":
@@ -196,12 +196,7 @@ def _canonical_run_for_job(
     preferred = str(job.get("run_id") or "").strip()
     if preferred and preferred in eligible_run_ids:
         return preferred
-    if not eligible_run_ids:
-        return preferred or None
-    if preferred:
-        return None
-    ordered = sorted(eligible_run_ids, key=_successor_rank, reverse=True)
-    return ordered[0]
+    return None
 
 
 def _row_integrity_basic(row: dict[str, str]) -> str:
@@ -474,10 +469,15 @@ def build_full_recollection_inventory(
                 running_jobs.add(jid)
 
     job_reports: list[dict[str, Any]] = []
+    source_universes_audited: dict[str, _SourceUniverse] = {s: _SourceUniverse() for s in sources}
     source_universes_candidate: dict[str, _SourceUniverse] = {s: _SourceUniverse() for s in sources}
     source_universes_operational: dict[str, _SourceUniverse] = {
         s: _SourceUniverse() for s in sources
     }
+    global_ids_audited: set[str] = set()
+    global_dedupe_audited: set[str] = set()
+    global_urls_audited: set[str] = set()
+    global_texts_audited: set[str] = set()
     global_ids_candidate: set[str] = set()
     global_dedupe_candidate: set[str] = set()
     global_urls_candidate: set[str] = set()
@@ -556,7 +556,16 @@ def build_full_recollection_inventory(
         )
         if job_in_inventory_view(job, "operational"):
             reconciled_job_ids.append(jid)
-        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in (
+        view_specs = (
+            (
+                "audited",
+                source_universes_audited,
+                global_ids_audited,
+                global_dedupe_audited,
+                global_urls_audited,
+                global_texts_audited,
+                "pertinent_target_view",
+            ),
             (
                 "candidate",
                 source_universes_candidate,
@@ -564,6 +573,7 @@ def build_full_recollection_inventory(
                 global_dedupe_candidate,
                 global_urls_candidate,
                 global_texts_candidate,
+                "pertinent_proven_only",
             ),
             (
                 "operational",
@@ -572,8 +582,10 @@ def build_full_recollection_inventory(
                 global_dedupe_operational,
                 global_urls_operational,
                 global_texts_operational,
+                "pertinent_target_view",
             ),
-        ):
+        )
+        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts, pertinent_key in view_specs:
             if not job_in_inventory_view(job, view):
                 continue
             uni = uni_map.setdefault(source, _SourceUniverse())
@@ -581,7 +593,7 @@ def build_full_recollection_inventory(
             uni.occurrences += int(merged.get("occurrences_all_runs") or 0)
             uni.structural_basic_ok += int(merged.get("structurally_ok") or 0)
             uni.integrity_proven += int(merged.get("integrity_proven_count") or 0)
-            uni.eligible_target += int(merged.get("pertinent_target_view") or 0)
+            uni.eligible_target += int(merged.get(pertinent_key) or 0)
             uni.pertinence_review += int(merged.get("pertinence_review") or 0)
             uni.exclude_other_entity += int(merged.get("exclude_other_entity") or 0)
             uni.exclude_incidental += int(merged.get("exclude_incidental") or 0)
@@ -605,24 +617,12 @@ def build_full_recollection_inventory(
             rows = read_csv(csv_p)
         except OSError:
             continue
-        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in (
-            (
-                "candidate",
-                source_universes_candidate,
-                global_ids_candidate,
-                global_dedupe_candidate,
-                global_urls_candidate,
-                global_texts_candidate,
-            ),
-            (
-                "operational",
-                source_universes_operational,
-                global_ids_operational,
-                global_dedupe_operational,
-                global_urls_operational,
-                global_texts_operational,
-            ),
-        ):
+        view_specs2 = (
+            ("audited", source_universes_audited, global_ids_audited, global_dedupe_audited, global_urls_audited, global_texts_audited),
+            ("candidate", source_universes_candidate, global_ids_candidate, global_dedupe_candidate, global_urls_candidate, global_texts_candidate),
+            ("operational", source_universes_operational, global_ids_operational, global_dedupe_operational, global_urls_operational, global_texts_operational),
+        )
+        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in view_specs2:
             if not job_in_inventory_view(backlog_job or report, view):
                 continue
             uni = uni_map.setdefault(src, _SourceUniverse())
@@ -684,6 +684,14 @@ def build_full_recollection_inventory(
             },
         }
 
+    audited_view = _pack_view(
+        source_universes_audited,
+        global_ids_audited,
+        global_dedupe_audited,
+        global_urls_audited,
+        global_texts_audited,
+        view="audited",
+    )
     candidate_view = _pack_view(
         source_universes_candidate,
         global_ids_candidate,
@@ -700,7 +708,7 @@ def build_full_recollection_inventory(
         global_texts_operational,
         view="operational",
     )
-    source_table = candidate_view["by_source"]
+    source_table = audited_view["by_source"]
     global_metrics = dict(candidate_view["global_metrics"])
     global_metrics["distinct_urls_normalized"] = global_metrics.get("distinct_urls_identity")
 
@@ -730,9 +738,15 @@ def build_full_recollection_inventory(
         "global_metrics": global_metrics,
         "global_distinct_dedupe_keys": global_metrics.get("distinct_dedupe_keys"),
         "inventory_views": {
+            "audited": audited_view,
             "candidate": candidate_view,
             "operational": operational_view,
         },
+        "matrix_inventory_reconcile_note": (
+            "Matriz mensal agrega células (ex. 3061 linhas); inventário audited soma "
+            "ocorrências em jobs exited (ex. 3231) — delta esperado por dedupe entre runs "
+            "e janelas por job, não por soma de colunas distinct_*."
+        ),
         "reconciled_job_ids": sorted(set(reconciled_job_ids)),
         "source_matrix_reconcile": {"cvm_ipe": cvm_matrix_gap},
         "provenance": {

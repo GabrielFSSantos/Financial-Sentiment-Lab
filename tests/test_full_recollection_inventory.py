@@ -49,6 +49,7 @@ def test_build_inventory_has_all_source_slots() -> None:
     assert len(payload["by_source"]) == 14
     assert "global_metrics" in payload
     assert "inventory_views" in payload
+    assert "audited" in payload["inventory_views"]
     assert "candidate" in payload["inventory_views"]
     assert "operational" in payload["inventory_views"]
     summary = build_summary(payload)

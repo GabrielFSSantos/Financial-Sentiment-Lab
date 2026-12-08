@@ -39,12 +39,21 @@ def assert_positive_discovery(
     site_key: str,
     since: str,
     until: str,
+    min_records: int = 1,
 ) -> None:
     """Contrato de descoberta positiva — lista vazia é falha explícita."""
     if not isinstance(records, list):
         raise AssertionError(f"{site_key}: scrape não retornou lista")
-    if len(records) < 1:
+    if len(records) < min_records:
         raise AssertionError(
-            f"{site_key}: 0 registros elegíveis em {since}–{until} "
+            f"{site_key}: {len(records)} registros (<{min_records}) em {since}–{until} "
             "(descoberta/extração; não confundir com smoke de conectividade)."
         )
+    sample = records[0]
+    for key in ("titulo", "noticia", "url"):
+        if hasattr(sample, "get"):
+            val = sample.get(key)
+        else:
+            val = getattr(sample, key, None)
+        if key == "url" and not str(val or "").strip():
+            raise AssertionError(f"{site_key}: registro sem URL em descoberta positiva")

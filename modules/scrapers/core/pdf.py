@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import io
 import re
+import shutil
+import subprocess
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -108,6 +110,46 @@ def fetch_binary(url: str, *, timeout: float) -> tuple[bytes, str]:
     response = fetch_get(url, timeout=timeout, headers={"Accept": "*/*"})
     content_type = str(response.headers.get("content-type", "") or "").split(";")[0].strip()
     return bytes(response.content), content_type
+
+
+def diagnose_ocr_runtime(*, requested: bool = False) -> dict[str, object]:
+    """Diagnóstico offline de runtime OCR (tesseract/poppler/por)."""
+    tesseract = shutil.which("tesseract")
+    poppler = shutil.which("pdftoppm") or shutil.which("pdftocairo")
+    blocker: str | None = None
+    try:
+        import pytesseract  # noqa: F401
+        from pdf2image import convert_from_bytes  # noqa: F401
+    except ImportError:
+        blocker = "pytesseract_or_pdf2image_missing"
+    if not blocker and not tesseract:
+        blocker = "tesseract_not_in_path"
+    if not blocker and not poppler:
+        blocker = "poppler_not_in_path"
+    por_available: bool | None = None
+    if tesseract and not blocker:
+        try:
+            listed = subprocess.run(
+                [tesseract, "--list-langs"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            langs = listed.stdout.splitlines()
+            por_available = any(line.strip() == "por" for line in langs)
+            if requested and not por_available:
+                blocker = blocker or "tesseract_lang_por_missing"
+        except (OSError, subprocess.TimeoutExpired):
+            por_available = None
+    return {
+        "requested": requested,
+        "tesseract_path": tesseract,
+        "poppler_path": poppler,
+        "por_lang_available": por_available,
+        "blocker": blocker,
+        "ocr_can_run": bool(requested and not blocker),
+    }
 
 
 def _try_ocr_page(payload: bytes, page_index: int) -> str:

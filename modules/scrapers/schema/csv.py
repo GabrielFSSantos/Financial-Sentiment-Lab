@@ -98,21 +98,48 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def dedupe_records(records: Iterable[Mapping[str, str]]) -> list[dict[str, str]]:
-    seen: set[str] = set()
-    unique: list[dict[str, str]] = []
+def _prefer_record(
+    a: Mapping[str, str],
+    b: Mapping[str, str],
+    *,
+    strategy: str | None,
+) -> Mapping[str, str]:
+    if strategy != "longer_body":
+        return b
+    len_a = len(str(a.get("noticia") or ""))
+    len_b = len(str(b.get("noticia") or ""))
+    return b if len_b >= len_a else a
+
+
+def dedupe_records(
+    records: Iterable[Mapping[str, str]],
+    *,
+    prefer: str | None = None,
+) -> list[dict[str, str]]:
+    by_key: dict[str, dict[str, str]] = {}
+    order: list[str] = []
     for record in records:
         key = dedupe_key(record)
-        if not key or key in seen:
+        if not key:
             continue
-        seen.add(key)
-        unique.append({column: str(record.get(column, "")) for column in CORPUS_COLUMNS})
-    return unique
+        normalized = {column: str(record.get(column, "")) for column in CORPUS_COLUMNS}
+        if key not in by_key:
+            by_key[key] = normalized
+            order.append(key)
+            continue
+        chosen = _prefer_record(by_key[key], normalized, strategy=prefer)
+        by_key[key] = {column: str(chosen.get(column, "")) for column in CORPUS_COLUMNS}
+    return [by_key[k] for k in order]
 
 
-def append_records(path: Path, records: Iterable[Mapping[str, str]]) -> tuple[int, int]:
+def append_records(
+    path: Path,
+    records: Iterable[Mapping[str, str]],
+    *,
+    prefer: str | None = None,
+) -> tuple[int, int]:
     existing = read_csv(path)
-    merged = dedupe_records([*existing, *records])
+    merged = dedupe_records([*existing, *records], prefer=prefer)
     write_csv(path, merged)
     return len(merged), max(len(merged) - len(existing), 0)
 

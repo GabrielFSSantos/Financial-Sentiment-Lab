@@ -16,11 +16,17 @@ from modules.scrapers.core.cvm_ipe_catalog import persist_raw_bytes
 from modules.scrapers.core.pdf import (
     PdfExtractionStatus,
     PdfPageStatus,
+    diagnose_ocr_runtime,
     extract_pdf_text,
     fetch_and_extract_pdf,
 )
 from modules.scrapers.schema.csv import append_records
-from modules.scrapers.schema.document_meta import append_document_meta, default_sidecar_path
+from modules.scrapers.cli.matrix_run import pid_alive, _read_lock_meta
+from modules.scrapers.schema.document_meta import (
+    append_document_meta,
+    default_sidecar_path,
+    upsert_document_meta,
+)
 
 _CAMPAIGN = "sabesp_expansao_2026"
 _DEFAULT_URL = (
@@ -58,20 +64,21 @@ def _load_quarantine_meta(sidecar: Path, quarantine_id: str) -> dict | None:
 
 
 def _directed_eligible(extracted, *, min_chars: int, ocr_blocker: str | None) -> tuple[bool, str]:
+    """Somente extração ``complete`` com corpo mínimo é elegível a candidato."""
     scanned = sum(1 for page in extracted.pages if page.status == PdfPageStatus.SCANNED_LIKELY)
     text_len = len(extracted.documental_text or "")
-    if extracted.status == PdfExtractionStatus.COMPLETE and text_len >= min_chars:
+    if extracted.status == PdfExtractionStatus.COMPLETE and text_len >= min_chars and scanned == 0:
         return True, "extraction_complete"
-    if (
-        extracted.status in {PdfExtractionStatus.PARTIAL, PdfExtractionStatus.OCR_PENDING}
-        and scanned <= 1
-        and text_len >= min_chars
-    ):
-        note = "directed_partial_single_scanned_page"
-        if ocr_blocker:
-            note = f"{note};{ocr_blocker}"
-        return True, note
-    return False, f"status={extracted.status.value};chars={text_len};scanned={scanned}"
+    parts: list[str] = []
+    if extracted.status != PdfExtractionStatus.COMPLETE:
+        parts.append(f"status={extracted.status.value}")
+    if scanned:
+        parts.append(f"scanned_pages={scanned}")
+    if text_len < min_chars:
+        parts.append(f"chars={text_len}")
+    if ocr_blocker:
+        parts.append(ocr_blocker)
+    return False, ";".join(parts) or "not_directed_eligible"
 
 
 def main() -> int:
@@ -83,7 +90,7 @@ def main() -> int:
         "--run-id",
         default="wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
     )
-    parser.add_argument("--wave", default="B18")
+    parser.add_argument("--wave", default="B19")
     parser.add_argument("--min-chars", type=int, default=200)
     parser.add_argument("--timeout", type=float, default=60.0)
     parser.add_argument("--use-cache-bytes", type=Path, help="PDF local em vez de refetch RAD")
@@ -93,7 +100,12 @@ def main() -> int:
     parser.add_argument(
         "--json-out",
         type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/cvm_984465_directed_recovery_b18.json",
+        default=PROJECT_ROOT / "docs/research_trail/cvm_984465_directed_recovery_b19.json",
+    )
+    parser.add_argument(
+        "--revert-b18-partial-directed",
+        action="store_true",
+        help="Marca reintegração B.18 parcial (984465) como recovery_incomplete no sidecar",
     )
     args = parser.parse_args()
 
@@ -102,12 +114,8 @@ def main() -> int:
     quarantine_id = f"quarantine_{args.stable_id}"
     prior = _load_quarantine_meta(sidecar, quarantine_id)
 
-    ocr_blocker: str | None = None
-    if args.enable_ocr:
-        if not _tesseract_available():
-            ocr_blocker = "tesseract_not_in_path"
-        elif not _ocr_python_deps():
-            ocr_blocker = "pytesseract_or_pdf2image_missing"
+    ocr_diag = diagnose_ocr_runtime(requested=bool(args.enable_ocr))
+    ocr_blocker = ocr_diag.get("blocker")
     enable_ocr = bool(args.enable_ocr and not ocr_blocker)
 
     if args.use_cache_bytes:
@@ -139,8 +147,29 @@ def main() -> int:
     eligible, eligible_reason = _directed_eligible(
         extracted, min_chars=args.min_chars, ocr_blocker=ocr_blocker
     )
+    ocr_applied = bool(enable_ocr and extracted.ocr_pages)
 
     record_id = f"cvm_ipe_{hashlib.sha256(args.stable_id.encode()).hexdigest()[:12]}"
+
+    if args.revert_b18_partial_directed:
+        upsert_document_meta(
+            sidecar,
+            record_id,
+            {
+                "directed_recovery": True,
+                "directed_wave": "B18",
+                "directed_recovery_disposition": "recovery_incomplete",
+                "directed_recovery_errata_wave": "B19",
+                "directed_recovery_errata_reason": "partial_extraction_not_candidate_eligible",
+                "supersedes_quarantine": quarantine_id,
+                "protocol": (prior or {}).get("protocol"),
+                "url": args.url,
+                "stable_id": args.stable_id,
+                "extraction": extracted.to_meta(),
+                "ocr_blocker": ocr_blocker,
+            },
+            run_id=args.run_id,
+        )
     now_sp = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()
     payload: dict = {
         "schema_version": "cvm_directed_protocol_recovery_v1",
@@ -160,7 +189,8 @@ def main() -> int:
         "page_count": extracted.page_count,
         "ocr_pages": list(extracted.ocr_pages),
         "ocr_requested": bool(args.enable_ocr),
-        "ocr_applied": enable_ocr,
+        "ocr_applied": ocr_applied,
+        "ocr_runtime": ocr_diag,
         "ocr_blocker": ocr_blocker,
         "directed_eligible": eligible,
         "directed_eligible_reason": eligible_reason,
@@ -178,6 +208,19 @@ def main() -> int:
         }
 
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
+
+    run_root = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{args.run_id}"
+    lock_path = run_root / ".run.lock"
+    lock_meta = _read_lock_meta(lock_path)
+    lock_pid = int(lock_meta.get("pid") or 0)
+    collector_active = lock_path.is_file() and pid_alive(lock_pid)
+
+    if args.apply and collector_active:
+        print(
+            f"Coletor ativo (pid={lock_pid}) em {run_root}; recusa persistência --apply",
+            file=sys.stderr,
+        )
+        return 3
 
     if args.apply and eligible:
             title = "Recuperação direcionada — protocolo 984465"
@@ -203,10 +246,11 @@ def main() -> int:
                 "fonte": "CVM/IPE",
                 "url": args.url,
             }
-            append_records(csv_path, [row])
+            append_records(csv_path, [row], prefer="longer_body")
             meta = {
                 "directed_recovery": True,
                 "directed_wave": args.wave,
+                "directed_recovery_disposition": "candidate_eligible",
                 "supersedes_quarantine": quarantine_id,
                 "protocol": (prior or {}).get("protocol"),
                 "url": args.url,
@@ -218,7 +262,7 @@ def main() -> int:
                 "directed_eligible_reason": eligible_reason,
                 "ocr_blocker": ocr_blocker,
             }
-            append_document_meta(sidecar, record_id, meta, run_id=args.run_id)
+            upsert_document_meta(sidecar, record_id, meta, run_id=args.run_id)
             payload["csv_path"] = csv_path.as_posix()
 
     args.json_out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

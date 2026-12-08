@@ -91,6 +91,14 @@ def test_extract_pdf_html_wrapper():
     assert result.status == PdfExtractionStatus.HTML_WRAPPER
 
 
+def test_diagnose_ocr_runtime_reports_blocker_when_tesseract_missing(monkeypatch) -> None:
+    from modules.scrapers.core.pdf import diagnose_ocr_runtime
+
+    monkeypatch.setattr("modules.scrapers.core.pdf.shutil.which", lambda _name: None)
+    diag = diagnose_ocr_runtime(requested=True)
+    assert diag.get("blocker")
+
+
 def test_extract_pdf_corrupt():
     result = extract_pdf_text(b"%PDF-1.4\nbroken")
     assert result.status in {PdfExtractionStatus.CORRUPT, PdfExtractionStatus.PARTIAL}

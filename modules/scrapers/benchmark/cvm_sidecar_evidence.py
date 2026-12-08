@@ -180,6 +180,14 @@ def link_csv_row_to_sidecar(
 def structural_status_from_sidecar(meta: dict[str, Any] | None) -> str:
     if not meta:
         return "pdf_sidecar_unlinked"
+    if meta.get("directed_recovery"):
+        disp = str(meta.get("directed_recovery_disposition") or "")
+        if disp == "recovery_incomplete":
+            return "pdf_directed_recovery_incomplete"
+        ext = meta.get("extraction") or {}
+        st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
+        if st != "complete":
+            return "pdf_directed_recovery_incomplete"
     if meta.get("quarantine"):
         ext = meta.get("extraction") or {}
         st = str(ext.get("extraction_status") or ext.get("status") or "quarantine")

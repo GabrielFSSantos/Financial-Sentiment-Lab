@@ -1,0 +1,51 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v2",
+  "wave": "B.19",
+  "generated_at": "2026-12-08T16:50:00-03:00",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "baseline_commits": {
+    "l2_parent_before_impl": "0bff047",
+    "l2_b18_impl": "9df7379"
+  },
+  "implementation_commits": {
+    "l2": "pending_publish",
+    "harness": "pending_publish"
+  },
+  "supervisor_pid": 164902,
+  "backlog": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "inventory_stamp": "20261208_164431",
+  "artifacts": {
+    "inventory_json": "docs/research_trail/full_recollection_inventory_b19_20261208_164431.json",
+    "inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b19_20261208_164431.json",
+    "quality_report": "docs/research_trail/full_recollection_quality_report_b19_20261208_164431.md",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b19_recoleta_20261208_164431.json",
+    "cvm_984465_directed_recovery": "docs/research_trail/cvm_984465_directed_recovery_b19_20261208_164150.json",
+    "cvm_b18_errata": "docs/research_trail/cvm_directed_recovery_b18_errata_20261208.md",
+    "cvm_recovery_incomplete_months": "docs/research_trail/cvm_recovery_incomplete_months_b19.json"
+  },
+  "m1_cvm_984465": {
+    "directed_eligible": false,
+    "disposition": "recovery_incomplete",
+    "record_id": "cvm_ipe_5c5159c52c5a",
+    "reason": "status=partial;scanned_pages=1;tesseract_not_in_path"
+  },
+  "m2_ocr": {
+    "blocker": "tesseract_not_in_path",
+    "poppler_in_path": false,
+    "py_deps": true,
+    "install_external_terminal": "sudo apt install -y tesseract-ocr tesseract-ocr-por poppler-utils"
+  },
+  "gates": {
+    "pytest_offline_not_network": "427 passed, 7 skipped",
+    "audit_project": "146 OK",
+    "harness_run_gate": "pending"
+  },
+  "queue_snapshot": {
+    "exited": 90,
+    "queued": 174,
+    "running": 1,
+    "interrupted": 1,
+    "recovery_incomplete_jobs": 21
+  }
+}
