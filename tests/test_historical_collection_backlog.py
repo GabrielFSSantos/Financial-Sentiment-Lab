@@ -15,8 +15,10 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     assess_run_coverage,
     atomic_save_backlog,
     clip_window_to_campaign,
+    infer_systematic_zero_row_suspensions,
     merge_generate_jobs,
     run_jobs,
+    source_is_suspended,
 )
 
 
@@ -147,6 +149,91 @@ def test_max_attempts_recovery_incomplete_needs_discovery() -> None:
     apply_max_attempt_disposition(job)
     assert job["operational_disposition"] == "needs_discovery_diagnosis"
     assert job.get("recovery_exhausted") is True
+
+
+def test_infer_systematic_zero_row_flags_source(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._SOURCE_POLICY",
+        tmp_path / "policy.json",
+    )
+    jobs = [
+        {
+            "source": "sabesp_noticias",
+            "execution_state": "exited",
+            "attempts": 3,
+            "run_id": "r1",
+            "since": "2022-04-01",
+            "coverage_state": "partial_limit_reached",
+        },
+        {
+            "source": "sabesp_noticias",
+            "execution_state": "exited",
+            "attempts": 2,
+            "run_id": "r2",
+            "since": "2022-07-01",
+            "coverage_state": "partial_limit_reached",
+        },
+    ]
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.logical_csv_record_count",
+        lambda run_id, source: 0,
+    )
+    reasons = infer_systematic_zero_row_suspensions(jobs)
+    assert "sabesp_noticias" in reasons
+
+
+def test_suspended_source_skipped_in_run(tmp_path: Path, monkeypatch) -> None:
+    backlog = tmp_path / "backlog.json"
+    policy = tmp_path / "policy.json"
+    stop = tmp_path / "stop"
+    lock = tmp_path / "lock"
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._SOURCE_POLICY",
+        policy,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._STOP_AFTER_BATCH",
+        stop,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._LOCK",
+        lock,
+    )
+    policy.write_text(
+        '{"schema_version":"source_collection_policy_v1","suspended":{"infomoney":{"active":true}}}',
+        encoding="utf-8",
+    )
+    payload = {
+        "schema_version": "historical_collection_backlog_v2",
+        "jobs": [
+            {
+                "job_id": "infomoney::2023-Q1",
+                "execution_state": "queued",
+                "coverage_state": "pending",
+                "operational_disposition": "needs_retry",
+                "attempt_history": [],
+                "attempts": 0,
+                "source": "infomoney",
+                "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+                "run_id": "wave_dry_run_test",
+                "since": "2023-01-01",
+                "until": "2023-03-31",
+                "campaign_revision": "b11_20261207",
+                "sort_key": (0, 10, "infomoney"),
+            }
+        ],
+    }
+    atomic_save_backlog(backlog, payload, backup=False)
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.prepare_job_run_identity",
+        lambda job: None,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.backlog_supervisor_lock",
+        lambda **kwargs: nullcontext({"pid": 1}),
+    )
+    run_jobs(backlog_path=backlog, max_jobs=1, dry_run=True, sources={"infomoney"})
+    assert source_is_suspended("infomoney")
 
 
 def test_agencia_brasil_q2_backlog_run_classified() -> None:

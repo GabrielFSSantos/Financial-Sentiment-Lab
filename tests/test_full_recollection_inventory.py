@@ -55,7 +55,9 @@ def test_build_inventory_has_all_source_slots() -> None:
     summary = build_summary(payload)
     assert summary["schema_version"] == "full_recollection_inventory_summary_v2"
     assert "inventory_sha256" in summary
-    assert "global_universes" in summary
+    assert "global_universes_audited" in summary
+    assert "totals_audited_view" in summary
+    assert "denominator_note" in summary
 
 
 def test_terminal_disposition_other_entity_not_quarantine() -> None:

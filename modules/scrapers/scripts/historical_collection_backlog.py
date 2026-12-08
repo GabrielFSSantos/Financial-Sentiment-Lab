@@ -59,6 +59,8 @@ _OPERATIONAL = (
     PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN_ID}/operational/historical_collection_backlog.json"
 )
 _LOCK = _OPERATIONAL.parent / "historical_collection_backlog.lock"
+_STOP_AFTER_BATCH = _OPERATIONAL.parent / "historical_collection_backlog.stop_after_batch"
+_SOURCE_POLICY = _OPERATIONAL.parent / "source_collection_policy.json"
 
 _JOURNALISTIC = frozenset(
     {
@@ -115,6 +117,136 @@ def _now_iso() -> str:
 
 def _hostname() -> str:
     return os.uname().nodename
+
+
+def stop_after_batch_requested() -> bool:
+    return _STOP_AFTER_BATCH.is_file()
+
+
+def request_stop_after_batch(*, note: str = "") -> None:
+    _STOP_AFTER_BATCH.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"requested_at": _now_iso(), "host": _hostname(), "note": note.strip()}
+    _STOP_AFTER_BATCH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def clear_stop_after_batch() -> None:
+    _STOP_AFTER_BATCH.unlink(missing_ok=True)
+
+
+def _load_source_policy() -> dict[str, Any]:
+    if not _SOURCE_POLICY.is_file():
+        return {"schema_version": "source_collection_policy_v1", "suspended": {}}
+    try:
+        data = json.loads(_SOURCE_POLICY.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"schema_version": "source_collection_policy_v1", "suspended": {}}
+    data.setdefault("suspended", {})
+    return data
+
+
+def _save_source_policy(data: dict[str, Any]) -> None:
+    _SOURCE_POLICY.parent.mkdir(parents=True, exist_ok=True)
+    data["updated_at"] = _now_iso()
+    _SOURCE_POLICY.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def source_is_suspended(source: str) -> bool:
+    suspended = (_load_source_policy().get("suspended") or {}).get(source) or {}
+    return bool(suspended.get("active"))
+
+
+def infer_systematic_zero_row_suspensions(jobs: list[dict[str, Any]]) -> dict[str, str]:
+    """Detecta fonte com tentativas repetidas sem linhas persistidas (mesma estratégia)."""
+    by_src: dict[str, list[dict[str, Any]]] = {}
+    for job in jobs:
+        src = str(job.get("source") or "")
+        if not src:
+            continue
+        by_src.setdefault(src, []).append(job)
+    reasons: dict[str, str] = {}
+    for src, group in by_src.items():
+        zero_streak = 0
+        for job in sorted(group, key=lambda j: (j.get("since") or "", j.get("attempts") or 0)):
+            if str(job.get("execution_state") or "") not in {"exited", "failed"}:
+                continue
+            attempts = int(job.get("attempts") or 0)
+            if attempts < 2:
+                continue
+            run_id = str(job.get("run_id") or "")
+            if not run_id:
+                continue
+            count = logical_csv_record_count(run_id, src)
+            if count is None:
+                count = 0
+            cov = str(job.get("coverage_state") or "")
+            if count == 0 and cov in {
+                "partial_limit_reached",
+                "no_candidates_verified_under_routes",
+                "no_candidates_found",
+                "discovery_incomplete",
+            }:
+                zero_streak += 1
+            else:
+                zero_streak = 0
+            if zero_streak >= 2:
+                reasons[src] = (
+                    "systematic_zero_row_repeats; suspender retries cegos até diagnóstico/rota nova"
+                )
+                break
+    return reasons
+
+
+def suspend_source(source: str, *, reason: str, mechanism: str = "manual") -> None:
+    policy = _load_source_policy()
+    suspended = policy.setdefault("suspended", {})
+    suspended[source] = {
+        "active": True,
+        "reason": reason,
+        "since": _now_iso(),
+        "mechanism": mechanism,
+    }
+    _save_source_policy(policy)
+
+
+def apply_source_policy_from_backlog(backlog_path: Path) -> dict[str, Any]:
+    data = _load_backlog(backlog_path)
+    jobs = data.get("jobs") or []
+    inferred = infer_systematic_zero_row_suspensions(jobs)
+    policy = _load_source_policy()
+    suspended = policy.setdefault("suspended", {})
+    for src, reason in inferred.items():
+        entry = suspended.setdefault(src, {})
+        if not entry.get("active"):
+            entry.update(
+                {
+                    "active": True,
+                    "reason": reason,
+                    "since": _now_iso(),
+                    "mechanism": "infer_systematic_zero_row",
+                }
+            )
+    sabesp_jobs = [
+        j
+        for j in jobs
+        if str(j.get("source") or "") == "sabesp_noticias"
+        and str(j.get("execution_state") or "") == "exited"
+        and int(j.get("attempts") or 0) >= 2
+    ]
+    sabesp_zero = sum(
+        1
+        for j in sabesp_jobs
+        if (logical_csv_record_count(str(j.get("run_id") or ""), "sabesp_noticias") or 0) == 0
+    )
+    if sabesp_zero >= 2 and not (suspended.get("sabesp_noticias") or {}).get("active"):
+        suspended["sabesp_noticias"] = {
+            "active": True,
+            "reason": "B.20/B.21 zero-row repeats em partial_limit_reached — diagnóstico antes de retry",
+            "since": _now_iso(),
+            "mechanism": "backlog_aggregate_zero_row",
+            "evidence_jobs": sabesp_zero,
+        }
+    _save_source_policy(policy)
+    return policy
 
 
 def _pid_alive(pid: int) -> bool:
@@ -816,6 +948,9 @@ def run_jobs(
                     return 0
 
         def _job_runnable(j: dict[str, Any]) -> bool:
+            src = str(j.get("source") or "")
+            if src and source_is_suspended(src):
+                return False
             if j.get("operational_disposition") in {
                 "manifest_corrupt",
                 "manifest_missing_with_artifacts",
@@ -858,6 +993,18 @@ def run_jobs(
 
         started = 0
         for job in runnable:
+            if stop_after_batch_requested():
+                print(
+                    json.dumps(
+                        {
+                            "honored": "stop_after_batch",
+                            "path": str(_STOP_AFTER_BATCH),
+                            "skipped_remaining": max(0, len(runnable) - started),
+                        },
+                        indent=2,
+                    )
+                )
+                break
             if started >= max_jobs:
                 break
             cmd = [
@@ -1130,6 +1277,14 @@ def main() -> int:
     st.add_argument("--backlog", type=Path, default=None)
     rec = sub.add_parser("reconcile")
     rec.add_argument("--backlog", type=Path, default=None)
+    stop_req = sub.add_parser("request-stop", help="Parada coordenada após o lote atual")
+    stop_req.add_argument("--note", type=str, default="")
+    stop_clr = sub.add_parser("clear-stop", help="Remove pedido de parada entre lotes")
+    pol = sub.add_parser("apply-source-policy", help="Atualiza suspensões operacionais a partir da fila")
+    pol.add_argument("--backlog", type=Path, default=None)
+    sus = sub.add_parser("suspend-source", help="Suspende coleta cega de uma fonte (operacional)")
+    sus.add_argument("--source", required=True)
+    sus.add_argument("--reason", required=True)
     mig = sub.add_parser("migrate")
     mig.add_argument("--from", dest="from_path", type=Path, default=_SNAPSHOT_B6)
     mig.add_argument("--to", dest="to_path", type=Path, default=_OPERATIONAL)
@@ -1202,6 +1357,21 @@ def main() -> int:
         )
     if args.cmd == "reconcile":
         return reconcile_jobs(backlog_path)
+    if args.cmd == "request-stop":
+        request_stop_after_batch(note=args.note)
+        print(_STOP_AFTER_BATCH)
+        return 0
+    if args.cmd == "clear-stop":
+        clear_stop_after_batch()
+        return 0
+    if args.cmd == "apply-source-policy":
+        policy = apply_source_policy_from_backlog(backlog_path)
+        print(json.dumps(policy.get("suspended") or {}, indent=2))
+        return 0
+    if args.cmd == "suspend-source":
+        suspend_source(args.source, reason=args.reason)
+        print(json.dumps(_load_source_policy().get("suspended") or {}, indent=2))
+        return 0
     return status_backlog(backlog_path)
 
 

@@ -209,12 +209,18 @@ sites:
         - https://agenciabrasil.ebc.com.br/economia
         - https://agenciabrasil.ebc.com.br/saude
       listing_ignore_queries: true
+      listing_playwright: true
+      playwright_listing_urls:
+        - https://agenciabrasil.ebc.com.br/meio-ambiente
+        - https://agenciabrasil.ebc.com.br/economia
+        - https://agenciabrasil.ebc.com.br/saude
       listing_urls:
         - https://agenciabrasil.ebc.com.br/meio-ambiente
         - https://agenciabrasil.ebc.com.br/economia
         - https://agenciabrasil.ebc.com.br/saude
       listing_max_pages: 8
       listing_page_param: pagina
+      playwright_wait_ms: 3000
       sitemap_supplement: true
       sitemap_index_url: https://agenciabrasil.ebc.com.br/sitemap.xml
       sitemap_paginated_index: true
@@ -226,8 +232,6 @@ sites:
       link_exclude_substrings:
         - /foto/
         - /video/
-      discovery_seed_urls:
-        - https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua
       search_queries: *playwright_queries
 
   midia_ninja:
@@ -365,6 +369,8 @@ sites:
       route_listing_playwright: true
       route_listings:
         - https://cetesb.sp.gov.br/?s=Sabesp
+      documentary_route_listings:
+        - https://repositorio.cetesb.sp.gov.br/pages/repositorio
       playwright_allow_undated_candidates: true
       search_url: "https://cetesb.sp.gov.br/?s={query}"
       link_selector: "a[href*='cetesb.sp.gov.br']"
@@ -375,8 +381,8 @@ sites:
         - /forgot
         - /login
         - /home
-        - repositorio.cetesb.sp.gov.br
-      article_url_pattern: "cetesb\\.sp\\.gov\\.br/20[0-9]{2}/"
+      editorial_article_url_pattern: "cetesb\\.sp\\.gov\\.br/20[0-9]{2}/"
+      article_url_pattern: "(cetesb\\.sp\\.gov\\.br/20[0-9]{2}/|repositorio\\.cetesb\\.sp\\.gov\\.br/)"
       playwright_max_pages: 3
       playwright_page_param: paged
       playwright_wait_ms: 4000
@@ -400,7 +406,7 @@ sites:
       search_url: "https://www.mpsp.mp.br/busca?q={query}"
       link_selector: "a[href]"
       playwright_wait_ms: 8000
-      article_url_pattern: "(mpsp\\.mp\\.br/(noticia|imprensa|documents))"
+      article_url_pattern: "(mpsp\\.mp\\.br/(noticia|imprensa|documento|documents|Portal/|SGA/noticia))"
       playwright_max_pages: 5
       body_selector: "article p, .conteudo p"
       search_queries:

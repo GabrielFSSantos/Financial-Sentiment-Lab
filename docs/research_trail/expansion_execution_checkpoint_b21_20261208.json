@@ -1,0 +1,21 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.21",
+  "stamp": "20261208_193444",
+  "generated_at": "2026-12-08T19:34:44-03:00",
+  "inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b21_20261208_193444.json",
+  "matrix_json": "docs/research_trail/global_coverage_matrix_b21_recoleta_20261208_193444.json",
+  "supervisor_transition": "docs/research_trail/supervisor_transition_b21_20261208.json",
+  "source_policy": "data/campaigns/sabesp_expansao_2026/operational/source_collection_policy.json",
+  "pytest_offline": "438 passed, 7 skipped",
+  "m1_historical_proof": {
+    "g1_economia": {"run_id": "wave_cand_full_recollection_b11_g1_economia_2022q2_20261207", "csv_rows": 32},
+    "valor": {"run_id": "wave_cand_full_recollection_b11_valor_2022q2_20261207", "csv_rows": 17},
+    "agencia_publica": {"run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207", "csv_rows": 1}
+  },
+  "gates": {
+    "audit_project": "146 OK",
+    "pytest_offline": "438 passed, 7 skipped",
+    "harness_run_gate": "OK"
+  }
+}

@@ -6,6 +6,7 @@ import hashlib
 import html
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -288,12 +289,21 @@ def _is_low_value_nav_url(link: str) -> bool:
     return False
 
 
+def _discovery_seeds_enabled(scraping: Mapping[str, Any]) -> bool:
+    """Seeds são recuperação complementar — não entram na descoberta nativa padrão."""
+    if scraping.get("enable_discovery_seed_urls"):
+        return True
+    return os.environ.get("SCRAPERS_ALLOW_DISCOVERY_SEEDS", "").strip() in {"1", "true", "yes"}
+
+
 def _apply_discovery_seed_urls(
     hits: list[SearchHit],
     *,
     scraping: Mapping[str, Any],
     seen: set[str],
 ) -> None:
+    if not _discovery_seeds_enabled(scraping):
+        return
     seeds = scraping.get("discovery_seed_urls") or []
     if isinstance(seeds, str):
         seeds = [seeds]
@@ -383,8 +393,12 @@ def _route_listing(
     report: DiscoveryReport,
 ) -> tuple[list[SearchHit], DiscoveryReport]:
     routes_raw = scraping.get("route_listings") or scraping.get("listing_urls") or []
+    doc_routes = scraping.get("documentary_route_listings") or []
     if isinstance(routes_raw, str):
         routes_raw = [routes_raw]
+    if isinstance(doc_routes, str):
+        doc_routes = [doc_routes]
+    routes_raw = list(routes_raw) + list(doc_routes)
     link_selector = str(scraping.get("link_selector", "a[href]"))
     base_url = str(scraping.get("base_url", "")).strip()
     exclude = tuple(str(item) for item in scraping.get("link_exclude_substrings") or ())
@@ -453,8 +467,25 @@ def _route_listing(
                 "route_status": "partial_no_pagination" if use_playwright else "static_fetch",
             }
         )
-    report.routes_exhausted = False
-    report.stop_reason = "route_listing_pass"
+    routes_attempted = sum(
+        1
+        for page in report.query_pages
+        if isinstance(page, dict) and page.get("route")
+    )
+    routes_with_errors = sum(
+        1
+        for evt in getattr(report, "pages", []) or []
+        if isinstance(evt, dict) and evt.get("route") == "route_listing" and evt.get("status") == "error"
+    )
+    if hits:
+        report.routes_exhausted = False
+        report.stop_reason = "route_listing_hits"
+    elif routes_attempted > 0 and routes_with_errors >= routes_attempted:
+        report.routes_exhausted = True
+        report.stop_reason = "route_listing_all_errors"
+    else:
+        report.routes_exhausted = routes_attempted > 0
+        report.stop_reason = "route_listing_no_hits" if report.routes_exhausted else "route_listing_pass"
     _apply_discovery_seed_urls(hits, scraping=scraping, seen=seen)
     return hits, report
 
@@ -1127,8 +1158,46 @@ def _drupal_fulltext(
         seen=seen,
         report=report,
     )
+    _merge_listing_supplement(
+        scraping=scraping,
+        queries=queries,
+        timeout=timeout,
+        hits=hits,
+        seen=seen,
+        report=report,
+    )
     _apply_discovery_seed_urls(hits, scraping=scraping, seen=seen)
     return hits, report
+
+
+def _merge_listing_supplement(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    hits: list[SearchHit],
+    seen: set[str],
+    report: DiscoveryReport,
+) -> None:
+    """Editorias Drupal: listagem paginada além da busca fulltext."""
+    if not scraping.get("listing_urls"):
+        return
+    if scraping.get("listing_playwright"):
+        extra = _playwright_listing(scraping=scraping, queries=queries, timeout=timeout)
+    else:
+        extra, _listing_report = _html_listing(
+            scraping=scraping, queries=queries, timeout=timeout
+        )
+    added = 0
+    for hit in extra:
+        if hit.url in seen:
+            continue
+        seen.add(hit.url)
+        hits.append(hit)
+        added += 1
+    report.routes.append("listing_supplement")
+    if added:
+        report.urls_found = len(hits)
 
 
 def _merge_sitemap_supplement(

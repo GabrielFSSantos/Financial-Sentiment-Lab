@@ -1,0 +1,46 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.21",
+  "generated_at": "2026-12-08T19:38:00-03:00",
+  "baseline": "docs/research_trail/scrapers_live_results_b20_20261208.json",
+  "directed_runs": [
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[g1_economia]",
+      "window": "2023-01-01/2023-01-31",
+      "native_discovery_seeds": false,
+      "pytest_exit": 0,
+      "log": "/tmp/fsl-live-g1-b21-20261208_193800.log"
+    },
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "window": "2026-08-01/2026-08-31",
+      "native_discovery_seeds": false,
+      "pytest_exit": 1,
+      "note": "Drupal listagem estática insuficiente; playwright listing em rollout — recuperação direta via sentinels.yaml",
+      "log": "/tmp/fsl-live-agencia-brasil-b21-20261208_191612.log"
+    }
+  ],
+  "historical_jobs": [
+    {
+      "source": "g1_economia",
+      "job_id": "g1_economia::2022-Q2::full_recollection_b11",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q2_20261207",
+      "csv_logical_rows": 32,
+      "coverage_state": "discovery_incomplete"
+    },
+    {
+      "source": "valor",
+      "job_id": "valor::2022-Q2::full_recollection_b11",
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q2_20261207",
+      "csv_logical_rows": 17,
+      "coverage_state": "discovery_incomplete"
+    },
+    {
+      "source": "agencia_publica",
+      "job_id": "agencia_publica::2022-Q2::full_recollection_b11",
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207",
+      "csv_logical_rows": 1,
+      "coverage_state": "recovery_incomplete"
+    }
+  ]
+}

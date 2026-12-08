@@ -33,7 +33,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b19_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b21_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -785,42 +785,56 @@ def build_full_recollection_inventory(
 
 
 def build_summary(payload: dict[str, Any]) -> dict[str, Any]:
-    by_source = payload.get("by_source") or {}
-    gm = payload.get("global_metrics") or {}
-    totals_occ = Counter()
-    for row in by_source.values():
-        if row.get("jobs_not_applicable"):
-            continue
-        totals_occ["occurrences"] += int(row.get("occurrences") or 0)
-        totals_occ["structurally_ok"] += int(row.get("structurally_ok") or 0)
-        totals_occ["integrity_proven"] += int(row.get("integrity_proven") or 0)
-        totals_occ["pertinent_sabesp"] += int(row.get("pertinent_sabesp") or 0)
-        totals_occ["pertinence_review"] += int(row.get("pertinence_review") or 0)
-        totals_occ["exclude_other_entity"] += int(row.get("exclude_other_entity") or 0)
-        totals_occ["exclude_incidental"] += int(row.get("exclude_incidental") or 0)
-        totals_occ["quarantine"] += int(row.get("quarantine") or 0)
+    views = payload.get("inventory_views") or {}
+    audited_by = (views.get("audited") or {}).get("by_source") or payload.get("by_source") or {}
+    candidate_by = (views.get("candidate") or {}).get("by_source") or {}
+    audited_gm = (views.get("audited") or {}).get("global_metrics") or {}
+    candidate_gm = (views.get("candidate") or {}).get("global_metrics") or {}
+
+    def _totals(table: dict[str, Any]) -> dict[str, int]:
+        totals_occ = Counter()
+        for row in table.values():
+            if row.get("jobs_not_applicable"):
+                continue
+            totals_occ["occurrences"] += int(row.get("occurrences") or 0)
+            totals_occ["structurally_ok"] += int(row.get("structurally_ok") or 0)
+            totals_occ["integrity_proven"] += int(row.get("integrity_proven") or 0)
+            totals_occ["pertinent_sabesp"] += int(row.get("pertinent_sabesp") or 0)
+            totals_occ["pertinence_review"] += int(row.get("pertinence_review") or 0)
+            totals_occ["exclude_other_entity"] += int(row.get("exclude_other_entity") or 0)
+            totals_occ["exclude_incidental"] += int(row.get("exclude_incidental") or 0)
+            totals_occ["quarantine"] += int(row.get("quarantine") or 0)
+        return dict(totals_occ)
+
     return {
         "schema_version": "full_recollection_inventory_summary_v2",
         "generated_at": payload.get("generated_at"),
         "collection_round": payload.get("collection_round"),
         "inventory_rules_version": payload.get("inventory_rules_version"),
         "sources_with_jobs_audited": sum(
-            1 for r in by_source.values() if int(r.get("jobs_audited") or 0) > 0
+            1 for r in audited_by.values() if int(r.get("jobs_audited") or 0) > 0
         ),
-        "totals": dict(totals_occ),
-        "global_universes": gm,
-        "by_source": by_source,
-        "global_distinct_dedupe_keys": gm.get("distinct_dedupe_keys")
-        or payload.get("global_distinct_dedupe_keys"),
+        "totals_audited_view": _totals(audited_by),
+        "totals_candidate_view": _totals(candidate_by) if candidate_by else {},
+        "global_universes_audited": audited_gm,
+        "global_universes_candidate": candidate_gm,
+        "by_source_audited": audited_by,
+        "by_source_candidate": candidate_by,
+        "global_distinct_dedupe_keys_audited": audited_gm.get("distinct_dedupe_keys"),
+        "global_distinct_dedupe_keys_candidate": candidate_gm.get("distinct_dedupe_keys"),
         "inventory_sha256": hashlib.sha256(
             json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
         ).hexdigest(),
+        "denominator_note": (
+            "Resumo separa visão audited (jobs exited) e candidate (elegíveis); "
+            "não misturar totais entre universos."
+        ),
     }
 
 
 def render_quality_report_md(payload: dict[str, Any], *, wave: str = "B.16") -> str:
     summary = build_summary(payload)
-    gm = summary.get("global_universes") or {}
+    gm = summary.get("global_universes_audited") or summary.get("global_universes") or {}
     lines = [
         f"# Relatório de qualidade — recoleta `{payload.get('collection_round')}` ({wave})",
         "",
