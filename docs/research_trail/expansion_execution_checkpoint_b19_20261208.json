@@ -10,6 +10,7 @@
   },
   "implementation_commits": {
     "l2": "5abd030",
+    "l2_checkpoint": "e39bfd1",
     "harness": "21e68d6"
   },
   "supervisor_pid": 164902,
@@ -39,7 +40,8 @@
   "gates": {
     "pytest_offline_not_network": "427 passed, 7 skipped",
     "audit_project": "146 OK",
-    "harness_run_gate": "pending"
+    "harness_run_gate": "OK gitleaks required",
+    "live_b19_log_glob": "/tmp/fsl-live-all-b19-*"
   },
   "queue_snapshot": {
     "exited": 90,

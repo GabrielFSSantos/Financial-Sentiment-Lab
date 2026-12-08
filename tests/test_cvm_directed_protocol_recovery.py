@@ -76,9 +76,3 @@ def test_upsert_document_meta_idempotent_by_record_id(tmp_path: Path) -> None:
     rows = _read_sidecar_rows(path)
     assert len(rows) == 1
     assert rows[0]["directed_recovery_disposition"] == "recovery_incomplete"
-
-
-def _minimal_text_pdf(body: bytes) -> bytes:
-    from tests.test_pdf_extract import _single_page_text_pdf
-
-    return _single_page_text_pdf(body.decode("utf-8"))
