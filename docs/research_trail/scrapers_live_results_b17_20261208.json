@@ -1,0 +1,125 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.17",
+  "recorded_at": "2026-12-08T15:30:20-03:00",
+  "anchor_window": "2024-03-01..2024-03-31 (smoke frentes C/D em test_scrapers_live_fronts_cd.py)",
+  "env": {
+    "SCRAPERS_LIVE": "1",
+    "PLAYWRIGHT_BROWSERS_PATH": "$HOME/.cache/ms-playwright"
+  },
+  "summary": {
+    "passed": 12,
+    "failed": 1,
+    "not_run_institutional": 2,
+    "note": "exame única falha; sabesp_ri e cvm_ipe sem smoke dedicado nesta bateria"
+  },
+  "results": [
+    {
+      "source": "infomoney",
+      "node": "tests/test_scrapers_live.py::test_site_live_smoke_api[infomoney]",
+      "outcome": "passed",
+      "duration_s": 59.64,
+      "log": "/tmp/fsl-live-infomoney-b17-20261208_150248.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "money_times",
+      "node": "tests/test_scrapers_live.py::test_site_live_smoke_api[money_times]",
+      "outcome": "passed",
+      "duration_s": 88.31,
+      "log": "/tmp/fsl-live-money_times-b17-20261208_150348.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "exame",
+      "node": "tests/test_scrapers_live.py::test_site_live_smoke_api[exame]",
+      "outcome": "failed",
+      "duration_s": 106.45,
+      "log": "/tmp/fsl-live-exame-b17-20261208_150517.log",
+      "exit_pytest": 1,
+      "failure": "0 registros elegíveis em 2024-03-01–2024-03-31 com overlay Sabesp (smoke mar/2024)"
+    },
+    {
+      "source": "g1_economia",
+      "node": "tests/test_scrapers_live.py (playwright)",
+      "outcome": "passed",
+      "duration_s": 342.18,
+      "log": "/tmp/fsl-live-g1_economia-b17-20261208_150704.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "valor",
+      "node": "tests/test_scrapers_live.py (playwright)",
+      "outcome": "passed",
+      "duration_s": 394.16,
+      "log": "/tmp/fsl-live-valor-b17-20261208_151246.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "agencia_brasil",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[agencia_brasil]",
+      "outcome": "passed",
+      "duration_s": 69.42,
+      "log": "/tmp/fsl-live-agencia_brasil-b17-followup-20261208_152546.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "agencia_publica",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[agencia_publica]",
+      "outcome": "passed",
+      "duration_s": 14.46,
+      "log": "/tmp/fsl-live-agencia_publica-b17-followup-20261208_152656.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "arsesp",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[arsesp]",
+      "outcome": "passed",
+      "duration_s": 37.01,
+      "log": "/tmp/fsl-live-arsesp-b17-followup-20261208_152711.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "cetesb",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[cetesb]",
+      "outcome": "passed",
+      "duration_s": 80.2,
+      "log": "/tmp/fsl-live-cetesb-b17-followup-20261208_152748.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "sabesp_noticias",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[sabesp_noticias]",
+      "outcome": "passed",
+      "duration_s": 28.51,
+      "log": "/tmp/fsl-live-sabesp_noticias-b17-followup-20261208_152909.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "midia_ninja",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[midia_ninja]",
+      "outcome": "passed",
+      "duration_s": 0.95,
+      "log": "/tmp/fsl-live-midia_ninja-b17-followup-20261208_152938.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "mp_sp",
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_smoke[mp_sp]",
+      "outcome": "passed",
+      "duration_s": 36.19,
+      "log": "/tmp/fsl-live-mp_sp-b17-followup-20261208_152939.log",
+      "exit_pytest": 0
+    },
+    {
+      "source": "sabesp_ri",
+      "outcome": "not_run",
+      "note": "Sem smoke dedicado nesta bateria; validação via backlog institucional"
+    },
+    {
+      "source": "cvm_ipe",
+      "outcome": "not_run",
+      "note": "Institucional via backlog; diagnóstico 2022-Q2 em cvm_2022q2_recovery_diagnosis_b17_20261208.json"
+    }
+  ]
+}
