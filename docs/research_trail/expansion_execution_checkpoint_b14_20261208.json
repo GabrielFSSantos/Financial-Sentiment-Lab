@@ -19,11 +19,11 @@
     "p8_partial_manifest": "docs/research_trail/p8_partial_materialization_manifest_b14_20261208.json"
   },
   "gates": {
-    "pytest_offline": "404 passed (not network) após fixes B.14",
-    "audit_project": "pendente nesta rodada",
-    "harness_gate": "pendente nesta rodada",
-    "gitleaks": "required",
-    "pytest_live_scrapers": "em execução SCRAPERS_LIVE=1"
+    "pytest_offline": "404 passed (not network)",
+    "audit_project": "146 OK",
+    "harness_gate": "OK (run-gate.sh)",
+    "gitleaks": "required OK",
+    "pytest_live_scrapers": "SCRAPERS_LIVE=1 em execução paralela ao supervisor"
   },
   "operations": {
     "supervisor_b14": "nohup loop historical_collection_backlog run --max-jobs 6",
