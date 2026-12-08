@@ -1,0 +1,1 @@
+"""Inventário e auditoria da rodada full_recollection."""

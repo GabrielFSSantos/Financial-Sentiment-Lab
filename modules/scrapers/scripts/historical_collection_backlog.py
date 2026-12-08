@@ -7,6 +7,7 @@ import argparse
 import csv
 import errno
 import json
+from collections import Counter
 import os
 import re
 import shutil
@@ -805,8 +806,20 @@ def run_jobs(
                 return j.get("operational_disposition") != "terminal_for_current_scope"
             return False
 
+        exit_counts: Counter[str] = Counter()
+        for j in jobs:
+            if str(j.get("execution_state") or "") == "exited":
+                exit_counts[str(j.get("source") or "")] += 1
+
         runnable = [j for j in jobs if _job_runnable(j)]
-        runnable.sort(key=lambda j: j.get("sort_key", (999, 999, "")))
+
+        def _run_order(j: dict[str, Any]) -> tuple[Any, ...]:
+            sk = j.get("sort_key", (999, 999, ""))
+            quarter = sk[0] if sk else 999
+            src = str(j.get("source") or "")
+            return (quarter, exit_counts.get(src, 0), sk[1] if len(sk) > 1 else 999, src)
+
+        runnable.sort(key=_run_order)
 
         started = 0
         for job in runnable:

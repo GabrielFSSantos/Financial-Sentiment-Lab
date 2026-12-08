@@ -1180,12 +1180,13 @@ def _html_listing(
             else:
                 sep = "&" if "?" in root else "?"
                 page_urls.append(f"{root}{sep}{page_param}={page_idx}")
+        prev_page_fingerprint: str | None = None
         for page_idx, listing_page_url in enumerate(page_urls, start=1):
             try:
                 listing_html = fetch_text(listing_page_url, timeout=timeout)
                 pages_fetched += 1
                 hits_before = len(hits)
-                _html_listing_collect_from_html(
+                page_stats = _html_listing_collect_from_html(
                     listing_html,
                     base_url=base_url or route,
                     link_selector=link_selector,
@@ -1199,6 +1200,7 @@ def _html_listing(
                     hits=hits,
                 )
                 added = len(hits) - hits_before
+                page_fp = str(page_stats.get("page_fingerprint") or "")
                 report.record_page(
                     url=listing_page_url,
                     route=route,
@@ -1216,9 +1218,16 @@ def _html_listing(
                     error=str(exc),
                 )
                 continue
-            if page_idx > 1 and len(hits) == hits_before:
+            if (
+                page_idx > 1
+                and page_fp
+                and prev_page_fingerprint
+                and page_fp == prev_page_fingerprint
+            ):
                 stopped_no_progress = True
                 break
+            if page_fp:
+                prev_page_fingerprint = page_fp
     if scraping.get("sitemap_supplement"):
         _merge_sitemap_supplement(
             scraping=scraping,
@@ -1361,6 +1370,7 @@ def _playwright_listing(
             else:
                 sep = "&" if "?" in route else "?"
                 page_urls.append(f"{route}{sep}{page_param}={page_idx}")
+        prev_page_fingerprint: str | None = None
         for page_idx, listing_page_url in enumerate(page_urls, start=1):
             try:
                 listing_html = fetch_page_html(listing_page_url, timeout=timeout, wait_ms=wait_ms)
@@ -1368,6 +1378,20 @@ def _playwright_listing(
                 logger.warning("Falha playwright listing %s: %s", listing_page_url, exc)
                 continue
             soup = parse_html(listing_html)
+            raw_urls: list[str] = []
+            for anchor in soup.select(link_selector):
+                href = anchor.get("href")
+                if not href:
+                    continue
+                link = href.strip()
+                if not link.startswith("http"):
+                    link = urljoin(base_url or route, link)
+                raw_urls.append(link)
+            page_fp = ""
+            if raw_urls:
+                page_fp = hashlib.sha256(
+                    "|".join(sorted(set(raw_urls))).encode()
+                ).hexdigest()[:16]
             hits_before_page = len(hits)
             for anchor in soup.select(link_selector):
                 href = anchor.get("href")
@@ -1404,8 +1428,15 @@ def _playwright_listing(
                 seen.add(link)
                 published = item_date.isoformat() if item_date else ""
                 hits.append(SearchHit(url=link, title=title_raw, published=published))
-            if page_idx > 1 and len(hits) == hits_before_page:
+            if (
+                page_idx > 1
+                and page_fp
+                and prev_page_fingerprint
+                and page_fp == prev_page_fingerprint
+            ):
                 break
+            if page_fp:
+                prev_page_fingerprint = page_fp
     return hits
 
 

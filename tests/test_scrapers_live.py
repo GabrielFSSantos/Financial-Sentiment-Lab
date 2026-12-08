@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import uuid
+from pathlib import Path
+
 import pytest
 import yaml
 
@@ -19,13 +22,14 @@ API_SITES = ("infomoney", "money_times", "exame")
 PLAYWRIGHT_SITES = ("valor", "g1_economia")
 
 
-def _campaign_scrapers_configuration(project_root, *, site_key: str | None = None):
+def _campaign_scrapers_configuration(project_root: Path, *, site_key: str | None = None):
     campaign = load_campaign(project_root / CAMPAIGN_CONFIG)
     scrapers_path = project_root / EXPANSION_CONFIG
     overlay = yaml.safe_load(scrapers_path.read_text(encoding="utf-8"))
     overlay = apply_campaign_to_overlay(overlay, campaign)
-    tmp = project_root / "outputs" / "_pytest_live_overlay.yaml"
-    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp_dir = project_root / "outputs" / "_pytest_live"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp = tmp_dir / f"overlay_{site_key or 'all'}_{uuid.uuid4().hex[:10]}.yaml"
     tmp.write_text(yaml.dump(overlay, allow_unicode=True), encoding="utf-8")
     return load_scrapers_configuration(project_root=project_root, config_path=tmp)
 
@@ -33,7 +37,7 @@ def _campaign_scrapers_configuration(project_root, *, site_key: str | None = Non
 @pytest.mark.network
 @pytest.mark.parametrize("site_key", API_SITES)
 def test_site_live_smoke_api(project_root, site_key: str) -> None:
-    configuration = _campaign_scrapers_configuration(project_root)
+    configuration = _campaign_scrapers_configuration(project_root, site_key=site_key)
     site = next(site for site in configuration.enabled_sites() if site.key == site_key)
     scraper = SiteScraper(configuration, site)
     records = scraper.scrape(since=ANCHOR_SINCE, until=ANCHOR_UNTIL)
@@ -50,7 +54,7 @@ def test_site_live_smoke_api(project_root, site_key: str) -> None:
 @pytest.mark.parametrize("site_key", PLAYWRIGHT_SITES)
 def test_site_live_smoke_playwright(project_root, site_key: str) -> None:
     pytest.importorskip("playwright")
-    configuration = _campaign_scrapers_configuration(project_root)
+    configuration = _campaign_scrapers_configuration(project_root, site_key=site_key)
     site = next(site for site in configuration.enabled_sites() if site.key == site_key)
     if not site.enabled:
         pytest.skip(f"{site_key} desabilitado na config")

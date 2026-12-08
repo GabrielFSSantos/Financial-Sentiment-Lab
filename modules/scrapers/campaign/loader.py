@@ -283,6 +283,24 @@ def patch_run_manifest_fields(
         return False
     from datetime import datetime, timezone
 
+    prior_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    attest: dict[str, Any] = {
+        "patched_at": datetime.now(timezone.utc).isoformat(),
+        "prior_manifest_sha256": prior_sha,
+        "fields_added": {},
+        "source": "patch_run_manifest_fields",
+    }
+    if collection_round and data.get("collection_round") == collection_round:
+        attest["fields_added"]["collection_round"] = collection_round
+    if campaign_revision and data.get("campaign_revision") == campaign_revision:
+        attest["fields_added"]["campaign_revision"] = campaign_revision
+    if backlog_job_id and data.get("backlog_job_id") == backlog_job_id:
+        attest["fields_added"]["backlog_job_id"] = backlog_job_id
+    history = data.get("manifest_patch_attestations")
+    if not isinstance(history, list):
+        history = []
+    history.append(attest)
+    data["manifest_patch_attestations"] = history[-20:]
     data["manifest_patched_at"] = datetime.now(timezone.utc).isoformat()
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return True
