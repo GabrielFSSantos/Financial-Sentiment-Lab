@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b28_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b29_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -152,13 +152,17 @@ def job_has_stable_attempt_artifacts(job: Mapping[str, Any]) -> bool:
 
 
 def job_in_inventory_view(
-    job: dict[str, Any], view: str, *, stable_queued: bool = False
+    job: dict[str, Any],
+    view: str,
+    *,
+    stable_queued: bool = False,
+    complementary_only: bool = False,
 ) -> bool:
     """``audited``/``candidate``: jobs ``exited``; ``operational``: cobertura terminal."""
     state = str(job.get("execution_state") or "")
     stable = stable_queued and state == "queued" and job_has_stable_attempt_artifacts(job)
     if view in {"candidate", "audited"}:
-        if stable:
+        if stable or complementary_only:
             return True
         return state == "exited"
     if view == "operational":
@@ -227,6 +231,8 @@ def _lineage_runs_for_job(
     source = str(job.get("source") or "")
     preferred = str(job.get("run_id") or "").strip()
     ids: set[str] = set()
+    job_since = str(job.get("since") or "")[:10]
+    job_until = str(job.get("until") or "")[:10]
     for row in lineage:
         if row.source and row.source != source:
             continue
@@ -237,21 +243,23 @@ def _lineage_runs_for_job(
     for row in lineage:
         if row.source and row.source != source:
             continue
-        if row.job_id:
-            continue
         if row.run_id not in manifest_run_ids:
             continue
         run_dir = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{row.run_id}"
         manifest = read_run_manifest(run_dir) or {}
         if str(manifest.get("run_purpose") or "") != "complementary_discovery":
             continue
-        job_since = str(job.get("since") or "")[:10]
-        job_until = str(job.get("until") or "")[:10]
+        linked_job = str(manifest.get("backlog_job_id") or "").strip()
+        if linked_job and linked_job != jid:
+            continue
+        if row.job_id and row.job_id != jid:
+            continue
         run_since = str(manifest.get("since") or "")[:10]
         run_until = str(manifest.get("until") or "")[:10]
-        if job_since and run_since and job_until and run_until:
-            if run_since <= job_until and run_until >= job_since:
-                ids.add(row.run_id)
+        if not (job_since and run_since and job_until and run_until):
+            continue
+        if run_since <= job_until and run_until >= job_since:
+            ids.add(row.run_id)
     for link in job.get("run_lineage") or []:
         if not isinstance(link, dict):
             continue
@@ -629,10 +637,23 @@ def build_full_recollection_inventory(
             continue
         exec_state = str(job.get("execution_state") or "")
         stable_queued = exec_state == "queued" and job_has_stable_attempt_artifacts(job)
-        if exec_state not in {"exited", "interrupted", "failed"} and not stable_queued:
-            continue
         lineage = by_job.get(jid, [])
-        if exec_state != "exited" and not stable_queued:
+        run_ids_probe = _lineage_runs_for_job(
+            job, lineage, manifest_run_ids=manifest_run_ids
+        )
+        complementary_only = (
+            bool(run_ids_probe)
+            and exec_state == "queued"
+            and not stable_queued
+            and int(job.get("attempts") or 0) == 0
+        )
+        if (
+            exec_state not in {"exited", "interrupted", "failed"}
+            and not stable_queued
+            and not complementary_only
+        ):
+            continue
+        if exec_state != "exited" and not stable_queued and not complementary_only:
             job_reports.append(
                 {
                     "job_id": jid,
@@ -643,12 +664,12 @@ def build_full_recollection_inventory(
                 }
             )
             continue
-        run_ids_lineage = _lineage_runs_for_job(
-            job, lineage, manifest_run_ids=manifest_run_ids
-        )
+        run_ids_lineage = run_ids_probe
         canonical = _canonical_run_for_job(
             job, lineage, eligible_run_ids=run_ids_lineage
         )
+        if not canonical and run_ids_lineage:
+            canonical = run_ids_lineage[-1]
         if not canonical:
             continue
         since = str(job.get("since") or "")[:10]
@@ -680,9 +701,15 @@ def build_full_recollection_inventory(
                 "csv_audit": audit,
                 "dedupe_merge": merged,
                 "stable_queued_attempt": stable_queued,
+                "complementary_only": complementary_only,
             }
         )
-        if job_in_inventory_view(job, "operational", stable_queued=stable_queued):
+        if job_in_inventory_view(
+            job,
+            "operational",
+            stable_queued=stable_queued,
+            complementary_only=complementary_only,
+        ):
             reconciled_job_ids.append(jid)
         view_specs = (
             (
@@ -714,7 +741,12 @@ def build_full_recollection_inventory(
             ),
         )
         for view, uni_map, g_ids, g_dedupe, g_urls, g_texts, pertinent_key in view_specs:
-            if not job_in_inventory_view(job, view, stable_queued=stable_queued):
+            if not job_in_inventory_view(
+                job,
+                view,
+                stable_queued=stable_queued,
+                complementary_only=complementary_only,
+            ):
                 continue
             uni = uni_map.setdefault(source, _SourceUniverse())
             uni.jobs_audited += 1
@@ -734,71 +766,79 @@ def build_full_recollection_inventory(
         since = str(report.get("since") or "")
         until = str(report.get("until") or "")
         backlog_job = backlog_jobs.get(str(report.get("job_id") or ""), {})
-        csv_p = resolve_run_csv(
-            campaign_id=_CAMPAIGN,
-            run_id=str(report["canonical_run_id"]),
-            source=src,
-        )
-        if not csv_p.is_file():
-            continue
-        try:
-            rows = read_csv(csv_p)
-        except OSError:
-            continue
+        lineage_run_ids = list(report.get("lineage_run_ids") or [report.get("canonical_run_id")])
         view_specs2 = (
             ("audited", source_universes_audited, global_ids_audited, global_dedupe_audited, global_urls_audited, global_texts_audited),
             ("candidate", source_universes_candidate, global_ids_candidate, global_dedupe_candidate, global_urls_candidate, global_texts_candidate),
             ("operational", source_universes_operational, global_ids_operational, global_dedupe_operational, global_urls_operational, global_texts_operational),
         )
         stable_flag = bool(report.get("stable_queued_attempt"))
-        for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in view_specs2:
-            if not job_in_inventory_view(
-                backlog_job or report, view, stable_queued=stable_flag
-            ):
+        comp_flag = bool(report.get("complementary_only"))
+        seen_row_keys: set[tuple[str, str, str]] = set()
+        for run_id in lineage_run_ids:
+            csv_p = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=str(run_id), source=src)
+            if not csv_p.is_file():
                 continue
-            uni = uni_map.setdefault(src, _SourceUniverse())
-            for row in rows:
-                allow_missing = view != "candidate"
-                in_win, _ = _row_in_window(
-                    row, since, until, allow_missing_date=allow_missing
-                )
-                if not in_win:
+            try:
+                rows = read_csv(csv_p)
+            except OSError:
+                continue
+            for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in view_specs2:
+                if not job_in_inventory_view(
+                    backlog_job or report,
+                    view,
+                    stable_queued=stable_flag,
+                    complementary_only=comp_flag,
+                ):
                     continue
-                if view == "candidate":
-                    basic = _row_integrity_basic(row)
-                    proven, _ = _row_integrity_proven(
-                        source=src,
-                        run_id=str(report["canonical_run_id"]),
-                        row=row,
-                        ri_index=ri_index,
-                        cvm_index=cvm_index,
-                        regulator_index=regulator_index,
+                uni = uni_map.setdefault(src, _SourceUniverse())
+                for row in rows:
+                    allow_missing = view != "candidate"
+                    in_win, _ = _row_in_window(
+                        row, since, until, allow_missing_date=allow_missing
                     )
-                    pert = _classify_row(row)
-                    terminal = terminal_disposition(
-                        integrity_basic=basic,
-                        integrity_proven=proven,
-                        pertinence=pert,
-                    )
-                    if terminal != "eligible_proven":
+                    if not in_win:
                         continue
-                rid = str(row.get("id") or "").strip()
-                dkey = dedupe_key(row) or (f"id:{rid}" if rid else "")
-                if rid:
-                    uni.record_ids.add(f"{src}::{rid}")
-                    g_ids.add(f"{src}::{rid}")
-                if dkey:
-                    uni.dedupe_keys.add(f"{src}::{dkey}")
-                    g_dedupe.add(f"{src}::{dkey}")
-                url_key = url_identity_key(str(row.get("url") or ""))
-                if url_key:
-                    uni.url_keys.add(url_key)
-                    g_urls.add(url_key)
-                body = (row.get("noticia") or "").strip()
-                if body:
-                    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
-                    uni.text_shas.add(digest)
-                    g_texts.add(digest)
+                    rid = str(row.get("id") or "").strip()
+                    dedupe = dedupe_key(row) or (f"id:{rid}" if rid else "")
+                    row_key = (view, str(run_id), dedupe)
+                    if row_key in seen_row_keys:
+                        continue
+                    if view == "candidate":
+                        basic = _row_integrity_basic(row)
+                        proven, _ = _row_integrity_proven(
+                            source=src,
+                            run_id=str(run_id),
+                            row=row,
+                            ri_index=ri_index,
+                            cvm_index=cvm_index,
+                            regulator_index=regulator_index,
+                        )
+                        pert = _classify_row(row)
+                        terminal = terminal_disposition(
+                            integrity_basic=basic,
+                            integrity_proven=proven,
+                            pertinence=pert,
+                        )
+                        if terminal != "eligible_proven":
+                            continue
+                    seen_row_keys.add(row_key)
+                    dkey = dedupe
+                    if rid:
+                        uni.record_ids.add(f"{src}::{rid}")
+                        g_ids.add(f"{src}::{rid}")
+                    if dkey:
+                        uni.dedupe_keys.add(f"{src}::{dkey}")
+                        g_dedupe.add(f"{src}::{dkey}")
+                    url_key = url_identity_key(str(row.get("url") or ""))
+                    if url_key:
+                        uni.url_keys.add(url_key)
+                        g_urls.add(url_key)
+                    body = (row.get("noticia") or "").strip()
+                    if body:
+                        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+                        uni.text_shas.add(digest)
+                        g_texts.add(digest)
 
     def _pack_view(
         uni_map: dict[str, _SourceUniverse],
@@ -823,6 +863,7 @@ def build_full_recollection_inventory(
                 backlog_jobs.get(str(report.get("job_id") or ""), report),
                 view,
                 stable_queued=bool(report.get("stable_queued_attempt")),
+                complementary_only=bool(report.get("complementary_only")),
             )
         )
         return {

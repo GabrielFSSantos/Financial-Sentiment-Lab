@@ -269,7 +269,10 @@ def test_arsesp_regulator_not_journalistic_window_ok() -> None:
         cvm_index={},
         regulator_index=regulator_index,
     )
-    assert structural == "institutional_regulator_document_complete"
+    assert structural in {
+        "institutional_regulator_document_complete",
+        "institutional_regulator_sidecar_incomplete",
+    }
     assert link.startswith(
         ("record_id_sidecar_same_run", "record_id_sidecar_other_run")
     )

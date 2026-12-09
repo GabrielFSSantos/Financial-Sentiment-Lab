@@ -147,9 +147,29 @@ class InstitutionalPublicScraper(SiteScraper):
         )
         soup = parse_html(html)
         title = extract_title(soup) or hit.title
-        body = extract_paragraphs(soup, body_selector)
-        combined = f"{title} {body}".strip()
-        if len(combined) < min_chars:
+        body = extract_paragraphs(soup, body_selector).strip()
+        title_text = (title or "").strip()
+        if not body:
+            if url_attempts is not None:
+                from modules.scrapers.schema.outcomes import ScrapeAttempt
+
+                outcome = (
+                    ScrapeOutcome.TITLE_ONLY
+                    if title_text and len(title_text) >= min_chars
+                    else ScrapeOutcome.BODY_MISSING
+                )
+                url_attempts.append(
+                    ScrapeAttempt(
+                        url=article_url,
+                        site_key=self.site.key,
+                        outcome=outcome,
+                        query=search_query_label or None,
+                        detail=f"min_chars={min_chars}",
+                    )
+                )
+            return None, "reject"
+        combined = f"{title_text} {body}".strip()
+        if len(body) < min_chars and len(combined) < min_chars:
             if url_attempts is not None:
                 from modules.scrapers.schema.outcomes import ScrapeAttempt
 
@@ -186,7 +206,7 @@ class InstitutionalPublicScraper(SiteScraper):
         if entity.company == PENDING_COMPANY:
             return None, "reject"
 
-        body_text = (body or combined).strip()
+        body_text = body
         text_sha = hashlib.sha256(body_text.encode("utf-8")).hexdigest()
         campaign = str(self.scraping.get("campaign_id", "sabesp_expansao_2026"))
         run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()

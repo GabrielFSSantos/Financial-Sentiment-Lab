@@ -27,6 +27,7 @@ def test_structural_complete_from_sidecar_eligible() -> None:
             "raw_sha256": "a" * 64,
             "text_sha256": "b" * 64,
             "page_count": 2,
+            "pages": [{"page_index": 0}, {"page_index": 1}],
         },
     }
     assert structural_status_from_sidecar(meta) == "pdf_complete_sidecar"

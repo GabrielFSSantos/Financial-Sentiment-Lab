@@ -1,13 +1,13 @@
 {
   "schema_version": "scientific_protection_v2",
-  "generated_at": "2026-12-06T19:53:39.287556-03:00",
+  "generated_at": "2026-12-09T11:39:50.737452-03:00",
   "campaign_id": "sabesp_expansao_2026",
   "scope": "journalistic_benchmark_development_selection",
   "purpose": "fail_closed_development_exclusion",
   "official_sampling_manifest_sha256": "9e6e5ba136e37b5435ee78e78d3eb335c677deac3147c50e5c7ddafd0cc93fe3",
   "exposure_registry_sha256": "346f6165549be608502fabaac61963c8ccc109b72b450a7ea100035e185d69cb",
   "holdout_news_ids_sha256": "a484b4aa735f14debc3c96b548088c4cbd61c29446139470afd2994f5c818396",
-  "strict_corpus_sha256": "57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96",
+  "strict_corpus_sha256": "c38da4d58bbf0172698ee6a9cbfe0a4cdb51e3929c6c4cefa54d7512869a2cd4",
   "counts_by_category": {
     "official_sample_120": 120,
     "holdout_temporal_csv": 199,
@@ -1874,5 +1874,5 @@
     "fe9baddd0a21977b62d9054338dbce3d0514ecccf35d54735a8f69a66fdedf07",
     "ff3d2277a31903e84825d6a7dc9a48906f04e0111431c47322aed7df487e2fe6"
   ],
-  "content_sha256": "eb094d0f6ef553101bec2cdcf95cdad2bec537ba37ee7a384ead9ddba289885d"
+  "content_sha256": "64865cfbeb85c0e1b2875db97c629ba05830ee3f8f971c3f111357a9373c8c0a"
 }

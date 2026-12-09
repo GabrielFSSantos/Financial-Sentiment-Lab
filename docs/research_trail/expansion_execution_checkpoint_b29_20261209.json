@@ -1,0 +1,32 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.29",
+  "generated_at": "2026-12-09T11:44:30-03:00",
+  "baseline_l2_head": "b0935e13990c8f4e0bf8bc132bc74bf5e96f4948",
+  "baseline_harness_head": "f2a3dbc7f221d53764f9e20962b6320a229341f0",
+  "inventory_stamp": "20261209_114411",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "promote_automatically": false,
+  "protection": {
+    "classification": "A_physical_representation",
+    "strict_corpus_sha256": "c38da4d58bbf0172698ee6a9cbfe0a4cdb51e3929c6c4cefa54d7512869a2cd4",
+    "manifest_content_sha256": "83f8460f25103030f872717292a3d75a156006fb01d03409afa4f6634deb5c0a",
+    "attestation": "configs/campaigns/sabesp_expansao_2026/benchmark/protection_freshness_attestation.json"
+  },
+  "artifacts": {
+    "inventory": "docs/research_trail/full_recollection_inventory_b29_20261209_114411.json",
+    "summary": "docs/research_trail/full_recollection_inventory_summary_b29_20261209_114411.json",
+    "quality_md": "docs/research_trail/full_recollection_quality_report_b29_20261209_114411.md",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b29_recoleta_20261209_114411.json",
+    "protection_audit": "docs/research_trail/protection_divergence_audit_b29_20261209.md",
+    "complementary_report": "docs/research_trail/complementary_discovery_report_b29_20261209.md"
+  },
+  "complementary_runs": [
+    "wave_complementary_ab_b29_20261209_114200",
+    "wave_complementary_cetesb_b29_20261209_114212"
+  ],
+  "harness_gate_task": {
+    "task_id": "909724",
+    "note": "Reexecução pós-aborto task 39401; exit 0 confirmado pelo pesquisador (B.28); gates B.29 reexecutados ao fechar alterações"
+  }
+}

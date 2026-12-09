@@ -4,15 +4,15 @@
   "scope": "development_benchmark_and_materialization",
   "purpose": "fail_closed_development_exclusion",
   "issuer": "harness/stages/formation/scripts/emit_protection_freshness_attestation.py",
-  "issued_at": "2026-12-06T22:45:36.799160-03:00",
-  "expires_at": "2027-01-05T22:45:36.799160-03:00",
-  "protection_manifest_sha256": "cef56cd691553f964edbc4ddc0701076dd61866bfd805e12b8f0ca262e4727a4",
+  "issued_at": "2026-12-09T11:39:50.972959-03:00",
+  "expires_at": "2027-01-08T11:39:50.972959-03:00",
+  "protection_manifest_sha256": "83f8460f25103030f872717292a3d75a156006fb01d03409afa4f6634deb5c0a",
   "validation_result": "ok",
   "source_hashes": {
     "official_sampling_manifest_sha256": "9e6e5ba136e37b5435ee78e78d3eb335c677deac3147c50e5c7ddafd0cc93fe3",
     "exposure_registry_sha256": "346f6165549be608502fabaac61963c8ccc109b72b450a7ea100035e185d69cb",
     "holdout_news_ids_sha256": "a484b4aa735f14debc3c96b548088c4cbd61c29446139470afd2994f5c818396",
-    "strict_corpus_sha256": "57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96"
+    "strict_corpus_sha256": "c38da4d58bbf0172698ee6a9cbfe0a4cdb51e3929c6c4cefa54d7512869a2cd4"
   },
   "revoked": false,
   "superseded_by": null,

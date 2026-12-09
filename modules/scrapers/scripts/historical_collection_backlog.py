@@ -45,6 +45,7 @@ from modules.scrapers.campaign.loader import (
     patch_run_manifest_fields,
     probe_run_manifest,
 )
+from modules.scrapers.recollection.inventory import job_has_stable_attempt_artifacts
 
 _MAX_ATTEMPTS_PER_JOB = 5
 _RECOVERY_EXHAUSTED_NOTE = (
@@ -1563,7 +1564,12 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
         proven_disp = str(job.get("operational_disposition") or "")
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:
             if job.get("execution_state") in {"queued", "running"}:
-                if job.get("run_id") and job.get("stable_queued_attempt"):
+                stable_attempt = bool(
+                    job.get("stable_queued_attempt") or job_has_stable_attempt_artifacts(job)
+                )
+                if stable_attempt:
+                    job["stable_queued_attempt"] = True
+                if job.get("run_id") and stable_attempt:
                     cov = assess_run_coverage(
                         run_id=str(job["run_id"]),
                         source=str(job["source"]),

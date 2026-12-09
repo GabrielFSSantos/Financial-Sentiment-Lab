@@ -220,24 +220,25 @@ def _pdf_page_indices_consistent(ext: dict[str, Any]) -> bool:
     if page_count < 1:
         return False
     pages = ext.get("pages")
-    if not isinstance(pages, list) or not pages:
-        return True
+    if not isinstance(pages, list) or len(pages) < page_count:
+        return False
     indices: list[int] = []
     for item in pages:
         if not isinstance(item, dict):
-            continue
+            return False
         idx = item.get("page_index")
         if idx is None:
-            continue
+            return False
         try:
             indices.append(int(idx))
         except (TypeError, ValueError):
             return False
-    if not indices:
-        return True
+    if len(indices) != page_count:
+        return False
     if len(set(indices)) != len(indices):
         return False
-    return max(indices) < page_count and min(indices) >= 0
+    expected = set(range(page_count))
+    return set(indices) == expected
 
 
 def _regulator_sidecar_evidence_complete(meta: dict[str, Any]) -> bool:

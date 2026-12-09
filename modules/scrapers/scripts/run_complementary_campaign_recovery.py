@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import shutil
 import sys
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
-
-import yaml
 
 from modules.datasets.benchmark_protection import BenchmarkProtectionError, exclusion_reason
 from modules.datasets.protection_load import load_protection_for_development
@@ -19,11 +19,13 @@ from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.complementary_discovery import (
     normalize_url_entries,
     validate_complementary_manifest,
+    validate_complementary_run_id,
 )
 from modules.scrapers.campaign.loader import campaign_fingerprint, load_campaign, write_run_manifest
 from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.core.search import SearchHit
 from modules.scrapers.pipeline.runner import import_scraper
+from modules.scrapers.schema.outcomes import ScrapeAttempt, ScrapeOutcome, append_url_attempts
 
 _CSV_FIELDS = [
     "id",
@@ -41,10 +43,45 @@ _SITE_ALIASES = {
     "cetesb": "cetesb",
     "mp_sp": "mp_sp",
 }
-
-
 def _hit(url: str) -> SearchHit:
     return SearchHit(url=url, title="", published="")
+
+
+def _url_prefetch_block(
+    protection,
+    *,
+    url: str,
+) -> str | None:
+    if protection is None:
+        return None
+    return exclusion_reason(protection=protection, record_id="", url=url)
+
+
+def _record_block(protection, record: dict[str, Any] | None, *, url: str) -> str | None:
+    if protection is None:
+        return None
+    body = str((record or {}).get("noticia") or "").strip()
+    text_sha = hashlib.sha256(body.encode("utf-8")).hexdigest() if body else ""
+    return exclusion_reason(
+        protection=protection,
+        record_id=str((record or {}).get("id") or ""),
+        url=str((record or {}).get("url") or url),
+        text_sha256=text_sha,
+    )
+
+
+def _persist_url_attempts(
+    run_root: Path,
+    *,
+    source: str,
+    attempts: list[ScrapeAttempt],
+) -> None:
+    if not attempts:
+        return
+    attempts_dir = run_root / "url_attempts"
+    attempts_dir.mkdir(parents=True, exist_ok=True)
+    log_path = attempts_dir / f"{source}_complementary.jsonl"
+    append_url_attempts(log_path, attempts)
 
 
 def main() -> int:
@@ -59,18 +96,22 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument("--max-urls", type=int, default=12)
-    parser.add_argument(
-        "--institutional",
-        action="store_true",
-        help="Fontes reguladoras (cetesb/mp_sp): sem verificação freshness do manifesto jornalístico.",
-    )
     args = parser.parse_args()
+
+    if args.max_urls < 1:
+        print("max_urls_must_be_positive", file=sys.stderr)
+        return 2
 
     manifest_path = args.manifest if args.manifest.is_absolute() else PROJECT_ROOT / args.manifest
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     err = validate_complementary_manifest(manifest)
     if err:
         print(f"manifest_invalid:{err}", file=sys.stderr)
+        return 2
+
+    run_err = validate_complementary_run_id(args.run_id, manifest=manifest)
+    if run_err:
+        print(f"run_invalid:{run_err}", file=sys.stderr)
         return 2
 
     source = str(manifest.get("source") or "").strip()
@@ -80,12 +121,16 @@ def main() -> int:
     since_d = date.fromisoformat(since_s)
     until_d = date.fromisoformat(until_s)
 
-    protection = None
-    if source not in {"cetesb", "mp_sp"} and not args.institutional:
-        protection = load_protection_for_development(
-            PROJECT_ROOT / args.protection_manifest,
-            require_freshness=True,
-        )
+    run_root = PROJECT_ROOT / f"data/campaigns/sabesp_expansao_2026/scrapers/runs/{args.run_id}"
+    if run_root.exists() and any(run_root.iterdir()):
+        print("run_id_exists:use explicit resume contract to overwrite", file=sys.stderr)
+        return 2
+
+    protection = load_protection_for_development(
+        PROJECT_ROOT / args.protection_manifest,
+        require_freshness=True,
+    )
+
     campaign = load_campaign(PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/campaign.yaml")
     configuration = load_scrapers_configuration(
         project_root=PROJECT_ROOT,
@@ -98,12 +143,20 @@ def main() -> int:
     site = matches[0]
     scraper = import_scraper(site.adapter)(configuration, site)
     scraper.defaults["campaign_run_id"] = args.run_id
+    scraper.defaults.pop("url_attempts_log", None)
 
-    run_root = PROJECT_ROOT / f"data/campaigns/sabesp_expansao_2026/scrapers/runs/{args.run_id}"
     raw_dir = run_root / "raw"
+    staging_dir = run_root / "_staging_complementary"
+    staging_dir.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     ledger = run_root / "complementary_recovery_attempts.jsonl"
     cfg_hash = campaign_fingerprint(campaign=campaign, scrapers_config=PROJECT_ROOT / args.config)
+
+    backlog_job_id = (
+        str(args.backlog_job_id or "").strip()
+        or str(manifest.get("backlog_job_id") or "").strip()
+        or None
+    )
 
     write_run_manifest(
         run_root,
@@ -118,8 +171,8 @@ def main() -> int:
         matrix_until=until_s,
         matrix_cells_planned=1,
         collection_round=str(manifest.get("collection_round") or "full_recollection_b11"),
-        campaign_revision="b28_20261209",
-        backlog_job_id=str(args.backlog_job_id or "").strip() or None,
+        campaign_revision="b29_20261209",
+        backlog_job_id=backlog_job_id,
         run_purpose="complementary_discovery",
     )
     run_manifest_path = run_root / "run_manifest.json"
@@ -136,12 +189,38 @@ def main() -> int:
     entries = normalize_url_entries(manifest)[: args.max_urls]
     eligible: list[dict[str, str]] = []
     attempts: list[dict[str, Any]] = []
+    scrape_attempts: list[ScrapeAttempt] = []
 
     for entry in entries:
         url = str(entry.get("url") or "").strip()
         if not url:
             continue
-        url_attempts: list[Any] = []
+        prefetch = _url_prefetch_block(protection, url=url)
+        if prefetch:
+            attempt = {
+                "url": url,
+                "index_url": entry.get("index_url"),
+                "query": entry.get("query") or manifest.get("query"),
+                "provider": manifest.get("provider"),
+                "status": "blocked_protection",
+                "reject_reason": prefetch,
+                "phase": "prefetch",
+                "body_len": 0,
+            }
+            attempts.append(attempt)
+            scrape_attempts.append(
+                ScrapeAttempt(
+                    url=url,
+                    site_key=site_key,
+                    outcome=ScrapeOutcome.QUALITY_REJECTED,
+                    query=str(entry.get("query") or manifest.get("query") or "") or None,
+                    detail=f"blocked_protection:{prefetch}",
+                    extra={"phase": "prefetch", "discovery_mode": "complementary_discovery"},
+                )
+            )
+            continue
+
+        url_attempts: list[ScrapeAttempt] = []
         seen: set[str] = set()
         record, miss = scraper._fetch_article(
             _hit(url),
@@ -156,22 +235,38 @@ def main() -> int:
             url_attempts=url_attempts,
             search_query_label="complementary_discovery",
         )
+        scrape_attempts.extend(url_attempts)
+
+        prot_block = _record_block(protection, record, url=url)
+        if prot_block:
+            attempt = {
+                "url": url,
+                "index_url": entry.get("index_url"),
+                "query": entry.get("query") or manifest.get("query"),
+                "provider": manifest.get("provider"),
+                "status": "blocked_protection",
+                "reject_reason": prot_block,
+                "phase": "post_fetch",
+                "body_len": len(str((record or {}).get("noticia") or "")),
+                "observed_title": (record or {}).get("titulo") or "",
+                "observed_data": (record or {}).get("data") or "",
+            }
+            attempts.append(attempt)
+            if staging_dir.is_dir():
+                shutil.rmtree(staging_dir, ignore_errors=True)
+            staging_dir.mkdir(parents=True, exist_ok=True)
+            continue
+
         body = (record or {}).get("noticia") or ""
-        prot_block = None
-        if protection is not None:
-            prot_block = exclusion_reason(
-                protection=protection,
-                record_id=str((record or {}).get("id") or ""),
-                url=url,
-            )
-        status = "blocked_protection" if prot_block else ("eligible" if record and miss == "ok" else "rejected")
+        status = "eligible" if record and miss == "ok" else "rejected"
         attempt = {
             "url": url,
             "index_url": entry.get("index_url"),
             "query": entry.get("query") or manifest.get("query"),
             "provider": manifest.get("provider"),
             "status": status,
-            "reject_reason": prot_block or miss,
+            "reject_reason": None if status == "eligible" else miss,
+            "phase": "post_fetch",
             "body_len": len(body),
             "observed_title": (record or {}).get("titulo") or "",
             "observed_data": (record or {}).get("data") or "",
@@ -180,6 +275,8 @@ def main() -> int:
         if status != "eligible":
             continue
         eligible.append({k: str(record.get(k) or "") for k in _CSV_FIELDS})
+
+    _persist_url_attempts(run_root, source=site_key, attempts=scrape_attempts)
 
     out_csv = raw_dir / f"{site_key}.csv"
     with out_csv.open("w", encoding="utf-8", newline="") as handle:
@@ -190,17 +287,21 @@ def main() -> int:
         for row in attempts:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    STAMP_BR = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()
+    blocked = sum(1 for a in attempts if a.get("status") == "blocked_protection")
     summary = {
         "run_id": args.run_id,
         "source": source,
         "discovery_mode": "complementary_discovery",
         "manifest": manifest_path.relative_to(PROJECT_ROOT).as_posix(),
-        "urls_attempted": len(entries),
-        "eligible": len(eligible),
-        "rejected": sum(1 for a in attempts if a.get("status") == "rejected"),
-        "blocked_protection": sum(1 for a in attempts if a.get("status") == "blocked_protection"),
-        "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
+        "urls_supplied": len(entries),
+        "urls_attempted": len(attempts),
+        "urls_blocked_protection": blocked,
+        "urls_recovered_eligible": len(eligible),
+        "urls_rejected": sum(1 for a in attempts if a.get("status") == "rejected"),
+        "generated_at": STAMP_BR,
         "attempts": attempts,
+        "coverage_note": "complementary_recovery_does_not_imply_historical_route_completeness",
     }
     meta_dir = PROJECT_ROOT / f"outputs/campaigns/sabesp_expansao_2026/scrape/{args.run_id}"
     meta_dir.mkdir(parents=True, exist_ok=True)
@@ -215,15 +316,21 @@ def main() -> int:
                 "site": site_key,
                 "since": since_s,
                 "until": until_s,
-                "coverage_status": "discovery_incomplete" if len(eligible) < len(entries) else "complete_for_defined_routes",
-                "status": "ok",
+                "coverage_status": "discovery_incomplete",
+                "status": "ok" if eligible else "no_eligible",
                 "added_rows": len(eligible),
+                "complementary_metrics": {
+                    "urls_supplied": len(entries),
+                    "urls_eligible": len(eligible),
+                    "urls_blocked": blocked,
+                },
             }
         ],
         "operational": {
             "cells_planned_scope": 1,
-            "cells_complete_routes": 1 if eligible else 0,
+            "cells_complete_routes": 0,
             "state": "discovery_incomplete",
+            "modalidade": "complementary_discovery",
         },
     }
     (meta_dir / "matrix_summary.json").write_text(
