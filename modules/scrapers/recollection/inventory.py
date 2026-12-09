@@ -838,6 +838,15 @@ def build_full_recollection_inventory(
             ),
             "manifest_filter": f"run_manifest.collection_round=={collection_round}",
         },
+        "candidate_subset_checks": {
+            "audited_distinct_record_ids": len(global_ids_audited),
+            "candidate_distinct_record_ids": len(global_ids_candidate),
+            "candidate_subset_of_audited_ids": global_ids_candidate.issubset(global_ids_audited),
+            "candidate_ids_missing_from_audited_count": len(
+                global_ids_candidate - global_ids_audited
+            ),
+            "candidate_ids_missing_sample": sorted(global_ids_candidate - global_ids_audited)[:50],
+        },
     }
     return payload
 
@@ -887,11 +896,20 @@ def build_summary(payload: dict[str, Any]) -> dict[str, Any]:
             "B.23: audited inclui tentativas estáveis (queued) com artefatos validados; "
             "candidate ⊆ audited; totais_candidate não são ocorrências ampliadas."
         ),
-        "candidate_subset_of_audited_ids": (
-            int(candidate_gm.get("distinct_record_ids") or 0)
-            <= int(audited_gm.get("distinct_record_ids") or 0)
-            if candidate_gm and audited_gm
-            else None
+        "candidate_subset_of_audited_ids": (payload.get("candidate_subset_checks") or {}).get(
+            "candidate_subset_of_audited_ids"
+        ),
+        "candidate_ids_missing_from_audited_count": (payload.get("candidate_subset_checks") or {}).get(
+            "candidate_ids_missing_from_audited_count"
+        ),
+        "candidate_distinct_record_ids": (payload.get("candidate_subset_checks") or {}).get(
+            "candidate_distinct_record_ids"
+        ),
+        "audited_distinct_record_ids": (payload.get("candidate_subset_checks") or {}).get(
+            "audited_distinct_record_ids"
+        ),
+        "candidate_ids_missing_sample": (payload.get("candidate_subset_checks") or {}).get(
+            "candidate_ids_missing_sample"
         ),
     }
 

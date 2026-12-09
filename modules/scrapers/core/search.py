@@ -485,8 +485,8 @@ def _route_listing(
         report.discovery_failed = True
         report.stop_reason = "route_listing_all_errors"
     else:
-        report.routes_exhausted = routes_attempted > 0
-        report.stop_reason = "route_listing_no_hits" if report.routes_exhausted else "route_listing_pass"
+        report.routes_exhausted = False
+        report.stop_reason = "route_listing_no_hits" if routes_attempted > 0 else "route_listing_pass"
     _apply_discovery_seed_urls(hits, scraping=scraping, seen=seen)
     return hits, report
 
@@ -1014,7 +1014,12 @@ def _drupal_fulltext(
     timeout: float,
     report: DiscoveryReport,
 ) -> tuple[list[SearchHit], DiscoveryReport]:
-    bases = scraping.get("drupal_search_bases") or scraping.get("listing_urls") or []
+    bases = (
+        scraping.get("drupal_fulltext_search_bases")
+        or scraping.get("drupal_search_bases")
+        or scraping.get("listing_urls")
+        or []
+    )
     if isinstance(bases, str):
         bases = [bases]
     param = str(scraping.get("drupal_search_param", "search_api_fulltext")).strip()
@@ -1060,6 +1065,35 @@ def _drupal_fulltext(
                 try:
                     listing_html = fetch_text(listing_url, timeout=timeout)
                     http_status = "ok"
+                    if scraping.get("drupal_fulltext_playwright"):
+                        probe = _html_listing_collect_from_html(
+                            listing_html,
+                            base_url=base_url or route,
+                            link_selector=link_selector,
+                            exclude=tuple(
+                                str(item) for item in scraping.get("link_exclude_substrings") or ()
+                            ),
+                            pattern=(
+                                re.compile(str(scraping.get("article_url_pattern")))
+                                if scraping.get("article_url_pattern")
+                                else None
+                            ),
+                            query_terms=(),
+                            match_in_url_only=False,
+                            since_date=since_date,
+                            until_date=until_date,
+                            seen=set(),
+                            hits=[],
+                            strict=False,
+                        )
+                        if int(probe.get("links_on_page", 0) or 0) == 0:
+                            from modules.scrapers.core.playwright_html import fetch_page_html
+
+                            wait_ms = int(scraping.get("playwright_wait_ms", 2500))
+                            listing_html = fetch_page_html(
+                                listing_url, timeout=timeout, wait_ms=wait_ms
+                            )
+                            http_status = "ok_playwright"
                 except Exception as exc:
                     err = str(exc)
                     report.record_page(
@@ -1160,6 +1194,53 @@ def _drupal_fulltext(
     report.stop_reason = stop_reason or (
         "drupal_fulltext_exhausted" if report.routes_exhausted else "drupal_fulltext_cap"
     )
+    if not hits and scraping.get("drupal_site_search_fallback"):
+        site_base = str(scraping.get("base_url", "")).rstrip("/")
+        site_param = str(scraping.get("drupal_site_search_param", "s")).strip() or "s"
+        if site_base:
+            for query in queries:
+                q = str(query).strip()
+                if not q:
+                    continue
+                fallback_url = f"{site_base}/?{site_param}={quote_plus(q)}"
+                report.routes.append(f"site_search:{q}")
+                try:
+                    fallback_html = fetch_text(fallback_url, timeout=timeout)
+                except Exception as exc:
+                    report.record_page(
+                        url=fallback_url,
+                        route=f"site_search:{q}",
+                        status="error",
+                        error=str(exc),
+                    )
+                    continue
+                before_fb = len(hits)
+                _html_listing_collect_from_html(
+                    fallback_html,
+                    base_url=site_base,
+                    link_selector=link_selector,
+                    exclude=tuple(
+                        str(item) for item in scraping.get("link_exclude_substrings") or ()
+                    ),
+                    pattern=(
+                        re.compile(str(scraping.get("article_url_pattern")))
+                        if scraping.get("article_url_pattern")
+                        else None
+                    ),
+                    query_terms=tuple(str(x).lower() for x in queries if str(x).strip()),
+                    match_in_url_only=bool(scraping.get("listing_match_url_only")),
+                    since_date=since_date,
+                    until_date=until_date,
+                    seen=seen,
+                    hits=hits,
+                    strict=_discovery_strict_window(scraping),
+                )
+                report.record_page(
+                    url=fallback_url,
+                    route=f"site_search:{q}",
+                    status="ok",
+                    urls_added=len(hits) - before_fb,
+                )
     _merge_sitemap_supplement(
         scraping=scraping,
         queries=queries,

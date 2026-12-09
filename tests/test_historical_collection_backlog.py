@@ -341,6 +341,29 @@ def test_select_prefers_unattempted_quarter() -> None:
     assert picked[0]["job_id"] == "g1::2022-Q3"
 
 
+def test_matrix_summary_exit_code_requires_matching_attempt(tmp_path: Path, monkeypatch) -> None:
+    from modules.scrapers.scripts.historical_collection_backlog import _matrix_summary_exit_code
+
+    campaign = "sabesp_expansao_2026"
+    run_id = "wave_attempt_bind_test"
+    scrape = tmp_path / "outputs/campaigns" / campaign / "scrape" / run_id
+    scrape.mkdir(parents=True)
+    (scrape / "matrix_summary.json").write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "collection_attempt_id": "job::1::aaa",
+                "process_exit_code": 0,
+                "generated_at": "2026-01-01T12:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("modules.scrapers.scripts.historical_collection_backlog.PROJECT_ROOT", tmp_path)
+    assert _matrix_summary_exit_code(run_id, attempt_id="job::2::bbb") is None
+    assert _matrix_summary_exit_code(run_id, attempt_id="job::1::aaa") == 0
+
+
 def test_corrupt_policy_fail_closed(tmp_path: Path, monkeypatch) -> None:
     policy = tmp_path / "policy.json"
     policy.write_text("{not-json", encoding="utf-8")

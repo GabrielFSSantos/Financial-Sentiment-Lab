@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--collection-round", default=None)
     p.add_argument("--campaign-revision", default=None)
     p.add_argument("--backlog-job-id", default=None)
+    p.add_argument("--collection-attempt-id", default=None)
     p.add_argument("--run-purpose", default=None)
     args = p.parse_args(argv)
     cfg_path = PROJECT_ROOT / args.config
@@ -226,6 +227,7 @@ def main(argv: list[str] | None = None) -> int:
             collection_round=args.collection_round,
             campaign_revision=args.campaign_revision,
             backlog_job_id=args.backlog_job_id,
+            collection_attempt_id=args.collection_attempt_id,
             run_purpose=args.run_purpose,
             git_commit=str(exec_id.get("git_commit") or "unknown"),
             git_dirty=bool(exec_id.get("git_dirty")),
@@ -330,6 +332,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             partial = {
                 "run_id": args.run_id,
+                "backlog_job_id": args.backlog_job_id,
+                "collection_attempt_id": args.collection_attempt_id,
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "windows": len(windows),
                 "sites": len(sites),

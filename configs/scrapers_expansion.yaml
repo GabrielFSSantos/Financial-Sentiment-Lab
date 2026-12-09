@@ -204,6 +204,11 @@ sites:
       search_strategy: drupal_fulltext
       base_url: https://agenciabrasil.ebc.com.br
       drupal_search_param: search_api_fulltext
+      drupal_fulltext_search_bases:
+        - https://agenciabrasil.ebc.com.br/search
+      drupal_fulltext_playwright: true
+      drupal_site_search_fallback: true
+      drupal_site_search_param: s
       drupal_search_bases:
         - https://agenciabrasil.ebc.com.br/meio-ambiente
         - https://agenciabrasil.ebc.com.br/economia

@@ -154,6 +154,17 @@ def test_observed_no_candidates_alone_not_scope_verified() -> None:
     assert cov != SCOPE_VERIFIED_COMPLETE
 
 
+def test_scope_verified_not_with_missing_month() -> None:
+    entries = [
+        _cell("agencia_publica", "2022-05-02", "2022-05-31", "complete_for_defined_routes"),
+        _cell("agencia_publica", "2022-06-01", "2022-06-30", "no_candidates_verified_under_routes"),
+    ]
+    cov = consolidate_quarter_job_coverage(
+        entries, cells_expected=3, csv_persisted_in_window=1
+    )
+    assert cov != SCOPE_VERIFIED_COMPLETE
+
+
 def test_quarter_three_months_two_complete_one_missing() -> None:
     entries = [
         _cell("x", "2023-04-01", "2023-04-30", "complete_for_defined_routes"),

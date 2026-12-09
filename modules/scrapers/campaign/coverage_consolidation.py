@@ -98,6 +98,24 @@ TERMINAL_JOB_COVERAGE_STATES = frozenset(
     }
 )
 
+# Cobertura da última tentativa — não resetar para pending em jobs reenfileirados.
+QUEUED_JOB_COVERAGE_PRESERVE = frozenset(
+    {
+        COVERAGE_DISCOVERY_INCOMPLETE,
+        COVERAGE_RECOVERY_INCOMPLETE,
+        "partial_limit_reached",
+        "partial_window_coverage",
+        "partial_current_period",
+        COVERAGE_NO_CANDIDATES,
+        _COVERAGE_VERIFIED_ABSENCE,
+        "failed_extraction",
+        "discovery_failed",
+        "evidence_missing",
+        SCOPE_VERIFIED_COMPLETE,
+        COVERAGE_COMPLETE_ROUTES,
+    }
+)
+
 
 def coverage_state_blocks_requeue(coverage_state: str, *, operational_disposition: str = "") -> bool:
     """Cobertura ou disposição terminal — não reenfileirar por ausência de complete_for_defined_routes."""
@@ -175,6 +193,7 @@ def consolidate_quarter_job_coverage(
             if (
                 COVERAGE_COMPLETE_ROUTES in statuses
                 and _COVERAGE_VERIFIED_ABSENCE in statuses
+                and not incomplete_months
             ):
                 return SCOPE_VERIFIED_COMPLETE
             return "partial_window_coverage"

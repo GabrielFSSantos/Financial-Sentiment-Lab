@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.coverage_consolidation import (
+    QUEUED_JOB_COVERAGE_PRESERVE,
     disposition_for_coverage,
     filter_entries_for_job,
     consolidate_coverage_from_cells,
@@ -369,7 +370,13 @@ def _alive_collect_matrix_any() -> list[int]:
     return alive
 
 
-def _matrix_summary_exit_code(run_id: str) -> int | None:
+def _matrix_summary_exit_code(
+    run_id: str,
+    *,
+    attempt_id: str | None = None,
+    backlog_job_id: str | None = None,
+    attempt_started_at: str | None = None,
+) -> int | None:
     if not run_id.strip():
         return None
     summary_path = (
@@ -384,6 +391,17 @@ def _matrix_summary_exit_code(run_id: str) -> int | None:
         return None
     if summary.get("run_id") and str(summary.get("run_id")) != run_id:
         return None
+    summary_attempt = str(summary.get("collection_attempt_id") or "").strip()
+    if attempt_id and summary_attempt and summary_attempt != attempt_id:
+        return None
+    if attempt_id and not summary_attempt:
+        finished = str(summary.get("generated_at") or summary.get("finished_at") or "")
+        if attempt_started_at and finished and finished < attempt_started_at:
+            return None
+    if backlog_job_id:
+        summary_job = str(summary.get("backlog_job_id") or "").strip()
+        if summary_job and summary_job != backlog_job_id:
+            return None
     code = summary.get("process_exit_code")
     if code is None:
         return None
@@ -478,7 +496,23 @@ def _apply_post_run_job_state(job: dict[str, Any], exit_code: int) -> None:
 def _finalize_running_job_from_evidence(job: dict[str, Any]) -> bool:
     """Supervisor morto com collect_matrix já concluído — reidrata estado do job."""
     run_id = str(job.get("run_id") or "")
-    exit_code = _matrix_summary_exit_code(run_id)
+    open_attempt = None
+    if job.get("attempt_history"):
+        last = job["attempt_history"][-1]
+        if last.get("finished_at") is None:
+            open_attempt = last
+    exit_code = _matrix_summary_exit_code(
+        run_id,
+        attempt_id=str(
+            job.get("current_attempt_id") or (open_attempt or {}).get("attempt_id") or ""
+        )
+        or None,
+        backlog_job_id=str(job.get("job_id") or "") or None,
+        attempt_started_at=str(
+            (open_attempt or {}).get("started_at") or job.get("started_at") or ""
+        )
+        or None,
+    )
     if exit_code is None:
         return False
     _apply_post_run_job_state(job, exit_code)
@@ -1306,6 +1340,7 @@ def run_jobs(
 
             attempt = int(job.get("attempts") or 0) + 1
             attempt_id = f"{job['job_id']}::{attempt}::{uuid.uuid4().hex[:8]}"
+            cmd.extend(["--collection-attempt-id", attempt_id])
             log_path = _attempt_log_path(str(job["run_id"]), attempt)
             log_path.parent.mkdir(parents=True, exist_ok=True)
             job["attempts"] = attempt
@@ -1456,7 +1491,9 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
         proven_disp = str(job.get("operational_disposition") or "")
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:
             if job.get("execution_state") in {"queued", "running"}:
-                if not coverage_state_blocks_requeue(proven_cov, operational_disposition=proven_disp):
+                if proven_cov not in QUEUED_JOB_COVERAGE_PRESERVE and not coverage_state_blocks_requeue(
+                    proven_cov, operational_disposition=proven_disp
+                ):
                     job["coverage_state"] = "pending"
                 if proven_disp not in {
                     "terminal_for_current_scope",

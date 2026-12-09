@@ -1,0 +1,50 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.24",
+  "generated_at": "2026-12-09T00:05:00-03:00",
+  "baseline_l2_head": "95f22b4eea51e64fad471859fb04098cfd10f3b4",
+  "baseline_harness_head": "22288ce1ba3e5a5834fcb9113a370340194921a3",
+  "inventory_stamp": "20261208_235659",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "supervisor_legacy": "not_restored",
+  "promote_automatically": false,
+  "source_policy": {
+    "sabesp_noticias_suspended": true
+  },
+  "collection_highlights": {
+    "m5_b23_launcher": {
+      "pid": 347165,
+      "finished": "2026-12-08T23:46:03-03:00",
+      "exit": 0,
+      "jobs": 6,
+      "scope": "g1_economia 2023-Q2..2024-Q3 first_pass"
+    },
+    "arsesp_2022_q3": {
+      "run_id": "wave_cand_full_recollection_b11_arsesp_2022q3_20261207",
+      "logical_records": 5,
+      "coverage": "recovery_incomplete"
+    },
+    "midia_ninja_2026_q3": {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2026q3_20261207",
+      "logical_records": 1,
+      "coverage": "no_candidates_found"
+    }
+  },
+  "artifacts": {
+    "inventory": "docs/research_trail/full_recollection_inventory_b24_20261208_235659.json",
+    "inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b24_20261208_235659.json",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b24_recoleta_20261208_235659.json",
+    "live_results": "docs/research_trail/scrapers_live_results_b24_20261208.json"
+  },
+  "persistent_launchers": {
+    "m5_b24_first_pass_6": {
+      "pid": 366379,
+      "log": "/tmp/fsl-b24-m5-firstpass6-20261209_000224.log",
+      "status": "running_at_checkpoint_write"
+    }
+  },
+  "gates": {
+    "pytest_offline": "451 passed, 7 skipped",
+    "audit_project": "146 OK"
+  }
+}

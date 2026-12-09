@@ -1,0 +1,22 @@
+{
+  "wave": "B.24",
+  "generated_at": "2026-12-08T23:52:03-03:00",
+  "host": "Vostro15",
+  "promote_automatically": false,
+  "tests": [
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "site": "agencia_brasil",
+      "window": ["2026-08-01", "2026-08-31"],
+      "env": {
+        "SCRAPERS_LIVE": "1",
+        "SCRAPERS_ALLOW_DISCOVERY_SEEDS": "unset"
+      },
+      "pytest_exit_code": 1,
+      "duration_s_approx": 116.11,
+      "log": "/tmp/fsl-live-agencia-brasil-b24-20261208_235203.log",
+      "records": 0,
+      "diagnosis": "Sentinela autorizada responde HTTP 200 em URL direta (meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua), porém não aparece em ?s=Sabesp, /search?search_api_fulltext=, 16 páginas do sitemap.xml nem listagens estáticas de editoria; descoberta nativa permanece 0 após fallback ?s= e Playwright em /search."
+    }
+  ]
+}
