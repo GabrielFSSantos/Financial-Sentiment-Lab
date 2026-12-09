@@ -1,0 +1,31 @@
+{
+  "wave": "B.32",
+  "generated_at": "2026-12-09T15:30:00-03:00",
+  "references": [
+    {
+      "source": "cetesb",
+      "url": "https://autenticidade.cetesb.sp.gov.br/ajax/consultar_lpio_view.php?dpdf=38480000110109112023.pdf",
+      "b31_run": "wave_complementary_cetesb_autent_b31_20261209",
+      "manifest_window": "2025-07-01/2025-09-30",
+      "b31_reject_reason": "reject",
+      "diagnosis": "Endpoint de autenticidade; corpo vazio no fetch HTTP institucional. Sequência 20231109 no identificador sugere 2023, incompatível com janela Q3/2025 sem evidência de publicação. Não alterar janela retroativamente.",
+      "disposition": "revisão_temporal_e_modalidade_fetch"
+    },
+    {
+      "source": "mp_sp",
+      "url": "https://www.mpsp.mp.br/documents/20122/1294937/Ata%20-%20Audi%C3%AAncia%20P%C3%BAblica%20-%2021-03-25%20-%20Projeto%20100%20para%C3%ADba%20do%20sul.pdf/...",
+      "b31_run": "wave_complementary_mpsp_b31_20261209",
+      "b31_reject_reason": "operational",
+      "diagnosis": "Fetch sem bytes úteis via adapter HTTP (portal Liferay). Evidência de data no nome público 21-03-25. Recuperação B.32 com manifesto sucessor transportando index_date.",
+      "disposition": "recovery_dirigida_b32"
+    },
+    {
+      "source": "mp_sp",
+      "url": "https://www.mpsp.mp.br/w/jaguariuna-cancela-privatizacao-do-servico-de-fornecimento-de-agua-apos-recomendacao-do-mpsp",
+      "b31_run": "wave_complementary_mpsp_b31_20261209",
+      "b31_reject_reason": "operational",
+      "diagnosis": "Notícia sobre Jaguariúna — entidade municipal distinta; menção contextual à Sabesp possível. Requer fetch HTML válido e pertinência substantiva.",
+      "disposition": "excluir_se_entidade_principal_nao_sabesp"
+    }
+  ]
+}

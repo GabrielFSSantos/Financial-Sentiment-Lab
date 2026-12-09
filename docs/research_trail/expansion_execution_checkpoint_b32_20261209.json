@@ -1,0 +1,55 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.32",
+  "generated_at": "2026-12-09T16:15:00-03:00",
+  "inventory_stamp": "20261209_161328",
+  "inventory_rules_version": "recollection_inventory_b31_20261209",
+  "l2_head_start": "201b21499fe51c0232b1acaffba9147d3d54fce5",
+  "harness_head_start": "956038afef43e26471a26e48fd0c87d9974cab6c",
+  "fixes": [
+    "complementary_index_evidence_transport",
+    "institutional_date_outcomes_html_pdf",
+    "search_hit_from_complementary_entry"
+  ],
+  "batches": {
+    "valor_2026_first_pass": {
+      "jobs": 4,
+      "log": "/tmp/fsl-b32-valor-2026.log"
+    },
+    "ap_ninja_balanced": {
+      "jobs": 6,
+      "log": "/tmp/fsl-b32-ap-ninja.log"
+    },
+    "mpsp_complementary_b32": {
+      "run": "wave_complementary_mpsp_b32_20261209",
+      "log": "/tmp/fsl-b32-mpsp-recovery.log"
+    }
+  },
+  "skipped": {
+    "m9_tesseract": "tesseract/pdftoppm ausentes no PATH WSL",
+    "m6_ab_new_complementary_2022_2024": "prioridade Valor/AP/NINJA e correção temporal; AB mantida com auditoria Radioagência B.31",
+    "m6_native_live": "sem estratégia nova comprovada nesta janela"
+  },
+  "pending": [
+    {
+      "id": "cetesb_fetch_autenticidade",
+      "cause": "endpoint autenticidade sem corpo PDF via HTTP; janela Q3/2025 incompatível com indício 2023 no identificador",
+      "evidence": "docs/research_trail/institutional_recovery_diagnosis_b32_20261209.json"
+    },
+    {
+      "id": "mpsp_liferay_fetch",
+      "cause": "fetch operational no portal Liferay mesmo com evidência temporal transportada",
+      "evidence": "outputs/.../wave_complementary_mpsp_b32_20261209/complementary_recovery_summary.json"
+    },
+    {
+      "id": "sabesp_noticias",
+      "cause": "WAF/listagem histórica insuficiente; fonte suspensa",
+      "evidence": "docs/research_trail/sabesp_noticias_investigation_b32_20261209.md"
+    },
+    {
+      "id": "agencia_publica_remaining_first_pass",
+      "cause": "trabalhos 2026-Q3/Q4 e recovery ainda na fila",
+      "evidence": "source_closure_plan_b32_20261209.md"
+    }
+  ]
+}

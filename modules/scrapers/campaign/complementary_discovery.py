@@ -217,3 +217,21 @@ def normalize_url_entries(doc: Mapping[str, Any]) -> list[dict[str, Any]]:
             row.setdefault("query", doc.get("query"))
             out.append(row)
     return out
+
+
+def search_hit_from_complementary_entry(entry: Mapping[str, Any]) -> "SearchHit":
+    """Preserva título e hipótese de data do manifesto no SearchHit."""
+    from modules.scrapers.core.search import SearchHit
+    from modules.scrapers.schema.complementary_evidence import (
+        complementary_index_evidence_from_entry,
+    )
+
+    url = str(entry.get("url") or "").strip()
+    index_evidence = complementary_index_evidence_from_entry(entry)
+    title = str(entry.get("observed_title") or entry.get("title") or "").strip()
+    if index_evidence and index_evidence.title_observed and not title:
+        title = index_evidence.title_observed
+    published = ""
+    if index_evidence and index_evidence.transports_publication_day():
+        published = index_evidence.date_iso[:10]
+    return SearchHit(url=url, title=title, published=published, index_evidence=index_evidence)

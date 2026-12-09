@@ -1,0 +1,68 @@
+{
+  "wave": "B.32",
+  "arsesp_run_dirs": 11,
+  "outcomes_total": {
+    "fetch_error": 59,
+    "date_unresolved": 162,
+    "date_out_of_scope": 11,
+    "eligible": 6,
+    "entity_not_found": 13,
+    "body_missing": 138
+  },
+  "by_run_top": {
+    "wave_b_arsesp_routes_v1": {
+      "fetch_error": 1,
+      "date_unresolved": 1
+    },
+    "wave_b_arsesp_routes_v2": {
+      "fetch_error": 12,
+      "date_out_of_scope": 11,
+      "eligible": 1
+    },
+    "wave_cand_full_recollection_b11_arsesp_2022q2_20261207": {
+      "entity_not_found": 2,
+      "date_unresolved": 14,
+      "fetch_error": 4,
+      "body_missing": 12
+    },
+    "wave_cand_full_recollection_b11_arsesp_2022q3_20261207": {
+      "entity_not_found": 5,
+      "eligible": 5,
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2022q4_20261207": {
+      "entity_not_found": 3,
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2023q1_20261207": {
+      "entity_not_found": 3,
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2023q2_20261207": {
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2023q3_20261207": {
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2023q4_20261207": {
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    },
+    "wave_cand_full_recollection_b11_arsesp_2025q2_20261207": {
+      "date_unresolved": 21,
+      "fetch_error": 6,
+      "body_missing": 18
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "mp_sp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T15:30:00-03:00",
+  "query": "MPSP Sabesp audiência pública URAE Paraíba do Sul",
+  "since": "2025-03-01",
+  "until": "2025-03-31",
+  "campaign_revision": "b32_20261209",
+  "backlog_job_id": "mp_sp::2025-Q1::full_recollection_b11",
+  "limitations": [
+    "Manifesto sucessor B.32 — evidência temporal transportada; não converte data de índice em publicação sem confirmação."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://www.mpsp.mp.br/documents/20122/1294937/Ata%20-%20Audi%C3%AAncia%20P%C3%BAblica%20-%2021-03-25%20-%20Projeto%20100%20para%C3%ADba%20do%20sul.pdf/e2cc5e1d-59e0-511e-7ff8-332fb28e98c0?t=1743107393329",
+      "query": "Audiência pública Sabesp URAE Paraíba do Sul",
+      "rank": 1,
+      "publication_evidence": {
+        "date_iso": "2025-03-21",
+        "date_kind": "index_date",
+        "precision": "day",
+        "confidence": "medium",
+        "evidence_url": "https://www.mpsp.mp.br/",
+        "title_observed": "Ata Audiência Pública 21-03-25 Projeto 100 Paraíba do Sul",
+        "limitations": "Data inferida do nome público do arquivo; requer confirmação documental no PDF."
+      }
+    }
+  ]
+}

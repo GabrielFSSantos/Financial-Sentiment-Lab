@@ -33,6 +33,7 @@ class SearchHit:
     url: str
     title: str = ""
     published: str = ""
+    index_evidence: Any = None  # ComplementaryIndexEvidence | None (evita import circular)
 
 
 @dataclass(frozen=True)

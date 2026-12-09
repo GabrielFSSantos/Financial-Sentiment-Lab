@@ -19,12 +19,18 @@ from modules.scrapers.schema.entities import PENDING_COMPANY
 from modules.scrapers.schema.outcomes import ScrapeOutcome
 from modules.scrapers.sites.base import SiteScraper
 from modules.scrapers.sites.institutional_temporal import resolve_institutional_publication
+from modules.scrapers.schema.complementary_evidence import ComplementaryIndexEvidence
 
 _PDF_URL = re.compile(r"\.pdf(?:\?|#|$)", re.I)
 
 
 class InstitutionalPublicScraper(SiteScraper):
     """SiteScraper com detecção de PDF por bytes e pertinência estrita à Sabesp."""
+
+    @staticmethod
+    def _hit_index_evidence(hit: SearchHit) -> ComplementaryIndexEvidence | None:
+        ev = getattr(hit, "index_evidence", None)
+        return ev if isinstance(ev, ComplementaryIndexEvidence) else None
 
     def _fetch_article(self, hit: SearchHit, **kwargs):
         article_url = hit.url.strip()
@@ -184,27 +190,53 @@ class InstitutionalPublicScraper(SiteScraper):
                 )
             return None, "reject"
 
+        def _log_html(outcome: ScrapeOutcome, detail: str, record_id: str | None = None):
+            if url_attempts is None:
+                return
+            from modules.scrapers.schema.outcomes import ScrapeAttempt
+
+            url_attempts.append(
+                ScrapeAttempt(
+                    url=article_url,
+                    site_key=self.site.key,
+                    outcome=outcome,
+                    record_id=record_id,
+                    query=search_query_label or None,
+                    detail=detail,
+                )
+            )
+
         temporal = resolve_institutional_publication(
             url=article_url,
             hit_published=hit.published or "",
             since_date=since_date,
             until_date=until_date,
+            index_evidence=self._hit_index_evidence(hit),
         )
-        parsed_date = temporal.publication_iso if temporal.precision == "day" else ""
-        if not parsed_date:
-            parsed_date = self._extract_date(soup, article_url, until_date) or hit.published or ""
-        if not parsed_date:
-            return None, "reject"
+        page_date = (self._extract_date(soup, article_url, until_date) or "").strip()[:10]
+        parsed_date = ""
+        if page_date and len(page_date) >= 10:
+            parsed_date = page_date
+        elif temporal.precision == "day" and temporal.publication_iso and temporal.confidence != "low":
+            parsed_date = temporal.publication_iso[:10]
+        elif hit.published:
+            parsed_date = hit.published.strip()[:10]
+        if not parsed_date or len(parsed_date) < 10:
+            _log_html(ScrapeOutcome.DATE_UNRESOLVED, f"temporal_{temporal.precision}_{temporal.evidence}")
+            return None, "date_unresolved"
         article_date = datetime.strptime(parsed_date[:10], "%Y-%m-%d").date()
         if article_date < since_date or article_date > until_date:
-            return None, "reject"
+            _log_html(ScrapeOutcome.DATE_OUT_OF_SCOPE, parsed_date[:10])
+            return None, "date_out_of_scope"
 
         matches = self._entity_runtime.match_entities(combined)
         if not matches:
-            return None, "reject"
+            _log_html(ScrapeOutcome.ENTITY_NOT_FOUND, "sabesp_required")
+            return None, "entity_not_found"
         entity = matches[0]
         if entity.company == PENDING_COMPANY:
-            return None, "reject"
+            _log_html(ScrapeOutcome.ENTITY_NOT_SUBSTANTIVE, "entity_pending")
+            return None, "entity_not_substantive"
 
         body_text = body
         text_sha = hashlib.sha256(body_text.encode("utf-8")).hexdigest()
@@ -413,12 +445,35 @@ class InstitutionalPublicScraper(SiteScraper):
             hit_published=hit.published or "",
             since_date=since_date,
             until_date=until_date,
+            index_evidence=self._hit_index_evidence(hit),
         )
-        if (
-            temporal.precision != "day"
-            or not temporal.publication_iso
-            or temporal.confidence == "low"
-        ):
+        if temporal.precision != "day" or not temporal.publication_iso:
+            _log(
+                ScrapeOutcome.DATE_UNRESOLVED,
+                f"temporal_{temporal.precision}_{temporal.evidence}",
+            )
+            append_document_meta(
+                sidecar,
+                f"quarantine_{stable}",
+                {
+                    "quarantine": True,
+                    "reason": "temporal_precision_insufficient",
+                    "url": article_url,
+                    "raw_sha256": stored.raw_sha256,
+                    "extraction": extracted.to_meta(),
+                    "temporal": {
+                        "precision": temporal.precision,
+                        "reference_year": temporal.reference_year,
+                        "reference_month": temporal.reference_month,
+                        "evidence": temporal.evidence,
+                        "in_analysis_window": temporal.in_analysis_window,
+                        "discovery_published": hit.published,
+                    },
+                },
+                run_id=run_id or None,
+            )
+            return None, "date_unresolved"
+        if temporal.confidence == "low" and temporal.evidence == "url_path_date_not_publication_proof":
             _log(
                 ScrapeOutcome.DATE_UNRESOLVED,
                 f"temporal_{temporal.precision}_{temporal.confidence}",
@@ -443,12 +498,12 @@ class InstitutionalPublicScraper(SiteScraper):
                 },
                 run_id=run_id or None,
             )
-            return None, "reject"
+            return None, "date_unresolved"
         parsed_date = temporal.publication_iso
         article_date = datetime.strptime(parsed_date, "%Y-%m-%d").date()
         if article_date < since_date or article_date > until_date:
             _log(ScrapeOutcome.DATE_OUT_OF_SCOPE, parsed_date)
-            return None, "reject"
+            return None, "date_out_of_scope"
 
         matches = self._entity_runtime.match_entities(f"{title} {body}")
         if not matches:

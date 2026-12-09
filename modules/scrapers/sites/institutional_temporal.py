@@ -8,6 +8,10 @@ from datetime import date
 from pathlib import PurePosixPath
 
 from modules.scrapers.core.search import _date_from_article_url
+from modules.scrapers.schema.complementary_evidence import (
+    ComplementaryIndexEvidence,
+    NON_PUBLICATION_DATE_KINDS,
+)
 
 
 @dataclass(frozen=True)
@@ -32,7 +36,54 @@ def resolve_institutional_publication(
     hit_published: str,
     since_date: date,
     until_date: date,
+    index_evidence: ComplementaryIndexEvidence | None = None,
 ) -> TemporalResolution:
+    if index_evidence is not None:
+        kind = (index_evidence.date_kind or "unknown_date").strip()
+        if kind in NON_PUBLICATION_DATE_KINDS and kind != "unknown_date":
+            year = None
+            month = None
+            iso = (index_evidence.date_iso or "")[:10]
+            if iso and len(iso) >= 10:
+                try:
+                    d = date.fromisoformat(iso)
+                    year, month = d.year, d.month
+                except ValueError:
+                    pass
+            in_window = False
+            if year is not None and month is not None:
+                in_window = _month_overlaps_window(year, month, since_date, until_date)
+            elif year is not None:
+                in_window = since_date.year <= year <= until_date.year
+            return TemporalResolution(
+                publication_iso=None,
+                precision=index_evidence.precision or "unknown",
+                date_type="reference",
+                confidence="low",
+                reference_year=year,
+                reference_month=month,
+                evidence=f"index_date_kind_{kind}",
+                in_analysis_window=in_window,
+            )
+        if index_evidence.transports_publication_day():
+            try:
+                pub = date.fromisoformat(index_evidence.date_iso[:10])
+                conf = (index_evidence.confidence or "medium").strip().lower()
+                if conf not in {"medium", "high"}:
+                    conf = "medium"
+                return TemporalResolution(
+                    publication_iso=pub.isoformat(),
+                    precision="day",
+                    date_type="publication",
+                    confidence=conf,
+                    reference_year=pub.year,
+                    reference_month=pub.month,
+                    evidence="index_publication_hypothesis",
+                    in_analysis_window=since_date <= pub <= until_date,
+                )
+            except ValueError:
+                pass
+
     published_hint = (hit_published or "").strip()[:10]
     if published_hint and len(published_hint) >= 10:
         try:

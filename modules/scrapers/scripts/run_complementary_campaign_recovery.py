@@ -19,12 +19,12 @@ from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.complementary_discovery import (
     complementary_matrix_summary_payload,
     normalize_url_entries,
+    search_hit_from_complementary_entry,
     validate_complementary_manifest,
     validate_complementary_run_id,
 )
 from modules.scrapers.campaign.loader import campaign_fingerprint, load_campaign, write_run_manifest
 from modules.scrapers.config.loader import load_scrapers_configuration
-from modules.scrapers.core.search import SearchHit
 from modules.scrapers.pipeline.runner import import_scraper
 from modules.scrapers.schema.outcomes import ScrapeAttempt, ScrapeOutcome, append_url_attempts
 
@@ -44,10 +44,6 @@ _SITE_ALIASES = {
     "cetesb": "cetesb",
     "mp_sp": "mp_sp",
 }
-def _hit(url: str) -> SearchHit:
-    return SearchHit(url=url, title="", published="")
-
-
 def _url_prefetch_block(
     protection,
     *,
@@ -264,7 +260,7 @@ def main() -> int:
         url_attempts: list[ScrapeAttempt] = []
         seen: set[str] = set()
         record, miss = scraper._fetch_article(
-            _hit(url),
+            search_hit_from_complementary_entry(entry),
             since_date=since_d,
             until_date=until_d,
             timeout=45.0,
