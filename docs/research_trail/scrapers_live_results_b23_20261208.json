@@ -1,0 +1,31 @@
+{
+  "schema_version": "scrapers_live_results_v1",
+  "wave": "B.23",
+  "generated_at": "2026-12-08T22:43:30-03:00",
+  "baseline": "docs/research_trail/scrapers_live_results_b21_20261208.json",
+  "env": {
+    "SCRAPERS_LIVE": "1",
+    "SCRAPERS_ALLOW_DISCOVERY_SEEDS": "unset",
+    "PLAYWRIGHT_BROWSERS_PATH": "$HOME/.cache/ms-playwright"
+  },
+  "directed_runs": [
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "window": "2026-08-01/2026-08-31",
+      "native_discovery_seeds": false,
+      "pytest_exit": 1,
+      "duration_s": 105.44,
+      "cause": "0 registros na janela positiva (descoberta/extração)",
+      "log": "/tmp/fsl-live-agencia-brasil-b23-20261208_224139.log",
+      "pipestatus": 1
+    },
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "window": "n/a",
+      "skipped": true,
+      "cause": "interrupção 21:40 BRT — SKIPPED 0.07s sem SCRAPERS_LIVE (não é aprovação)",
+      "log": "/tmp/fsl-live-agencia-brasil-b23-20261208_214048.log"
+    }
+  ],
+  "promote_automatically": false
+}

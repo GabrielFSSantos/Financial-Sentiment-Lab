@@ -25,6 +25,7 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     suspend_source,
     resume_source,
     assert_source_policy_readable,
+    _recover_running_job_state,
 )
 
 
@@ -282,6 +283,34 @@ def test_scope_verified_complete_not_runnable() -> None:
         jobs, sources={"agencia_publica"}, job_ids=None, interval_label=None, pass_mode="any"
     )
     assert picked == []
+
+
+def test_recover_running_job_from_matrix_evidence() -> None:
+    """B.23 — supervisor abortado após collect_matrix exit 0 (G1 2023-Q1)."""
+    job = {
+        "execution_state": "running",
+        "pid": 340759,
+        "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207",
+        "source": "g1_economia",
+        "since": "2023-01-01",
+        "until": "2023-03-31",
+        "attempts": 1,
+        "current_attempt_id": "g1_economia::2023-Q1::1::deadbeef",
+        "attempt_history": [
+            {
+                "attempt_id": "g1_economia::2023-Q1::1::deadbeef",
+                "phase": "running",
+                "finished_at": None,
+                "exit_code": None,
+            }
+        ],
+        "cells_targeted": 3,
+    }
+    _recover_running_job_state(job)
+    assert job["execution_state"] in {"exited", "queued"}
+    assert job["pid"] is None
+    assert job["attempt_history"][-1]["finished_at"] is not None
+    assert job["attempt_history"][-1]["phase"] == "finished"
 
 
 def test_select_prefers_unattempted_quarter() -> None:

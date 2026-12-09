@@ -1,0 +1,71 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.23",
+  "generated_at": "2026-12-08T22:45:00-03:00",
+  "baseline_l2_head": "47d28496084f35dc37af34f0f0b260152b59e3e6",
+  "baseline_harness_head": "8a59d671a31a4dd9c9704ebb42340d285f6cf327",
+  "inventory_stamp": "20261208_224346",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "supervisor_legacy": "not_restored",
+  "promote_automatically": false,
+  "source_policy": {
+    "sabesp_noticias_suspended": true,
+    "policy_path": "data/campaigns/sabesp_expansao_2026/operational/source_collection_policy.json",
+    "fail_closed_corrupt_json": true
+  },
+  "collection_highlights": {
+    "g1_economia_2022_q4": {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q4_20261207",
+      "csv_logical_rows": 68,
+      "coverage": "discovery_incomplete"
+    },
+    "valor_2022_q4": {
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207",
+      "csv_logical_rows": 51,
+      "coverage": "discovery_incomplete"
+    },
+    "agencia_publica_2022_q4": {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q4_20261207",
+      "csv_logical_rows": 0,
+      "coverage": "no_candidates_found"
+    },
+    "g1_economia_2023_q1": {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207",
+      "recovery": "supervisor_orphan_rehydrated_from_matrix_summary",
+      "csv_logical_rows": 97,
+      "coverage": "pending_reconcile"
+    },
+    "valor_2023_q1": {
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207",
+      "coverage": "discovery_incomplete"
+    },
+    "agencia_publica_2023_q1": {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2023q1_20261207",
+      "coverage": "discovery_incomplete"
+    }
+  },
+  "live": {
+    "scrapers_live_results": "docs/research_trail/scrapers_live_results_b23_20261208.json",
+    "agencia_brasil_directed": {
+      "pytest_exit": 1,
+      "note": "0 registros ago/2026 sem seeds"
+    }
+  },
+  "persistent_launchers": {
+    "m5_first_pass_6": {
+      "pid": 347165,
+      "log": "/tmp/fsl-b23-m5-firstpass6-20261208_224337.log",
+      "status": "running_at_checkpoint_write"
+    }
+  },
+  "gates": {
+    "pytest_offline": "449 passed, 7 skipped",
+    "audit_project": "146 OK (audit_project_20261208_224418.log)",
+    "harness_gate": "run-gate exit 0 (HARNESS_GITLEAKS_MODE=required; aviso pycache harness rotulacao_sheets)"
+  },
+  "blockers": {
+    "cvm_984465_ocr": "tesseract ausente no PATH",
+    "agencia_brasil_live": "pytest_exit=1 (0 registros)",
+    "m7_border_jobs": "arsesp_2022-Q3 e midia_ninja_2026-Q3 aguardam fim do lote M5"
+  }
+}

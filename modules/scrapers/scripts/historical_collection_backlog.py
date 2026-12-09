@@ -369,6 +369,122 @@ def _alive_collect_matrix_any() -> list[int]:
     return alive
 
 
+def _matrix_summary_exit_code(run_id: str) -> int | None:
+    if not run_id.strip():
+        return None
+    summary_path = (
+        PROJECT_ROOT
+        / f"outputs/campaigns/{_CAMPAIGN_ID}/scrape/{run_id}/matrix_summary.json"
+    )
+    if not summary_path.is_file():
+        return None
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    if summary.get("run_id") and str(summary.get("run_id")) != run_id:
+        return None
+    code = summary.get("process_exit_code")
+    if code is None:
+        return None
+    try:
+        return int(code)
+    except (TypeError, ValueError):
+        return None
+
+
+def _complete_open_attempt_record(
+    job: dict[str, Any],
+    *,
+    finished_at: str,
+    exit_code: int | None,
+    phase: str,
+    extra: Mapping[str, Any] | None = None,
+) -> None:
+    """Fecha a última tentativa aberta (starting/running) de forma atômica no job."""
+    if not job.get("attempt_history"):
+        return
+    last = job["attempt_history"][-1]
+    if last.get("finished_at") is not None:
+        return
+    last["finished_at"] = finished_at
+    last["exit_code"] = exit_code
+    last["phase"] = phase
+    if extra:
+        last.update(dict(extra))
+
+
+def _apply_post_run_job_state(job: dict[str, Any], exit_code: int) -> None:
+    """Espelha pós-proc.wait de run_jobs para jobs recuperados por evidência."""
+    attempt = int(job.get("attempts") or 0)
+    job["exit_code"] = exit_code
+    job["finished_at"] = _now_iso()
+    job["pid"] = None
+    job["execution_state"] = "exited" if exit_code == 0 else "failed"
+    cov = assess_run_coverage(
+        run_id=str(job["run_id"]),
+        source=str(job["source"]),
+        since=str(job["since"]),
+        until=str(job["until"]),
+        exit_code=exit_code,
+        cells_expected=int(job.get("cells_targeted") or 0) or None,
+    )
+    job.update(cov)
+    if exit_code != 0 and attempt < _MAX_ATTEMPTS_PER_JOB:
+        job["operational_disposition"] = "needs_retry"
+        job["execution_state"] = "queued"
+    elif (
+        not coverage_state_blocks_requeue(
+            str(job.get("coverage_state") or ""),
+            operational_disposition=str(job.get("operational_disposition") or ""),
+        )
+        and attempt < _MAX_ATTEMPTS_PER_JOB
+    ):
+        job["operational_disposition"] = job.get("operational_disposition") or "needs_retry"
+        job["execution_state"] = "queued"
+    else:
+        apply_max_attempt_disposition(job)
+    job["updated_at"] = _now_iso()
+    attempt_id = job.get("current_attempt_id")
+    extra = {
+        "coverage_state": job.get("coverage_state"),
+        "operational_disposition": job.get("operational_disposition"),
+    }
+    if job["attempt_history"] and (
+        attempt_id is None or job["attempt_history"][-1].get("attempt_id") == attempt_id
+    ):
+        _complete_open_attempt_record(
+            job,
+            finished_at=job["finished_at"],
+            exit_code=exit_code,
+            phase="finished",
+            extra=extra,
+        )
+    else:
+        job["attempt_history"].append(
+            {
+                "attempt_id": attempt_id or f"recovered::{uuid.uuid4().hex[:8]}",
+                "run_id": job.get("run_id"),
+                "started_at": job.get("started_at"),
+                "finished_at": job.get("finished_at"),
+                "exit_code": exit_code,
+                "log": job.get("log"),
+                "phase": "finished",
+                **extra,
+            }
+        )
+
+
+def _finalize_running_job_from_evidence(job: dict[str, Any]) -> bool:
+    """Supervisor morto com collect_matrix já concluído — reidrata estado do job."""
+    run_id = str(job.get("run_id") or "")
+    exit_code = _matrix_summary_exit_code(run_id)
+    if exit_code is None:
+        return False
+    _apply_post_run_job_state(job, exit_code)
+    return True
+
+
 def _recover_running_job_state(job: dict[str, Any]) -> None:
     """phase=starting sem PID — tenta reatar a subprocesso ou marca interrupção."""
     if job.get("execution_state") != "running":
@@ -386,16 +502,22 @@ def _recover_running_job_state(job: dict[str, Any]) -> None:
                 last["phase"] = "running"
                 last["recovered_pid"] = recovered
         return
+    if _finalize_running_job_from_evidence(job):
+        return
     job["execution_state"] = "interrupted"
     job["operational_disposition"] = "needs_retry"
     job["pid"] = None
     job["updated_at"] = _now_iso()
     if job.get("attempt_history"):
         last = job["attempt_history"][-1]
-        if last.get("phase") == "starting" and last.get("finished_at") is None:
-            last["finished_at"] = job["updated_at"]
-            last["exit_code"] = None
-            last["phase"] = "orphan_starting"
+        if last.get("finished_at") is None and last.get("phase") in {"starting", "running"}:
+            orphan_phase = "orphan_starting" if last.get("phase") == "starting" else "orphan_running"
+            _complete_open_attempt_record(
+                job,
+                finished_at=job["updated_at"],
+                exit_code=None,
+                phase=orphan_phase,
+            )
 
 
 def _campaign_effective_until() -> date:
@@ -1311,6 +1433,20 @@ def reconcile_jobs(backlog_path: Path) -> int:
 
 def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
     data = _load_backlog(backlog_path)
+    recovery_dirty = False
+    for job in data.get("jobs") or []:
+        if job.get("execution_state") != "running":
+            continue
+        j_host = str(job.get("host") or "")
+        if j_host and j_host != _hostname():
+            continue
+        before = (job.get("execution_state"), job.get("pid"), job.get("coverage_state"))
+        _recover_running_job_state(job)
+        after = (job.get("execution_state"), job.get("pid"), job.get("coverage_state"))
+        if before != after:
+            recovery_dirty = True
+    if recovery_dirty:
+        atomic_save_backlog(backlog_path, data)
     for job in data.get("jobs") or []:
         if not job.get("run_id"):
             continue
