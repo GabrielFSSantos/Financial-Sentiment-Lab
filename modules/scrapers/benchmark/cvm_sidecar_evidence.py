@@ -8,7 +8,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Iterable, Iterator, Mapping
 
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.cvm_identity import record_id_from_stable_id
@@ -215,6 +215,25 @@ def _sha256_field_valid(value: str) -> bool:
     return bool(_SHA256_RE.match(str(value or "").strip()))
 
 
+def _page_index_from_item(item: Mapping[str, Any]) -> int | None:
+    """``index`` é o campo do ``PdfExtractResult.to_meta()``; ``page_index`` é legado."""
+    raw_index = item.get("index")
+    raw_legacy = item.get("page_index")
+    if raw_index is not None and raw_legacy is not None:
+        try:
+            if int(raw_index) != int(raw_legacy):
+                return None
+        except (TypeError, ValueError):
+            return None
+    chosen = raw_index if raw_index is not None else raw_legacy
+    if chosen is None:
+        return None
+    try:
+        return int(chosen)
+    except (TypeError, ValueError):
+        return None
+
+
 def _pdf_page_indices_consistent(ext: dict[str, Any]) -> bool:
     page_count = int(ext.get("page_count") or 0)
     if page_count < 1:
@@ -226,19 +245,18 @@ def _pdf_page_indices_consistent(ext: dict[str, Any]) -> bool:
     for item in pages:
         if not isinstance(item, dict):
             return False
-        idx = item.get("page_index")
+        idx = _page_index_from_item(item)
         if idx is None:
             return False
-        try:
-            indices.append(int(idx))
-        except (TypeError, ValueError):
-            return False
+        indices.append(idx)
     if len(indices) != page_count:
         return False
     if len(set(indices)) != len(indices):
         return False
-    expected = set(range(page_count))
-    return set(indices) == expected
+    observed = set(indices)
+    zero_based = set(range(page_count))
+    one_based = set(range(1, page_count + 1))
+    return observed == zero_based or observed == one_based
 
 
 def _regulator_sidecar_evidence_complete(meta: dict[str, Any]) -> bool:

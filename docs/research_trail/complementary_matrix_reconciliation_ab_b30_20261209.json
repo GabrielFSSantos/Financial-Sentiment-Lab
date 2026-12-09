@@ -1,0 +1,27 @@
+{
+  "run_id": "wave_complementary_ab_b29_20261209_114200",
+  "prior_matrix_summary_sha256": "2c680f5c97e477a809ebd154ba2bf35661d1ad2139c8656c8a5915d5e5bd0a6a",
+  "rule": "complementary_matrix_entries_from_rows_publication_month",
+  "reconciled_at": "2026-12-09T12:00:00-03:00",
+  "added_rows_sum": 2,
+  "entries": [
+    {
+      "site": "agencia_brasil",
+      "since": "2025-07-01",
+      "until": "2025-07-31",
+      "coverage_status": "discovery_incomplete",
+      "status": "ok",
+      "added_rows": 1,
+      "modalidade": "complementary_discovery"
+    },
+    {
+      "site": "agencia_brasil",
+      "since": "2026-03-01",
+      "until": "2026-03-31",
+      "coverage_status": "discovery_incomplete",
+      "status": "ok",
+      "added_rows": 1,
+      "modalidade": "complementary_discovery"
+    }
+  ]
+}

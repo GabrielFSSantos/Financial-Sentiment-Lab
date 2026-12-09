@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b29_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b30_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -220,6 +220,47 @@ def iter_manifest_runs(
     return rows
 
 
+def _csv_row_by_record_id(
+    *,
+    run_id: str,
+    source: str,
+    record_id: str,
+) -> dict[str, str] | None:
+    path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
+    if not path.is_file():
+        return None
+    try:
+        rows = read_csv(path)
+    except OSError:
+        return None
+    target = str(record_id or "").strip()
+    for row in rows:
+        if str(row.get("id") or "").strip() == target:
+            return row
+    return None
+
+
+def _complementary_run_contributes_to_job(
+    run_id: str,
+    *,
+    source: str,
+    job_since: str,
+    job_until: str,
+) -> bool:
+    path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
+    if not path.is_file():
+        return False
+    try:
+        rows = read_csv(path)
+    except OSError:
+        return False
+    for row in rows:
+        in_win, _ = _row_in_window(row, job_since, job_until)
+        if in_win:
+            return True
+    return False
+
+
 def _lineage_runs_for_job(
     job: dict[str, Any],
     lineage: list[RunLineage],
@@ -249,16 +290,12 @@ def _lineage_runs_for_job(
         manifest = read_run_manifest(run_dir) or {}
         if str(manifest.get("run_purpose") or "") != "complementary_discovery":
             continue
-        linked_job = str(manifest.get("backlog_job_id") or "").strip()
-        if linked_job and linked_job != jid:
+        if not (job_since and job_until):
             continue
-        if row.job_id and row.job_id != jid:
-            continue
-        run_since = str(manifest.get("since") or "")[:10]
-        run_until = str(manifest.get("until") or "")[:10]
-        if not (job_since and run_since and job_until and run_until):
-            continue
-        if run_since <= job_until and run_until >= job_since:
+        # Run complementar multitrimestre: atribuição por data pública no CSV, não só backlog_job_id.
+        if _complementary_run_contributes_to_job(
+            row.run_id, source=source, job_since=job_since, job_until=job_until
+        ):
             ids.add(row.run_id)
     for link in job.get("run_lineage") or []:
         if not isinstance(link, dict):
@@ -524,6 +561,7 @@ def _merge_job_documents(
         "window_since": since,
         "window_until": until,
         "rules_version": _INVENTORY_RULES_VERSION,
+        "reconciled_documents": merged,
     }
 
 
@@ -639,7 +677,7 @@ def build_full_recollection_inventory(
         stable_queued = exec_state == "queued" and job_has_stable_attempt_artifacts(job)
         lineage = by_job.get(jid, [])
         run_ids_probe = _lineage_runs_for_job(
-            job, lineage, manifest_run_ids=manifest_run_ids
+            job, manifest_runs, manifest_run_ids=manifest_run_ids
         )
         complementary_only = (
             bool(run_ids_probe)
@@ -774,14 +812,21 @@ def build_full_recollection_inventory(
         )
         stable_flag = bool(report.get("stable_queued_attempt"))
         comp_flag = bool(report.get("complementary_only"))
-        seen_row_keys: set[tuple[str, str, str]] = set()
-        for run_id in lineage_run_ids:
-            csv_p = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=str(run_id), source=src)
-            if not csv_p.is_file():
-                continue
-            try:
-                rows = read_csv(csv_p)
-            except OSError:
+        reconciled = list((report.get("dedupe_merge") or {}).get("reconciled_documents") or [])
+        seen_row_keys: set[tuple[str, str]] = set()
+        for doc in reconciled:
+            run_id = str(doc.get("run_id") or "")
+            rid = str(doc.get("record_id") or "").strip()
+            terminal = str(doc.get("terminal_disposition") or "")
+            row = _csv_row_by_record_id(run_id=run_id, source=src, record_id=rid) if rid else None
+            if row is None:
+                row = {
+                    "id": rid,
+                    "url": str(doc.get("url") or ""),
+                    "noticia": "",
+                }
+            dedupe = dedupe_key(row) or (f"id:{rid}" if rid else "")
+            if not dedupe:
                 continue
             for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in view_specs2:
                 if not job_in_inventory_view(
@@ -791,54 +836,35 @@ def build_full_recollection_inventory(
                     complementary_only=comp_flag,
                 ):
                     continue
+                allow_missing = view != "candidate"
+                in_win, _ = _row_in_window(
+                    row, since, until, allow_missing_date=allow_missing
+                )
+                if not in_win:
+                    continue
+                if view == "candidate" and terminal != "eligible_proven":
+                    continue
+                row_key = (view, dedupe)
+                if row_key in seen_row_keys:
+                    continue
+                seen_row_keys.add(row_key)
                 uni = uni_map.setdefault(src, _SourceUniverse())
-                for row in rows:
-                    allow_missing = view != "candidate"
-                    in_win, _ = _row_in_window(
-                        row, since, until, allow_missing_date=allow_missing
-                    )
-                    if not in_win:
-                        continue
-                    rid = str(row.get("id") or "").strip()
-                    dedupe = dedupe_key(row) or (f"id:{rid}" if rid else "")
-                    row_key = (view, str(run_id), dedupe)
-                    if row_key in seen_row_keys:
-                        continue
-                    if view == "candidate":
-                        basic = _row_integrity_basic(row)
-                        proven, _ = _row_integrity_proven(
-                            source=src,
-                            run_id=str(run_id),
-                            row=row,
-                            ri_index=ri_index,
-                            cvm_index=cvm_index,
-                            regulator_index=regulator_index,
-                        )
-                        pert = _classify_row(row)
-                        terminal = terminal_disposition(
-                            integrity_basic=basic,
-                            integrity_proven=proven,
-                            pertinence=pert,
-                        )
-                        if terminal != "eligible_proven":
-                            continue
-                    seen_row_keys.add(row_key)
-                    dkey = dedupe
-                    if rid:
-                        uni.record_ids.add(f"{src}::{rid}")
-                        g_ids.add(f"{src}::{rid}")
-                    if dkey:
-                        uni.dedupe_keys.add(f"{src}::{dkey}")
-                        g_dedupe.add(f"{src}::{dkey}")
-                    url_key = url_identity_key(str(row.get("url") or ""))
-                    if url_key:
-                        uni.url_keys.add(url_key)
-                        g_urls.add(url_key)
-                    body = (row.get("noticia") or "").strip()
-                    if body:
-                        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
-                        uni.text_shas.add(digest)
-                        g_texts.add(digest)
+                dkey = dedupe
+                if rid:
+                    uni.record_ids.add(f"{src}::{rid}")
+                    g_ids.add(f"{src}::{rid}")
+                if dkey:
+                    uni.dedupe_keys.add(f"{src}::{dkey}")
+                    g_dedupe.add(f"{src}::{dkey}")
+                url_key = url_identity_key(str(row.get("url") or doc.get("url") or ""))
+                if url_key:
+                    uni.url_keys.add(url_key)
+                    g_urls.add(url_key)
+                body = (row.get("noticia") or "").strip()
+                if body:
+                    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+                    uni.text_shas.add(digest)
+                    g_texts.add(digest)
 
     def _pack_view(
         uni_map: dict[str, _SourceUniverse],

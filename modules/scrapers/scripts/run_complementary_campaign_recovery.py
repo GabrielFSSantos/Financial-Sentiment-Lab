@@ -17,6 +17,7 @@ from modules.datasets.benchmark_protection import BenchmarkProtectionError, excl
 from modules.datasets.protection_load import load_protection_for_development
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.complementary_discovery import (
+    complementary_matrix_summary_payload,
     normalize_url_entries,
     validate_complementary_manifest,
     validate_complementary_run_id,
@@ -252,6 +253,16 @@ def main() -> int:
                 "observed_data": (record or {}).get("data") or "",
             }
             attempts.append(attempt)
+            scrape_attempts.append(
+                ScrapeAttempt(
+                    url=url,
+                    site_key=site_key,
+                    outcome=ScrapeOutcome.QUALITY_REJECTED,
+                    query=str(entry.get("query") or manifest.get("query") or "") or None,
+                    detail=f"blocked_protection:{prot_block}",
+                    extra={"phase": "post_fetch", "discovery_mode": "complementary_discovery"},
+                )
+            )
             if staging_dir.is_dir():
                 shutil.rmtree(staging_dir, ignore_errors=True)
             staging_dir.mkdir(parents=True, exist_ok=True)
@@ -309,30 +320,20 @@ def main() -> int:
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    matrix_summary = {
-        "cells_planned": 1,
-        "entries": [
-            {
-                "site": site_key,
-                "since": since_s,
-                "until": until_s,
-                "coverage_status": "discovery_incomplete",
-                "status": "ok" if eligible else "no_eligible",
-                "added_rows": len(eligible),
-                "complementary_metrics": {
-                    "urls_supplied": len(entries),
-                    "urls_eligible": len(eligible),
-                    "urls_blocked": blocked,
-                },
-            }
-        ],
-        "operational": {
-            "cells_planned_scope": 1,
-            "cells_complete_routes": 0,
-            "state": "discovery_incomplete",
-            "modalidade": "complementary_discovery",
-        },
+    comp_metrics = {
+        "urls_supplied": len(entries),
+        "urls_eligible": len(eligible),
+        "urls_blocked": blocked,
     }
+    matrix_summary = complementary_matrix_summary_payload(
+        site_key=site_key,
+        eligible_rows=eligible,
+        index_window_since=since_s,
+        index_window_until=until_s,
+        complementary_metrics=comp_metrics,
+    )
+    if not eligible:
+        matrix_summary["operational"]["state"] = "no_eligible"
     (meta_dir / "matrix_summary.json").write_text(
         json.dumps(matrix_summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

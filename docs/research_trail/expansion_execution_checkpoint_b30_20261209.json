@@ -1,0 +1,19 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.30",
+  "generated_at": "2026-12-09T13:25:00-03:00",
+  "inventory_stamp": "20261209_132353",
+  "inventory_rules_version": "recollection_inventory_b30_20261209",
+  "l2_head_start": "ec8ab1f03089ba4b47bb642a83eafe11288905b6",
+  "fixes": [
+    "pdf_page_index_validator_1based_and_to_meta",
+    "complementary_lineage_by_publication_month",
+    "complementary_matrix_monthly_buckets",
+    "ab_matrix_reconciliation_b30_20261209"
+  ],
+  "batches": {
+    "arsesp_midia_ninja": {"started": 4, "log": "/tmp/fsl-b30-arsesp-ninja.log"},
+    "valor_agencia_publica": {"started": 6, "log": "/tmp/fsl-b30-valor-ap.log"}
+  },
+  "pending": ["complementary_ab_expansion_m6", "cetesb_render_m7", "mpsp_manifest_m8"]
+}

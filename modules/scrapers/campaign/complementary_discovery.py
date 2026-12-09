@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from datetime import date, datetime
 from typing import Any, Mapping
 from urllib.parse import urlparse
@@ -121,6 +122,81 @@ def validate_complementary_run_id(run_id: str, *, manifest: Mapping[str, Any]) -
     if not rid or not _RUN_ID_RE.match(rid):
         return "run_id_invalid"
     return None
+
+
+def _parse_row_publication_iso(row: Mapping[str, Any]) -> str:
+    return str(row.get("data") or "").strip()[:10]
+
+
+def complementary_matrix_entries_from_rows(
+    *,
+    site_key: str,
+    rows: list[Mapping[str, Any]],
+    index_window_since: str,
+    index_window_until: str,
+) -> list[dict[str, Any]]:
+    """Uma célula mensal por documento elegível (data pública), sem replicar pelo intervalo do índice."""
+    from modules.scrapers.campaign.time_windows import month_windows
+    from datetime import date as date_cls
+
+    since_d = date_cls.fromisoformat(index_window_since[:10])
+    until_d = date_cls.fromisoformat(index_window_until[:10])
+    counts: dict[tuple[str, str], int] = defaultdict(int)
+    for row in rows:
+        pub = _parse_row_publication_iso(row)
+        if not pub or len(pub) < 10:
+            continue
+        try:
+            pub_d = date_cls.fromisoformat(pub)
+        except ValueError:
+            continue
+        for w_since, w_until in month_windows(since_d, until_d):
+            if date_cls.fromisoformat(w_since) <= pub_d <= date_cls.fromisoformat(w_until):
+                counts[(w_since, w_until)] += 1
+                break
+    entries: list[dict[str, Any]] = []
+    for (w_since, w_until), added in sorted(counts.items()):
+        entries.append(
+            {
+                "site": site_key,
+                "since": w_since,
+                "until": w_until,
+                "coverage_status": "discovery_incomplete",
+                "status": "ok",
+                "added_rows": added,
+                "modalidade": "complementary_discovery",
+            }
+        )
+    return entries
+
+
+def complementary_matrix_summary_payload(
+    *,
+    site_key: str,
+    eligible_rows: list[Mapping[str, Any]],
+    index_window_since: str,
+    index_window_until: str,
+    complementary_metrics: dict[str, Any],
+) -> dict[str, Any]:
+    from modules.scrapers.campaign.coverage_consolidation import summarize_operational_with_state
+
+    entries = complementary_matrix_entries_from_rows(
+        site_key=site_key,
+        rows=eligible_rows,
+        index_window_since=index_window_since,
+        index_window_until=index_window_until,
+    )
+    cells_planned = len(entries)
+    operational = summarize_operational_with_state(entries, cells_planned=cells_planned or 1)
+    operational["modalidade"] = "complementary_discovery"
+    operational["index_window_since"] = index_window_since[:10]
+    operational["index_window_until"] = index_window_until[:10]
+    return {
+        "cells_planned": cells_planned or 1,
+        "entries": entries,
+        "operational": operational,
+        "complementary_metrics": complementary_metrics,
+    }
 
 
 def normalize_url_entries(doc: Mapping[str, Any]) -> list[dict[str, Any]]:
