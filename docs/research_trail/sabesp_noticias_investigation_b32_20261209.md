@@ -20,4 +20,4 @@
 
 ## Bloqueio B.32
 
-WAF/listagem histórica insuficiente para primeira passagem trimestral; investigação complementar autorizada limitada ao meta-workspace até prova de rota distinta.
+WAF/listagem histórica insuficiente para primeira passagem trimestral; investigação complementar autorizada apenas em documentação de pesquisa até prova de rota distinta.

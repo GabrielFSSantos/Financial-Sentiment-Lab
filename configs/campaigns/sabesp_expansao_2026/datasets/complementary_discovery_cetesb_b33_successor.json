@@ -1,0 +1,19 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "cetesb",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_diagnosis_only",
+  "queried_at": "2026-12-09T18:00:00-03:00",
+  "query": "Sucessor B.33 — sem repetição B.31/B.32 sem mudança de rota",
+  "since": "2025-07-01",
+  "until": "2025-09-30",
+  "campaign_revision": "b33_20261209",
+  "backlog_job_id": "cetesb::2025-Q3::full_recollection_b11",
+  "limitations": [
+    "Manifesto de diagnóstico: não autoriza fetch até rota autenticidade OU licenciamento com data comprovada.",
+    "Referência: institutional_recovery_diagnosis_b32_20261209.json e complementary_discovery_cetesb_autenticidade_b31.json."
+  ],
+  "discovered_urls": []
+}

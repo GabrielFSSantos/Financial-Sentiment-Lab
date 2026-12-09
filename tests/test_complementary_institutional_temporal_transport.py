@@ -64,21 +64,34 @@ def test_pdf_url_without_date_unresolved_without_index() -> None:
     assert res.publication_iso is None
 
 
-def test_catalog_publication_hypothesis_in_window() -> None:
+def test_index_date_hypothesis_not_admitted_as_publication() -> None:
     ev = ComplementaryIndexEvidence(
         date_iso="2025-03-21",
         date_kind="index_date",
         precision="day",
         confidence="medium",
     )
+    hit = search_hit_from_complementary_entry(
+        {
+            "url": "https://www.mpsp.mp.br/documents/ata.pdf",
+            "publication_evidence": {
+                "date_iso": "2025-03-21",
+                "date_kind": "index_date",
+                "precision": "day",
+                "confidence": "medium",
+            },
+        }
+    )
+    assert hit.published == ""
     res = resolve_institutional_publication(
-        url="https://www.mpsp.mp.br/documents/ata.pdf",
-        hit_published="2025-03-21",
+        url=hit.url,
+        hit_published=hit.published,
         since_date=date(2025, 3, 1),
         until_date=date(2025, 3, 31),
         index_evidence=ev,
     )
-    assert res.publication_iso == "2025-03-21"
+    assert res.publication_iso is None
+    assert "index_date" in res.evidence
     assert res.in_analysis_window is True
 
 
@@ -117,10 +130,7 @@ def test_out_of_window_index_hypothesis() -> None:
     assert res.in_analysis_window is False
 
 
-@pytest.mark.parametrize(
-    "date_kind",
-    ["publication_date", "index_date"],
-)
+@pytest.mark.parametrize("date_kind", ["publication_date"])
 def test_unconfirmed_index_still_medium_not_high(date_kind: str) -> None:
     ev = ComplementaryIndexEvidence(
         date_iso="2025-03-21",

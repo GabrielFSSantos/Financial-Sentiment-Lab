@@ -34,6 +34,7 @@ _ALLOWED_DOMAINS: dict[str, frozenset[str]] = {
         }
     ),
     "mp_sp": frozenset({"mpsp.mp.br", "www.mpsp.mp.br", "portal.mpsp.mp.br"}),
+    "arsesp": frozenset({"arsesp.sp.gov.br", "www.arsesp.sp.gov.br"}),
 }
 _RUN_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,120}$")
 

@@ -1,0 +1,31 @@
+{
+  "wave": "B.33",
+  "generated_at": "2026-12-09T18:30:00-03:00",
+  "temporal_fix": "index_date excluded from publication transport (complementary_evidence B.33)",
+  "references": [
+    {
+      "source": "cetesb",
+      "successor_manifest": "complementary_discovery_cetesb_b33_successor.json",
+      "disposition": "diagnosis_only_no_fetch_until_autenticidade_or_licenciamento_with_publication_date",
+      "prior_runs": [
+        "wave_complementary_cetesb_autent_b31_20261209",
+        "complementary_discovery_cetesb_autenticidade_b31.json"
+      ]
+    },
+    {
+      "source": "mp_sp",
+      "successor_manifest": "complementary_discovery_mp_sp_b33_successor.json",
+      "disposition": "diagnosis_only_no_repeat_b32_without_playwright_liferay_delta",
+      "prior_runs": ["wave_complementary_mpsp_b32_20261209"]
+    },
+    {
+      "source": "arsesp",
+      "run": "wave_complementary_arsesp_b33_20261209",
+      "manifest": "complementary_discovery_arsesp_b33.json",
+      "preserved_proven_candidates": 5,
+      "urls_attempted": 3,
+      "urls_recovered_eligible": 0,
+      "diagnosis": "date_unresolved e body/fetch persistem em PDFs sem metadata; index_date retificação corretamente não admitido como publicação; publication_date do índice ainda requer corpo substantivo no adapter."
+    }
+  ]
+}

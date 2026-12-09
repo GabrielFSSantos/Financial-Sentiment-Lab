@@ -1,0 +1,63 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.33",
+  "generated_at": "2026-12-09T18:05:00-03:00",
+  "inventory_stamp": "20261209_174653",
+  "inventory_rules_version": "recollection_inventory_b33_20261209",
+  "l2_head_start": "8d006735346c811e8b5a67e5886683d080eb947b",
+  "harness_head_start": "fdb2db247912cc7b437d511f0b444abc8964fb35",
+  "fixes": [
+    "index_date_excluded_from_publication_transport",
+    "arsesp_complementary_domain_registered"
+  ],
+  "batches": {
+    "agencia_publica_2026_first_pass": {
+      "jobs": 2,
+      "intervals": ["2026-Q3", "2026-Q4"],
+      "log": "/tmp/fsl-b33-ap-run.log"
+    },
+    "midia_ninja_2025_2026_first_pass": {
+      "jobs": 7,
+      "intervals": ["2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q4"],
+      "log": "/tmp/fsl-b33-ninja-run.log"
+    },
+    "arsesp_complementary_b33": {
+      "run": "wave_complementary_arsesp_b33_20261209",
+      "log": "/tmp/fsl-b33-arsesp-recovery.log"
+    }
+  },
+  "skipped": {
+    "m9_tesseract": "tesseract/pdftoppm ausentes no PATH WSL",
+    "valor_2026": "primeira passagem concluída B.32 — não repetida",
+    "cetesb_mpsp_complementary_fetch": "manifestos sucessor diagnóstico apenas; sem mudança de rota vs B.31/B.32",
+    "m6_ab_native_live_2022_2024": "auditoria modalidade B.33; complementar por manifesto pendente",
+    "sabesp_noticias_resume": "fonte suspensa; investigação B.33 sem resume-source"
+  },
+  "pending": [
+    {
+      "id": "arsesp_recovery_body_and_window",
+      "cause": "PDFs institucionais com body_len=0 ou janela incompatível após hipótese publication_date",
+      "evidence": "institutional_recovery_diagnosis_b33_20261209.json"
+    },
+    {
+      "id": "cetesb_autenticidade",
+      "cause": "fetch autenticidade sem corpo útil",
+      "evidence": "complementary_discovery_cetesb_b33_successor.json"
+    },
+    {
+      "id": "mpsp_liferay",
+      "cause": "operational sem delta Playwright",
+      "evidence": "complementary_discovery_mp_sp_b33_successor.json"
+    },
+    {
+      "id": "agencia_brasil_2022_2024_complementary",
+      "cause": "manifestos por trimestre não versionados nesta onda",
+      "evidence": "agencia_brasil_modalidade_audit_b33_20261209.md"
+    },
+    {
+      "id": "sabesp_noticias",
+      "cause": "WAF/listagem",
+      "evidence": "sabesp_noticias_investigation_b33_20261209.md"
+    }
+  ]
+}

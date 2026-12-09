@@ -1,0 +1,62 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "arsesp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "arsesp_official_index",
+  "queried_at": "2026-12-09T18:00:00-03:00",
+  "query": "Sabesp deliberações e relatórios incidentes — recuperação pós-correção temporal B.33",
+  "since": "2023-10-01",
+  "until": "2023-10-31",
+  "campaign_revision": "b33_20261209",
+  "backlog_job_id": "arsesp::2023-Q4::full_recollection_b11",
+  "limitations": [
+    "Conjunto dirigido: URLs com outcome dominante date_unresolved no run nativo 2023-Q4.",
+    "Não reprocessar os 5 candidatos provenientes de 2022-Q3 (ldl1282–1285, ldl1278).",
+    "Datas index_date não admitem publicação sem confirmação documental."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf",
+      "query": "Deliberação 1270/2022 Sabesp",
+      "rank": 1,
+      "publication_evidence": {
+        "date_iso": "2022-10-28",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "medium",
+        "evidence_url": "https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx",
+        "title_observed": "Deliberação ARSESP 1270/2022 — tarifas saneamento",
+        "limitations": "Data da deliberação conforme índice oficial; requer conferência no PDF."
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf",
+      "query": "Retificação deliberação 1278/2022",
+      "rank": 2,
+      "publication_evidence": {
+        "date_iso": "2022-09-15",
+        "date_kind": "index_date",
+        "precision": "day",
+        "confidence": "medium",
+        "title_observed": "Retificação deliberação 1278/2022",
+        "limitations": "Hipótese de índice apenas — não usar como data de publicação sem confirmação."
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf",
+      "query": "Relatório incidentes saneamento 2023",
+      "rank": 3,
+      "publication_evidence": {
+        "date_iso": "2024-02-01",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "medium",
+        "evidence_url": "https://www.arsesp.sp.gov.br/Paginas/saneamento/incidentes-interrupcoes-saneamento.aspx",
+        "title_observed": "Relatório de Incidentes 2023 — saneamento",
+        "limitations": "Publicação estimada a partir da listagem de documentos gerais; período de referência 2023."
+      }
+    }
+  ]
+}

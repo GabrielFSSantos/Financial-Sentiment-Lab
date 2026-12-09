@@ -1,0 +1,20 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "mp_sp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_diagnosis_only",
+  "queried_at": "2026-12-09T18:00:00-03:00",
+  "query": "Sucessor B.33 — Playwright/Liferay pendente mudança operacional",
+  "since": "2025-03-01",
+  "until": "2025-03-31",
+  "campaign_revision": "b33_20261209",
+  "backlog_job_id": "mp_sp::2025-Q1::full_recollection_b11",
+  "limitations": [
+    "Não repetir wave_complementary_mpsp_b32 sem estratégia Playwright localizada nova.",
+    "index_date no manifesto B.32 não converte em publicação após correção B.33.",
+    "Referência: complementary_discovery_mp_sp_b32.json"
+  ],
+  "discovered_urls": []
+}

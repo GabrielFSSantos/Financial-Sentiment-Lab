@@ -5,11 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-PUBLICATION_INDEX_DATE_KINDS = frozenset(
-    {"publication_date", "index_date"},
-)
+PUBLICATION_INDEX_DATE_KINDS = frozenset({"publication_date"})
 NON_PUBLICATION_DATE_KINDS = frozenset(
     {
+        "index_date",
         "issue_date",
         "signature_date",
         "effective_date",
