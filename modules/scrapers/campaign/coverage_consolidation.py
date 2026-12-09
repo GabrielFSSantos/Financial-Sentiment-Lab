@@ -81,13 +81,41 @@ _COVERAGE_PRIORITY: dict[str, int] = {
 
 SCOPE_VERIFIED_COMPLETE = "scope_verified_complete"
 
+_COVERAGE_VERIFIED_ABSENCE = "no_candidates_verified_under_routes"
+
+# Ausência observada (no_candidates_found) não é evidência terminal por si só.
 _CELL_SCOPE_TERMINAL = frozenset(
     {
         COVERAGE_COMPLETE_ROUTES,
-        COVERAGE_NO_CANDIDATES,
-        "no_candidates_verified_under_routes",
+        _COVERAGE_VERIFIED_ABSENCE,
     }
 )
+
+TERMINAL_JOB_COVERAGE_STATES = frozenset(
+    {
+        COVERAGE_COMPLETE_ROUTES,
+        SCOPE_VERIFIED_COMPLETE,
+    }
+)
+
+
+def coverage_state_blocks_requeue(coverage_state: str, *, operational_disposition: str = "") -> bool:
+    """Cobertura ou disposição terminal — não reenfileirar por ausência de complete_for_defined_routes."""
+    cov = str(coverage_state or "").strip()
+    disp = str(operational_disposition or "").strip()
+    if cov in TERMINAL_JOB_COVERAGE_STATES:
+        return True
+    return disp == "terminal_for_current_scope"
+
+
+def _month_window_keys(entries: list[Mapping[str, Any]]) -> set[str]:
+    keys: set[str] = set()
+    for entry in entries:
+        s0 = str(entry.get("since") or "")[:10]
+        s1 = str(entry.get("until") or "")[:10]
+        if s0 and s1:
+            keys.add(f"{s0}:{s1}")
+    return keys
 
 
 def _status_set(entries: list[Mapping[str, Any]]) -> set[str]:
@@ -116,35 +144,56 @@ def consolidate_quarter_job_coverage(
     cells_expected: int | None,
     csv_persisted_in_window: int | None = None,
 ) -> str:
-    """Cobertura agregada trimestral — não confunde mês sem candidatos com recuperação falha."""
+    """Cobertura agregada trimestral — exige um mês distinto por célula esperada."""
     if not entries:
         return "evidence_missing"
+    month_keys = _month_window_keys(entries)
+    expected = int(cells_expected or 0) or len(month_keys)
+    months_present = len(month_keys)
     statuses = _status_set(entries)
-    if statuses <= _CELL_SCOPE_TERMINAL and COVERAGE_COMPLETE_ROUTES in statuses:
-        if statuses == {COVERAGE_COMPLETE_ROUTES}:
-            return COVERAGE_COMPLETE_ROUTES
-        return SCOPE_VERIFIED_COMPLETE
-    if statuses <= _CELL_SCOPE_TERMINAL and statuses <= {
-        COVERAGE_NO_CANDIDATES,
-        "no_candidates_verified_under_routes",
-    }:
-        if "no_candidates_verified_under_routes" in statuses:
-            return "no_candidates_verified_under_routes"
-        return COVERAGE_NO_CANDIDATES
+    incomplete_months = months_present < expected
+
+    if not incomplete_months:
+        if statuses <= _CELL_SCOPE_TERMINAL and COVERAGE_COMPLETE_ROUTES in statuses:
+            if statuses == {COVERAGE_COMPLETE_ROUTES}:
+                return COVERAGE_COMPLETE_ROUTES
+            return SCOPE_VERIFIED_COMPLETE
+        if statuses <= {_COVERAGE_VERIFIED_ABSENCE}:
+            return _COVERAGE_VERIFIED_ABSENCE
+        if statuses <= {COVERAGE_NO_CANDIDATES}:
+            return COVERAGE_DISCOVERY_INCOMPLETE
+
     base = consolidate_coverage_from_cells(entries)
-    if cells_expected and len(entries) < cells_expected:
+    if incomplete_months:
         if base == COVERAGE_COMPLETE_ROUTES:
             return "partial_window_coverage"
-        if base in {COVERAGE_NO_CANDIDATES, "no_candidates_verified_under_routes"} and (
+        if base in {COVERAGE_NO_CANDIDATES, _COVERAGE_VERIFIED_ABSENCE} and (
             csv_persisted_in_window or 0
         ) > 0:
-            if COVERAGE_RECOVERY_INCOMPLETE not in statuses and COVERAGE_DISCOVERY_INCOMPLETE not in statuses:
+            if COVERAGE_RECOVERY_INCOMPLETE in statuses or COVERAGE_DISCOVERY_INCOMPLETE in statuses:
+                return COVERAGE_RECOVERY_INCOMPLETE
+            if (
+                COVERAGE_COMPLETE_ROUTES in statuses
+                and _COVERAGE_VERIFIED_ABSENCE in statuses
+            ):
                 return SCOPE_VERIFIED_COMPLETE
-            return COVERAGE_RECOVERY_INCOMPLETE
-    if base in {COVERAGE_NO_CANDIDATES, "no_candidates_verified_under_routes"} and (
+            return "partial_window_coverage"
+        if months_present < expected and base not in {
+            COVERAGE_RECOVERY_INCOMPLETE,
+            COVERAGE_DISCOVERY_INCOMPLETE,
+            "failed_extraction",
+            "discovery_failed",
+        }:
+            return "partial_window_coverage"
+    if base in {_COVERAGE_VERIFIED_ABSENCE, COVERAGE_NO_CANDIDATES} and (
         csv_persisted_in_window or 0
     ) > 0:
-        if COVERAGE_COMPLETE_ROUTES in statuses and COVERAGE_RECOVERY_INCOMPLETE not in statuses:
+        if (
+            COVERAGE_COMPLETE_ROUTES in statuses
+            and _COVERAGE_VERIFIED_ABSENCE in statuses
+            and not incomplete_months
+            and COVERAGE_RECOVERY_INCOMPLETE not in statuses
+        ):
             return SCOPE_VERIFIED_COMPLETE
     return base
 

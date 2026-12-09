@@ -34,7 +34,7 @@ def test_stable_queued_job_candidate_view() -> None:
     stable = job_has_stable_attempt_artifacts(job)
     assert stable
     assert job_in_inventory_view(job, "candidate", stable_queued=stable)
-    assert not job_in_inventory_view(job, "audited", stable_queued=stable)
+    assert job_in_inventory_view(job, "audited", stable_queued=stable)
 
 
 def test_job_inventory_views() -> None:
@@ -201,6 +201,40 @@ def test_summary_does_not_sum_distinct_ids_globally() -> None:
     summed_ids = sum(int(r.get("distinct_ids") or 0) for r in by.values() if not r.get("jobs_not_applicable"))
     if summed_ids and gm.get("distinct_record_ids"):
         assert gm["distinct_record_ids"] <= summed_ids
+
+
+def test_stable_artifacts_rejects_bad_manifest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import modules.scrapers.recollection.inventory as inv
+
+    campaign = "sabesp_expansao_2026"
+    source = "valor"
+    run_id = "wave_test_stable_bad_manifest"
+    run_root = tmp_path / "data/campaigns" / campaign / "scrapers/runs" / run_id
+    scrape = tmp_path / "outputs/campaigns" / campaign / "scrape" / run_id
+    run_root.mkdir(parents=True)
+    scrape.mkdir(parents=True)
+    (run_root / "run_manifest.json").write_text(
+        json.dumps({"campaign_id": campaign, "run_id": "other_run"}),
+        encoding="utf-8",
+    )
+    (scrape / "matrix_summary.json").write_text(json.dumps({"entries": []}), encoding="utf-8")
+    raw = run_root / "raw"
+    raw.mkdir()
+    (raw / f"{source}.csv").write_text("id,url,title,date,empresa,ticker,setor,body\n", encoding="utf-8")
+
+    def fake_resolve(*, campaign_id: str, run_id: str, source: str) -> Path:
+        return raw / f"{source}.csv"
+
+    monkeypatch.setattr(inv, "resolve_run_csv", fake_resolve)
+    monkeypatch.setattr(inv, "PROJECT_ROOT", tmp_path)
+    job = {
+        "attempts": 1,
+        "run_id": run_id,
+        "source": source,
+        "job_id": "valor::2022-Q4",
+        "attempt_history": [{"phase": "finished"}],
+    }
+    assert not job_has_stable_attempt_artifacts(job)
 
 
 def test_sabesp_list_incidental_pertinence() -> None:

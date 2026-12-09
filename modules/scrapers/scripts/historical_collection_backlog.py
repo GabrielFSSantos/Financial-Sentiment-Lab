@@ -28,6 +28,8 @@ from modules.scrapers.campaign.coverage_consolidation import (
     filter_entries_for_job,
     consolidate_coverage_from_cells,
     consolidate_quarter_job_coverage,
+    coverage_state_blocks_requeue,
+    SCOPE_VERIFIED_COMPLETE,
     validate_run_manifest,
 )
 from modules.scrapers.campaign.coverage_status import COVERAGE_RECOVERY_INCOMPLETE
@@ -213,9 +215,10 @@ def infer_systematic_zero_row_suspensions(jobs: list[dict[str, Any]]) -> dict[st
             cov = str(job.get("coverage_state") or "")
             if count == 0 and cov in {
                 "partial_limit_reached",
-                "no_candidates_verified_under_routes",
-                "no_candidates_found",
                 "discovery_incomplete",
+                "recovery_incomplete",
+                "discovery_failed",
+                "failed_extraction",
             }:
                 zero_streak += 1
             else:
@@ -461,7 +464,7 @@ def apply_max_attempt_disposition(job: dict[str, Any]) -> None:
         job["operational_disposition"] = "needs_discovery_diagnosis"
         job["recovery_exhausted"] = True
         job.setdefault("recovery_diagnosis_note", _RECOVERY_EXHAUSTED_NOTE)
-    elif cov != "complete_for_defined_routes" and disp in {
+    elif not coverage_state_blocks_requeue(cov, operational_disposition=disp) and disp in {
         "needs_retry",
         "needs_recovery",
         "awaiting_validation",
@@ -1025,10 +1028,12 @@ def select_runnable_jobs(
             return False
         if sources and str(j.get("source")) not in sources:
             return False
-        if j.get("coverage_state") == "complete_for_defined_routes":
+        if coverage_state_blocks_requeue(
+            str(j.get("coverage_state") or ""),
+            operational_disposition=str(j.get("operational_disposition") or ""),
+        ):
             return False
         if j.get("operational_disposition") in {
-            "terminal_for_current_scope",
             "needs_discovery_diagnosis",
             "blocked_external",
         }:
@@ -1245,7 +1250,10 @@ def run_jobs(
                 job["operational_disposition"] = "needs_retry"
                 job["execution_state"] = "queued"
             elif (
-                job.get("coverage_state") != "complete_for_defined_routes"
+                not coverage_state_blocks_requeue(
+                    str(job.get("coverage_state") or ""),
+                    operational_disposition=str(job.get("operational_disposition") or ""),
+                )
                 and attempt < _MAX_ATTEMPTS_PER_JOB
             ):
                 job["operational_disposition"] = job.get("operational_disposition") or "needs_retry"
@@ -1308,10 +1316,13 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
             continue
         if job.get("collection_round"):
             _backfill_run_manifest_from_job(job)
+        proven_cov = str(job.get("coverage_state") or "")
+        proven_disp = str(job.get("operational_disposition") or "")
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:
             if job.get("execution_state") in {"queued", "running"}:
-                job["coverage_state"] = "pending"
-                if job.get("operational_disposition") not in {
+                if not coverage_state_blocks_requeue(proven_cov, operational_disposition=proven_disp):
+                    job["coverage_state"] = "pending"
+                if proven_disp not in {
                     "terminal_for_current_scope",
                     "needs_discovery_diagnosis",
                     "blocked_external",

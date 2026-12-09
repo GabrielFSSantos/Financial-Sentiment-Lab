@@ -33,7 +33,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b22_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b23_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -102,22 +102,48 @@ def _successor_rank(run_id: str) -> tuple[int, str]:
 
 
 def job_has_stable_attempt_artifacts(job: Mapping[str, Any]) -> bool:
-    """Tentativa encerrada com manifesto e resumo/CSV — mesmo job ainda ``queued``."""
+    """Tentativa encerrada com artefatos consistentes — mesmo job ainda ``queued``."""
     if int(job.get("attempts") or 0) < 1:
         return False
     run_id = str(job.get("run_id") or "").strip()
     source = str(job.get("source") or "").strip()
+    job_id = str(job.get("job_id") or "").strip()
     if not run_id or not source:
         return False
-    manifest = (
+    manifest_path = (
         PROJECT_ROOT
         / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{run_id}/run_manifest.json"
     )
-    summary = PROJECT_ROOT / f"outputs/campaigns/{_CAMPAIGN}/scrape/{run_id}/matrix_summary.json"
-    csv_path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
-    if not manifest.is_file() or not summary.is_file():
+    summary_path = PROJECT_ROOT / f"outputs/campaigns/{_CAMPAIGN}/scrape/{run_id}/matrix_summary.json"
+    if not manifest_path.is_file() or not summary_path.is_file():
         return False
-    return csv_path.is_file()
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return False
+    if str(manifest.get("run_id") or "").strip() != run_id:
+        return False
+    if str(manifest.get("campaign_id") or "") not in {"", _CAMPAIGN}:
+        return False
+    backlog_mid = str(manifest.get("backlog_job_id") or "").strip()
+    if job_id and backlog_mid and backlog_mid != job_id:
+        return False
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return False
+    if not isinstance(summary.get("entries"), list):
+        return False
+    hist = job.get("attempt_history") or []
+    if hist and str(hist[-1].get("phase") or "") not in {"", "finished"}:
+        return False
+    csv_path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
+    if not csv_path.is_file():
+        return False
+    audit = audit_csv_file(csv_path)
+    if audit.get("error"):
+        return False
+    return True
 
 
 def job_in_inventory_view(
@@ -125,9 +151,10 @@ def job_in_inventory_view(
 ) -> bool:
     """``audited``/``candidate``: jobs ``exited``; ``operational``: cobertura terminal."""
     state = str(job.get("execution_state") or "")
-    if view == "candidate" and stable_queued and state == "queued" and job_has_stable_attempt_artifacts(job):
-        return True
+    stable = stable_queued and state == "queued" and job_has_stable_attempt_artifacts(job)
     if view in {"candidate", "audited"}:
+        if stable:
+            return True
         return state == "exited"
     if view == "operational":
         if state != "exited":
@@ -857,8 +884,14 @@ def build_summary(payload: dict[str, Any]) -> dict[str, Any]:
             json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
         ).hexdigest(),
         "denominator_note": (
-            "Resumo separa visão audited (jobs exited) e candidate (elegíveis); "
-            "não misturar totais entre universos."
+            "B.23: audited inclui tentativas estáveis (queued) com artefatos validados; "
+            "candidate ⊆ audited; totais_candidate não são ocorrências ampliadas."
+        ),
+        "candidate_subset_of_audited_ids": (
+            int(candidate_gm.get("distinct_record_ids") or 0)
+            <= int(audited_gm.get("distinct_record_ids") or 0)
+            if candidate_gm and audited_gm
+            else None
         ),
     }
 

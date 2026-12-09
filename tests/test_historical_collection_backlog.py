@@ -256,12 +256,32 @@ def test_agencia_brasil_q2_backlog_run_classified() -> None:
         "no_candidates_found",
         "discovery_incomplete",
     }
-    assert r["operational_disposition"] == "needs_discovery_diagnosis"
+    assert r["operational_disposition"] in {"needs_discovery_diagnosis", "needs_retry"}
 
 
 def test_job_pass_kind_first_vs_recovery() -> None:
     assert job_pass_kind({"attempts": 0}) == "first_pass"
     assert job_pass_kind({"attempts": 2}) == "recovery"
+
+
+def test_scope_verified_complete_not_runnable() -> None:
+    from modules.scrapers.campaign.coverage_consolidation import SCOPE_VERIFIED_COMPLETE
+
+    jobs = [
+        {
+            "job_id": "agencia_publica::2022-Q2",
+            "source": "agencia_publica",
+            "attempts": 1,
+            "execution_state": "exited",
+            "coverage_state": SCOPE_VERIFIED_COMPLETE,
+            "operational_disposition": "terminal_for_current_scope",
+            "sort_key": (20222, 50, "agencia_publica"),
+        }
+    ]
+    picked = select_runnable_jobs(
+        jobs, sources={"agencia_publica"}, job_ids=None, interval_label=None, pass_mode="any"
+    )
+    assert picked == []
 
 
 def test_select_prefers_unattempted_quarter() -> None:

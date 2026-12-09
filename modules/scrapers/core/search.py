@@ -481,7 +481,8 @@ def _route_listing(
         report.routes_exhausted = False
         report.stop_reason = "route_listing_hits"
     elif routes_attempted > 0 and routes_with_errors >= routes_attempted:
-        report.routes_exhausted = True
+        report.routes_exhausted = False
+        report.discovery_failed = True
         report.stop_reason = "route_listing_all_errors"
     else:
         report.routes_exhausted = routes_attempted > 0
@@ -1025,6 +1026,15 @@ def _drupal_fulltext(
     until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
     hits: list[SearchHit] = []
     seen: set[str] = set()
+    if scraping.get("listing_ignore_queries") and scraping.get("listing_urls"):
+        _merge_listing_supplement(
+            scraping=scraping,
+            queries=queries,
+            timeout=timeout,
+            hits=hits,
+            seen=seen,
+            report=report,
+        )
     routes_exhausted = True
     for search_base in bases:
         route = str(search_base).strip()
