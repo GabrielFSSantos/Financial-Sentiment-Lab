@@ -1,0 +1,21 @@
+{
+  "schema_version": "arsesp_outcome_audit_v1",
+  "generated_at": "2026-12-09T15:30:00-03:00",
+  "wave": "B.31",
+  "revalidation_b30": "docs/research_trail/arsesp_revalidation_audit_b30_20261209.md",
+  "jobs_sample": [
+    {
+      "job_id": "arsesp::2022-Q3::full_recollection_b11",
+      "disposition": "eligible_proven_after_sidecar_index_fix",
+      "action_b31": "none"
+    },
+    {
+      "job_id": "arsesp::2023-Q4::full_recollection_b11",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "canonical_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207",
+      "action_b31": "directed_first_pass_scheduled",
+      "log": "/tmp/fsl-b31-arsesp-2023q4.log"
+    }
+  ]
+}

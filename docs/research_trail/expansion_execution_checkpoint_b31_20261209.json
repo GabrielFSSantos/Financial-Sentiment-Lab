@@ -1,0 +1,30 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.31",
+  "generated_at": "2026-12-09T14:22:00-03:00",
+  "inventory_stamp": "20261209_142032",
+  "inventory_rules_version": "recollection_inventory_b31_20261209",
+  "l2_head_start": "339268562a2f5b905dcd56cc8ceb3c7a64be764c",
+  "fixes": [
+    "lineage_job_id_required_for_manifest_runs",
+    "complementary_window_allow_missing_date_false",
+    "complementary_recovery_staging_finalize",
+    "campaign_revision_b31_manifest"
+  ],
+  "batches": {
+    "ab_complementary_2025q4": {"run": "wave_complementary_ab_2025q4_b31_20261209", "log": "/tmp/fsl-b31-ab-2025q4.log"},
+    "ab_complementary_2026q1": {"run": "wave_complementary_ab_2026q1_b31_20261209", "log": "/tmp/fsl-b31-ab-2026q1.log"},
+    "cetesb_autenticidade": {"run": "wave_complementary_cetesb_autent_b31_20261209", "log": "/tmp/fsl-b31-cetesb-autent.log"},
+    "cetesb_playwright_recovery": {"job": "cetesb::2025-Q3::full_recollection_b11", "log": "/tmp/fsl-b31-cetesb-playwright.log"},
+    "mpsp_complementary": {"run": "wave_complementary_mpsp_b31_20261209", "log": "/tmp/fsl-b31-mpsp.log"},
+    "valor_2025q4_first_pass": {"log": "/tmp/fsl-b31-valor-2025q4-run.log"},
+    "ap_ninja_first_pass": {"started": 4, "log": "/tmp/fsl-b31-ap-ninja.log"},
+    "arsesp_2023q4_first_pass": {"log": "/tmp/fsl-b31-arsesp-2023q4.log"}
+  },
+  "skipped": {
+    "m9_csv_index_perf": "documentado no relatório B.31 — sem ganho crítico nesta janela",
+    "m10_tesseract": "tesseract ausente no PATH WSL (registrado /tmp/fsl-b31-tesseract-once.log)",
+    "g1_batch": "G1 fora do escopo operacional B.31"
+  },
+  "pending": []
+}

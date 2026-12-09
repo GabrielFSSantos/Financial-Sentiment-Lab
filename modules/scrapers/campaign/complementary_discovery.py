@@ -25,7 +25,14 @@ _EXPECTED_ROUND = "full_recollection_b11"
 _OPERATIONAL_UNTIL = date(2026, 12, 7)
 _ALLOWED_DOMAINS: dict[str, frozenset[str]] = {
     "agencia_brasil": frozenset({"agenciabrasil.ebc.com.br", "agenciabrasil.ebc.com.br."}),
-    "cetesb": frozenset({"cetesb.sp.gov.br", "www.cetesb.sp.gov.br"}),
+    "cetesb": frozenset(
+        {
+            "cetesb.sp.gov.br",
+            "www.cetesb.sp.gov.br",
+            "autenticidade.cetesb.sp.gov.br",
+            "repositorio.cetesb.sp.gov.br",
+        }
+    ),
     "mp_sp": frozenset({"mpsp.mp.br", "www.mpsp.mp.br", "portal.mpsp.mp.br"}),
 }
 _RUN_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,120}$")

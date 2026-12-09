@@ -1,0 +1,21 @@
+{
+  "schema_version": "valor_2025_monthly_audit_v1",
+  "generated_at": "2026-12-09T14:00:00-03:00",
+  "wave": "B.31",
+  "baseline_inventory": "20261209_132353",
+  "finding": "Não há queda de cobertura Valor 2025 entre B.29 e B.30 — houve ganho operacional (Q1–Q3 passaram de not_executed para runs candidatas).",
+  "b29_matrix": "global_coverage_matrix_b29_recoleta_20261209_114411.csv",
+  "b30_matrix": "global_coverage_matrix_b30_recoleta_20261209_132353.csv",
+  "months_2025_b30": [
+    {"month": 1, "state": "candidates_none_eligible", "run": "wave_cand_full_recollection_b11_valor_2025q1_20261207"},
+    {"month": 2, "state": "candidates_none_eligible", "run": "wave_cand_full_recollection_b11_valor_2025q1_20261207"},
+    {"month": 3, "state": "discovery_incomplete", "run": "wave_cand_full_recollection_b11_valor_2025q1_20261207"},
+    {"month": 10, "state": "not_executed_before_b31", "run": null}
+  ],
+  "b31_action": {
+    "job_id": "valor::2025-Q4::full_recollection_b11",
+    "pass_mode": "first_pass",
+    "dry_run_log": "/tmp/fsl-b31-valor-2025q4-dryrun.log",
+    "run_log": "/tmp/fsl-b31-valor-2025q4-run.log"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "mp_sp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T14:45:00-03:00",
+  "query": "MPSP Sabesp saneamento URAE audiência pública",
+  "since": "2025-03-01",
+  "until": "2025-03-31",
+  "campaign_revision": "b31_20261209",
+  "backlog_job_id": "mp_sp::2025-Q1::full_recollection_b11",
+  "limitations": [
+    "Primeiro manifesto complementar autorizado para mp_sp (B.31).",
+    "PDF /documents/20122/ — ata com menções operacionais à Sabesp."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://www.mpsp.mp.br/documents/20122/1294937/Ata%20-%20Audi%C3%AAncia%20P%C3%BAblica%20-%2021-03-25%20-%20Projeto%20100%20para%C3%ADba%20do%20sul.pdf/e2cc5e1d-59e0-511e-7ff8-332fb28e98c0?t=1743107393329",
+      "query": "Audiência pública Sabesp URAE Paraíba do Sul",
+      "rank": 1
+    },
+    {
+      "url": "https://www.mpsp.mp.br/w/jaguariuna-cancela-privatizacao-do-servico-de-fornecimento-de-agua-apos-recomendacao-do-mpsp",
+      "query": "contexto saneamento privatização Sabesp",
+      "rank": 2
+    }
+  ]
+}

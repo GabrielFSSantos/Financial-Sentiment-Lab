@@ -97,6 +97,17 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument("--max-urls", type=int, default=12)
+    parser.add_argument(
+        "--campaign-revision",
+        default="",
+        help="Revisão da campanha no manifesto de run (default: manifest.campaign_revision ou b31).",
+    )
+    parser.add_argument(
+        "--skip-urls",
+        nargs="*",
+        default=(),
+        help="URLs já materializadas — não repetir fetch complementar.",
+    )
     args = parser.parse_args()
 
     if args.max_urls < 1:
@@ -159,6 +170,21 @@ def main() -> int:
         or None
     )
 
+    campaign_revision = (
+        str(args.campaign_revision or "").strip()
+        or str(manifest.get("campaign_revision") or "").strip()
+        or "b31_20261209"
+    )
+
+    def _finalize_staging_to_raw() -> None:
+        out_csv = raw_dir / f"{site_key}.csv"
+        with out_csv.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=_CSV_FIELDS)
+            writer.writeheader()
+            writer.writerows(eligible)
+        if staging_dir.is_dir():
+            shutil.rmtree(staging_dir, ignore_errors=True)
+
     write_run_manifest(
         run_root,
         campaign=campaign,
@@ -172,7 +198,7 @@ def main() -> int:
         matrix_until=until_s,
         matrix_cells_planned=1,
         collection_round=str(manifest.get("collection_round") or "full_recollection_b11"),
-        campaign_revision="b29_20261209",
+        campaign_revision=campaign_revision,
         backlog_job_id=backlog_job_id,
         run_purpose="complementary_discovery",
     )
@@ -187,7 +213,21 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    entries = normalize_url_entries(manifest)[: args.max_urls]
+    skip_norm = {
+        str(u or "").strip().split("#", 1)[0]
+        for u in (args.skip_urls or ())
+        if str(u or "").strip()
+    }
+    entries = []
+    for entry in normalize_url_entries(manifest):
+        url = str(entry.get("url") or "").strip()
+        if not url:
+            continue
+        if url.split("#", 1)[0] in skip_norm:
+            continue
+        entries.append(entry)
+        if len(entries) >= args.max_urls:
+            break
     eligible: list[dict[str, str]] = []
     attempts: list[dict[str, Any]] = []
     scrape_attempts: list[ScrapeAttempt] = []
@@ -285,15 +325,13 @@ def main() -> int:
         attempts.append(attempt)
         if status != "eligible":
             continue
-        eligible.append({k: str(record.get(k) or "") for k in _CSV_FIELDS})
+        row = {k: str(record.get(k) or "") for k in _CSV_FIELDS}
+        staging_path = staging_dir / f"{len(eligible):04d}_{hashlib.sha256(url.encode()).hexdigest()[:12]}.json"
+        staging_path.write_text(json.dumps(row, ensure_ascii=False), encoding="utf-8")
+        eligible.append(row)
 
     _persist_url_attempts(run_root, source=site_key, attempts=scrape_attempts)
-
-    out_csv = raw_dir / f"{site_key}.csv"
-    with out_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=_CSV_FIELDS)
-        writer.writeheader()
-        writer.writerows(eligible)
+    _finalize_staging_to_raw()
     with ledger.open("w", encoding="utf-8") as handle:
         for row in attempts:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")

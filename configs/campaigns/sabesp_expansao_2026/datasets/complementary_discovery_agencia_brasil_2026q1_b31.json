@@ -1,0 +1,24 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T14:35:00-03:00",
+  "query": "site:agenciabrasil.ebc.com.br Sabesp 2026 Q1",
+  "since": "2026-01-01",
+  "until": "2026-03-31",
+  "campaign_revision": "b31_20261209",
+  "limitations": [
+    "URL STF mar/2026 já coberta no manifesto B.28 — não repetir fetch nesta onda.",
+    "Áudio Radioagência: conteúdo textual via página de apoio."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/reajuste-na-conta-de-agua-em-sao-paulo-comeca-valer-nesta-quinta",
+      "query": "Sabesp reajuste água janeiro 2026",
+      "rank": 1
+    }
+  ]
+}

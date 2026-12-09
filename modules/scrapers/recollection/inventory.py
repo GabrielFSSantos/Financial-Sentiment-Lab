@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b30_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b31_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -255,7 +255,9 @@ def _complementary_run_contributes_to_job(
     except OSError:
         return False
     for row in rows:
-        in_win, _ = _row_in_window(row, job_since, job_until)
+        in_win, _ = _row_in_window(
+            row, job_since, job_until, allow_missing_date=False
+        )
         if in_win:
             return True
     return False
@@ -277,7 +279,8 @@ def _lineage_runs_for_job(
     for row in lineage:
         if row.source and row.source != source:
             continue
-        if row.job_id and row.job_id != jid:
+        # Sem backlog_job_id explícito: não herdar run da mesma fonte para todos os jobs.
+        if not row.job_id or row.job_id != jid:
             continue
         if row.run_id in manifest_run_ids:
             ids.add(row.run_id)

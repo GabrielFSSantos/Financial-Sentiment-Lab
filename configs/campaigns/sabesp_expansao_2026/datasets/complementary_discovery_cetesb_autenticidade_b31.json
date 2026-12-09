@@ -1,0 +1,25 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "cetesb",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T14:40:00-03:00",
+  "query": "CETESB autenticidade licença Sabesp",
+  "since": "2025-07-01",
+  "until": "2025-09-30",
+  "campaign_revision": "b31_20261209",
+  "backlog_job_id": "cetesb::2025-Q3::full_recollection_b11",
+  "limitations": [
+    "Sem repetir URL estática do blog B.28 (body_len=0 no fetch HTTP).",
+    "Rota autenticidade/DAM — documento PDF certificado."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://autenticidade.cetesb.sp.gov.br/ajax/consultar_lpio_view.php?dpdf=38480000110109112023.pdf",
+      "query": "CETESB LPIO Sabesp PDF autenticidade",
+      "rank": 1
+    }
+  ]
+}
