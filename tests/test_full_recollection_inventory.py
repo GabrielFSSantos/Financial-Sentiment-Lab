@@ -15,10 +15,26 @@ from modules.scrapers.recollection.inventory import (
     build_full_recollection_inventory,
     build_summary,
     campaign_source_keys,
+    job_has_stable_attempt_artifacts,
     job_in_inventory_view,
     terminal_disposition,
 )
 from modules.scrapers.schema.csv import CORPUS_COLUMNS, write_csv
+
+
+def test_stable_queued_job_candidate_view() -> None:
+    job = {
+        "execution_state": "queued",
+        "coverage_state": "discovery_incomplete",
+        "operational_disposition": "needs_retry",
+        "attempts": 1,
+        "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q2_20261207",
+        "source": "g1_economia",
+    }
+    stable = job_has_stable_attempt_artifacts(job)
+    assert stable
+    assert job_in_inventory_view(job, "candidate", stable_queued=stable)
+    assert not job_in_inventory_view(job, "audited", stable_queued=stable)
 
 
 def test_job_inventory_views() -> None:

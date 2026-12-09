@@ -79,6 +79,20 @@ _COVERAGE_PRIORITY: dict[str, int] = {
     COVERAGE_COMPLETE_ROUTES: 100,
 }
 
+SCOPE_VERIFIED_COMPLETE = "scope_verified_complete"
+
+_CELL_SCOPE_TERMINAL = frozenset(
+    {
+        COVERAGE_COMPLETE_ROUTES,
+        COVERAGE_NO_CANDIDATES,
+        "no_candidates_verified_under_routes",
+    }
+)
+
+
+def _status_set(entries: list[Mapping[str, Any]]) -> set[str]:
+    return {cell_coverage_status(e) for e in entries}
+
 
 def consolidate_coverage_from_cells(entries: list[Mapping[str, Any]]) -> str:
     """Estado agregado = pior cobertura entre células verificadas (ordem determinística)."""
@@ -96,8 +110,47 @@ def consolidate_coverage_from_cells(entries: list[Mapping[str, Any]]) -> str:
     return worst
 
 
+def consolidate_quarter_job_coverage(
+    entries: list[Mapping[str, Any]],
+    *,
+    cells_expected: int | None,
+    csv_persisted_in_window: int | None = None,
+) -> str:
+    """Cobertura agregada trimestral — não confunde mês sem candidatos com recuperação falha."""
+    if not entries:
+        return "evidence_missing"
+    statuses = _status_set(entries)
+    if statuses <= _CELL_SCOPE_TERMINAL and COVERAGE_COMPLETE_ROUTES in statuses:
+        if statuses == {COVERAGE_COMPLETE_ROUTES}:
+            return COVERAGE_COMPLETE_ROUTES
+        return SCOPE_VERIFIED_COMPLETE
+    if statuses <= _CELL_SCOPE_TERMINAL and statuses <= {
+        COVERAGE_NO_CANDIDATES,
+        "no_candidates_verified_under_routes",
+    }:
+        if "no_candidates_verified_under_routes" in statuses:
+            return "no_candidates_verified_under_routes"
+        return COVERAGE_NO_CANDIDATES
+    base = consolidate_coverage_from_cells(entries)
+    if cells_expected and len(entries) < cells_expected:
+        if base == COVERAGE_COMPLETE_ROUTES:
+            return "partial_window_coverage"
+        if base in {COVERAGE_NO_CANDIDATES, "no_candidates_verified_under_routes"} and (
+            csv_persisted_in_window or 0
+        ) > 0:
+            if COVERAGE_RECOVERY_INCOMPLETE not in statuses and COVERAGE_DISCOVERY_INCOMPLETE not in statuses:
+                return SCOPE_VERIFIED_COMPLETE
+            return COVERAGE_RECOVERY_INCOMPLETE
+    if base in {COVERAGE_NO_CANDIDATES, "no_candidates_verified_under_routes"} and (
+        csv_persisted_in_window or 0
+    ) > 0:
+        if COVERAGE_COMPLETE_ROUTES in statuses and COVERAGE_RECOVERY_INCOMPLETE not in statuses:
+            return SCOPE_VERIFIED_COMPLETE
+    return base
+
+
 def disposition_for_coverage(coverage_state: str) -> str:
-    if coverage_state == COVERAGE_COMPLETE_ROUTES:
+    if coverage_state in {COVERAGE_COMPLETE_ROUTES, SCOPE_VERIFIED_COMPLETE}:
         return "terminal_for_current_scope"
     if coverage_state in {COVERAGE_NO_CANDIDATES, "no_candidates_verified_under_routes"}:
         return "needs_discovery_diagnosis"

@@ -1,0 +1,40 @@
+# Relatório de qualidade — recoleta `full_recollection_b11` (B.22)
+
+Gerado em: 2026-12-08T21:10:42.106230-03:00 (America/Sao_Paulo).
+Versão das regras: `recollection_inventory_b22_20261208`.
+
+## Tabela por fonte (14 canais)
+
+| Fonte | Ocorrências | IDs distintos | Textos distintos | Íntegros (básico) | Comprovados | Pertinentes | Revisão | Excl. outra ent. | Quarentena doc. |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| g1_economia | — | — | — | — | — | — | — | — | — |
+| infomoney | 1055 | 1055 | 1054 | 1055 | 1055 | 1014 | 21 | 1 | 0 |
+| money_times | 987 | 987 | 987 | 987 | 987 | 942 | 13 | 1 | 0 |
+| valor | — | — | — | — | — | — | — | — | — |
+| exame | 685 | 685 | 685 | 685 | 685 | 638 | 31 | 3 | 0 |
+| agencia_brasil | — | — | — | — | — | — | — | — | — |
+| midia_ninja | — | — | — | — | — | — | — | — | — |
+| agencia_publica | — | — | — | — | — | — | — | — | — |
+| sabesp_noticias | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sabesp_ri | 222 | 215 | 215 | 215 | 215 | 215 | 0 | 0 | 0 |
+| arsesp | — | — | — | — | — | — | — | — | — |
+| cetesb | — | — | — | — | — | — | — | — | — |
+| mp_sp | — | — | — | — | — | — | — | — | — |
+| cvm_ipe | 897 | 897 | 885 | 897 | 896 | 811 | 86 | 0 | 0 |
+
+## Universos globais (não somar por trimestre)
+
+- Ocorrências em jobs auditados: 3846
+- IDs distintos globais: 3839
+- Chaves dedupe globais: 3839
+- Textos distintos (SHA-256): 3697
+- Integridade comprovada (jobs): 3838
+
+## Errata B.15
+
+Contagens `distinct_ids`/`distinct_texts` somadas por trimestre no B.15 superestimavam unicidade global; exclusões `other_entity_primary` não apareciam na coluna quarentena.
+
+## Errata inventário B.14 (benchmark)
+
+O arquivo `benchmark_inventory_individual_b14_20261208.json` reflete o benchmark de desenvolvimento (214 registros), **não** a recoleta `full_recollection_b11`.
+

@@ -27,6 +27,7 @@ from modules.scrapers.campaign.coverage_consolidation import (
     disposition_for_coverage,
     filter_entries_for_job,
     consolidate_coverage_from_cells,
+    consolidate_quarter_job_coverage,
     validate_run_manifest,
 )
 from modules.scrapers.campaign.coverage_status import COVERAGE_RECOVERY_INCOMPLETE
@@ -133,25 +134,56 @@ def clear_stop_after_batch() -> None:
     _STOP_AFTER_BATCH.unlink(missing_ok=True)
 
 
-def _load_source_policy() -> dict[str, Any]:
+class SourcePolicyError(RuntimeError):
+    """Política de fontes ilegível — fail-closed (não reativar suspensões)."""
+
+
+def _load_source_policy(*, strict: bool = False) -> dict[str, Any]:
     if not _SOURCE_POLICY.is_file():
         return {"schema_version": "source_collection_policy_v1", "suspended": {}}
     try:
         data = json.loads(_SOURCE_POLICY.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return {"schema_version": "source_collection_policy_v1", "suspended": {}}
+    except json.JSONDecodeError as exc:
+        if strict:
+            raise SourcePolicyError(
+                "source_collection_policy.json ilegível; corrija o JSON antes de nova coleta"
+            ) from exc
+        return {
+            "schema_version": "source_collection_policy_v1",
+            "suspended": {},
+            "_corrupt": True,
+        }
+    if not isinstance(data, dict):
+        if strict:
+            raise SourcePolicyError("source_collection_policy.json: raiz deve ser objeto")
+        return {"schema_version": "source_collection_policy_v1", "suspended": {}, "_corrupt": True}
     data.setdefault("suspended", {})
+    if not isinstance(data["suspended"], dict):
+        if strict:
+            raise SourcePolicyError("source_collection_policy.json: suspended inválido")
+        data["_corrupt"] = True
     return data
 
 
 def _save_source_policy(data: dict[str, Any]) -> None:
     _SOURCE_POLICY.parent.mkdir(parents=True, exist_ok=True)
-    data["updated_at"] = _now_iso()
-    _SOURCE_POLICY.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = dict(data)
+    payload.pop("_corrupt", None)
+    payload["updated_at"] = _now_iso()
+    tmp = _SOURCE_POLICY.with_name(f"{_SOURCE_POLICY.name}.{uuid.uuid4().hex}.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(_SOURCE_POLICY)
+
+
+def assert_source_policy_readable() -> None:
+    _load_source_policy(strict=True)
 
 
 def source_is_suspended(source: str) -> bool:
-    suspended = (_load_source_policy().get("suspended") or {}).get(source) or {}
+    policy = _load_source_policy()
+    if policy.get("_corrupt"):
+        return True
+    suspended = (policy.get("suspended") or {}).get(source) or {}
     return bool(suspended.get("active"))
 
 
@@ -177,7 +209,7 @@ def infer_systematic_zero_row_suspensions(jobs: list[dict[str, Any]]) -> dict[st
                 continue
             count = logical_csv_record_count(run_id, src)
             if count is None:
-                count = 0
+                continue
             cov = str(job.get("coverage_state") or "")
             if count == 0 and cov in {
                 "partial_limit_reached",
@@ -197,7 +229,7 @@ def infer_systematic_zero_row_suspensions(jobs: list[dict[str, Any]]) -> dict[st
 
 
 def suspend_source(source: str, *, reason: str, mechanism: str = "manual") -> None:
-    policy = _load_source_policy()
+    policy = _load_source_policy(strict=True)
     suspended = policy.setdefault("suspended", {})
     suspended[source] = {
         "active": True,
@@ -205,6 +237,39 @@ def suspend_source(source: str, *, reason: str, mechanism: str = "manual") -> No
         "since": _now_iso(),
         "mechanism": mechanism,
     }
+    _save_source_policy(policy)
+
+
+def resume_source(
+    source: str,
+    *,
+    reason: str,
+    campaign_revision: str | None = None,
+    validation_note: str | None = None,
+) -> None:
+    policy = _load_source_policy(strict=True)
+    suspended = policy.setdefault("suspended", {})
+    prior = dict(suspended.get(source) or {})
+    history = policy.setdefault("resume_history", [])
+    if not isinstance(history, list):
+        history = []
+        policy["resume_history"] = history
+    history.append(
+        {
+            "source": source,
+            "prior": prior,
+            "reason": reason,
+            "campaign_revision": campaign_revision,
+            "validation_note": validation_note,
+            "resumed_at": _now_iso(),
+        }
+    )
+    if source in suspended:
+        entry = dict(suspended[source])
+        entry["active"] = False
+        entry["resumed_at"] = _now_iso()
+        entry["resume_reason"] = reason
+        suspended[source] = entry
     _save_source_policy(policy)
 
 
@@ -473,34 +538,34 @@ def assess_run_coverage(
     op = summary.get("operational") or {}
     op_state = str(op.get("state") or "").strip()
     expected = cells_expected or month_window_count(since, until)
-    cov = consolidate_coverage_from_cells(entries)
+    from modules.scrapers.campaign.csv_run_audit import audit_csv_file, resolve_run_csv
+
+    csv_path = resolve_run_csv(campaign_id=_CAMPAIGN_ID, run_id=run_id, source=source)
+    audit = audit_csv_file(csv_path, window_since=since, window_until=until)
+    csv_error = audit.get("error")
+    persisted: int | None
+    if not csv_path.is_file():
+        persisted = None
+    elif csv_error:
+        persisted = None
+    else:
+        persisted = int(audit.get("logical_records") or 0)
+
+    cov = consolidate_quarter_job_coverage(
+        entries,
+        cells_expected=expected,
+        csv_persisted_in_window=persisted,
+    )
     if expected and len(entries) < expected and cov == "complete_for_defined_routes":
-        cov = "partial_window_coverage"
-    elif expected and len(entries) < expected and cov not in {
-        "evidence_missing",
-        "failed_extraction",
-        "discovery_incomplete",
-        "recovery_incomplete",
-    }:
         cov = "partial_window_coverage"
     if op_state and op_state == cov:
         pass
     elif not op_state and cov == "evidence_missing":
-        cov = consolidate_coverage_from_cells(entries)
-
-    if cov == "no_candidates_found":
-        cov = "no_candidates_verified_under_routes"
-
-    if cov in {"no_candidates_found", "no_candidates_verified_under_routes"}:
-        from modules.scrapers.campaign.csv_run_audit import audit_csv_file, resolve_run_csv
-
-        csv_path = resolve_run_csv(campaign_id=_CAMPAIGN_ID, run_id=run_id, source=source)
-        audit = audit_csv_file(csv_path, window_since=since, window_until=until)
-        persisted = int(audit.get("logical_records") or 0)
-        if audit.get("error"):
-            pass
-        elif persisted > 0:
-            cov = COVERAGE_RECOVERY_INCOMPLETE
+        cov = consolidate_quarter_job_coverage(
+            entries,
+            cells_expected=expected,
+            csv_persisted_in_window=persisted,
+        )
 
     disp = disposition_for_coverage(cov)
     return {"coverage_state": cov, "operational_disposition": disp}
@@ -899,13 +964,106 @@ def _attempt_log_path(run_id: str, attempt: int) -> Path:
     )
 
 
+def job_pass_kind(job: Mapping[str, Any]) -> str:
+    """``first_pass`` = sem tentativa; ``recovery`` = período já trabalhado."""
+    if int(job.get("attempts") or 0) <= 0:
+        return "first_pass"
+    return "recovery"
+
+
+def order_jobs_for_run(
+    jobs: list[dict[str, Any]],
+    *,
+    pass_mode: str = "first_pass",
+) -> list[dict[str, Any]]:
+    exit_counts: Counter[str] = Counter()
+    for j in jobs:
+        if str(j.get("execution_state") or "") == "exited":
+            exit_counts[str(j.get("source") or "")] += 1
+
+    def _tier(j: dict[str, Any]) -> int:
+        kind = job_pass_kind(j)
+        if pass_mode == "recovery":
+            return 0 if kind == "recovery" else 1
+        if pass_mode == "first_pass":
+            return 0 if kind == "first_pass" else 1
+        return 0 if kind == "first_pass" else 1
+
+    def _run_order(j: dict[str, Any]) -> tuple[Any, ...]:
+        sk = j.get("sort_key", (999, 999, ""))
+        quarter = sk[0] if sk else 999
+        src = str(j.get("source") or "")
+        return (_tier(j), quarter, exit_counts.get(src, 0), sk[1] if len(sk) > 1 else 999, src)
+
+    ordered = sorted(jobs, key=_run_order)
+    return ordered
+
+
+def select_runnable_jobs(
+    jobs: list[dict[str, Any]],
+    *,
+    sources: set[str] | None,
+    job_ids: set[str] | None,
+    interval_label: str | None,
+    pass_mode: str,
+) -> list[dict[str, Any]]:
+    def _job_runnable(j: dict[str, Any]) -> bool:
+        src = str(j.get("source") or "")
+        if src and source_is_suspended(src):
+            return False
+        if job_ids and str(j.get("job_id") or "") not in job_ids:
+            return False
+        if interval_label and str(j.get("interval_label") or "") != interval_label:
+            return False
+        if j.get("operational_disposition") in {
+            "manifest_corrupt",
+            "manifest_missing_with_artifacts",
+            "config_incompatible_blocked",
+        }:
+            return False
+        if int(j.get("attempts") or 0) >= _MAX_ATTEMPTS_PER_JOB:
+            return False
+        if sources and str(j.get("source")) not in sources:
+            return False
+        if j.get("coverage_state") == "complete_for_defined_routes":
+            return False
+        if j.get("operational_disposition") in {
+            "terminal_for_current_scope",
+            "needs_discovery_diagnosis",
+            "blocked_external",
+        }:
+            return False
+        kind = job_pass_kind(j)
+        if pass_mode == "first_pass" and kind != "first_pass":
+            return False
+        if pass_mode == "recovery" and kind != "recovery":
+            return False
+        state = str(j.get("execution_state") or "")
+        if state in {"queued", "failed", "interrupted"}:
+            return True
+        if state == "exited":
+            return j.get("operational_disposition") != "terminal_for_current_scope"
+        return False
+
+    runnable = [j for j in jobs if _job_runnable(j)]
+    return order_jobs_for_run(runnable, pass_mode=pass_mode if pass_mode != "any" else "any")
+
+
 def run_jobs(
     *,
     backlog_path: Path,
     max_jobs: int,
     dry_run: bool,
     sources: set[str] | None,
+    job_ids: set[str] | None = None,
+    interval_label: str | None = None,
+    pass_mode: str = "first_pass",
 ) -> int:
+    try:
+        assert_source_policy_readable()
+    except SourcePolicyError as exc:
+        print(json.dumps({"error": "source_policy", "message": str(exc)}, indent=2))
+        return 3
     with backlog_supervisor_lock():
         data = _load_backlog(backlog_path)
         jobs: list[dict[str, Any]] = data.get("jobs") or []
@@ -947,52 +1105,19 @@ def run_jobs(
                     )
                     return 0
 
-        def _job_runnable(j: dict[str, Any]) -> bool:
-            src = str(j.get("source") or "")
-            if src and source_is_suspended(src):
-                return False
-            if j.get("operational_disposition") in {
-                "manifest_corrupt",
-                "manifest_missing_with_artifacts",
-                "config_incompatible_blocked",
-            }:
-                return False
-            if int(j.get("attempts") or 0) >= _MAX_ATTEMPTS_PER_JOB:
-                return False
-            if sources and str(j.get("source")) not in sources:
-                return False
-            if j.get("coverage_state") == "complete_for_defined_routes":
-                return False
-            if j.get("operational_disposition") in {
-                "terminal_for_current_scope",
-                "needs_discovery_diagnosis",
-                "blocked_external",
-            }:
-                return False
-            state = str(j.get("execution_state") or "")
-            if state in {"queued", "failed", "interrupted"}:
-                return True
-            if state == "exited":
-                return j.get("operational_disposition") != "terminal_for_current_scope"
-            return False
-
-        exit_counts: Counter[str] = Counter()
-        for j in jobs:
-            if str(j.get("execution_state") or "") == "exited":
-                exit_counts[str(j.get("source") or "")] += 1
-
-        runnable = [j for j in jobs if _job_runnable(j)]
-
-        def _run_order(j: dict[str, Any]) -> tuple[Any, ...]:
-            sk = j.get("sort_key", (999, 999, ""))
-            quarter = sk[0] if sk else 999
-            src = str(j.get("source") or "")
-            return (quarter, exit_counts.get(src, 0), sk[1] if len(sk) > 1 else 999, src)
-
-        runnable.sort(key=_run_order)
+        runnable = select_runnable_jobs(
+            jobs,
+            sources=sources,
+            job_ids=job_ids,
+            interval_label=interval_label,
+            pass_mode=pass_mode,
+        )
 
         started = 0
         for job in runnable:
+            src_now = str(job.get("source") or "")
+            if src_now and source_is_suspended(src_now):
+                continue
             if stop_after_batch_requested():
                 print(
                     json.dumps(
@@ -1273,6 +1398,23 @@ def main() -> int:
     r.add_argument("--max-jobs", type=int, default=1)
     r.add_argument("--dry-run", action="store_true")
     r.add_argument("--sources", type=str, default="", help="Filtrar fontes na execução (vírgula)")
+    r.add_argument(
+        "--job-id",
+        action="append",
+        default=None,
+        help="Executar somente job_id (repetível)",
+    )
+    r.add_argument(
+        "--interval-label",
+        default=None,
+        help="Filtrar intervalo trimestral (ex. 2022-Q3)",
+    )
+    r.add_argument(
+        "--pass-mode",
+        choices=("first_pass", "recovery", "any"),
+        default="first_pass",
+        help="first_pass prioriza períodos ainda não tentados (padrão B.22)",
+    )
     st = sub.add_parser("status")
     st.add_argument("--backlog", type=Path, default=None)
     rec = sub.add_parser("reconcile")
@@ -1285,6 +1427,11 @@ def main() -> int:
     sus = sub.add_parser("suspend-source", help="Suspende coleta cega de uma fonte (operacional)")
     sus.add_argument("--source", required=True)
     sus.add_argument("--reason", required=True)
+    res = sub.add_parser("resume-source", help="Libera fonte após correção validada")
+    res.add_argument("--source", required=True)
+    res.add_argument("--reason", required=True)
+    res.add_argument("--campaign-revision", default=None)
+    res.add_argument("--validation-note", default=None)
     mig = sub.add_parser("migrate")
     mig.add_argument("--from", dest="from_path", type=Path, default=_SNAPSHOT_B6)
     mig.add_argument("--to", dest="to_path", type=Path, default=_OPERATIONAL)
@@ -1349,11 +1496,15 @@ def main() -> int:
         return 0
     if args.cmd == "run":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
+        job_id_set = set(args.job_id) if args.job_id else None
         return run_jobs(
             backlog_path=backlog_path,
             max_jobs=args.max_jobs,
             dry_run=args.dry_run,
             sources=src_set,
+            job_ids=job_id_set,
+            interval_label=args.interval_label,
+            pass_mode=args.pass_mode,
         )
     if args.cmd == "reconcile":
         return reconcile_jobs(backlog_path)
@@ -1370,6 +1521,15 @@ def main() -> int:
         return 0
     if args.cmd == "suspend-source":
         suspend_source(args.source, reason=args.reason)
+        print(json.dumps(_load_source_policy().get("suspended") or {}, indent=2))
+        return 0
+    if args.cmd == "resume-source":
+        resume_source(
+            args.source,
+            reason=args.reason,
+            campaign_revision=args.campaign_revision,
+            validation_note=args.validation_note,
+        )
         print(json.dumps(_load_source_policy().get("suspended") or {}, indent=2))
         return 0
     return status_backlog(backlog_path)

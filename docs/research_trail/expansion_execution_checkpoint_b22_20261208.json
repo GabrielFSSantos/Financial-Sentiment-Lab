@@ -1,0 +1,50 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.22",
+  "generated_at": "2026-12-08T21:15:00-03:00",
+  "baseline_l2_head": "30b54969303825bc3f5579e5c6503a13004b09d2",
+  "inventory_stamp": "20261208_211042",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "supervisor_legacy": "not_restored",
+  "source_policy": {
+    "sabesp_noticias_suspended": true,
+    "resume_source_cli": true,
+    "fail_closed_corrupt_json": true
+  },
+  "collection_highlights": {
+    "g1_economia_2022_q3": {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q3_20261207",
+      "csv_rows": 58,
+      "coverage": "discovery_incomplete"
+    },
+    "valor_2022_q3": {
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207",
+      "csv_rows": 25,
+      "coverage": "discovery_incomplete"
+    },
+    "agencia_publica_2022_q3": {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q3_20261207",
+      "csv_rows": 0,
+      "coverage": "no_candidates_found"
+    },
+    "arsesp_2022_q2": {
+      "run_id": "wave_cand_full_recollection_b11_arsesp_2022q2_20261207",
+      "csv_rows": 0,
+      "coverage": "recovery_incomplete"
+    },
+    "midia_ninja_2022_q2": {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2022q2_20261207",
+      "csv_rows": 0,
+      "coverage": "no_candidates_found"
+    }
+  },
+  "gates": {
+    "pytest_offline": "444 passed, 7 skipped",
+    "audit_project": "146 OK (audit_project_20261208_211112.log)",
+    "harness_gate": "run-gate with HARNESS_GITLEAKS_MODE=required (gitleaks 8.21.2)"
+  },
+  "blockers": {
+    "cvm_984465_ocr": "tesseract ausente no PATH",
+    "agencia_brasil_live": "reteste direcionado pendente nesta sessão (pytest network deselected)"
+  }
+}

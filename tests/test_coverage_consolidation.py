@@ -9,10 +9,12 @@ import pytest
 
 from modules.scrapers.campaign.coverage_consolidation import (
     consolidate_coverage_from_cells,
+    consolidate_quarter_job_coverage,
     disposition_for_coverage,
     filter_entries_for_job,
     summarize_operational_with_state,
     validate_run_manifest,
+    SCOPE_VERIFIED_COMPLETE,
 )
 from modules.scrapers.scripts.historical_collection_backlog import assess_run_coverage
 
@@ -127,6 +129,18 @@ def test_assess_q2_infomoney_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyP
     )
     assert r["coverage_state"] == "complete_for_defined_routes"
     assert r["operational_disposition"] == "terminal_for_current_scope"
+
+
+def test_agencia_publica_mixed_month_not_recovery_incomplete() -> None:
+    entries = [
+        _cell("agencia_publica", "2022-05-02", "2022-05-31", "complete_for_defined_routes"),
+        _cell("agencia_publica", "2022-06-01", "2022-06-30", "no_candidates_found"),
+    ]
+    cov = consolidate_quarter_job_coverage(
+        entries, cells_expected=2, csv_persisted_in_window=1
+    )
+    assert cov == SCOPE_VERIFIED_COMPLETE
+    assert disposition_for_coverage(cov) == "terminal_for_current_scope"
 
 
 def test_q2_real_runs_complete_after_fix() -> None:

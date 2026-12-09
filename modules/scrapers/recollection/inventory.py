@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 from zoneinfo import ZoneInfo
 
 from modules.scrapers import PROJECT_ROOT
@@ -33,7 +33,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b21_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b22_20261208"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -101,9 +101,32 @@ def _successor_rank(run_id: str) -> tuple[int, str]:
     return (0, run_id)
 
 
-def job_in_inventory_view(job: dict[str, Any], view: str) -> bool:
+def job_has_stable_attempt_artifacts(job: Mapping[str, Any]) -> bool:
+    """Tentativa encerrada com manifesto e resumo/CSV — mesmo job ainda ``queued``."""
+    if int(job.get("attempts") or 0) < 1:
+        return False
+    run_id = str(job.get("run_id") or "").strip()
+    source = str(job.get("source") or "").strip()
+    if not run_id or not source:
+        return False
+    manifest = (
+        PROJECT_ROOT
+        / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{run_id}/run_manifest.json"
+    )
+    summary = PROJECT_ROOT / f"outputs/campaigns/{_CAMPAIGN}/scrape/{run_id}/matrix_summary.json"
+    csv_path = resolve_run_csv(campaign_id=_CAMPAIGN, run_id=run_id, source=source)
+    if not manifest.is_file() or not summary.is_file():
+        return False
+    return csv_path.is_file()
+
+
+def job_in_inventory_view(
+    job: dict[str, Any], view: str, *, stable_queued: bool = False
+) -> bool:
     """``audited``/``candidate``: jobs ``exited``; ``operational``: cobertura terminal."""
     state = str(job.get("execution_state") or "")
+    if view == "candidate" and stable_queued and state == "queued" and job_has_stable_attempt_artifacts(job):
+        return True
     if view in {"candidate", "audited"}:
         return state == "exited"
     if view == "operational":
@@ -505,10 +528,12 @@ def build_full_recollection_inventory(
                 }
             )
             continue
-        if str(job.get("execution_state") or "") not in {"exited", "interrupted", "failed"}:
+        exec_state = str(job.get("execution_state") or "")
+        stable_queued = exec_state == "queued" and job_has_stable_attempt_artifacts(job)
+        if exec_state not in {"exited", "interrupted", "failed"} and not stable_queued:
             continue
         lineage = by_job.get(jid, [])
-        if str(job.get("execution_state") or "") != "exited":
+        if exec_state != "exited" and not stable_queued:
             job_reports.append(
                 {
                     "job_id": jid,
@@ -554,9 +579,10 @@ def build_full_recollection_inventory(
                 "campaign_revision": job.get("campaign_revision"),
                 "csv_audit": audit,
                 "dedupe_merge": merged,
+                "stable_queued_attempt": stable_queued,
             }
         )
-        if job_in_inventory_view(job, "operational"):
+        if job_in_inventory_view(job, "operational", stable_queued=stable_queued):
             reconciled_job_ids.append(jid)
         view_specs = (
             (
@@ -588,7 +614,7 @@ def build_full_recollection_inventory(
             ),
         )
         for view, uni_map, g_ids, g_dedupe, g_urls, g_texts, pertinent_key in view_specs:
-            if not job_in_inventory_view(job, view):
+            if not job_in_inventory_view(job, view, stable_queued=stable_queued):
                 continue
             uni = uni_map.setdefault(source, _SourceUniverse())
             uni.jobs_audited += 1
@@ -624,8 +650,11 @@ def build_full_recollection_inventory(
             ("candidate", source_universes_candidate, global_ids_candidate, global_dedupe_candidate, global_urls_candidate, global_texts_candidate),
             ("operational", source_universes_operational, global_ids_operational, global_dedupe_operational, global_urls_operational, global_texts_operational),
         )
+        stable_flag = bool(report.get("stable_queued_attempt"))
         for view, uni_map, g_ids, g_dedupe, g_urls, g_texts in view_specs2:
-            if not job_in_inventory_view(backlog_job or report, view):
+            if not job_in_inventory_view(
+                backlog_job or report, view, stable_queued=stable_flag
+            ):
                 continue
             uni = uni_map.setdefault(src, _SourceUniverse())
             for row in rows:
@@ -690,7 +719,9 @@ def build_full_recollection_inventory(
             for report in job_reports
             if report.get("dedupe_merge")
             and job_in_inventory_view(
-                backlog_jobs.get(str(report.get("job_id") or ""), report), view
+                backlog_jobs.get(str(report.get("job_id") or ""), report),
+                view,
+                stable_queued=bool(report.get("stable_queued_attempt")),
             )
         )
         return {

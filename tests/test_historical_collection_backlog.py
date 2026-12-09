@@ -11,14 +11,20 @@ import pytest
 
 from modules.scrapers.scripts.historical_collection_backlog import (
     _MAX_ATTEMPTS_PER_JOB,
+    SourcePolicyError,
     apply_max_attempt_disposition,
     assess_run_coverage,
     atomic_save_backlog,
     clip_window_to_campaign,
     infer_systematic_zero_row_suspensions,
+    job_pass_kind,
     merge_generate_jobs,
     run_jobs,
+    select_runnable_jobs,
     source_is_suspended,
+    suspend_source,
+    resume_source,
+    assert_source_policy_readable,
 )
 
 
@@ -251,3 +257,66 @@ def test_agencia_brasil_q2_backlog_run_classified() -> None:
         "discovery_incomplete",
     }
     assert r["operational_disposition"] == "needs_discovery_diagnosis"
+
+
+def test_job_pass_kind_first_vs_recovery() -> None:
+    assert job_pass_kind({"attempts": 0}) == "first_pass"
+    assert job_pass_kind({"attempts": 2}) == "recovery"
+
+
+def test_select_prefers_unattempted_quarter() -> None:
+    jobs = [
+        {
+            "job_id": "g1::2022-Q2",
+            "source": "g1_economia",
+            "attempts": 2,
+            "execution_state": "queued",
+            "coverage_state": "discovery_incomplete",
+            "operational_disposition": "needs_retry",
+            "sort_key": (20222, 50, "g1_economia"),
+        },
+        {
+            "job_id": "g1::2022-Q3",
+            "source": "g1_economia",
+            "attempts": 0,
+            "execution_state": "queued",
+            "coverage_state": "pending",
+            "operational_disposition": "needs_retry",
+            "sort_key": (20223, 50, "g1_economia"),
+        },
+    ]
+    picked = select_runnable_jobs(
+        jobs, sources={"g1_economia"}, job_ids=None, interval_label=None, pass_mode="first_pass"
+    )
+    assert len(picked) == 1
+    assert picked[0]["job_id"] == "g1::2022-Q3"
+
+
+def test_corrupt_policy_fail_closed(tmp_path: Path, monkeypatch) -> None:
+    policy = tmp_path / "policy.json"
+    policy.write_text("{not-json", encoding="utf-8")
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._SOURCE_POLICY",
+        policy,
+    )
+    with pytest.raises(SourcePolicyError):
+        assert_source_policy_readable()
+    assert source_is_suspended("any_source")
+
+
+def test_resume_source_preserves_history(tmp_path: Path, monkeypatch) -> None:
+    policy = tmp_path / "policy.json"
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._SOURCE_POLICY",
+        policy,
+    )
+    suspend_source("infomoney", reason="test")
+    resume_source(
+        "infomoney",
+        reason="validated",
+        campaign_revision="b22_test",
+        validation_note="fixture",
+    )
+    data = json.loads(policy.read_text(encoding="utf-8"))
+    assert not data["suspended"]["infomoney"]["active"]
+    assert data["resume_history"]
