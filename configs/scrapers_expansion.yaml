@@ -206,7 +206,9 @@ sites:
       drupal_search_param: search_api_fulltext
       drupal_fulltext_search_bases:
         - https://agenciabrasil.ebc.com.br/search
+      drupal_views_ajax_search: true
       drupal_fulltext_playwright: true
+      playwright_wait_selector: "a[href*='/noticia/']"
       drupal_site_search_fallback: true
       drupal_site_search_param: s
       drupal_search_bases:

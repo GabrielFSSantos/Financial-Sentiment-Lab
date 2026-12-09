@@ -12,6 +12,7 @@ from modules.scrapers.campaign.target_pertinence import classify_campaign_row
 from modules.scrapers.recollection.inventory import (
     _merge_job_documents,
     _row_in_window,
+    _row_integrity_proven,
     build_full_recollection_inventory,
     build_summary,
     campaign_source_keys,
@@ -235,6 +236,26 @@ def test_stable_artifacts_rejects_bad_manifest(tmp_path: Path, monkeypatch: pyte
         "attempt_history": [{"phase": "finished"}],
     }
     assert not job_has_stable_attempt_artifacts(job)
+
+
+def test_arsesp_regulator_not_journalistic_window_ok() -> None:
+    row = {
+        "id": "arsesp_test",
+        "titulo": "Deliberação Arsesp 1282/2021",
+        "noticia": "ESTADO DE SÃO PAULO\nCompanhia de Saneamento Básico do Estado de São Paulo — Sabesp.",
+        "url": "https://www.arsesp.sp.gov.br/site/Deliberacao/1282_2021.pdf",
+        "data": "2022-07-01",
+    }
+    structural, link = _row_integrity_proven(
+        source="arsesp",
+        run_id="wave_test",
+        row=row,
+        ri_index={},
+        cvm_index={},
+    )
+    assert structural == "institutional_regulator_document_complete"
+    assert link == "regulator_native_deliberation"
+    assert structural != "journalistic_window_evidence_ok"
 
 
 def test_sabesp_list_incidental_pertinence() -> None:

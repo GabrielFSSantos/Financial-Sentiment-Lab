@@ -1130,6 +1130,64 @@ def job_pass_kind(job: Mapping[str, Any]) -> str:
     return "recovery"
 
 
+def _parse_source_caps(raw: str | None) -> dict[str, int]:
+    caps: dict[str, int] = {}
+    if not raw:
+        return caps
+    for chunk in str(raw).split(","):
+        piece = chunk.strip()
+        if not piece or ":" not in piece:
+            continue
+        src, lim = piece.split(":", 1)
+        src = src.strip()
+        if not src:
+            continue
+        try:
+            caps[src] = max(1, int(lim.strip()))
+        except ValueError:
+            continue
+    return caps
+
+
+def balance_jobs_across_sources(
+    ordered: list[dict[str, Any]],
+    *,
+    max_jobs: int,
+    source_caps: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """Round-robin entre fontes — evita lotes first_pass monofonte (B.25)."""
+    if max_jobs <= 1 or len(ordered) <= 1:
+        return ordered[:max_jobs]
+    by_source: dict[str, list[dict[str, Any]]] = {}
+    source_order: list[str] = []
+    for job in ordered:
+        src = str(job.get("source") or "")
+        if src not in by_source:
+            source_order.append(src)
+            by_source[src] = []
+        by_source[src].append(job)
+    caps = source_caps or {}
+    picked: list[dict[str, Any]] = []
+    counts: Counter[str] = Counter()
+    while len(picked) < max_jobs:
+        progressed = False
+        for src in source_order:
+            if len(picked) >= max_jobs:
+                break
+            limit = caps.get(src, max_jobs)
+            if counts[src] >= limit:
+                continue
+            queue = by_source.get(src) or []
+            if not queue:
+                continue
+            picked.append(queue.pop(0))
+            counts[src] += 1
+            progressed = True
+        if not progressed:
+            break
+    return picked
+
+
 def order_jobs_for_run(
     jobs: list[dict[str, Any]],
     *,
@@ -1219,6 +1277,8 @@ def run_jobs(
     job_ids: set[str] | None = None,
     interval_label: str | None = None,
     pass_mode: str = "first_pass",
+    balance_sources: bool = False,
+    source_caps: dict[str, int] | None = None,
 ) -> int:
     try:
         assert_source_policy_readable()
@@ -1273,6 +1333,10 @@ def run_jobs(
             interval_label=interval_label,
             pass_mode=pass_mode,
         )
+        if balance_sources and max_jobs > 1:
+            runnable = balance_jobs_across_sources(
+                runnable, max_jobs=max_jobs, source_caps=source_caps
+            )
 
         started = 0
         for job in runnable:
@@ -1599,6 +1663,16 @@ def main() -> int:
         default="first_pass",
         help="first_pass prioriza períodos ainda não tentados (padrão B.22)",
     )
+    r.add_argument(
+        "--balance-sources",
+        action="store_true",
+        help="Round-robin entre fontes no lote (B.25 — diversidade first_pass)",
+    )
+    r.add_argument(
+        "--source-caps",
+        default="",
+        help="Limites por fonte no lote balanceado (ex.: valor:2,agencia_publica:2,arsesp:1)",
+    )
     st = sub.add_parser("status")
     st.add_argument("--backlog", type=Path, default=None)
     rec = sub.add_parser("reconcile")
@@ -1681,6 +1755,7 @@ def main() -> int:
     if args.cmd == "run":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
         job_id_set = set(args.job_id) if args.job_id else None
+        caps = _parse_source_caps(getattr(args, "source_caps", "") or "")
         return run_jobs(
             backlog_path=backlog_path,
             max_jobs=args.max_jobs,
@@ -1689,6 +1764,8 @@ def main() -> int:
             job_ids=job_id_set,
             interval_label=args.interval_label,
             pass_mode=args.pass_mode,
+            balance_sources=bool(getattr(args, "balance_sources", False)),
+            source_caps=caps or None,
         )
     if args.cmd == "reconcile":
         return reconcile_jobs(backlog_path)

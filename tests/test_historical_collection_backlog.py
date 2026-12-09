@@ -15,6 +15,7 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     apply_max_attempt_disposition,
     assess_run_coverage,
     atomic_save_backlog,
+    balance_jobs_across_sources,
     clip_window_to_campaign,
     infer_systematic_zero_row_suspensions,
     job_pass_kind,
@@ -311,6 +312,45 @@ def test_recover_running_job_from_matrix_evidence() -> None:
     assert job["pid"] is None
     assert job["attempt_history"][-1]["finished_at"] is not None
     assert job["attempt_history"][-1]["phase"] == "finished"
+
+
+def test_balance_jobs_round_robin_across_sources() -> None:
+    jobs = []
+    for src, q in (
+        ("g1_economia", "2025-Q4"),
+        ("g1_economia", "2025-Q3"),
+        ("valor", "2024-Q1"),
+        ("valor", "2024-Q2"),
+        ("agencia_publica", "2023-Q1"),
+    ):
+        jobs.append(
+            {
+                "job_id": f"{src}::{q}",
+                "source": src,
+                "attempts": 0,
+                "execution_state": "queued",
+                "coverage_state": "pending",
+                "operational_disposition": "needs_retry",
+                "sort_key": (20240, 50, src),
+            }
+        )
+    ordered = select_runnable_jobs(
+        jobs,
+        sources={"g1_economia", "valor", "agencia_publica"},
+        job_ids=None,
+        interval_label=None,
+        pass_mode="first_pass",
+    )
+    picked = balance_jobs_across_sources(
+        ordered,
+        max_jobs=3,
+        source_caps={"valor": 2, "agencia_publica": 1, "g1_economia": 1},
+    )
+    sources = [j["source"] for j in picked]
+    assert len(picked) == 3
+    assert len(set(sources)) >= 2
+    assert sources.count("g1_economia") == 1
+    assert sources.count("valor") >= 1
 
 
 def test_select_prefers_unattempted_quarter() -> None:

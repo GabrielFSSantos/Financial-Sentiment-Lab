@@ -1007,6 +1007,156 @@ def _drupal_pager_has_next(
     return False
 
 
+def _drupal_fulltext_route_bases(scraping: Mapping[str, Any]) -> list[str]:
+    """Rotas HTTP de busca fulltext — separadas de editorias somente-listagem."""
+    explicit = scraping.get("drupal_fulltext_search_bases")
+    if explicit:
+        raw = explicit if isinstance(explicit, list) else [explicit]
+        return [str(item).strip() for item in raw if str(item).strip()]
+    if scraping.get("listing_ignore_queries"):
+        legacy = scraping.get("drupal_search_bases") or []
+        if isinstance(legacy, str):
+            legacy = [legacy]
+        return [str(item).strip() for item in legacy if str(item).strip()]
+    fallback = scraping.get("drupal_search_bases") or scraping.get("listing_urls") or []
+    if isinstance(fallback, str):
+        fallback = [fallback]
+    return [str(item).strip() for item in fallback if str(item).strip()]
+
+
+def _drupal_parse_settings(html: str) -> dict[str, Any] | None:
+    match = re.search(r"jQuery\.extend\(Drupal\.settings,\s*(\{.*?\})\);", html)
+    if not match:
+        return None
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _drupal_views_ajax_search_hits(
+    *,
+    scraping: Mapping[str, Any],
+    queries: Iterable[str],
+    timeout: float,
+    report: DiscoveryReport,
+    seen: set[str],
+    hits: list[SearchHit],
+) -> int:
+    """Busca nativa Drupal Views (ultimas_json/search) — complemento ao HTML estático."""
+    site_base = str(scraping.get("base_url", "")).rstrip("/")
+    if not site_base:
+        return 0
+    param = str(scraping.get("drupal_search_param", "search_api_fulltext")).strip()
+    link_selector = str(scraping.get("link_selector", "a[href*='/noticia/']"))
+    pattern = (
+        re.compile(str(scraping.get("article_url_pattern")))
+        if scraping.get("article_url_pattern")
+        else None
+    )
+    since_date = _parse_iso_date(str(scraping.get("listing_since", ""))[:10])
+    until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
+    added = 0
+    import requests as _requests
+
+    for query in queries:
+        q = str(query).strip()
+        if not q:
+            continue
+        search_url = f"{site_base}/search?{param}={quote_plus(q)}"
+        session = _requests.Session()
+        try:
+            from modules.scrapers.core.http import DEFAULT_HEADERS
+
+            session.headers.update(dict(DEFAULT_HEADERS))
+            bootstrap = session.get(search_url, timeout=timeout)
+            bootstrap.raise_for_status()
+            settings = _drupal_parse_settings(bootstrap.text)
+            if not settings:
+                continue
+            ajax_views = (settings.get("views") or {}).get("ajaxViews") or {}
+            if not ajax_views:
+                continue
+            view_meta = next(iter(ajax_views.values()))
+            dom_id = str(view_meta.get("view_dom_id") or "")
+            if not dom_id:
+                continue
+            ajax_state = settings.get("ajaxPageState") or {}
+            payload = {
+                "js": "true",
+                "ajax_page_state[theme]": ajax_state.get("theme", ""),
+                "ajax_page_state[theme_token]": ajax_state.get("theme_token", ""),
+                "view_name": view_meta.get("view_name"),
+                "view_display_id": view_meta.get("view_display_id"),
+                "view_args": "",
+                "view_path": view_meta.get("view_path"),
+                "view_base_path": view_meta.get("view_base_path"),
+                "view_dom_id": dom_id,
+                "pager_element": str(view_meta.get("pager_element", 0)),
+                param: q,
+                "page": "0",
+            }
+            ajax_resp = session.post(
+                f"{site_base}/views/ajax",
+                data=payload,
+                timeout=timeout,
+                headers={"X-Requested-With": "XMLHttpRequest"},
+            )
+            if ajax_resp.status_code != 200:
+                report.record_page(
+                    url=f"{site_base}/views/ajax",
+                    route=f"views_ajax:{q}",
+                    status="error",
+                    error=f"http_{ajax_resp.status_code}",
+                )
+                continue
+            fragment = ajax_resp.text
+            try:
+                commands = json.loads(fragment)
+                if isinstance(commands, list):
+                    fragments = [
+                        str(item.get("data", ""))
+                        for item in commands
+                        if isinstance(item, dict) and item.get("command") == "insert"
+                    ]
+                    fragment = "".join(fragments) or fragment
+            except json.JSONDecodeError:
+                pass
+            before = len(hits)
+            _html_listing_collect_from_html(
+                fragment,
+                base_url=site_base,
+                link_selector=link_selector,
+                exclude=tuple(str(item) for item in scraping.get("link_exclude_substrings") or ()),
+                pattern=pattern,
+                query_terms=(),
+                match_in_url_only=False,
+                since_date=since_date,
+                until_date=until_date,
+                seen=seen,
+                hits=hits,
+                strict=_discovery_strict_window(scraping),
+            )
+            delta = len(hits) - before
+            added += delta
+            report.routes.append(f"views_ajax:{q}")
+            report.record_page(
+                url=search_url,
+                route=f"views_ajax:{q}",
+                status="ok",
+                urls_added=delta,
+            )
+        except Exception as exc:
+            report.record_page(
+                url=search_url,
+                route=f"views_ajax:{q}",
+                status="error",
+                error=str(exc)[:200],
+            )
+    return added
+
+
 def _drupal_fulltext(
     *,
     scraping: Mapping[str, Any],
@@ -1014,14 +1164,7 @@ def _drupal_fulltext(
     timeout: float,
     report: DiscoveryReport,
 ) -> tuple[list[SearchHit], DiscoveryReport]:
-    bases = (
-        scraping.get("drupal_fulltext_search_bases")
-        or scraping.get("drupal_search_bases")
-        or scraping.get("listing_urls")
-        or []
-    )
-    if isinstance(bases, str):
-        bases = [bases]
+    bases = _drupal_fulltext_route_bases(scraping)
     param = str(scraping.get("drupal_search_param", "search_api_fulltext")).strip()
     page_param = str(scraping.get("listing_page_param", "pagina")).strip() or "pagina"
     max_pages = int(scraping.get("listing_max_pages", 5))
@@ -1031,15 +1174,6 @@ def _drupal_fulltext(
     until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
     hits: list[SearchHit] = []
     seen: set[str] = set()
-    if scraping.get("listing_ignore_queries") and scraping.get("listing_urls"):
-        _merge_listing_supplement(
-            scraping=scraping,
-            queries=queries,
-            timeout=timeout,
-            hits=hits,
-            seen=seen,
-            report=report,
-        )
     routes_exhausted = True
     for search_base in bases:
         route = str(search_base).strip()
@@ -1090,8 +1224,12 @@ def _drupal_fulltext(
                             from modules.scrapers.core.playwright_html import fetch_page_html
 
                             wait_ms = int(scraping.get("playwright_wait_ms", 2500))
+                            wait_sel = str(scraping.get("playwright_wait_selector") or "").strip() or None
                             listing_html = fetch_page_html(
-                                listing_url, timeout=timeout, wait_ms=wait_ms
+                                listing_url,
+                                timeout=timeout,
+                                wait_ms=wait_ms,
+                                wait_selector=wait_sel,
                             )
                             http_status = "ok_playwright"
                 except Exception as exc:
@@ -1194,6 +1332,15 @@ def _drupal_fulltext(
     report.stop_reason = stop_reason or (
         "drupal_fulltext_exhausted" if report.routes_exhausted else "drupal_fulltext_cap"
     )
+    if scraping.get("drupal_views_ajax_search"):
+        _drupal_views_ajax_search_hits(
+            scraping=scraping,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+            seen=seen,
+            hits=hits,
+        )
     if not hits and scraping.get("drupal_site_search_fallback"):
         site_base = str(scraping.get("base_url", "")).rstrip("/")
         site_param = str(scraping.get("drupal_site_search_param", "s")).strip() or "s"

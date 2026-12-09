@@ -1,0 +1,45 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.25",
+  "generated_at": "2026-12-09T01:33:30-03:00",
+  "baseline_l2_head": "41915f21037d6dde2f02b01def123a312aadbcb6",
+  "baseline_harness_head": "e12a12688f8cf2430b1abf6fef98c3b98ab9a920",
+  "inventory_stamp": "20261209_012356",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "supervisor_legacy": "not_restored",
+  "promote_automatically": false,
+  "source_policy": {
+    "sabesp_noticias_suspended": true
+  },
+  "collection_highlights": {
+    "m5_b24_launcher": {
+      "log": "/tmp/fsl-b24-m5-firstpass6-20261209_000224.log",
+      "finished": "2026-12-08T23:58:59-03:00",
+      "exit": 0,
+      "jobs": 6,
+      "scope": "g1_economia 2024-Q4..2026-Q1 first_pass (monofonte — motivou --balance-sources)"
+    },
+    "valor_ap_balanced_batch": {
+      "log": "/tmp/fsl-b25-valor-ap-firstpass3-20261209_005936.log",
+      "exit": 0,
+      "jobs": 3,
+      "caps": "valor:2,agencia_publica:1"
+    },
+    "arsesp_ninja_batch": {
+      "log": "/tmp/fsl-b25-arsesp-ninja-20261209_011851.log",
+      "exit": 0,
+      "jobs": 4
+    }
+  },
+  "artifacts": {
+    "inventory": "docs/research_trail/full_recollection_inventory_b25_20261209_012356.json",
+    "inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b25_20261209_012356.json",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b25_recoleta_20261209_012356.json",
+    "live_agencia_brasil": "/tmp/fsl-live-agencia-brasil-b25-20261209_004930.log"
+  },
+  "gates": {
+    "pytest_offline": "454 passed, 7 skipped",
+    "audit_project": "146 OK",
+    "harness_run_gate": 0
+  }
+}

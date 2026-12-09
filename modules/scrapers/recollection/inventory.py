@@ -33,14 +33,16 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b23_20261208"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b25_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
+_REGULATORY_INSTITUTIONAL_SOURCES = frozenset({"arsesp", "cetesb", "mp_sp"})
 _PROVEN_STRUCTURAL = frozenset(
     {
         "journalistic_window_evidence_ok",
         "institutional_ri_document_complete",
+        "institutional_regulator_document_complete",
         "pdf_complete_sidecar",
     }
 )
@@ -261,6 +263,21 @@ def _row_integrity_basic(row: dict[str, str]) -> str:
     return "structurally_ok"
 
 
+def _row_integrity_proven_regulator(row: dict[str, str]) -> tuple[str, str | None]:
+    body = str(row.get("noticia") or "").strip()
+    title = str(row.get("titulo") or "").strip()
+    url = str(row.get("url") or "").lower()
+    if not body:
+        return "empty_body", None
+    if title and body == title and len(body) < 80:
+        return "institutional_regulator_meta_only", None
+    if ".pdf" in url or re.search(r"\b(delibera|decis[aã]o|auto de infra)\b", title, re.I):
+        return "institutional_regulator_document_complete", "regulator_native_deliberation"
+    if len(body) >= 80:
+        return "institutional_regulator_document_complete", "regulator_extracted_text"
+    return "institutional_regulator_unverified", None
+
+
 def _row_integrity_proven(
     *,
     source: str,
@@ -269,6 +286,8 @@ def _row_integrity_proven(
     ri_index: dict[str, dict[str, Any]],
     cvm_index: dict[str, list[dict[str, Any]]],
 ) -> tuple[str, str | None]:
+    if source in _REGULATORY_INSTITUTIONAL_SOURCES:
+        return _row_integrity_proven_regulator(row)
     body = str(row.get("noticia") or "")
     rid = str(row.get("id") or "").strip()
     body_sha = text_sha256_from_body(body) if body.strip() else None
@@ -960,6 +979,13 @@ def render_quality_report_md(payload: dict[str, Any], *, wave: str = "B.16") -> 
             "",
             "O arquivo `benchmark_inventory_individual_b14_20261208.json` reflete o benchmark "
             "de desenvolvimento (214 registros), **não** a recoleta `full_recollection_b11`.",
+            "",
+            "## Errata métricas CVM (B.25)",
+            "",
+            "Em `cvm_ipe`, a coluna **Comprovados** conta documentos com sidecar PDF íntegro "
+            "(p.ex. 896); **Pertinentes** aplica o filtro de alvo Sabesp na visão de campanha "
+            "(p.ex. 811). A diferença é pertinência, não falha de sidecar. O documento "
+            "984465 depende de OCR (`tesseract`) quando o texto não está no sidecar.",
             "",
         ]
     )

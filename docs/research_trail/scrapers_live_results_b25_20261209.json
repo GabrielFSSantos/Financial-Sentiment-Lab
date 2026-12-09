@@ -1,0 +1,19 @@
+{
+  "wave": "B.25",
+  "generated_at": "2026-12-09T01:25:00-03:00",
+  "env": {
+    "SCRAPERS_LIVE": "1",
+    "PLAYWRIGHT_BROWSERS_PATH": "~/.cache/ms-playwright"
+  },
+  "results": [
+    {
+      "node": "tests/test_scrapers_live_fronts_cd.py::test_fronts_cd_live_discovery_positive[agencia_brasil]",
+      "site": "agencia_brasil",
+      "window": ["2026-08-01", "2026-08-31"],
+      "pytest_exit": 1,
+      "log": "/tmp/fsl-live-agencia-brasil-b25-20261209_004930.log",
+      "records": 0,
+      "note": "Views AJAX + Playwright /search; sentinela ago/2026 não indexada em busca/sitemap"
+    }
+  ]
+}

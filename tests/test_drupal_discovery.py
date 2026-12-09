@@ -2,7 +2,7 @@
 
 from unittest.mock import patch
 
-from modules.scrapers.core.search import _drupal_fulltext
+from modules.scrapers.core.search import _drupal_fulltext, _drupal_fulltext_route_bases
 from modules.scrapers.schema.discovery import DiscoveryReport
 
 
@@ -10,6 +10,16 @@ def _page(links: list[str]) -> str:
     lis = "".join(f'<li><a href="{u}">t</a></li>' for u in links)
     next_link = '<a rel="next" href="?pagina=2">next</a>' if links else ""
     return f"<html><body><ul>{lis}</ul>{next_link}</body></html>"
+
+
+def test_drupal_fulltext_bases_ignore_listing_when_explicit_search_base():
+    scraping = {
+        "drupal_fulltext_search_bases": ["https://example.test/search"],
+        "listing_urls": ["https://example.test/meio-ambiente"],
+        "listing_ignore_queries": True,
+    }
+    bases = _drupal_fulltext_route_bases(scraping)
+    assert bases == ["https://example.test/search"]
 
 
 def test_drupal_continues_after_zero_add_page_with_later_hits():
