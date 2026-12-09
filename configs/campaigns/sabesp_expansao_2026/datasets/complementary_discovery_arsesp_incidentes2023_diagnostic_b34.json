@@ -1,0 +1,20 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "arsesp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "arsesp_official_index",
+  "execution_policy": "diagnostic_only",
+  "queried_at": "2026-12-09T19:30:00-03:00",
+  "query": "Relatório incidentes saneamento 2023 — publicação a confirmar",
+  "since": "2024-01-01",
+  "until": "2024-03-31",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "arsesp::2024-Q1::full_recollection_b11",
+  "limitations": [
+    "Manifesto diagnóstico: data 2024-02-01 era estimada no B.33 — fetch suspenso até publication_date comprovada.",
+    "Período de referência do relatório (2023) ≠ data de publicação."
+  ],
+  "discovered_urls": []
+}

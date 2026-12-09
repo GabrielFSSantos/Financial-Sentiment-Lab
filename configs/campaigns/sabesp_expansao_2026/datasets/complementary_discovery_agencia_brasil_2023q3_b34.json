@@ -1,0 +1,20 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T19:45:00-03:00",
+  "query": "site:agenciabrasil.ebc.com.br Sabesp 2023q3",
+  "since": "2023-07-01",
+  "until": "2023-09-30",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "agencia_brasil::2023-Q3::full_recollection_b11",
+  "limitations": [
+    "Janela sem URL editorial Sabesp confirmada na busca documentada B.34 (web + drupal_fulltext falhou: drupal_network_error).",
+    "execution_policy=diagnostic_only — registrar lacuna sem fingir recuperação."
+  ],
+  "discovered_urls": [],
+  "execution_policy": "diagnostic_only"
+}

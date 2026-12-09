@@ -21,6 +21,7 @@ from modules.scrapers.campaign.complementary_discovery import (
     normalize_url_entries,
     search_hit_from_complementary_entry,
     validate_complementary_manifest,
+    validate_complementary_manifest_for_execution,
     validate_complementary_run_id,
 )
 from modules.scrapers.campaign.loader import campaign_fingerprint, load_campaign, write_run_manifest
@@ -104,6 +105,11 @@ def main() -> int:
         default=(),
         help="URLs já materializadas — não repetir fetch complementar.",
     )
+    parser.add_argument(
+        "--allow-diagnostic-manifest",
+        action="store_true",
+        help="Permite manifesto marcado como diagnóstico (sem fetch de elegíveis).",
+    )
     args = parser.parse_args()
 
     if args.max_urls < 1:
@@ -115,6 +121,14 @@ def main() -> int:
     err = validate_complementary_manifest(manifest)
     if err:
         print(f"manifest_invalid:{err}", file=sys.stderr)
+        return 2
+
+    exec_err = validate_complementary_manifest_for_execution(
+        manifest,
+        allow_diagnostic=bool(args.allow_diagnostic_manifest),
+    )
+    if exec_err:
+        print(f"manifest_not_executable:{exec_err}", file=sys.stderr)
         return 2
 
     run_err = validate_complementary_run_id(args.run_id, manifest=manifest)

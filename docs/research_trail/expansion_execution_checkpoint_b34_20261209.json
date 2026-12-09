@@ -1,0 +1,45 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.34",
+  "generated_at": "2026-12-09T18:50:00-03:00",
+  "inventory_stamp": "20261209_183854",
+  "inventory_rules_version": "recollection_inventory_b33_20261209",
+  "l2_head_start": "77bdae732bf2165e680d3b9d20af17cc165a58e5",
+  "fixes": [
+    "validate_complementary_manifest_for_execution",
+    "manifest_b33_arsesp_window_blocked_pre_execution"
+  ],
+  "batches": {
+    "agencia_brasil_historical_b34": {
+      "quarters_executed": [
+        "2022q2",
+        "2022q3",
+        "2023q2",
+        "2023q4",
+        "2024q2",
+        "2024q3"
+      ],
+      "eligible_total": 9,
+      "log": "/tmp/fsl-b34-ab-runs.log"
+    },
+    "arsesp_b34": {
+      "runs": [
+        "wave_complementary_arsesp_2022q4_dl1270_b34_20261209",
+        "wave_complementary_arsesp_retificacao_diag_b34_20261209"
+      ],
+      "eligible": 0,
+      "log": "/tmp/fsl-b34-arsesp-dl1270.log"
+    },
+    "cvm_984465_pilot": {
+      "artifact": "docs/research_trail/cvm_984465_directed_recovery_b34_20261209.json",
+      "blocker": "tesseract_not_in_path"
+    }
+  },
+  "skipped": {
+    "ocr_system_install": "tesseract/pdftoppm ausentes — ver pdf_ocr_runtime_audit_b34_20261209.json",
+    "cetesb_fetch": "sem URL licenciamento comprovada",
+    "mpsp_fetch": "sem delta Playwright Liferay",
+    "sabesp_noticias": "suspensa B.33",
+    "ab_quarters_gap": ["2022q4", "2023q1", "2023q3", "2024q1", "2024q4"]
+  }
+}

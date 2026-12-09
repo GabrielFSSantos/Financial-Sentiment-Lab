@@ -1,0 +1,39 @@
+{
+  "schema_version": "cvm_directed_protocol_recovery_v1",
+  "wave": "B34",
+  "generated_at": "2026-12-09T18:37:15.159803-03:00",
+  "num_protocolo": "984465",
+  "stable_id": "ipe_01444324052022020447050828_2",
+  "quarantine_record_id": "quarantine_ipe_01444324052022020447050828_2",
+  "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+  "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=984465&numSequencia=509199&numVersao=2",
+  "refetch_same_bytes_as_prior_quarantine": null,
+  "prior_quarantine_raw_sha256": "fd9c08d1e026d750a06d4c8e8cc6680c695f641dc2f1832920f91cc6a0c20172",
+  "extraction_status": "partial",
+  "documental_text_len": 7803,
+  "text_sha256": "77a06ec4bbfd86431ced1b5449cf39fa973f133c471a42caaf9137173a7e2cb1",
+  "raw_sha256": "fd9c08d1e026d750a06d4c8e8cc6680c695f641dc2f1832920f91cc6a0c20172",
+  "page_count": 23,
+  "ocr_pages": [],
+  "ocr_requested": true,
+  "ocr_applied": false,
+  "ocr_runtime": {
+    "requested": true,
+    "tesseract_path": null,
+    "poppler_path": null,
+    "por_lang_available": null,
+    "blocker": "tesseract_not_in_path",
+    "ocr_can_run": false
+  },
+  "ocr_blocker": "tesseract_not_in_path",
+  "directed_eligible": false,
+  "directed_eligible_reason": "status=partial;scanned_pages=1;tesseract_not_in_path",
+  "page_23": {
+    "status": "scanned_likely",
+    "char_count": 0,
+    "note": "sem camada de texto"
+  },
+  "reintegrated_record_id": null,
+  "sidecar_path": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207/cvm_ipe_document_meta.jsonl",
+  "pdf_path": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/outputs/campaigns/sabesp_expansao_2026/cache/cvm_ipe/pdfs/ipe_01444324052022020447050828_2/fd9c08d1e026.pdf"
+}

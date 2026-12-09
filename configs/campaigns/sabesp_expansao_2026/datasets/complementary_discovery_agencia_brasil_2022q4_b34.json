@@ -1,0 +1,21 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "execution_policy": "diagnostic_only",
+  "queried_at": "2026-12-09T19:55:00-03:00",
+  "query": "site:agenciabrasil.ebc.com.br Sabesp 2022q4",
+  "since": "2022-10-01",
+  "until": "2022-12-31",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "agencia_brasil::2022-Q4::full_recollection_b11",
+  "limitations": [
+    "Janela 2022-Q4 sem URL editorial Sabesp com publication_date comprovada na busca documentada B.34.",
+    "Artigo agosto/2022 reclassificado para 2022-Q3; não forçar janela out-dez/2022.",
+    "execution_policy=diagnostic_only — lacuna registrada sem fetch."
+  ],
+  "discovered_urls": []
+}

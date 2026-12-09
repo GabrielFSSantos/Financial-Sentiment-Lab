@@ -1,0 +1,35 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "arsesp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "arsesp_official_index",
+  "queried_at": "2026-12-09T19:30:00-03:00",
+  "query": "Deliberação ARSESP 1270/2022 — tarifas saneamento Sabesp",
+  "since": "2022-10-01",
+  "until": "2022-10-31",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "arsesp::2022-Q4::full_recollection_b11",
+  "limitations": [
+    "Sucessor B.34: janela 2022-Q4 alinhada à hipótese publication_date 2022-10-28.",
+    "Manifesto histórico B.33 preservado; não repetir janela out/2023.",
+    "Não reprocessar os 5 candidatos provenientes de 2022-Q3 (ldl1282–1285, ldl1278)."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf",
+      "query": "Deliberação 1270/2022 Sabesp",
+      "rank": 1,
+      "publication_evidence": {
+        "date_iso": "2022-10-28",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "medium",
+        "evidence_url": "https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx",
+        "title_observed": "Deliberação ARSESP 1270/2022 — tarifas saneamento",
+        "limitations": "Data da deliberação conforme índice oficial; corpo PDF exige fetch."
+      }
+    }
+  ]
+}

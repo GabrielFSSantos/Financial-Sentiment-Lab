@@ -23,6 +23,13 @@ REQUIRED_TOP = (
 _EXPECTED_CAMPAIGN = "sabesp_expansao_2026"
 _EXPECTED_ROUND = "full_recollection_b11"
 _OPERATIONAL_UNTIL = date(2026, 12, 7)
+_CAMPAIGN_PLAN_START = date(2022, 5, 2)
+_QUARTER_JOB_RE = re.compile(r"::(\d{4})-Q([1-4])::")
+_ESTIMATED_LIMITATION_RE = re.compile(
+    r"estimad|hipótese|hipotese|requer conferência|requer conferencia|"
+    r"não comprov|nao comprov|publicação estimada|publicacao estimada|apenas índice|apenas indice",
+    re.IGNORECASE,
+)
 _ALLOWED_DOMAINS: dict[str, frozenset[str]] = {
     "agencia_brasil": frozenset({"agenciabrasil.ebc.com.br", "agenciabrasil.ebc.com.br."}),
     "cetesb": frozenset(
@@ -129,6 +136,125 @@ def validate_complementary_run_id(run_id: str, *, manifest: Mapping[str, Any]) -
     rid = str(run_id or "").strip()
     if not rid or not _RUN_ID_RE.match(rid):
         return "run_id_invalid"
+    return None
+
+
+def manifest_is_diagnostic_only(doc: Mapping[str, Any]) -> bool:
+    policy = str(doc.get("execution_policy") or "").strip().lower()
+    if policy in {"diagnostic_only", "diagnosis_only", "documented_diagnosis_only"}:
+        return True
+    if str(doc.get("provider") or "").strip() == "documented_diagnosis_only":
+        return True
+    blob = " ".join(str(x) for x in (doc.get("limitations") or []))
+    lowered = blob.lower()
+    if "não autoriza fetch" in lowered or "nao autoriza fetch" in lowered:
+        if "diagnóstico" in lowered or "diagnostico" in lowered:
+            return True
+    if policy == "diagnostic_only":
+        return True
+    return False
+
+
+def publication_limitations_suggest_estimate(*parts: str) -> bool:
+    text = " ".join(p for p in parts if p).strip()
+    if not text:
+        return False
+    return bool(_ESTIMATED_LIMITATION_RE.search(text))
+
+
+def _quarter_date_bounds(year: int, quarter: int) -> tuple[date, date]:
+    starts = {1: (1, 1), 2: (4, 1), 3: (7, 1), 4: (10, 1)}
+    ends = {1: (3, 31), 2: (6, 30), 3: (9, 30), 4: (12, 31)}
+    sm, sd = starts[quarter]
+    em, ed = ends[quarter]
+    since = date(year, sm, sd)
+    until = date(year, em, ed)
+    if since < _CAMPAIGN_PLAN_START and year == 2022 and quarter == 2:
+        since = _CAMPAIGN_PLAN_START
+    return since, until
+
+
+def backlog_job_quarter_window(job_id: str) -> tuple[date, date] | None:
+    m = _QUARTER_JOB_RE.search(str(job_id or ""))
+    if not m:
+        return None
+    return _quarter_date_bounds(int(m.group(1)), int(m.group(2)))
+
+
+def _entry_dict(item: Any, doc: Mapping[str, Any]) -> dict[str, Any] | None:
+    if isinstance(item, str):
+        return {"url": item.strip(), "query": doc.get("query")}
+    if isinstance(item, dict):
+        row = dict(item)
+        row.setdefault("query", doc.get("query"))
+        return row
+    return None
+
+
+def validate_complementary_manifest_for_execution(
+    doc: Mapping[str, Any],
+    *,
+    allow_diagnostic: bool = False,
+) -> str | None:
+    """Validação pré-execução: janela, evidência temporal e política diagnóstica."""
+    err = validate_complementary_manifest(doc)
+    if err:
+        return err
+    if manifest_is_diagnostic_only(doc):
+        if allow_diagnostic:
+            return None
+        return "manifest_diagnostic_only_not_executable"
+    urls = doc.get("discovered_urls") or []
+    if not urls:
+        return "discovered_urls_empty_for_execution"
+    since_d = _parse_iso_date(str(doc.get("since") or ""))
+    until_d = _parse_iso_date(str(doc.get("until") or ""))
+    if since_d is None or until_d is None:
+        return "window_invalid"
+    job_window = backlog_job_quarter_window(str(doc.get("backlog_job_id") or ""))
+    from modules.scrapers.schema.complementary_evidence import (
+        NON_PUBLICATION_DATE_KINDS,
+        complementary_index_evidence_from_entry,
+    )
+
+    for idx, item in enumerate(urls):
+        entry = _entry_dict(item, doc)
+        if entry is None:
+            return f"url_entry_invalid_at_{idx}"
+        mode = str(entry.get("recovery_mode") or doc.get("recovery_mode") or "").strip().lower()
+        if mode == "diagnostic_fetch":
+            continue
+        ev = complementary_index_evidence_from_entry(entry)
+        block = entry.get("publication_evidence")
+        lim_parts = []
+        if isinstance(block, dict):
+            lim_parts.append(str(block.get("limitations") or ""))
+        lim_parts.append(str(entry.get("limitations") or ""))
+        if ev and ev.limitations:
+            lim_parts.append(ev.limitations)
+        if publication_limitations_suggest_estimate(*lim_parts):
+            if ev and ev.transports_publication_day():
+                return f"estimated_publication_not_executable_at_{idx}"
+        if ev is None:
+            return f"publication_evidence_missing_at_{idx}"
+        kind = (ev.date_kind or "unknown_date").strip()
+        if kind in NON_PUBLICATION_DATE_KINDS and kind != "unknown_date":
+            return f"non_publication_date_kind_at_{idx}"
+        if not ev.transports_publication_day():
+            return f"publication_evidence_insufficient_at_{idx}"
+        pub_d = _parse_iso_date(ev.date_iso)
+        if pub_d is None:
+            return f"publication_date_invalid_at_{idx}"
+        if pub_d > _OPERATIONAL_UNTIL:
+            return f"publication_beyond_operational_cutoff_at_{idx}"
+        if pub_d < _CAMPAIGN_PLAN_START:
+            return f"publication_before_campaign_plan_at_{idx}"
+        if not (since_d <= pub_d <= until_d):
+            return f"publication_outside_manifest_window_at_{idx}"
+        if job_window is not None:
+            jq0, jq1 = job_window
+            if not (jq0 <= pub_d <= jq1):
+                return f"publication_incompatible_with_backlog_job_at_{idx}"
     return None
 
 

@@ -42,6 +42,13 @@ def recovery_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
                 "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2025-10/fixture-b31",
                 "query": "fixture",
                 "rank": 1,
+                "publication_evidence": {
+                    "date_iso": "2025-10-20",
+                    "date_kind": "publication_date",
+                    "precision": "day",
+                    "confidence": "medium",
+                    "limitations": "Fixture de teste com data confirmada.",
+                },
             }
         ],
     }

@@ -1,0 +1,10 @@
+{
+  "wave": "B.34",
+  "generated_at": "2026-12-09T20:10:00-03:00",
+  "jobs_total": 266,
+  "never_attempted": 81,
+  "queued": 168,
+  "queued_with_zero_attempts": 81,
+  "queued_with_stable_attempt_artifacts": 87,
+  "note": "queued_with_zero_attempts != never_attempted quando h\u00e1 jobs exited+queued em outras fontes"
+}

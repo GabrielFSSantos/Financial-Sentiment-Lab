@@ -1,0 +1,46 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T19:45:00-03:00",
+  "query": "site:agenciabrasil.ebc.com.br Sabesp 2024q2",
+  "since": "2024-04-01",
+  "until": "2024-06-30",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "agencia_brasil::2024-Q2::full_recollection_b11",
+  "limitations": [
+    "URLs observadas em índice público (busca web documentada B.34); corpo exige fetch editorial.",
+    "Não repetir candidatos já materializados em runs B.28–B.33 salvo correção fundamentada."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+      "query": "Sabesp",
+      "rank": 1,
+      "publication_evidence": {
+        "date_iso": "2024-04-18",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "medium",
+        "title_observed": "Vereadores de SP aprovam 1ª votação da privatização da Sabesp",
+        "limitations": "Data Publicado em 17/04/2024 conforme página editorial."
+      }
+    },
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-06/oferta-publica-de-acoes-da-sabesp-e-aberta",
+      "query": "Sabesp",
+      "rank": 2,
+      "publication_evidence": {
+        "date_iso": "2024-06-22",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "medium",
+        "title_observed": "Oferta pública de ações da Sabesp é aberta",
+        "limitations": "Data Publicado em 21/06/2024 conforme página editorial."
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "wave": "B.34",
+  "generated_at": "2026-12-09T19:50:00-03:00",
+  "diagnose": {
+    "requested": true,
+    "tesseract_path": null,
+    "poppler_path": null,
+    "por_lang_available": null,
+    "blocker": "tesseract_not_in_path",
+    "ocr_can_run": false
+  },
+  "human_install_hint": "sudo apt-get install -y tesseract-ocr tesseract-ocr-por poppler-utils"
+}

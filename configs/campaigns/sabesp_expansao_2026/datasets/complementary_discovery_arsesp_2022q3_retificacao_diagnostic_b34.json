@@ -1,0 +1,35 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "arsesp",
+  "discovery_mode": "complementary_discovery",
+  "provider": "arsesp_official_index",
+  "queried_at": "2026-12-09T19:30:00-03:00",
+  "query": "Retificação deliberação 1278/2022 — diagnóstico temporal",
+  "since": "2022-09-01",
+  "until": "2022-09-30",
+  "campaign_revision": "b34_20261209",
+  "backlog_job_id": "arsesp::2022-Q3::full_recollection_b11",
+  "recovery_mode": "diagnostic_fetch",
+  "limitations": [
+    "Recuperação diagnóstica: index_date não admite publicação (B.33).",
+    "Objetivo: obter corpo PDF e evidência de publicação da retificação."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf",
+      "query": "Retificação deliberação 1278/2022",
+      "rank": 1,
+      "recovery_mode": "diagnostic_fetch",
+      "publication_evidence": {
+        "date_iso": "2022-09-15",
+        "date_kind": "index_date",
+        "precision": "day",
+        "confidence": "low",
+        "title_observed": "Retificação deliberação 1278/2022",
+        "limitations": "Hipótese de índice — não usar como data de publicação."
+      }
+    }
+  ]
+}
