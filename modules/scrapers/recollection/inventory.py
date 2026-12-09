@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b26_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b27_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -45,6 +45,7 @@ _PROVEN_STRUCTURAL = frozenset(
         "journalistic_window_evidence_ok",
         "institutional_ri_document_complete",
         "institutional_regulator_document_complete",
+        "institutional_regulator_html_complete",
         "pdf_complete_sidecar",
     }
 )
@@ -284,6 +285,12 @@ def _row_integrity_proven_regulator(
     )
     status = structural_status_from_regulator_sidecar(meta)
     if meta is not None:
+        sidecar_path = str(meta.get("_sidecar_path") or "").strip()
+        sidecar_run = str(meta.get("_sidecar_run_id") or "").strip()
+        if sidecar_path:
+            link = f"{link}|sidecar={sidecar_path}"
+        if sidecar_run and sidecar_run != run_id:
+            link = f"{link}|sidecar_run={sidecar_run}"
         return status, link
     if link == "sidecar_missing":
         return "institutional_regulator_unverified", link

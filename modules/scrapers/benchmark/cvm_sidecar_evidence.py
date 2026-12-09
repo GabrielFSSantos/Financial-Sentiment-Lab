@@ -207,16 +207,39 @@ def link_csv_row_to_sidecar(
     return chosen, method
 
 
+def _regulator_sidecar_evidence_complete(meta: dict[str, Any]) -> bool:
+    """PDF ou HTML institucional: extração completa + hashes alinhados ao contrato B.27."""
+    ext = meta.get("extraction") or {}
+    st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
+    if st != "complete":
+        return False
+    raw_sha = str(meta.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
+    text_sha = str(meta.get("text_sha256") or ext.get("text_sha256") or "").strip()
+    if not raw_sha or not text_sha:
+        return False
+    content_type = str(ext.get("content_type") or meta.get("content_type") or "").lower()
+    if "html" in content_type:
+        return True
+    page_count = int(ext.get("page_count") or meta.get("page_count") or 0)
+    return page_count >= 1
+
+
 def structural_status_from_regulator_sidecar(meta: dict[str, Any] | None) -> str:
-    """Mapeia sidecar document_meta institucional para status do inventário B.26+."""
+    """Mapeia sidecar document_meta institucional para status do inventário B.27+."""
     if not meta:
         return "institutional_regulator_unverified"
-    status = structural_status_from_sidecar(meta)
-    if status == "pdf_complete_sidecar":
-        return "institutional_regulator_document_complete"
-    if status == "pdf_sidecar_unlinked":
-        return "institutional_regulator_unverified"
-    return status
+    base = structural_status_from_sidecar(meta)
+    if base != "pdf_complete_sidecar":
+        if base == "pdf_sidecar_unlinked":
+            return "institutional_regulator_unverified"
+        return base
+    if not _regulator_sidecar_evidence_complete(meta):
+        return "institutional_regulator_sidecar_incomplete"
+    ext = meta.get("extraction") or {}
+    content_type = str(ext.get("content_type") or meta.get("content_type") or "").lower()
+    if "html" in content_type:
+        return "institutional_regulator_html_complete"
+    return "institutional_regulator_document_complete"
 
 
 def structural_status_from_sidecar(meta: dict[str, Any] | None) -> str:
@@ -237,7 +260,11 @@ def structural_status_from_sidecar(meta: dict[str, Any] | None) -> str:
     ext = meta.get("extraction") or {}
     st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
     if st == "complete":
-        return "pdf_complete_sidecar"
+        raw_sha = str(meta.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
+        text_sha = str(meta.get("text_sha256") or ext.get("text_sha256") or "").strip()
+        if raw_sha and text_sha:
+            return "pdf_complete_sidecar"
+        return "pdf_sidecar_incomplete_hashes"
     if st in {"partial", "ocr_pending"}:
         return "pdf_partial_sidecar"
     if st:

@@ -1,0 +1,60 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.27",
+  "generated_at": "2026-12-09T03:56:30-03:00",
+  "baseline_l2_head": "ea2c9002eafc828fbd853576c22732edcc8713b7",
+  "baseline_harness_head": "f444127b807c3003e2010d58ed849c276abb2e44",
+  "inventory_stamp": "20261209_035343",
+  "inventory_rules_version": "recollection_inventory_b27_20261209",
+  "backlog_path": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json",
+  "supervisor_legacy": "not_restored",
+  "promote_automatically": false,
+  "source_policy": {
+    "sabesp_noticias_suspended": true
+  },
+  "collection_highlights": {
+    "m1_g1_2026q234": {
+      "launcher_pid": 395144,
+      "log": "/tmp/fsl-b27-m1-g1-2026q234-20261209_025306.log",
+      "finished_approx": "2026-12-09T03:27:26-03:00",
+      "jobs": [
+        "g1_economia::2026-Q2::full_recollection_b11",
+        "g1_economia::2026-Q3::full_recollection_b11",
+        "g1_economia::2026-Q4::full_recollection_b11"
+      ],
+      "coverage": "discovery_incomplete (dados novos materializados; matriz Q4 clipada até 2026-12-07)"
+    },
+    "m1_ninja_2023q3": {
+      "log": "/tmp/fsl-b27-m1-ninja-2023q3-20261209_032741.log",
+      "coverage": "no_candidates_found"
+    },
+    "m3_cetesb_2025q3": {
+      "log": "/tmp/fsl-b27-m3-cetesb-2025q3-20261209_032755.log",
+      "routes_note": "repositorio.cetesb.sp.gov.br + busca portal (configs/scrapers_expansion.yaml)"
+    },
+    "m4_mp_sp_2025q2": {
+      "log": "/tmp/fsl-b27-m4-mpsp-2025q2-20261209_033005.log"
+    },
+    "m7_valor_ap": {
+      "log": "/tmp/fsl-b27-m7-valor-ap-20261209_033153.log",
+      "balance": "valor:2,agencia_publica:1,max-jobs=6"
+    },
+    "m5_live_agencia_brasil": {
+      "log": "/tmp/fsl-live-agencia-brasil-b27-20261209_025520.log",
+      "pytest_exit": 1,
+      "code_change": "drupal Views AJAX: paginar com pager mesmo quando delta==0"
+    }
+  },
+  "artifacts": {
+    "inventory": "docs/research_trail/full_recollection_inventory_b27_20261209_035343.json",
+    "inventory_summary": "docs/research_trail/full_recollection_inventory_summary_b27_20261209_035343.json",
+    "quality_report": "docs/research_trail/full_recollection_quality_report_b27_20261209_035343.md",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b27_recoleta_20261209_035343.json",
+    "coverage_report": "docs/research_trail/global_coverage_report_b27_recoleta_20261209_035343.md"
+  },
+  "gates": {
+    "pytest_offline": "458 passed, 7 skipped, 25 deselected",
+    "audit_project": "146 OK",
+    "harness_run_gate": 0
+  }
+}

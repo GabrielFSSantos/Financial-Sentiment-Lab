@@ -1177,9 +1177,8 @@ def _drupal_views_ajax_search_hits(
                         status="ok",
                         urls_added=delta,
                     )
-                    if delta == 0 and page > 0:
-                        break
-                    if not _drupal_pager_has_next(fragment, page_idx=page, page_param="page"):
+                    has_next = _drupal_pager_has_next(fragment, page_idx=page, page_param="page")
+                    if not has_next:
                         if page == 0 and delta == 0:
                             continue
                         break

@@ -152,3 +152,73 @@ def test_link_without_url_date_passes_window_filter() -> None:
     since = date(2023, 11, 1)
     until = date(2023, 11, 30)
     assert _link_in_date_window(link, since_date=since, until_date=until)
+
+
+def test_drupal_views_ajax_pagination_ignores_zero_delta_when_pager_has_next() -> None:
+    """Página sem URLs novas não deve encerrar se o pager ainda indica próxima (B.27)."""
+    from modules.scrapers.core.search import DiscoveryReport, _drupal_views_ajax_search_hits
+
+    page_html = [
+        '<div><a href="/noticia/a">A</a><a href="?page=1">next</a></div>',
+        '<div><a href="/noticia/duplicate-a">A dup</a><a href="/noticia/b">B</a></div>',
+    ]
+    call_pages: list[int] = []
+
+    def fake_collect(*, page: int, **kwargs):
+        call_pages.append(page)
+        return page_html[min(page, len(page_html) - 1)]
+
+    hits: list = []
+    seen: set[str] = set()
+    scraping = {
+        "base_url": "https://agenciabrasil.ebc.com.br",
+        "link_selector": "a[href*='/noticia/']",
+        "drupal_views_ajax_max_pages": 4,
+    }
+    bootstrap = """<!doctype html><html><body>
+    <script type="application/json" data-drupal-selector="drupal-settings-json">
+    {"views":{"ajaxViews":{"v1":{"view_name":"search","view_dom_id":"v1"}}},"ajaxPageState":{}}
+    </script></body></html>"""
+    report = DiscoveryReport(strategy="drupal_views_ajax", queries=("Sabesp",))
+
+    mock_session = MagicMock()
+    mock_session.get.return_value = MagicMock(text=bootstrap, raise_for_status=MagicMock())
+
+    with (
+        patch("requests.Session", return_value=mock_session),
+        patch("modules.scrapers.core.search._drupal_parse_settings") as parse_settings,
+        patch("modules.scrapers.core.search._drupal_views_ajax_collect_page", side_effect=fake_collect),
+    ):
+        parse_settings.return_value = {
+            "views": {"ajaxViews": {"v1": {"view_name": "search", "view_dom_id": "v1"}}},
+            "ajaxPageState": {},
+        }
+        added = _drupal_views_ajax_search_hits(
+            scraping=scraping,
+            queries=("Sabesp",),
+            timeout=5.0,
+            report=report,
+            seen=seen,
+            hits=hits,
+        )
+    assert added >= 1
+    assert 0 in call_pages and 1 in call_pages
+
+
+def test_regulator_html_sidecar_complete_fixture() -> None:
+    from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+        structural_status_from_regulator_sidecar,
+    )
+
+    meta = {
+        "raw_sha256": "a" * 64,
+        "text_sha256": "b" * 64,
+        "extraction": {
+            "extraction_status": "complete",
+            "content_type": "text/html",
+            "page_count": 0,
+            "raw_sha256": "a" * 64,
+            "text_sha256": "b" * 64,
+        },
+    }
+    assert structural_status_from_regulator_sidecar(meta) == "institutional_regulator_html_complete"

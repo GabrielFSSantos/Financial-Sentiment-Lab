@@ -5,7 +5,16 @@ from modules.scrapers.benchmark.cvm_sidecar_evidence import structural_status_fr
 
 
 def test_structural_complete_from_sidecar_eligible() -> None:
-    meta = {"extraction": {"extraction_status": "complete"}}
+    meta = {
+        "raw_sha256": "a" * 64,
+        "text_sha256": "b" * 64,
+        "extraction": {
+            "extraction_status": "complete",
+            "raw_sha256": "a" * 64,
+            "text_sha256": "b" * 64,
+            "page_count": 2,
+        },
+    }
     assert structural_status_from_sidecar(meta) == "pdf_complete_sidecar"
     decision = assess_automated_eligibility(
         source="cvm_ipe",
