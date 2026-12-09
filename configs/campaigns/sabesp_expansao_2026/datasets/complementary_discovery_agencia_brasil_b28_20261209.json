@@ -1,0 +1,28 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T05:00:00-03:00",
+  "query": "site:agenciabrasil.ebc.com.br Sabesp (privatização OR saneamento OR tarifa)",
+  "since": "2025-07-01",
+  "until": "2026-03-31",
+  "limitations": [
+    "URLs obtidas por pesquisa pública documentada; não comprova exaustividade das rotas nativas.",
+    "Snippets do índice não são conteúdo documental; recuperação exige fetch na origem."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/apos-privatizacao-sabesp-registra-mais-receita-demissoes-e-vazamentos",
+      "query": "site:agenciabrasil.ebc.com.br Sabesp privatização 2025",
+      "rank": 1
+    },
+    {
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-03/pedido-de-destaque-de-fux-adia-julgamento-sobre-privatizacao-da-sabesp",
+      "query": "site:agenciabrasil.ebc.com.br Sabesp privatização STF",
+      "rank": 2
+    }
+  ]
+}

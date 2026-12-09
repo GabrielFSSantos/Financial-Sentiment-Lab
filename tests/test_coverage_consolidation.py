@@ -174,6 +174,42 @@ def test_quarter_three_months_two_complete_one_missing() -> None:
     assert cov == "partial_window_coverage"
 
 
+def test_ninja_2023q3_mixed_months_with_csv_is_discovery_incomplete() -> None:
+    """Jul/set positivos + ago observado zero + 3 registros lógicos → não é ausência trimestral."""
+    entries = [
+        _cell("midia_ninja", "2023-07-01", "2023-07-31", "complete_for_defined_routes"),
+        _cell("midia_ninja", "2023-08-01", "2023-08-31", "no_candidates_found"),
+        _cell("midia_ninja", "2023-09-01", "2023-09-30", "complete_for_defined_routes"),
+    ]
+    cov = consolidate_quarter_job_coverage(
+        entries, cells_expected=3, csv_persisted_in_window=3
+    )
+    assert cov == "discovery_incomplete"
+    assert disposition_for_coverage(cov) == "needs_retry"
+
+
+def test_two_subintervals_same_calendar_month_count_once() -> None:
+    entries = [
+        _cell("x", "2023-08-01", "2023-08-15", "complete_for_defined_routes"),
+        _cell("x", "2023-08-16", "2023-08-31", "no_candidates_found"),
+        _cell("x", "2023-09-01", "2023-09-30", "complete_for_defined_routes"),
+    ]
+    cov = consolidate_quarter_job_coverage(entries, cells_expected=3, csv_persisted_in_window=0)
+    assert cov == "partial_window_coverage"
+
+
+def test_assess_midia_ninja_2023q3_fixture() -> None:
+    r = assess_run_coverage(
+        run_id="wave_cand_full_recollection_b11_midia_ninja_2023q3_20261207",
+        source="midia_ninja",
+        since="2023-07-01",
+        until="2023-09-30",
+        exit_code=0,
+        cells_expected=3,
+    )
+    assert r["coverage_state"] == "discovery_incomplete"
+
+
 def test_q2_real_runs_complete_after_fix() -> None:
     """Runs B.8 existentes no disco — não recoletar se células completas."""
     r = assess_run_coverage(

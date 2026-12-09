@@ -393,7 +393,7 @@ sites:
       playwright_max_pages: 3
       playwright_page_param: paged
       playwright_wait_ms: 4000
-      body_selector: "article p, .entry-content p"
+      body_selector: "article p, .entry-content p, .elementor-widget-theme-post-content p, .single-post p"
       search_queries:
         - Sabesp
 

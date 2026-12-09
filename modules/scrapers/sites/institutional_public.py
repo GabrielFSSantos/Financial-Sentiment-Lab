@@ -44,7 +44,232 @@ class InstitutionalPublicScraper(SiteScraper):
                 )
         except Exception:
             pass
-        return super()._fetch_article(hit, **kwargs)
+        return self._fetch_html_institutional(hit, article_url=article_url, **kwargs)
+
+    def _fetch_html_institutional(self, hit: SearchHit, *, article_url: str, **kwargs):
+        from modules.scrapers.core.http import fetch_text, sleep
+        from modules.scrapers.core.html import extract_paragraphs, extract_title, parse_html
+        from modules.scrapers.pipeline.state import is_url_seen
+        from modules.scrapers.schema.csv import normalize_url
+        from modules.scrapers.schema.outcomes import ScrapeOutcome
+
+        since_date = kwargs["since_date"]
+        until_date = kwargs["until_date"]
+        min_chars = kwargs["min_chars"]
+        seen_urls = kwargs["seen_urls"]
+        state = kwargs.get("state")
+        url_attempts = kwargs.get("url_attempts")
+        search_query_label = kwargs.get("search_query_label", "")
+        timeout = float(kwargs.get("timeout", 30.0))
+
+        def _log(outcome: ScrapeOutcome, detail: str, record_id: str | None = None):
+            if url_attempts is None:
+                return
+            from modules.scrapers.schema.outcomes import ScrapeAttempt
+
+            url_attempts.append(
+                ScrapeAttempt(
+                    url=article_url,
+                    site_key=self.site.key,
+                    outcome=outcome,
+                    record_id=record_id,
+                    query=search_query_label or None,
+                    detail=detail,
+                )
+            )
+
+        normalized = normalize_url(article_url)
+        if not normalized or normalized in seen_urls:
+            _log(ScrapeOutcome.DUPLICATE, "seen_in_run")
+            return None, "reject"
+        if state is not None and is_url_seen(state, normalized):
+            _log(ScrapeOutcome.DUPLICATE, "seen_in_state")
+            return None, "reject"
+
+        try:
+            article_html = fetch_text(article_url, timeout=timeout)
+            raw = article_html.encode("utf-8")
+        except Exception as exc:
+            _log(ScrapeOutcome.FETCH_ERROR, str(exc)[:240])
+            return None, "operational"
+        sleep(float(kwargs.get("delay", 2.0)))
+        _skip = {
+            "since_date",
+            "until_date",
+            "min_chars",
+            "seen_urls",
+            "state",
+            "url_attempts",
+            "search_query_label",
+            "timeout",
+            "delay",
+        }
+        rest = {k: v for k, v in kwargs.items() if k not in _skip}
+        return self._finalize_html_record(
+            hit,
+            article_url=article_url,
+            html=article_html,
+            raw=raw,
+            normalized=normalized,
+            seen_urls=seen_urls,
+            since_date=since_date,
+            until_date=until_date,
+            min_chars=min_chars,
+            url_attempts=url_attempts,
+            search_query_label=search_query_label,
+            **rest,
+        )
+
+    def _finalize_html_record(
+        self,
+        hit,
+        *,
+        article_url: str,
+        html: str,
+        raw: bytes,
+        normalized: str,
+        seen_urls: set[str],
+        since_date,
+        until_date,
+        min_chars: int,
+        url_attempts,
+        search_query_label: str,
+        **kwargs,
+    ):
+        from modules.scrapers.core.html import extract_paragraphs, extract_title, parse_html
+        from modules.scrapers.schema.outcomes import ScrapeOutcome
+
+        body_selector = str(
+            self.scraping.get(
+                "body_selector",
+                "article p, .content-text__container p, .mc-article-body p",
+            )
+        )
+        soup = parse_html(html)
+        title = extract_title(soup) or hit.title
+        body = extract_paragraphs(soup, body_selector)
+        combined = f"{title} {body}".strip()
+        if len(combined) < min_chars:
+            if url_attempts is not None:
+                from modules.scrapers.schema.outcomes import ScrapeAttempt
+
+                url_attempts.append(
+                    ScrapeAttempt(
+                        url=article_url,
+                        site_key=self.site.key,
+                        outcome=ScrapeOutcome.BODY_MISSING,
+                        query=search_query_label or None,
+                        detail=f"min_chars={min_chars}",
+                    )
+                )
+            return None, "reject"
+
+        temporal = resolve_institutional_publication(
+            url=article_url,
+            hit_published=hit.published or "",
+            since_date=since_date,
+            until_date=until_date,
+        )
+        parsed_date = temporal.publication_iso if temporal.precision == "day" else ""
+        if not parsed_date:
+            parsed_date = self._extract_date(soup, article_url, until_date) or hit.published or ""
+        if not parsed_date:
+            return None, "reject"
+        article_date = datetime.strptime(parsed_date[:10], "%Y-%m-%d").date()
+        if article_date < since_date or article_date > until_date:
+            return None, "reject"
+
+        matches = self._entity_runtime.match_entities(combined)
+        if not matches:
+            return None, "reject"
+        entity = matches[0]
+        if entity.company == PENDING_COMPANY:
+            return None, "reject"
+
+        body_text = (body or combined).strip()
+        text_sha = hashlib.sha256(body_text.encode("utf-8")).hexdigest()
+        campaign = str(self.scraping.get("campaign_id", "sabesp_expansao_2026"))
+        run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()
+        from modules.scrapers import PROJECT_ROOT
+        from modules.scrapers.core.cvm_ipe_catalog import persist_raw_bytes
+        from modules.scrapers.schema.document_meta import append_document_meta, resolve_sidecar_path
+
+        stable = f"html_{hashlib.sha256(article_url.encode()).hexdigest()[:20]}"
+        cache_dir = Path(
+            str(
+                self.scraping.get(
+                    "cache_dir",
+                    f"outputs/campaigns/{campaign}/cache/{self.site.key}",
+                )
+            )
+        )
+        stored = persist_raw_bytes(
+            PROJECT_ROOT / cache_dir,
+            stable_id=stable,
+            payload=raw,
+            source_url=article_url,
+        )
+        sidecar = resolve_sidecar_path(
+            campaign=campaign,
+            site_key=self.site.key,
+            scraping=self.scraping,
+            defaults=self.defaults,
+        )
+        seen_urls.add(normalized)
+        digest = hashlib.sha256(normalized.encode()).hexdigest()[:12]
+        record_id = f"{self.site.key}_{digest}"
+        fonte = str(self.scraping.get("fonte") or self.site.display_name)
+        record = {
+            "id": record_id,
+            "data": parsed_date[:10],
+            "empresa": entity.company,
+            "setor": entity.sector,
+            "ticker": entity.ticker,
+            "titulo": (title or "").strip() or "(título não confirmado)",
+            "noticia": body_text,
+            "fonte": fonte,
+            "url": article_url,
+        }
+        append_document_meta(
+            sidecar,
+            record_id,
+            {
+                "raw_sha256": stored.raw_sha256,
+                "text_sha256": text_sha,
+                "extraction": {
+                    "extraction_status": "complete",
+                    "content_type": "text/html; charset=utf-8",
+                    "raw_sha256": stored.raw_sha256,
+                    "text_sha256": text_sha,
+                    "page_count": 0,
+                },
+                "discovery_published": hit.published,
+                "temporal": {
+                    "precision": temporal.precision,
+                    "evidence": temporal.evidence,
+                    "publication_iso": temporal.publication_iso,
+                },
+                "html_cache_path": str(stored.path),
+            },
+            run_id=run_id or None,
+        )
+        if url_attempts is not None:
+            from modules.scrapers.schema.outcomes import ScrapeAttempt
+
+            url_attempts.append(
+                ScrapeAttempt(
+                    url=article_url,
+                    site_key=self.site.key,
+                    outcome=ScrapeOutcome.ELIGIBLE,
+                    record_id=record_id,
+                    query=search_query_label or None,
+                    detail="html_institutional_complete",
+                )
+            )
+        from modules.scrapers.core.http import sleep
+
+        sleep(float(kwargs.get("delay", 2.0)))
+        return record, "ok"
 
     def _sniff_binary_article(self, hit: SearchHit, *, article_url: str, **kwargs):
         timeout = float(kwargs.get("timeout", 30.0))

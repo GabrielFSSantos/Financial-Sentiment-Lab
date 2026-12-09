@@ -136,6 +136,16 @@ def _month_window_keys(entries: list[Mapping[str, Any]]) -> set[str]:
     return keys
 
 
+def _calendar_month_keys(entries: list[Mapping[str, Any]]) -> set[str]:
+    """Mês civil (YYYY-MM) — dois subintervalos no mesmo mês contam uma vez."""
+    keys: set[str] = set()
+    for entry in entries:
+        month = str(entry.get("since") or "")[:7]
+        if len(month) == 7 and month[4] == "-":
+            keys.add(month)
+    return keys
+
+
 def _status_set(entries: list[Mapping[str, Any]]) -> set[str]:
     return {cell_coverage_status(e) for e in entries}
 
@@ -165,7 +175,7 @@ def consolidate_quarter_job_coverage(
     """Cobertura agregada trimestral — exige um mês distinto por célula esperada."""
     if not entries:
         return "evidence_missing"
-    month_keys = _month_window_keys(entries)
+    month_keys = _calendar_month_keys(entries)
     expected = int(cells_expected or 0) or len(month_keys)
     months_present = len(month_keys)
     statuses = _status_set(entries)
@@ -214,6 +224,16 @@ def consolidate_quarter_job_coverage(
             and COVERAGE_RECOVERY_INCOMPLETE not in statuses
         ):
             return SCOPE_VERIFIED_COMPLETE
+        if COVERAGE_COMPLETE_ROUTES in statuses and COVERAGE_NO_CANDIDATES in statuses:
+            return COVERAGE_DISCOVERY_INCOMPLETE
+        if COVERAGE_COMPLETE_ROUTES in statuses and (
+            COVERAGE_DISCOVERY_INCOMPLETE in statuses
+            or COVERAGE_RECOVERY_INCOMPLETE in statuses
+        ):
+            return COVERAGE_RECOVERY_INCOMPLETE
+    if (csv_persisted_in_window or 0) > 0 and base == COVERAGE_NO_CANDIDATES:
+        if COVERAGE_COMPLETE_ROUTES in statuses:
+            return COVERAGE_DISCOVERY_INCOMPLETE
     return base
 
 

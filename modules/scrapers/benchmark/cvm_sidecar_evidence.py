@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -207,6 +208,38 @@ def link_csv_row_to_sidecar(
     return chosen, method
 
 
+_SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
+
+
+def _sha256_field_valid(value: str) -> bool:
+    return bool(_SHA256_RE.match(str(value or "").strip()))
+
+
+def _pdf_page_indices_consistent(ext: dict[str, Any]) -> bool:
+    page_count = int(ext.get("page_count") or 0)
+    if page_count < 1:
+        return False
+    pages = ext.get("pages")
+    if not isinstance(pages, list) or not pages:
+        return True
+    indices: list[int] = []
+    for item in pages:
+        if not isinstance(item, dict):
+            continue
+        idx = item.get("page_index")
+        if idx is None:
+            continue
+        try:
+            indices.append(int(idx))
+        except (TypeError, ValueError):
+            return False
+    if not indices:
+        return True
+    if len(set(indices)) != len(indices):
+        return False
+    return max(indices) < page_count and min(indices) >= 0
+
+
 def _regulator_sidecar_evidence_complete(meta: dict[str, Any]) -> bool:
     """PDF ou HTML institucional: extração completa + hashes alinhados ao contrato B.27."""
     ext = meta.get("extraction") or {}
@@ -215,11 +248,13 @@ def _regulator_sidecar_evidence_complete(meta: dict[str, Any]) -> bool:
         return False
     raw_sha = str(meta.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
     text_sha = str(meta.get("text_sha256") or ext.get("text_sha256") or "").strip()
-    if not raw_sha or not text_sha:
+    if not _sha256_field_valid(raw_sha) or not _sha256_field_valid(text_sha):
         return False
     content_type = str(ext.get("content_type") or meta.get("content_type") or "").lower()
     if "html" in content_type:
         return True
+    if not _pdf_page_indices_consistent(ext):
+        return False
     page_count = int(ext.get("page_count") or meta.get("page_count") or 0)
     return page_count >= 1
 

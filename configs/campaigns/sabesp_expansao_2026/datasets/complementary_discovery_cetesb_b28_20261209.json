@@ -1,0 +1,23 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "cetesb",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T05:15:00-03:00",
+  "query": "CETESB Sabesp saneamento Tietê 2025",
+  "since": "2025-03-01",
+  "until": "2025-03-31",
+  "limitations": [
+    "HTML editorial (blog) — distinto da primeira passagem B.27 por repositório DAM.",
+    "Não substitui licenças PDF; documento único de referência administrativa."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://cetesb.sp.gov.br/blog/2025/03/26/eutrofizacao-do-tiete-governo-de-sp-propoe-criacao-de-grupo-de-fiscalizacao-para-coibir-abusos/",
+      "query": "CETESB Sabesp contrato esgoto Tietê",
+      "rank": 1
+    }
+  ]
+}

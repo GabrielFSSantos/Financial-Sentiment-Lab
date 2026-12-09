@@ -1,0 +1,38 @@
+{
+  "wave": "B.28",
+  "generated_at": "2026-12-09T04:38:00-03:00",
+  "git_commit_at_checkpoint": "61ea59ddc162f08c6e2c5286684f7610f16590ca",
+  "collection_round": "full_recollection_b11",
+  "promote_automatically": false,
+  "inventory_stamp": "20261209_043624",
+  "inventory_rules_version": "recollection_inventory_b28_20261209",
+  "prior_inventory_stamp": "20261209_035343",
+  "artifacts": {
+    "inventory": "docs/research_trail/full_recollection_inventory_b28_20261209_043624.json",
+    "summary": "docs/research_trail/full_recollection_inventory_summary_b28_20261209_043624.json",
+    "quality_md": "docs/research_trail/full_recollection_quality_report_b28_20261209_043624.md",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b28_recoleta_20261209_043624.json",
+    "complementary_ab_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/complementary_discovery_agencia_brasil_b28_20261209.json",
+    "complementary_cetesb_manifest": "configs/campaigns/sabesp_expansao_2026/datasets/complementary_discovery_cetesb_b28_20261209.json"
+  },
+  "deltas": {
+    "occurrences_audited_vs_b27": 0,
+    "note": "Valor/AP batch ainda em execução ao materializar; reconcile pós-lote."
+  },
+  "coverage_fixes": [
+    "midia_ninja::2023-Q3 agregação discovery_incomplete sem recoleta (reconcile B.28)"
+  ],
+  "complementary_runs": [
+    "wave_complementary_cetesb_b28_20261209",
+    "wave_complementary_cetesb_b28_20261209_v2"
+  ],
+  "operational_logs": [
+    "/tmp/fsl-b28-valor-ap-20261209_043234.log",
+    "/tmp/fsl-b28-complementary-ab-20261209.log",
+    "/tmp/fsl-b28-complementary-cetesb.log"
+  ],
+  "gates": {
+    "pytest_offline": "463 passed, 7 skipped",
+    "audit_project": "146 OK"
+  }
+}

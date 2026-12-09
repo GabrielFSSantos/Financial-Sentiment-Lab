@@ -1563,7 +1563,18 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
         proven_disp = str(job.get("operational_disposition") or "")
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:
             if job.get("execution_state") in {"queued", "running"}:
-                if proven_cov not in QUEUED_JOB_COVERAGE_PRESERVE and not coverage_state_blocks_requeue(
+                if job.get("run_id") and job.get("stable_queued_attempt"):
+                    cov = assess_run_coverage(
+                        run_id=str(job["run_id"]),
+                        source=str(job["source"]),
+                        since=str(job["since"]),
+                        until=str(job["until"]),
+                        exit_code=job.get("exit_code"),
+                        cells_expected=int(job.get("cells_targeted") or 0) or None,
+                    )
+                    job.update(cov)
+                    job["updated_at"] = _now_iso()
+                elif proven_cov not in QUEUED_JOB_COVERAGE_PRESERVE and not coverage_state_blocks_requeue(
                     proven_cov, operational_disposition=proven_disp
                 ):
                     job["coverage_state"] = "pending"

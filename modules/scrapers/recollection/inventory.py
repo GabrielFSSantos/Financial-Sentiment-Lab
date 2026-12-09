@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b27_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b28_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -200,11 +200,15 @@ def iter_manifest_runs(
         manifest = read_run_manifest(run_dir)
         if not manifest or manifest.get("collection_round") != collection_round:
             continue
+        planned = manifest.get("planned_sites") or []
+        src = str(manifest.get("source") or "").strip() or (
+            str(planned[0]).strip() if planned else ""
+        )
         rows.append(
             RunLineage(
                 run_id=run_dir.name,
                 job_id=str(manifest.get("backlog_job_id") or "") or None,
-                source=str(manifest.get("source") or "").strip() or None,
+                source=src or None,
                 campaign_revision=str(manifest.get("campaign_revision") or "") or None,
                 manifest_path=(run_dir / "run_manifest.json").relative_to(PROJECT_ROOT).as_posix(),
             )
@@ -230,6 +234,24 @@ def _lineage_runs_for_job(
             continue
         if row.run_id in manifest_run_ids:
             ids.add(row.run_id)
+    for row in lineage:
+        if row.source and row.source != source:
+            continue
+        if row.job_id:
+            continue
+        if row.run_id not in manifest_run_ids:
+            continue
+        run_dir = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs/{row.run_id}"
+        manifest = read_run_manifest(run_dir) or {}
+        if str(manifest.get("run_purpose") or "") != "complementary_discovery":
+            continue
+        job_since = str(job.get("since") or "")[:10]
+        job_until = str(job.get("until") or "")[:10]
+        run_since = str(manifest.get("since") or "")[:10]
+        run_until = str(manifest.get("until") or "")[:10]
+        if job_since and run_since and job_until and run_until:
+            if run_since <= job_until and run_until >= job_since:
+                ids.add(row.run_id)
     for link in job.get("run_lineage") or []:
         if not isinstance(link, dict):
             continue
@@ -945,8 +967,10 @@ def build_summary(payload: dict[str, Any]) -> dict[str, Any]:
             json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
         ).hexdigest(),
         "denominator_note": (
-            "B.23: audited inclui tentativas estáveis (queued) com artefatos validados; "
-            "candidate ⊆ audited; totais_candidate não são ocorrências ampliadas."
+            "B.28: separar universos — totais_audited_view vs global_universes_audited "
+            "(ocorrências/IDs/hashes auditados); totais_candidate_view vs global_universes_candidate "
+            "(IDs/hashes candidatos). Integridade comprovada no agregado auditado não é métrica "
+            "exclusiva dos candidatos. Runs complementary_discovery entram pela linhagem de manifesto."
         ),
         "candidate_subset_of_audited_ids": (payload.get("candidate_subset_checks") or {}).get(
             "candidate_subset_of_audited_ids"

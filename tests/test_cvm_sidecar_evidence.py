@@ -1,7 +1,21 @@
 """Resolução estrutural CVM via sidecars."""
 
 from modules.datasets.p8_eligibility import assess_automated_eligibility
-from modules.scrapers.benchmark.cvm_sidecar_evidence import structural_status_from_sidecar
+from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    _regulator_sidecar_evidence_complete,
+    structural_status_from_regulator_sidecar,
+    structural_status_from_sidecar,
+)
+
+
+def test_regulator_rejects_malformed_sha256() -> None:
+    meta = {
+        "raw_sha256": "not-a-hash",
+        "text_sha256": "b" * 64,
+        "extraction": {"extraction_status": "complete", "content_type": "application/pdf", "page_count": 2},
+    }
+    assert not _regulator_sidecar_evidence_complete(meta)
+    assert structural_status_from_regulator_sidecar(meta) == "institutional_regulator_sidecar_incomplete"
 
 
 def test_structural_complete_from_sidecar_eligible() -> None:
