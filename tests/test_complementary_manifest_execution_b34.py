@@ -159,7 +159,11 @@ def test_retification_different_publication_date() -> None:
 def test_quarter_job_incompatible_with_evidence() -> None:
     doc = _base()
     doc["backlog_job_id"] = "agencia_brasil::2025-Q4::full_recollection_b11"
-    assert validate_complementary_manifest_for_execution(doc) == "publication_incompatible_with_backlog_job_at_0"
+    err = validate_complementary_manifest_for_execution(doc)
+    assert err in {
+        "publication_incompatible_with_backlog_job_at_0",
+        "backlog_job_quarter_mismatch_manifest_window",
+    }
 
 
 def test_publication_beyond_operational_cutoff() -> None:

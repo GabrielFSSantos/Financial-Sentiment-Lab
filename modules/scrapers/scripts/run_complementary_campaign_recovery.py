@@ -18,11 +18,14 @@ from modules.datasets.protection_load import load_protection_for_development
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.complementary_discovery import (
     complementary_matrix_summary_payload,
+    entry_is_diagnostic_fetch,
+    manifest_is_diagnostic_only,
     normalize_url_entries,
     search_hit_from_complementary_entry,
     validate_complementary_manifest,
     validate_complementary_manifest_for_execution,
     validate_complementary_run_id,
+    validate_effective_backlog_job_id,
 )
 from modules.scrapers.campaign.loader import campaign_fingerprint, load_campaign, write_run_manifest
 from modules.scrapers.config.loader import load_scrapers_configuration
@@ -110,6 +113,11 @@ def main() -> int:
         action="store_true",
         help="Permite manifesto marcado como diagnóstico (sem fetch de elegíveis).",
     )
+    parser.add_argument(
+        "--allow-backlog-job-override",
+        action="store_true",
+        help="Permite --backlog-job-id divergente do manifesto (validação do valor final).",
+    )
     args = parser.parse_args()
 
     if args.max_urls < 1:
@@ -123,13 +131,27 @@ def main() -> int:
         print(f"manifest_invalid:{err}", file=sys.stderr)
         return 2
 
+    manifest_job = str(manifest.get("backlog_job_id") or "").strip()
+    cli_job = str(args.backlog_job_id or "").strip()
+    if cli_job and manifest_job and cli_job != manifest_job and not args.allow_backlog_job_override:
+        print("backlog_job_override_requires_flag:use --allow-backlog-job-override", file=sys.stderr)
+        return 2
+
+    effective_job_for_validation = cli_job or manifest_job
     exec_err = validate_complementary_manifest_for_execution(
         manifest,
         allow_diagnostic=bool(args.allow_diagnostic_manifest),
+        backlog_job_id=effective_job_for_validation or None,
     )
     if exec_err:
         print(f"manifest_not_executable:{exec_err}", file=sys.stderr)
         return 2
+
+    if effective_job_for_validation:
+        job_err = validate_effective_backlog_job_id(manifest, effective_job_for_validation)
+        if job_err:
+            print(f"backlog_job_invalid:{job_err}", file=sys.stderr)
+            return 2
 
     run_err = validate_complementary_run_id(args.run_id, manifest=manifest)
     if run_err:
@@ -228,6 +250,7 @@ def main() -> int:
         for u in (args.skip_urls or ())
         if str(u or "").strip()
     }
+    diagnostic_only_run = manifest_is_diagnostic_only(manifest)
     entries = []
     for entry in normalize_url_entries(manifest):
         url = str(entry.get("url") or "").strip()
@@ -319,6 +342,25 @@ def main() -> int:
             continue
 
         body = (record or {}).get("noticia") or ""
+        is_diagnostic = diagnostic_only_run or entry_is_diagnostic_fetch(entry, manifest)
+        if is_diagnostic:
+            diag_ok = bool(record) and miss == "ok"
+            attempt = {
+                "url": url,
+                "index_url": entry.get("index_url"),
+                "query": entry.get("query") or manifest.get("query"),
+                "provider": manifest.get("provider"),
+                "status": "diagnostic" if diag_ok else "diagnostic_rejected",
+                "recovery_mode": "diagnostic_fetch",
+                "reject_reason": None if diag_ok else miss,
+                "phase": "post_fetch",
+                "body_len": len(body),
+                "observed_title": (record or {}).get("titulo") or "",
+                "observed_data": (record or {}).get("data") or "",
+            }
+            attempts.append(attempt)
+            continue
+
         status = "eligible" if record and miss == "ok" else "rejected"
         attempt = {
             "url": url,
@@ -335,6 +377,8 @@ def main() -> int:
         attempts.append(attempt)
         if status != "eligible":
             continue
+        if entry_is_diagnostic_fetch(entry, manifest):
+            continue
         row = {k: str(record.get(k) or "") for k in _CSV_FIELDS}
         staging_path = staging_dir / f"{len(eligible):04d}_{hashlib.sha256(url.encode()).hexdigest()[:12]}.json"
         staging_path.write_text(json.dumps(row, ensure_ascii=False), encoding="utf-8")
@@ -348,6 +392,9 @@ def main() -> int:
 
     STAMP_BR = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()
     blocked = sum(1 for a in attempts if a.get("status") == "blocked_protection")
+    diagnostic_count = sum(
+        1 for a in attempts if str(a.get("status") or "").startswith("diagnostic")
+    )
     summary = {
         "run_id": args.run_id,
         "source": source,
@@ -357,10 +404,12 @@ def main() -> int:
         "urls_attempted": len(attempts),
         "urls_blocked_protection": blocked,
         "urls_recovered_eligible": len(eligible),
+        "urls_diagnostic": diagnostic_count,
         "urls_rejected": sum(1 for a in attempts if a.get("status") == "rejected"),
         "generated_at": STAMP_BR,
         "attempts": attempts,
         "coverage_note": "complementary_recovery_does_not_imply_historical_route_completeness",
+        "diagnostic_only_manifest": manifest_is_diagnostic_only(manifest),
     }
     meta_dir = PROJECT_ROOT / f"outputs/campaigns/sabesp_expansao_2026/scrape/{args.run_id}"
     meta_dir.mkdir(parents=True, exist_ok=True)
@@ -387,6 +436,8 @@ def main() -> int:
         encoding="utf-8",
     )
     print(json.dumps({"eligible": len(eligible), "summary": str(meta_dir / "complementary_recovery_summary.json")}))
+    if manifest_is_diagnostic_only(manifest) or diagnostic_count:
+        return 0 if attempts else 1
     return 0 if eligible else 1
 
 

@@ -1,0 +1,94 @@
+[
+  {
+    "run_id": "wave_complementary_ab_2022q2_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 5
+  },
+  {
+    "run_id": "wave_complementary_ab_2022q3_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 2
+  },
+  {
+    "run_id": "wave_complementary_ab_2023q2_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 18
+  },
+  {
+    "run_id": "wave_complementary_ab_2023q4_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 29
+  },
+  {
+    "run_id": "wave_complementary_ab_2024q2_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 17
+  },
+  {
+    "run_id": "wave_complementary_ab_2024q3_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 14
+  },
+  {
+    "run_id": "wave_complementary_ab_2025q4_b31_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 14
+  },
+  {
+    "run_id": "wave_complementary_ab_2026q1_b31_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 5
+  },
+  {
+    "run_id": "wave_complementary_ab_b29_20261209_114200",
+    "flags": [],
+    "eligible_rows_in_raw": 43
+  },
+  {
+    "run_id": "wave_complementary_arsesp_2022q4_dl1270_b34_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_arsesp_b33_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_arsesp_retificacao_diag_b34_20261209",
+    "flags": [
+      "diagnostic_fetch_entry"
+    ],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_cetesb_autent_b31_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_cetesb_b28_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_cetesb_b28_20261209_v2",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_cetesb_b29_20261209_114212",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_mpsp_b31_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  },
+  {
+    "run_id": "wave_complementary_mpsp_b32_20261209",
+    "flags": [],
+    "eligible_rows_in_raw": 0
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2022q2_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2022-06/sistema-cantareira-fechou-maio-com-416-da-capacidade",
+    "manifest_date_iso": "2022-06-02",
+    "limitations": "Data Publicado em 01/06/2022 conforme página editorial.",
+    "page_signal": "01/06/2022"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2022q3_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2022-07/volume-do-cantareira-esta-em-366-informa-sabesp",
+    "manifest_date_iso": "2022-07-29",
+    "limitations": "Data Publicado em 29/07/2022 conforme página editorial.",
+    "page_signal": "29/07/2022"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2023q2_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2023-06/especialista-nao-ve-justificativa-para-privatizacao-da-sabesp",
+    "manifest_date_iso": "2023-06-17",
+    "limitations": "Data Publicado em 17/06/2023 conforme página editorial.",
+    "page_signal": "17/06/2023"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2023q4_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2023-12/sob-protestos-deputados-paulistas-autorizam-venda-da-sabesp",
+    "manifest_date_iso": "2023-12-07",
+    "limitations": "Data Publicado em 06/12/2023 conforme página editorial.",
+    "page_signal": "07/12/2023"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2023q4_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2023-12/sabesp-privatizacao-gera-debate-sobre-tarifa-e-expansao-do-saneamento",
+    "manifest_date_iso": "2023-12-06",
+    "limitations": "Data Publicado em 06/12/2023 conforme página editorial.",
+    "page_signal": "06/12/2023"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2024q2_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+    "manifest_date_iso": "2024-04-18",
+    "limitations": "Data Publicado em 17/04/2024 conforme página editorial.",
+    "page_signal": "17/04/2024"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2024q2_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-06/oferta-publica-de-acoes-da-sabesp-e-aberta",
+    "manifest_date_iso": "2024-06-22",
+    "limitations": "Data Publicado em 21/06/2024 conforme página editorial.",
+    "page_signal": "22/06/2024"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2024q3_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2024-07/governo-de-sp-conclui-privatizacao-da-sabesp-ao-vender-32-dos-papeis",
+    "manifest_date_iso": "2024-07-24",
+    "limitations": "Data Publicado em 23/07/2024 conforme página editorial.",
+    "page_signal": "23/07/2024"
+  },
+  {
+    "manifest": "complementary_discovery_agencia_brasil_2024q3_b34.json",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-07/equatorial-e-confirmada-investidora-estrategica-da-sabesp",
+    "manifest_date_iso": "2024-07-16",
+    "limitations": "Data Publicado em 16/07/2024 conforme página editorial.",
+    "page_signal": "16/07/2024"
+  }
+]

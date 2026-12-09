@@ -25,6 +25,14 @@ _EXPECTED_ROUND = "full_recollection_b11"
 _OPERATIONAL_UNTIL = date(2026, 12, 7)
 _CAMPAIGN_PLAN_START = date(2022, 5, 2)
 _QUARTER_JOB_RE = re.compile(r"::(\d{4})-Q([1-4])::")
+_BACKLOG_JOB_FULL_RE = re.compile(
+    r"^(?P<source>[a-z0-9_]+)::(?P<year>\d{4})-Q(?P<quarter>[1-4])::full_recollection_b11$"
+)
+_DIAGNOSTIC_FETCH_MODE = "diagnostic_fetch"
+_CONFLICTING_PUBLICATION_DATE_RE = re.compile(
+    r"publicad[oa]?\s+em\s+(\d{1,2})/(\d{1,2})/(\d{4})",
+    re.IGNORECASE,
+)
 _ESTIMATED_LIMITATION_RE = re.compile(
     r"estimad|hipótese|hipotese|requer conferência|requer conferencia|"
     r"não comprov|nao comprov|publicação estimada|publicacao estimada|apenas índice|apenas indice",
@@ -181,6 +189,81 @@ def backlog_job_quarter_window(job_id: str) -> tuple[date, date] | None:
     return _quarter_date_bounds(int(m.group(1)), int(m.group(2)))
 
 
+def complementary_entry_recovery_mode(entry: Mapping[str, Any], doc: Mapping[str, Any]) -> str:
+    return str(entry.get("recovery_mode") or doc.get("recovery_mode") or "").strip().lower()
+
+
+def entry_is_diagnostic_fetch(entry: Mapping[str, Any], doc: Mapping[str, Any]) -> bool:
+    return complementary_entry_recovery_mode(entry, doc) == _DIAGNOSTIC_FETCH_MODE
+
+
+def _date_quarter(d: date) -> tuple[int, int]:
+    return d.year, (d.month - 1) // 3 + 1
+
+
+def manifest_window_single_quarter(since_d: date, until_d: date) -> tuple[int, int] | None:
+    q0 = _date_quarter(since_d)
+    q1 = _date_quarter(until_d)
+    if q0 != q1:
+        return None
+    return q0
+
+
+def validate_effective_backlog_job_id(doc: Mapping[str, Any], job_id: str) -> str | None:
+    """Valida job efetivo (manifesto ou override CLI) contra fonte, rodada e janela."""
+    jid = str(job_id or "").strip()
+    if not jid:
+        return None
+    m = _BACKLOG_JOB_FULL_RE.match(jid)
+    if not m:
+        return "backlog_job_id_malformed"
+    source = str(doc.get("source") or "").strip()
+    if m.group("source") != source:
+        return "backlog_job_source_mismatch"
+    since_d = _parse_iso_date(str(doc.get("since") or ""))
+    until_d = _parse_iso_date(str(doc.get("until") or ""))
+    if since_d is None or until_d is None:
+        return "window_invalid"
+    manifest_q = manifest_window_single_quarter(since_d, until_d)
+    if manifest_q is None:
+        return "manifest_window_spans_quarters"
+    job_q = (int(m.group("year")), int(m.group("quarter")))
+    if manifest_q != job_q:
+        return "backlog_job_quarter_mismatch_manifest_window"
+    job_window = backlog_job_quarter_window(jid)
+    if job_window is None:
+        return "backlog_job_quarter_unresolved"
+    jq0, jq1 = job_window
+    if since_d < jq0 or until_d > jq1:
+        return "manifest_window_outside_backlog_job_quarter"
+    if since_d < _CAMPAIGN_PLAN_START:
+        return "manifest_window_before_campaign_plan"
+    if until_d > _OPERATIONAL_UNTIL:
+        return "window_beyond_operational_cutoff"
+    return None
+
+
+def publication_limitations_conflict_with_date_iso(ev: Any) -> bool:
+    """Detecta data explícita em limitations divergente de date_iso (defesa editorial)."""
+    from modules.scrapers.schema.complementary_evidence import ComplementaryIndexEvidence
+
+    if not isinstance(ev, ComplementaryIndexEvidence):
+        return False
+    lim = str(ev.limitations or "")
+    if not lim:
+        return False
+    m = _CONFLICTING_PUBLICATION_DATE_RE.search(lim)
+    if not m:
+        return False
+    day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        alt = date(year, month, day)
+    except ValueError:
+        return False
+    pub = _parse_iso_date(ev.date_iso)
+    return pub is not None and alt != pub
+
+
 def _entry_dict(item: Any, doc: Mapping[str, Any]) -> dict[str, Any] | None:
     if isinstance(item, str):
         return {"url": item.strip(), "query": doc.get("query")}
@@ -195,11 +278,17 @@ def validate_complementary_manifest_for_execution(
     doc: Mapping[str, Any],
     *,
     allow_diagnostic: bool = False,
+    backlog_job_id: str | None = None,
 ) -> str | None:
     """Validação pré-execução: janela, evidência temporal e política diagnóstica."""
     err = validate_complementary_manifest(doc)
     if err:
         return err
+    effective_job = str(backlog_job_id if backlog_job_id is not None else doc.get("backlog_job_id") or "").strip()
+    if effective_job:
+        job_err = validate_effective_backlog_job_id(doc, effective_job)
+        if job_err:
+            return job_err
     if manifest_is_diagnostic_only(doc):
         if allow_diagnostic:
             return None
@@ -211,7 +300,7 @@ def validate_complementary_manifest_for_execution(
     until_d = _parse_iso_date(str(doc.get("until") or ""))
     if since_d is None or until_d is None:
         return "window_invalid"
-    job_window = backlog_job_quarter_window(str(doc.get("backlog_job_id") or ""))
+    job_window = backlog_job_quarter_window(effective_job)
     from modules.scrapers.schema.complementary_evidence import (
         NON_PUBLICATION_DATE_KINDS,
         complementary_index_evidence_from_entry,

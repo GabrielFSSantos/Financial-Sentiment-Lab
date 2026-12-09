@@ -1,0 +1,29 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.35",
+  "generated_at": "2026-12-09T20:25:00-03:00",
+  "inventory_stamp": "20261209_201726",
+  "inventory_rules_version": "recollection_inventory_b33_20261209",
+  "l2_head_start": "186a69353c8d133723a5e82880d34fce967905cb",
+  "fixes": [
+    "complementary_diagnostic_persistence_guard",
+    "validate_effective_backlog_job_id",
+    "allow_backlog_job_override_flag",
+    "agencia_brasil_publication_date_audit_b35"
+  ],
+  "batches": {
+    "m1_m2_contract": {
+      "tests": [
+        "tests/test_complementary_diagnostic_persistence_b35.py",
+        "tests/test_complementary_temporal_job_b35.py"
+      ],
+      "retroaudit": "docs/research_trail/complementary_diagnostic_retroaudit_b35_20261209.json"
+    }
+  },
+  "skipped": {
+    "ocr_system_install": "tesseract/pdftoppm ausentes no WSL — ver pdf_ocr_runtime_audit_b34_20261209.json",
+    "cvm_984465_reintegration": "bloqueado sem OCR",
+    "ab_cantareira_csv_date_correction": "manifesto corrigido; raw B.34 preservado até run sucessor",
+    "complementary_scale_runs": "M1/M2 exigidos antes de novos lotes — escopo P1+ condicionado"
+  }
+}
