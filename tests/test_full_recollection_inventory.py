@@ -135,6 +135,7 @@ def test_merge_job_documents_dedupes_across_runs(tmp_path: Path, monkeypatch) ->
         until="2023-06-30",
         ri_index={},
         cvm_index={},
+        regulator_index={},
     )
     assert merged["occurrences_all_runs"] == 2
     assert merged["distinct_dedupe_keys"] == 1
@@ -189,6 +190,7 @@ def test_merge_skips_out_of_window(tmp_path: Path, monkeypatch) -> None:
         until="2023-06-30",
         ri_index={},
         cvm_index={},
+        regulator_index={},
     )
     assert merged["occurrences_all_runs"] == 1
     assert merged["rows_skipped_out_of_window"] == 1
@@ -239,8 +241,45 @@ def test_stable_artifacts_rejects_bad_manifest(tmp_path: Path, monkeypatch: pyte
 
 
 def test_arsesp_regulator_not_journalistic_window_ok() -> None:
+    from modules.scrapers.benchmark.cvm_sidecar_evidence import load_site_sidecar_index
+
+    run_id = "wave_cand_full_recollection_b11_arsesp_2022q3_20261207"
+    csv_path = (
+        Path("data/campaigns/sabesp_expansao_2026/scrapers/runs")
+        / run_id
+        / "raw"
+        / "arsesp.csv"
+    )
+    if not csv_path.is_file():
+        pytest.skip("run Arsesp 2022-Q3 ausente neste clone")
+    from modules.scrapers.schema.csv import read_csv
+
+    rows = read_csv(csv_path)
+    row = next(r for r in rows if str(r.get("id") or "").startswith("arsesp_"))
+    regulator_index = load_site_sidecar_index(
+        campaign_id="sabesp_expansao_2026",
+        site_key="arsesp",
+        run_ids={run_id},
+    )
+    structural, link = _row_integrity_proven(
+        source="arsesp",
+        run_id=run_id,
+        row=row,
+        ri_index={},
+        cvm_index={},
+        regulator_index=regulator_index,
+    )
+    assert structural == "institutional_regulator_document_complete"
+    assert link in {
+        "record_id_sidecar_same_run",
+        "record_id_sidecar_other_run",
+    }
+    assert structural != "journalistic_window_evidence_ok"
+
+
+def test_arsesp_regulator_rejects_url_heuristic_without_sidecar() -> None:
     row = {
-        "id": "arsesp_test",
+        "id": "arsesp_test_no_sidecar",
         "titulo": "Deliberação Arsesp 1282/2021",
         "noticia": "ESTADO DE SÃO PAULO\nCompanhia de Saneamento Básico do Estado de São Paulo — Sabesp.",
         "url": "https://www.arsesp.sp.gov.br/site/Deliberacao/1282_2021.pdf",
@@ -252,10 +291,10 @@ def test_arsesp_regulator_not_journalistic_window_ok() -> None:
         row=row,
         ri_index={},
         cvm_index={},
+        regulator_index={},
     )
-    assert structural == "institutional_regulator_document_complete"
-    assert link == "regulator_native_deliberation"
-    assert structural != "journalistic_window_evidence_ok"
+    assert structural == "institutional_regulator_unverified"
+    assert link == "sidecar_missing"
 
 
 def test_sabesp_list_incidental_pertinence() -> None:

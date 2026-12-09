@@ -16,6 +16,8 @@ from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.cvm_sidecar_evidence import (
     link_csv_row_to_sidecar,
     load_cvm_sidecar_index,
+    load_regulator_sidecar_index,
+    structural_status_from_regulator_sidecar,
     structural_status_from_sidecar,
     text_sha256_from_body,
 )
@@ -33,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b25_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b26_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -263,19 +265,29 @@ def _row_integrity_basic(row: dict[str, str]) -> str:
     return "structurally_ok"
 
 
-def _row_integrity_proven_regulator(row: dict[str, str]) -> tuple[str, str | None]:
+def _row_integrity_proven_regulator(
+    *,
+    run_id: str,
+    row: dict[str, str],
+    regulator_index: dict[str, list[dict[str, Any]]],
+) -> tuple[str, str | None]:
     body = str(row.get("noticia") or "").strip()
-    title = str(row.get("titulo") or "").strip()
-    url = str(row.get("url") or "").lower()
+    rid = str(row.get("id") or "").strip()
     if not body:
         return "empty_body", None
-    if title and body == title and len(body) < 80:
-        return "institutional_regulator_meta_only", None
-    if ".pdf" in url or re.search(r"\b(delibera|decis[aã]o|auto de infra)\b", title, re.I):
-        return "institutional_regulator_document_complete", "regulator_native_deliberation"
-    if len(body) >= 80:
-        return "institutional_regulator_document_complete", "regulator_extracted_text"
-    return "institutional_regulator_unverified", None
+    body_sha = text_sha256_from_body(body) if body else None
+    meta, link = link_csv_row_to_sidecar(
+        record_id=rid,
+        run_id=run_id,
+        sidecar_index=regulator_index,
+        body_text_sha256=body_sha,
+    )
+    status = structural_status_from_regulator_sidecar(meta)
+    if meta is not None:
+        return status, link
+    if link == "sidecar_missing":
+        return "institutional_regulator_unverified", link
+    return status, link
 
 
 def _row_integrity_proven(
@@ -285,9 +297,14 @@ def _row_integrity_proven(
     row: dict[str, str],
     ri_index: dict[str, dict[str, Any]],
     cvm_index: dict[str, list[dict[str, Any]]],
+    regulator_index: dict[str, list[dict[str, Any]]],
 ) -> tuple[str, str | None]:
     if source in _REGULATORY_INSTITUTIONAL_SOURCES:
-        return _row_integrity_proven_regulator(row)
+        return _row_integrity_proven_regulator(
+            run_id=run_id,
+            row=row,
+            regulator_index=regulator_index,
+        )
     body = str(row.get("noticia") or "")
     rid = str(row.get("id") or "").strip()
     body_sha = text_sha256_from_body(body) if body.strip() else None
@@ -384,6 +401,7 @@ def _merge_job_documents(
     until: str,
     ri_index: dict[str, dict[str, Any]],
     cvm_index: dict[str, list[dict[str, Any]]],
+    regulator_index: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
     by_dedupe: dict[str, dict[str, Any]] = {}
     occurrences = 0
@@ -411,6 +429,7 @@ def _merge_job_documents(
                 row=row,
                 ri_index=ri_index,
                 cvm_index=cvm_index,
+                regulator_index=regulator_index,
             )
             pert = _classify_row(row)
             terminal = terminal_disposition(
@@ -527,6 +546,11 @@ def build_full_recollection_inventory(
         campaign_id=_CAMPAIGN,
         run_ids=manifest_run_ids,
     )
+    regulator_index = load_regulator_sidecar_index(
+        campaign_id=_CAMPAIGN,
+        site_keys=_REGULATORY_INSTITUTIONAL_SOURCES,
+        run_ids=manifest_run_ids,
+    )
 
     by_job: dict[str, list[RunLineage]] = defaultdict(list)
     for run in manifest_runs:
@@ -609,6 +633,7 @@ def build_full_recollection_inventory(
             until=until,
             ri_index=ri_index,
             cvm_index=cvm_index,
+            regulator_index=regulator_index,
         )
         job_reports.append(
             {
@@ -718,6 +743,7 @@ def build_full_recollection_inventory(
                         row=row,
                         ri_index=ri_index,
                         cvm_index=cvm_index,
+                        regulator_index=regulator_index,
                     )
                     pert = _classify_row(row)
                     terminal = terminal_disposition(

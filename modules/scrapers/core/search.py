@@ -392,13 +392,7 @@ def _route_listing(
     timeout: float,
     report: DiscoveryReport,
 ) -> tuple[list[SearchHit], DiscoveryReport]:
-    routes_raw = scraping.get("route_listings") or scraping.get("listing_urls") or []
-    doc_routes = scraping.get("documentary_route_listings") or []
-    if isinstance(routes_raw, str):
-        routes_raw = [routes_raw]
-    if isinstance(doc_routes, str):
-        doc_routes = [doc_routes]
-    routes_raw = list(routes_raw) + list(doc_routes)
+    routes_raw = _consolidated_route_urls(scraping)
     link_selector = str(scraping.get("link_selector", "a[href]"))
     base_url = str(scraping.get("base_url", "")).strip()
     exclude = tuple(str(item) for item in scraping.get("link_exclude_substrings") or ())
@@ -790,7 +784,9 @@ def _sitemap_query(
 
     page_urls: list[str] = [index_url]
     if scraping.get("sitemap_paginated_index"):
-        page_urls = [f"{index_url}?page={n}" for n in range(1, max_pages + 1)]
+        page_urls = [index_url] + [
+            f"{index_url}?page={n}" for n in range(1, max_pages)
+        ]
 
     hits: list[SearchHit] = []
     seen: set[str] = set()
@@ -1035,6 +1031,54 @@ def _drupal_parse_settings(html: str) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
+def _drupal_views_ajax_collect_page(
+    *,
+    session: Any,
+    site_base: str,
+    view_meta: Mapping[str, Any],
+    ajax_state: Mapping[str, Any],
+    dom_id: str,
+    param: str,
+    query: str,
+    page: int,
+    timeout: float,
+) -> str:
+    payload = {
+        "js": "true",
+        "ajax_page_state[theme]": ajax_state.get("theme", ""),
+        "ajax_page_state[theme_token]": ajax_state.get("theme_token", ""),
+        "view_name": view_meta.get("view_name"),
+        "view_display_id": view_meta.get("view_display_id"),
+        "view_args": "",
+        "view_path": view_meta.get("view_path"),
+        "view_base_path": view_meta.get("view_base_path"),
+        "view_dom_id": dom_id,
+        "pager_element": str(view_meta.get("pager_element", 0)),
+        param: query,
+        "page": str(page),
+    }
+    ajax_resp = session.post(
+        f"{site_base}/views/ajax",
+        data=payload,
+        timeout=timeout,
+        headers={"X-Requested-With": "XMLHttpRequest"},
+    )
+    ajax_resp.raise_for_status()
+    fragment = ajax_resp.text
+    try:
+        commands = json.loads(fragment)
+        if isinstance(commands, list):
+            fragments = [
+                str(item.get("data", ""))
+                for item in commands
+                if isinstance(item, dict) and item.get("command") == "insert"
+            ]
+            fragment = "".join(fragments) or fragment
+    except json.JSONDecodeError:
+        pass
+    return fragment
+
+
 def _drupal_views_ajax_search_hits(
     *,
     scraping: Mapping[str, Any],
@@ -1057,6 +1101,7 @@ def _drupal_views_ajax_search_hits(
     )
     since_date = _parse_iso_date(str(scraping.get("listing_since", ""))[:10])
     until_date = _parse_iso_date(str(scraping.get("listing_until", ""))[:10])
+    max_ajax_pages = int(scraping.get("drupal_views_ajax_max_pages", scraping.get("listing_max_pages", 4)))
     added = 0
     import requests as _requests
 
@@ -1078,75 +1123,66 @@ def _drupal_views_ajax_search_hits(
             ajax_views = (settings.get("views") or {}).get("ajaxViews") or {}
             if not ajax_views:
                 continue
-            view_meta = next(iter(ajax_views.values()))
-            dom_id = str(view_meta.get("view_dom_id") or "")
-            if not dom_id:
-                continue
             ajax_state = settings.get("ajaxPageState") or {}
-            payload = {
-                "js": "true",
-                "ajax_page_state[theme]": ajax_state.get("theme", ""),
-                "ajax_page_state[theme_token]": ajax_state.get("theme_token", ""),
-                "view_name": view_meta.get("view_name"),
-                "view_display_id": view_meta.get("view_display_id"),
-                "view_args": "",
-                "view_path": view_meta.get("view_path"),
-                "view_base_path": view_meta.get("view_base_path"),
-                "view_dom_id": dom_id,
-                "pager_element": str(view_meta.get("pager_element", 0)),
-                param: q,
-                "page": "0",
-            }
-            ajax_resp = session.post(
-                f"{site_base}/views/ajax",
-                data=payload,
-                timeout=timeout,
-                headers={"X-Requested-With": "XMLHttpRequest"},
-            )
-            if ajax_resp.status_code != 200:
-                report.record_page(
-                    url=f"{site_base}/views/ajax",
-                    route=f"views_ajax:{q}",
-                    status="error",
-                    error=f"http_{ajax_resp.status_code}",
-                )
-                continue
-            fragment = ajax_resp.text
-            try:
-                commands = json.loads(fragment)
-                if isinstance(commands, list):
-                    fragments = [
-                        str(item.get("data", ""))
-                        for item in commands
-                        if isinstance(item, dict) and item.get("command") == "insert"
-                    ]
-                    fragment = "".join(fragments) or fragment
-            except json.JSONDecodeError:
-                pass
-            before = len(hits)
-            _html_listing_collect_from_html(
-                fragment,
-                base_url=site_base,
-                link_selector=link_selector,
-                exclude=tuple(str(item) for item in scraping.get("link_exclude_substrings") or ()),
-                pattern=pattern,
-                query_terms=(),
-                match_in_url_only=False,
-                since_date=since_date,
-                until_date=until_date,
-                seen=seen,
-                hits=hits,
-                strict=_discovery_strict_window(scraping),
-            )
-            delta = len(hits) - before
-            added += delta
-            report.routes.append(f"views_ajax:{q}")
-            report.record_page(
-                url=search_url,
-                route=f"views_ajax:{q}",
-                status="ok",
-                urls_added=delta,
-            )
+            for view_key, view_meta in ajax_views.items():
+                dom_id = str(view_meta.get("view_dom_id") or "")
+                if not dom_id:
+                    continue
+                view_name = str(view_meta.get("view_name") or view_key)
+                route_label = f"views_ajax:{view_name}:{q}"
+                for page in range(max_ajax_pages):
+                    try:
+                        fragment = _drupal_views_ajax_collect_page(
+                            session=session,
+                            site_base=site_base,
+                            view_meta=view_meta,
+                            ajax_state=ajax_state,
+                            dom_id=dom_id,
+                            param=param,
+                            query=q,
+                            page=page,
+                            timeout=timeout,
+                        )
+                    except Exception as exc:
+                        report.record_page(
+                            url=f"{site_base}/views/ajax",
+                            route=f"{route_label}:page={page}",
+                            status="error",
+                            error=str(exc)[:200],
+                        )
+                        break
+                    before = len(hits)
+                    _html_listing_collect_from_html(
+                        fragment,
+                        base_url=site_base,
+                        link_selector=link_selector,
+                        exclude=tuple(
+                            str(item) for item in scraping.get("link_exclude_substrings") or ()
+                        ),
+                        pattern=pattern,
+                        query_terms=(),
+                        match_in_url_only=False,
+                        since_date=since_date,
+                        until_date=until_date,
+                        seen=seen,
+                        hits=hits,
+                        strict=_discovery_strict_window(scraping),
+                    )
+                    delta = len(hits) - before
+                    added += delta
+                    report.routes.append(route_label)
+                    report.record_page(
+                        url=search_url,
+                        route=f"{route_label}:page={page}",
+                        status="ok",
+                        urls_added=delta,
+                    )
+                    if delta == 0 and page > 0:
+                        break
+                    if not _drupal_pager_has_next(fragment, page_idx=page, page_param="page"):
+                        if page == 0 and delta == 0:
+                            continue
+                        break
         except Exception as exc:
             report.record_page(
                 url=search_url,
@@ -1408,6 +1444,28 @@ def _drupal_fulltext(
     return hits, report
 
 
+def _consolidated_route_urls(scraping: Mapping[str, Any]) -> list[str]:
+    """União ordenada de rotas editoriais/documentais sem duplicatas."""
+    ordered: list[str] = []
+    seen: set[str] = set()
+    keys = (
+        "documentary_route_listings",
+        "route_listings",
+        "listing_urls",
+        "drupal_search_bases",
+    )
+    for key in keys:
+        raw = scraping.get(key) or []
+        if isinstance(raw, str):
+            raw = [raw]
+        for item in raw:
+            url = str(item).strip()
+            if url and url not in seen:
+                seen.add(url)
+                ordered.append(url)
+    return ordered
+
+
 def _merge_listing_supplement(
     *,
     scraping: Mapping[str, Any],
@@ -1418,6 +1476,12 @@ def _merge_listing_supplement(
     report: DiscoveryReport,
 ) -> None:
     """Editorias Drupal: listagem paginada além da busca fulltext."""
+    routes = _consolidated_route_urls(scraping)
+    if not routes:
+        return
+    pseudo = dict(scraping)
+    pseudo["listing_urls"] = routes
+    scraping = pseudo
     if not scraping.get("listing_urls"):
         return
     if scraping.get("listing_playwright"):

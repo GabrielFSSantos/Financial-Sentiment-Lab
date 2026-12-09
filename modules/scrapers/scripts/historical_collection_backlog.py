@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import uuid
 
 import yaml
@@ -1136,16 +1137,23 @@ def _parse_source_caps(raw: str | None) -> dict[str, int]:
         return caps
     for chunk in str(raw).split(","):
         piece = chunk.strip()
-        if not piece or ":" not in piece:
+        if not piece:
             continue
+        if ":" not in piece:
+            raise ValueError(f"source_caps inválido (esperado fonte:limite): {piece!r}")
         src, lim = piece.split(":", 1)
         src = src.strip()
         if not src:
-            continue
-        try:
-            caps[src] = max(1, int(lim.strip()))
-        except ValueError:
-            continue
+            raise ValueError(f"source_caps com fonte vazia: {piece!r}")
+        lim_s = lim.strip()
+        if not lim_s.isdigit():
+            raise ValueError(f"source_caps limite não inteiro para {src}: {lim_s!r}")
+        val = int(lim_s)
+        if val < 1:
+            raise ValueError(f"source_caps limite deve ser >= 1 para {src}: {val}")
+        if src in caps:
+            raise ValueError(f"source_caps fonte duplicada: {src}")
+        caps[src] = val
     return caps
 
 
@@ -1755,7 +1763,11 @@ def main() -> int:
     if args.cmd == "run":
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
         job_id_set = set(args.job_id) if args.job_id else None
-        caps = _parse_source_caps(getattr(args, "source_caps", "") or "")
+        try:
+            caps = _parse_source_caps(getattr(args, "source_caps", "") or "")
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
         return run_jobs(
             backlog_path=backlog_path,
             max_jobs=args.max_jobs,

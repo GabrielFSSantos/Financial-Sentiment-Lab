@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterable, Iterator
 
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.cvm_identity import record_id_from_stable_id
@@ -72,16 +72,13 @@ def _rank_sidecar_candidate(
     return rank, side_hash
 
 
-def load_cvm_sidecar_index(
+def load_site_sidecar_index(
     *,
     campaign_id: str,
+    site_key: str,
     run_ids: set[str] | None = None,
-    reset_parse_errors: bool = True,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Índice record_id → entradas de sidecar (pode haver mais de uma run)."""
-    global _SIDECAR_PARSE_ERRORS
-    if reset_parse_errors:
-        _SIDECAR_PARSE_ERRORS = []
+    """Índice record_id → entradas de sidecar para um site (ex.: cvm_ipe, arsesp)."""
     by_record: dict[str, list[dict[str, Any]]] = defaultdict(list)
     meta_root = (
         PROJECT_ROOT
@@ -95,18 +92,19 @@ def load_cvm_sidecar_index(
     if not meta_root.is_dir():
         return by_record
 
+    sidecar_glob = f"*/{site_key}_document_meta.jsonl"
     candidates: list[Path] = []
     if run_ids:
         for rid in sorted(run_ids):
             candidates.append(
-                default_sidecar_path(
-                    campaign=campaign_id, site_key="cvm_ipe", run_id=rid
-                )
+                default_sidecar_path(campaign=campaign_id, site_key=site_key, run_id=rid)
             )
     else:
-        candidates = list(meta_root.glob("*/cvm_ipe_document_meta.jsonl"))
+        candidates = list(meta_root.glob(sidecar_glob))
 
     for path in candidates:
+        if not path.is_file():
+            continue
         run_id = path.parent.name
         for row in _iter_sidecar_lines(path):
             rec_id = str(row.get("record_id") or "").strip()
@@ -117,6 +115,38 @@ def load_cvm_sidecar_index(
             enriched["_sidecar_run_id"] = run_id
             by_record[rec_id].append(enriched)
     return by_record
+
+
+def load_regulator_sidecar_index(
+    *,
+    campaign_id: str,
+    site_keys: Iterable[str],
+    run_ids: set[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Sidecars de órgãos reguladores (InstitutionalPublicScraper)."""
+    merged: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for site_key in site_keys:
+        partial = load_site_sidecar_index(
+            campaign_id=campaign_id, site_key=site_key, run_ids=run_ids
+        )
+        for rec_id, entries in partial.items():
+            merged[rec_id].extend(entries)
+    return dict(merged)
+
+
+def load_cvm_sidecar_index(
+    *,
+    campaign_id: str,
+    run_ids: set[str] | None = None,
+    reset_parse_errors: bool = True,
+) -> dict[str, list[dict[str, Any]]]:
+    """Índice record_id → entradas de sidecar (pode haver mais de uma run)."""
+    global _SIDECAR_PARSE_ERRORS
+    if reset_parse_errors:
+        _SIDECAR_PARSE_ERRORS = []
+    return load_site_sidecar_index(
+        campaign_id=campaign_id, site_key="cvm_ipe", run_ids=run_ids
+    )
 
 
 def link_csv_row_to_sidecar(
@@ -175,6 +205,18 @@ def link_csv_row_to_sidecar(
         if expected != rid:
             return None, "stable_id_record_mismatch"
     return chosen, method
+
+
+def structural_status_from_regulator_sidecar(meta: dict[str, Any] | None) -> str:
+    """Mapeia sidecar document_meta institucional para status do inventário B.26+."""
+    if not meta:
+        return "institutional_regulator_unverified"
+    status = structural_status_from_sidecar(meta)
+    if status == "pdf_complete_sidecar":
+        return "institutional_regulator_document_complete"
+    if status == "pdf_sidecar_unlinked":
+        return "institutional_regulator_unverified"
+    return status
 
 
 def structural_status_from_sidecar(meta: dict[str, Any] | None) -> str:

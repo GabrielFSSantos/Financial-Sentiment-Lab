@@ -11,6 +11,7 @@ import pytest
 
 from modules.scrapers.scripts.historical_collection_backlog import (
     _MAX_ATTEMPTS_PER_JOB,
+    _parse_source_caps,
     SourcePolicyError,
     apply_max_attempt_disposition,
     assess_run_coverage,
@@ -312,6 +313,21 @@ def test_recover_running_job_from_matrix_evidence() -> None:
     assert job["pid"] is None
     assert job["attempt_history"][-1]["finished_at"] is not None
     assert job["attempt_history"][-1]["phase"] == "finished"
+
+
+def test_parse_source_caps_validates_format() -> None:
+    assert _parse_source_caps("valor:2,agencia_publica:1") == {
+        "valor": 2,
+        "agencia_publica": 1,
+    }
+    with pytest.raises(ValueError, match="fonte vazia"):
+        _parse_source_caps(":1")
+    with pytest.raises(ValueError, match="não inteiro"):
+        _parse_source_caps("valor:abc")
+    with pytest.raises(ValueError, match=">= 1"):
+        _parse_source_caps("valor:0")
+    with pytest.raises(ValueError, match="duplicada"):
+        _parse_source_caps("valor:1,valor:2")
 
 
 def test_balance_jobs_round_robin_across_sources() -> None:
