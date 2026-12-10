@@ -1,0 +1,1446 @@
+{
+  "schema_version": "historical_candidate_crosswalk_v1",
+  "wave": "B40",
+  "row_count": 2425,
+  "compatibility_counts": {
+    "exact_identity_exact_text": 2271,
+    "historical_only": 154
+  },
+  "population_475_count": 475,
+  "definitive_120_count": 120,
+  "official_v2_count": 576,
+  "strict_count": 1254,
+  "candidate_count": 5772,
+  "rows_sample": [
+    {
+      "historical_id": "g1_economia_00549f5fd6ce",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/12/09/taubate-pode-ter-problemas-no-abastecimento-de-agua-ate-segunda-feira-diz-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0249e4b49280",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2023/07/08/manutencao-afeta-abastecimento-de-agua-em-itapetininga-neste-domingo.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_02d23a462e30",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/04/10/tragedia-no-litoral-norte-atentado-a-escola-greve-no-metro-cannabis-e-policia-letal-veja-10-momentos-dos-100-dias-do-governo-tarcisio.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0307f6067541",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/08/10/vandalismo-e-furto-prejudicam-abastecimento-de-agua-em-adamantina-e-mobilizam-reparos-pela-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_058af5d8456e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/01/31/volume-de-chuva-nas-represas-do-alto-tiete-cai-175percent-em-pouco-mais-de-oito-anos-aponta-levantamento.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_05ab31e37ea0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/10/03/funcionarios-de-metro-cptm-e-sabesp-decidem-encerrar-greve-as-23h59-desta-terca.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0642bdd7dc81",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/06/05/moradores-de-suzano-cobram-conclusao-de-obra-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_091fb1eb60fd",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/08/12/furto-de-fiacao-eletrica-em-reservacao-da-sabesp-prejudica-fornecimento-de-agua-em-bairros-de-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_099d15133279",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/07/05/sabesp-vai-a-justica-contra-prefeitura-por-divida-de-quase-r-1-milhao-de-hospital-e-unidade-de-saude-em-sao-sebastiao-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0c65cd10b876",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/05/moradores-das-regioes-de-jundiai-e-itapetininga-podem-renegociar-dividas-com-a-sabesp-durante-mutirao.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_13c4caddd272",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/12/09/sabesp-vai-ser-grande-privatizacao-do-estado-diz-tarcisio-de-freitas.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_142d470f4bd7",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/bauru-marilia/especial-publicitario/prefeitura-de-tupa/tupa-e-minha-cidade/noticia/2024/03/26/alunos-da-rede-publica-participaram-de-atividades-de-educacao-ambiental.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1538f11fd5a8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/02/17/pista-de-avenida-da-zona-oeste-de-sp-em-que-cratera-se-abriu-e-liberada-nesta-sexta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_153ae2660aaa",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/12/15/manutencao-emergencial-da-sabesp-pode-afetar-o-abastecimento-de-agua-em-santos-e-sao-vicente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_166d08e383f5",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/10/privatizacao-da-sabesp-comeca-a-ser-discutida-em-audiencias-publicas-na-camara-de-sp-a-partir-de-segunda.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_178d773f6082",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2024/03/05/privatizacao-da-sabesp-veja-como-participar-de-audiencia-publica-em-franca-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_18374e32d60d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/19/obras-danificam-tubulacao-e-vazamento-afeta-abastecimento-de-agua-em-sao-jose.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_18d0ef6fac28",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/28/tce-pede-informacoes-sobre-nomeacao-de-procuradora-para-conselho-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_19fd25dd0a11",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/09/01/cantareira-fecha-agosto-com-o-menor-nivel-dos-ultimos-sete-anos-para-o-periodo-e-continua-em-estado-de-alerta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1cba12605019",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/11/30/ministerio-publico-investiga-falhas-no-fornecimento-de-agua-em-guaruja-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1e438c518f87",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/04/06/justica-decreta-multa-diaria-para-sabesp-ate-que-fornecimento-de-agua-seja-restabelecido-em-guararema.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1e6fd1ccfe10",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2022/06/21/apos-9-anos-de-espera-sabesp-inaugura-estacao-que-deve-dobrar-abastecimento-de-agua-em-franca-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_206013d2c395",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/29/funcionario-terceirizado-da-sabesp-morre-durante-reparo-de-encanamento-na-grande-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_227b6e2b0dd4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/01/30/manutencao-da-sabesp-pode-afetar-o-abastecimento-de-agua-em-bertioga-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_22d6cdbab62a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/04/10/datafolha-53percent-dos-paulistas-sao-contra-privatizacao-da-sabesp-40percent-a-favor.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_231597d86cc4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/08/19/manutencao-no-sistema-cantareira-pode-provocar-falta-de-agua-na-capital-e-em-outras-7-cidades-da-grande-sp-no-final-de-semana.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_24b27e5a9098",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/11/03/moradores-de-ocupacao-protestam-no-centro-de-sp-apos-sabesp-suspender-agua-de-predio-em-que-vivem-av-sao-joao-foi-bloqueada.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_24ca66ed3168",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/01/22/sabesp-prorroga-mutirao-de-negociacao-de-dividas-de-clientes-inadimplentes-em-37-cidades-da-regiao-de-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_271cd71d17be",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/11/23/furto-em-instalacao-da-sabesp-afeta-abastecimento-de-agua-em-pindamonhangaba.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_275003174d7d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/06/23/sabesp-utiliza-explosivos-para-implantar-coletor-de-esgoto-e-causa-transtornos-a-moradores-do-capao-redondo-na-zona-sul-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_27e9e6c4fd92",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/25/acidente-em-obra-da-linha-6-laranja-do-metro-que-abriu-cratera-na-marginal-tiete-ha-quase-1-ano-segue-sem-explicacao-oficial.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_292962c43286",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/eleicoes/2022/noticia/2022/09/21/tarcisio-de-freitas-participa-de-entrevista-ao-vivo-no-tem-noticias.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2a52ef07ef9a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/12/a-gente-nao-vai-fazer-nada-sem-baixar-tarifa-diz-secretaria-de-infraestrutura-do-governo-de-sp-sobre-a-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2c6ad4634ce2",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/12/28/bertioga-tera-atendimento-movel-da-sabesp-na-segunda-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2da918a10dfd",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/10/06/sabesp-realiza-manutencao-no-sistema-de-abastecimento-de-agua-na-vila-sao-jorge-em-sao-vicente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2e4dac4f01f3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/12/16/sabesp-realiza-plantao-de-negociacao-de-dividas-neste-sabado-na-praca-nove-de-julho-em-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3108b8fc2906",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/02/22/abastecimento-de-agua-e-restabelecido-em-sao-sebastiao-diz-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_316bc75c9928",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/17/jardim-dulce-em-guararema-recebe-van-de-atendimento-da-sabesp-a-partir-desta-quinta-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3212e0bdcd79",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2023/05/10/conta-de-agua-aumenta-956percent-em-sao-joao-da-boa-vista-e-mais-5-cidades-atendidas-pela-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_36914e5e3ce3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2023/07/31/regiao-de-jundiai-recebe-mutirao-para-renegociacao-de-dividas-com-a-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_376dc520c815",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/10/17/criminosos-rendem-funcionarios-da-sabesp-e-roubam-2-toneladas-de-cabos-em-braganca-paulista.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_393b88c1cae1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/09/15/vandalismo-e-tentativa-de-furto-de-equipamentos-da-sabesp-deixa-moradores-sem-agua-na-zona-sul-de-sao-jose.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_39fd22bafb0f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2022/noticia/2022/10/28/tarcisio-e-haddad-debatem-salario-minimo-e-outros-temas-nacionais-e-trocam-acusacoes-sobre-a-cracolandia-e-o-tiroteio-em-paraisopolis.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3b1187b40faa",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/05/02/rompimento-de-tubulacao-abre-cratera-e-provoca-alagamento-na-marginal-pinheiros-em-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3b48bbd9b130",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/03/05/deputado-de-sp-aciona-justica-e-pede-suspensao-imediata-de-lei-que-autoriza-privatizacao-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3cb4e1a40f90",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/09/01/presidente-da-camara-de-sp-acredita-que-cassacao-de-cristofaro-em-caso-de-racismo-deve-ser-aprovada-pelos-vereadores-no-dia-19.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3e16b1a50221",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/09/uniao-brasil-substitui-deputado-que-se-manifestou-contra-a-privatizacao-da-sabesp-camara-discute-tema.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_401115c539e8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/08/20/unidade-movel-da-sabesp-presta-atendimento-em-poa-nesta-terca-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_449eb9e21695",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/17/audiencia-publica-pela-privatizacao-da-sabesp-gera-protestos-e-tumulto-na-camara-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_481ce2b262bf",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "candidate_url": "https://g1.globo.com/especial-publicitario/sabesp/noticia/2022/12/23/tres-milhoes-de-pessoas-sao-beneficiadas-com-trabalho-de-saneamento-basico-do-programa-novo-rio-pinheiros.ghtml"
+    }
+  ],
+  "non_exact_rows": [
+    {
+      "historical_id": "g1_economia_9eb40c193db9",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_e52b8f812d66",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_a6021732f0dc",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e2f3eae09368",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e690efb49298",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_fa57ec67d734",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_01a4eada0d5d",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_28157fa07023",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_49d3b3d49017",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_4c946c0e265e",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_99358f58e1cc",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_bca02b5bfcc6",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_0db4f6165865",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_93b4fcf695b0",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_b1141eb88292",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_e52b8f812d66",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_a6021732f0dc",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e2f3eae09368",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_fa57ec67d734",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_01a4eada0d5d",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_28157fa07023",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_49d3b3d49017",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_99358f58e1cc",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_bca02b5bfcc6",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_0db4f6165865",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_93b4fcf695b0",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_b1141eb88292",
+      "universe": "population_475",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_01a4eada0d5d",
+      "universe": "definitive_120",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_99358f58e1cc",
+      "universe": "definitive_120",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_93b4fcf695b0",
+      "universe": "definitive_120",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "exame_e41416b5a571",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_8b73a44e8963",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_9eb40c193db9",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_e52b8f812d66",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_f39f463156be",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_03cb343fc615",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_0e092ff31c15",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_16d6835e1a08",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_2750ab0307dc",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_36b3907f861a",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_399549524c05",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_3ceec9037661",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_3e44266ce68b",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_3fd3f9c48fb9",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_427cab19f02d",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_4ca3074f7589",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_5bf54a19df98",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_5f7fb290b6d4",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_64559ab8898c",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_69cf36b9074b",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_6c64c89d54e2",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_733043d61f3b",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_7df00ce1dfe7",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_83693f5fea61",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_8fae0f3f3b29",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_953f7be16ec3",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_95a8231ff8d1",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_a6021732f0dc",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_ae86518f3332",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_aeb2732b299b",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_b693efae0640",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_b768bbb36975",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_c09b53129fbd",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_c84c56edd691",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_c8e66b7f3543",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_c9dfa6d8ca1e",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_cfb50f571a86",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d0faaa2a0494",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d172812b2701",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d1f674fad3ef",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d2b04edbfb25",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d41d434acfe1",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_d98c1c999504",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e0e5b3449c01",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e2f3eae09368",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e4537d27ca9d",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e690efb49298",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_ee008c11d2df",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_f8fc30e64c70",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_f9dd8acbe21a",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_fa57ec67d734",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_faab5e6d09d0",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_01a4eada0d5d",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_0bc5ef227f3c",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_0ca79aeefc6f",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_130d44821e51",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_1444e34ebd65",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_22efb938807e",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_25918b6cc09d",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_28157fa07023",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_28d148851b57",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_2a9c663b4bb0",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_2c105b60be90",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_2c10c67184a3",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_2d8d38fbb9bb",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_31d51adb3f83",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_376d16d65fe3",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_46d030835538",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_49d3b3d49017",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_4c946c0e265e",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_51010994d6b8",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_529d450e5773",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_54d1b3dbda10",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_56b98ba7a17e",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_644cce1195e1",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_66a77230d0b2",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_6b0380ac45f3",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_75bd1bb9fa31",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_81eb6b6088a2",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_86d7e4e03766",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_99358f58e1cc",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_9c344fe2ccf5",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_9c4c7dcbab40",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_9d67836e8c4b",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_aa8270618fe6",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_ac7379926295",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_af2b2060072a",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_b16b2a48b3b7",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_b7f0120960fa",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_bca02b5bfcc6",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_c4d81b538dda",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_c79385ae907a",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_cac45dbc72df",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_d6da5b652ba5",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_dc8f76e678a3",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_e055de312731",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_e0adcb7b66ad",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_e24b85a0d9d9",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_ebe35a249676",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_efb6ff3c3b08",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_f29f7c80043f",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_f76bd37fd5b0",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_10a2f6674acd",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_18c707363644",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_27c8848aa76a",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_2f4ad1e236ac",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_3bd2e13e8914",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_53cc539e61dd",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_61e3b557fdd7",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_687ac54dfe7d",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_831f79a44aeb",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_873cde414631",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_8ac414538d89",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_90a6b02fec0f",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_93b4fcf695b0",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_986352ea4755",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_ade17619bba0",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_c141699e8799",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_c4a9dd3890ce",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_d30bbf7b0304",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_e06aff4766f5",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_e0da03022406",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_f0bb28faf5a4",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "valor_fa3caff5db12",
+      "universe": "strict_historical",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "candidate_url": null
+    }
+  ]
+}

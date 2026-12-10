@@ -1,0 +1,22 @@
+{
+  "schema_version": "scientific_consolidation_readiness_v1",
+  "wave": "B40",
+  "decision": "GO_CONDICIONAL",
+  "gates": {
+    "consolidation_methodological": "GO",
+    "candidate_freeze": "GO_CONDICIONAL",
+    "official_promotion": "NO_GO",
+    "human_labeling": "NO_GO",
+    "confirmatory_experiment": "NO_GO"
+  },
+  "view_unit_counts": {
+    "V0": 5772,
+    "V1": 5630,
+    "V2": 5760,
+    "V3": 5642,
+    "V4": 576
+  },
+  "blockers_for_full_go": [
+    "ocr_runtime_indisponivel"
+  ]
+}

@@ -1,0 +1,2027 @@
+{
+  "schema_version": "pertinence_review_queue_v1",
+  "wave": "B40",
+  "count": 202,
+  "documents": [
+    {
+      "record_id": "cvm_ipe_a176b7c394e7",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+      "publication_date": null,
+      "title": "Dados Econômico-Financeiros — Relatório de Agência de Rating - Fitch",
+      "body_sha256": "8fba714786c97999a069f6ff8e255edc3e56426029db48977118553586e7f45c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_4ff38e73bc93",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "40e17de76a1d132beb63a3887246c848117207b4d72f7e9bf88da9b503690029",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_6c1136b40c9e",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "d804e8056870283676c7d360d2665a2ce07d2fa0f6b523bb5ff83f81f9922890",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_534459725ac8",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+      "publication_date": null,
+      "title": "Dados Econômico-Financeiros — Relatório de Rating - Fitch",
+      "body_sha256": "f29c6824e327bdc58c0d560473e5673a7ed2039142b2387f6eeaa536f7543319",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_c4dd5e32281d",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "40c32a9cfcabc98310fb20250192956ea353a1ef03238964231b127e15392603",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_0968d6fc283f",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "0b82de5f4873e3f513d73ddf3124f6f1c25961aa6ec8a55416fdd90e94cc2f97",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_76d8fe6582e9",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "afe8cf4c551ad2775a8d7ed91e2ca211a6feabe7d9504a97be55e0b06db72b8d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_c02f0d9e6c8c",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "0f9151d983fbdddfd095e4dbf0338bf890daf75b6d85e383e73782025a2eea21",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f832815b5bd8",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "c9081c86ef46027f8ac2696288a29aecfb2bc0d76372029c92f23bc5d9b295bd",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_114f9de751ab",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "fbe0a2b9174427187b090f6c19065706b6a6be478fc265cb631970a66967a064",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f8241db8df43",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "0c7c2a718ab5e17ce856e4e7bf84ea6d17ac2aa0189136114f9ca54e483aa030",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_0130b022c5ca",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "d03fa2641e59d1ff178b186cfec4371a03f071bde26547ce3d8fae4443197027",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_80a722d23e12",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "241036c879e2ee419efe6db32511e4ca8012956e3cda77730e79a9a0b697ac47",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_19bc5e9fd55e",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "34b8a8896b9e7ee8cebb43db0e04d849a458d199253052f9f3651db208997b8a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_52d6f0fa02b3",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "491be8cc4d3026c1d48f9270ea32b0f2af96f4477f1ece3ec7045f977e0e7b02",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_15c079fab320",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "56aef1740961a49db991507ab6be9b0ac797f930f3b96dc1ce4ddc2c837110ac",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_3af617cdbbec",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "ec6dbf483abc1cb644cc488cfc6eb19b72d023caf80dedf03392eb52da422db5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f826b2f78d13",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "3a46636f2212c97dcf9b74e2fe29729ef5057c707e3b0f2681742e71c46fa094",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_bc720aed3c8f",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "77634e1c44381aa89723f22407536690df1de9275135643b0e710cad9733fff9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_c454592b658b",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "54f3ca73f58aee6a5558ca91176c198eeff1410d6141f8d640e49b6f0a721ddc",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_cfd0dd383c4a",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "edd869746cf45c5e3b0cd6885800d564dc2ab5894b5c1072c062e245dc38b7ff",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_6607d8fb7c68",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "ea13a03ece147eb02b82e8215cb8a260b6ef50bc7e72994152ebf95710bb6c8b",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_5dc9efc69ba9",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "66e1623d107bf94ca0ae8a4b3c6a48014e52282aac0d36d91ea3c1541216f2ff",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_49ecfeb4c5f7",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "53c42c0b53a04bedd9d79b2f5a9231bd7af98d872f0c886296cc3147805a914e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_151203243b79",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "69b6036c2eec5da1c593715c25f33dea6876247d53e03be8533d2a86f36ae50a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_d7137d4657dc",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "745162f352af994e335ff71d4cdfe761af2a8fff65a5c548fc07cff39be29c0c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_8f82bac76d03",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "c280e3adb48974a28e10e60f2744f61d0f43af2eee0b7f2aae54f25fb15b0b10",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_69eae2066f3a",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "404991293b7f5f918dbb8aaf00420a579bb8c04bf03f184fac157fe2f273ce6a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_eb3253e58b85",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "097157e34d5383421be0dbcb8bf4b547e07124893b0f0c2af30ad6a59c7ca37c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_754ae51687a4",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "cd7e90c77b40f5ca72932575f41bd3de79dafa56dda743dae272e6b72b31857f",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_6ffd36498eab",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "b6fbcf2890f6b8e2f13a748af311264e714557157726d417f6d5e1d45a33b46a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_637bcd5e0695",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "2b9629a3a377be9f120599ae020a16e603cde51878b2c119a609872aa3968872",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_77aa54b192d1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "db23c79d09ed04b255087eb871b0d008f158a072c855707e2c50b450c828b3b5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_adf29eda70c1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "c58c3b6448c0a1a06d4bbb94c391ecc923db5adcfff76bd6ab65e9521f59773d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f2d33129ba57",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "5e831280457fe04d417f43817899f9882c6fe0cb4f0afd2f8b306c7593cd4be6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f73f286f83fd",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "5ac685134378bbed335af572d369206c0d66635b9c1c0c1db7832324836a046f",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_bc3283b1aa65",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "fea48e4b713ebfe9ee02ee97933a18067b803c32f18c5c3b7b6c5f264f2a557a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_a856ea4f60e1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "57203c00d5c5643110080a532c11bd42551f2855221a1999385aac5b833efae6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_2a9b8f3517c1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "9398536a01edf5c6b55cddf016212f2c129ddd018704a8077d0f445af9cd56a3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_804000295528",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "7441808676362f5c55870221bb777211b3c19b1b988d9b07d12d6b08658034e7",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_68850b8cec29",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "abc5b493143fb8620c900ce735e783e942cd40c3e260bd65f1b821d4a50ef2b7",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_b111446a1491",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "8099e47859183133cb1e52b3cf19dc360d82011f1d2d6bd745a244962c008466",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_7f199a820604",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "f218c18785d41faad070ff5e19e0e68a1cc97cdf99174ee32127af002dab30ca",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_32fee54c7bf4",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "46a6b0be2affecc06be4855e50df853f9b8e0128bd6577f7f309987497174f94",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_bab9b465ea57",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "018ee5e423e46219395f79619cf7aa3bd5ee8f10855920f8d39914fc12e420a0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f77899c34867",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "0148a057b5631bdb35dd6843c36942ad7f26eb5911e7670a0403f0a096d1e6d4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_7229a7159bda",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "9897a2de560da601d5ed25c5bf777b0f12b3e1677124a12e4630d65f82d2477a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_b8e8564a747f",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "d875c8de480e9c9345ec4d036f8745874e33e9ae28474285c562e7fe6bf17ae4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_04cb049f2ee8",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "59f5449aae165237cb093630b9fa872e2f1826a40343b143833a60433fb83e6d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_1c3260a7c2b0",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "ec9e30bb175165152111299ad4b9d3f88398e6ff6c9e89d05f556cd6a514800f",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_2121e7fcc077",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "02395398fbb6bca5ac922c52c03ad0522146c85b18bfa84ded4237b2780f116d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_33d6b1b95dbe",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "698c9ab666dc2899a3fb3d2f107e90654f432370a956c211be3fa3db91e8d1f7",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_8556a72dfc0e",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "e56b5c90c6ee1401bfb23ce335864fb441c8a129d4e6e8b9c192446a69227c3a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_543acf6c5016",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "882bf3290b5531f16dc61e997dc7986f54026558335a1a66858fe7845b2367f1",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_5fb2c01cf3dc",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "e7ffdbf86df1b3b3e631a17d1726619825fc9ff56b90418a93be044585bab8c3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_17a720396d79",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "36c390f4eb9c532ae9d2a8d531cc9b3ee2cc22f23bcf32b8a591284332a175c4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_674f54bb28d4",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "e9dd7d2f2a873c1c5b2374e9a59774271e4cdb89ec53d704a72a802abde34c5a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_28826ad14ff3",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "59e8fe6baac7a6064839f8b8d14204b08c6f273e8a8d86b7a3650be450d520c9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_3b2617a51886",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "b534a04b637c1452adbb876c3a81d64f58ae9801bc1806aa6c987721919db02a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_b9e6a053d4b1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "856700a20d0b1f2446d6592bffc7fa2ccd210cf77ac50f45a3610b9644962d53",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_fd7a9c98b063",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "248542deeaac79cce45deb5c9ea8e67f06108d6d15edade1fc61f6bacea8f906",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_1f2ea410953f",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "657fcac350d9f37e27aec487a90148143c72d76be1ccc0173bbc54dcf1882150",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_fb2a6b1254d8",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "afaad79aa92dc302f37f8625f53a28b8507c4f2ddc651ffc58ca958b60aeda7e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_ec31406c9144",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "12689665c840f5ef8934ba4b334894c76e17b919a5ab5b9101af5de03a1f2c3a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_0bb6d10215f1",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "19243abdddaafb5f1e219a7420640a95b5e810216dd01dd07b0ed9fd45ce44c3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f5d3a3c61c5a",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "7ff44ce6c29b1730428e96451e009faa86191fb3e2dd53e088aa11fe11c5e5d0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_3dc67d4d18ee",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "9fc5f3b2c3dcada0ed716f017611972250db9cb8a71ba638a17bbb0d30b3b647",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_e5bfc1ffe375",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "8d4629ae8075cdfbf846dcb1bf4d026ee80cefb7a44c5d6fdc8c10589c62769a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_57176994f25e",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "2751095669f43254e90aa69ba45b96fac71b4c98a8413bcc8707ab40b257638b",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_1130966aceff",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "85f460fc0dfc0e069134f9c3ca747a51fc2302f4cb63ddbf0fbfd9428e6ffd6d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_f5c0093d95c4",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "ab05bc24ed033e1b55edd886e1dce64dd053037bc06c5c9e90fd4c3622953c33",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_17c1cee64bd6",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "4cdcab890eed317ced57694108599ab69ba02e3e58d426a681a8b3b8078a4493",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_6b53c48ca255",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "385d64754aaebacd3c69edfc2e3011ccae5dfd00f722ef2012713f4a76b5f196",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_9037237bdb74",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "47992db0050e6d68429d212378243cfb93308eb9b5d906047d02b5c7f3ba4499",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_c3fc9fc86ded",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "a5ea6d5215bd3316249878cc4927c513e05c5ba4e1191c69a312d76d5f5ab7da",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_e8b4c88c0a49",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "545bc31e8dd975127c7e11dff34f88790c73a4c6982ad1de2026a391639e0298",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_08524880e9e3",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "a3ee37945e6976547318400a9dffbf69660cfa126216c0cb3f166bf3218f0a11",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_4c298a02184e",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "54391f97338ce035df3d47c37babb32d17c5a5e79767dbe156b9b5e44157f67c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_cd5ae72d4c8d",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "54421d0104719c14eee266607bf552177740ed8b73bbb5ddc9f69fe9017a4e4b",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_fc064e382919",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "273ea143ee5a8e0db46d6e417ba8b65eab1d54f4ea3b221c238ae07b53a852f6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_00672e943a37",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "e6fe0ae8fd53a3418730e4365fb78b6fa601d59261e6b92a93408615eb81aee0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_a5ab6ad7dd5b",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "publication_date": null,
+      "title": "Estatuto Social",
+      "body_sha256": "2736aee58e4d185676aab539275d26c74d21d761477685838a7a5534b3b1a041",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_7400eeb444d9",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "b6fc24e957b3c712f4dc237e25076f305e88de2a4bb6ec6ed095ed47517902d4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_1a5e294cec13",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "publication_date": null,
+      "title": "Relatório Proventos",
+      "body_sha256": "7450a10bf5d03d11099252011e442337bd79926bd8146f2e73772bd2eff4fc60",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_024f607c1dfc",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Consolidada",
+      "body_sha256": "234d241bd0d2f31f9b29e648326ee6491de0982bb57565b263950bfba8611330",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "cvm_ipe_1ba66970d878",
+      "source": "cvm_ipe",
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "publication_date": null,
+      "title": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358) — Posição Individual - Cia, Controladas e Coligadas",
+      "body_sha256": "5806986db98a201cf94e50e34b775761d759e97a704f89ef366074ae93742de5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_bf2eef359892",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q2_20261207",
+      "publication_date": null,
+      "title": "Exemplos de cima",
+      "body_sha256": "f9404dc9fb0e842f5dd2618c87ccacda00311abee36ce40731a0360220fb2cba",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_017cc2360783",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q3_20261207",
+      "publication_date": null,
+      "title": "Conheça os Negócios em Expansão na categoria de R$ 2 milhões a 5 milhões",
+      "body_sha256": "33f8438a08cdb4d52271c088f116ce4d69d3b247d5bcc2913520355f2fff4203",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_454a3112f432",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q4_20261207",
+      "publication_date": null,
+      "title": "GovTech dá fim à papelada na gestão pública e aos perrengues do cidadão",
+      "body_sha256": "1cc2dc98bf4d914cfed7c2c45cd5d60078d6714ca999256e65b56a6c582564c3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_0df591aeebef",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q1_20261207",
+      "publication_date": null,
+      "title": "Ibiuna vê baixa chance de grande mudança estrutural na Petrobras",
+      "body_sha256": "74bab496000d1168db2d265c49bef3687b50e6d4fa08cdeb5c1f93869e5cb16c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_953d9570067c",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q2_20261207",
+      "publication_date": null,
+      "title": "Bússola Cultural: semana tem temporada da Sala São Paulo e teatro",
+      "body_sha256": "288f6b6ecc8fd389291eac6709943cae38d3ec0520c25299e8395a559652bac1",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_a29826bb174a",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q2_20261207",
+      "publication_date": null,
+      "title": "Frio em SP: até quando vai? Veja a previsão do tempo para o final de semana",
+      "body_sha256": "c81e59d52c582557bef9ac9117f577d7a17d6e529dd6d70fe848f04ebfc2770c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_a400e24447ef",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q3_20261207",
+      "publication_date": null,
+      "title": "'Em Busca de Uma Estrela': draft de futebol feminino seleciona 32 atletas para grandes times",
+      "body_sha256": "93b806bfdcc4d7f4a681e89d138222c9936c7b92ea733c970cefa7e3e5c2c4d5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_b9bd87a49868",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q3_20261207",
+      "publication_date": null,
+      "title": "\"Queremos que o setor privado invista em transição energética no Brasil\", diz assessor de Kerry",
+      "body_sha256": "a0b6269a9898a375b2d8e8e5dce0000906d1281d606d8f74efc2a877b3aa4f97",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_90e20549ad1a",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q4_20261207",
+      "publication_date": null,
+      "title": "Greve do Metrô e CPTM: veja alternativas para se locomover em SP nesta terça",
+      "body_sha256": "ef41777111d7c8a68e03422c664cbf24e957b2acf46aebac3d29da3438b9f52e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_765f1d87d60b",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q4_20261207",
+      "publication_date": null,
+      "title": "Além de Maceió: exploração do subsolo já causou afundamentos e crateras em outras cidades",
+      "body_sha256": "859707f382cbd725377b44428391260895f2d29f6ac549b8847b55edd1c818ad",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_044798c1a4b1",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q1_20261207",
+      "publication_date": null,
+      "title": "O céu, o inferno e o purgatório dos mercados em 2024, segundo a Kinea",
+      "body_sha256": "a379a9c7c1a42ab9ec50ca604e82945a57b26877142a499e59b2809268c97197",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_a3a3ac5953f9",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q2_20261207",
+      "publication_date": null,
+      "title": "Bússola Cultural: inscrições abertas para o 3° Concurso de Crônicas sobre futebol de várzea",
+      "body_sha256": "d2357f5f394da4995795ae218066541280fb3c7c877fb144191bdc030ff4e52a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_0b54b83b3f67",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q2_20261207",
+      "publication_date": null,
+      "title": "As 100 marcas brasileiras mais valiosas totalizam R$ 392 bilhões; confira ranking",
+      "body_sha256": "f2fb2a88236f19e0fdfcee74e63a108509d5506bbb8517c23704ee2812352747",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_91b0f6974d4a",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q3_20261207",
+      "publication_date": null,
+      "title": "Bússola Cultural: ferrovias são tema da 5ª edição da Jornada do Patrimônio de São Paulo",
+      "body_sha256": "8a3950ffcebc92bd37559a24806126848106051e6f881902701267e03a5b2487",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_aaa5d2b75cad",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q1_20261207",
+      "publication_date": null,
+      "title": "Tarcísio cria conselho de mudanças climáticas e defende SP à frente do tema após usar boné de Trump",
+      "body_sha256": "2d08f15a13dc26cdaa2cb36e23e297f01c76d625d304b50313698aa4cc7b4047",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_208f28ee416d",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q1_20261207",
+      "publication_date": null,
+      "title": "Beach tennis, futevôlei e ativações de marcas: Arena Verão+ Gree deve atrair 40 mil pessoas",
+      "body_sha256": "24a0b41ba06d1d0c48348820757a4a8fa3c0e001fb708c171d5c4981983b4809",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_6f24c02c17a8",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q1_20261207",
+      "publication_date": null,
+      "title": "PMI dos EUA, balanço da Vibra e Lula no Japão: o que move o mercado",
+      "body_sha256": "8e77d51599f3e5617db34bc57a01a540c33dbb9e46ab9100889a3e125206a598",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_dd07438935ba",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q1_20261207",
+      "publication_date": null,
+      "title": "SXSW 2025: SP House recebe mais de 4 mil visitantes em sua abertura, em Austin",
+      "body_sha256": "50739949d8b22c200b2aa059c559628636abfb88162bce361cd36dcb0f5e54c5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_71271697ebd1",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q2_20261207",
+      "publication_date": null,
+      "title": "Acordo entre EUA e China, Boletim Focus e IGP-M: o que move o mercado",
+      "body_sha256": "c249f0df92cc5ffcb96f37bb3803248c8785ab1fb820956640cf1ad9338c6149",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_dd84d208f0c2",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ibovespa fecha em baixa de 0,4% e perde o patamar dos 144 mil pontos",
+      "body_sha256": "84f221259156d8afd0312a9a042f86e863824b717c5dfa0b393c389ec8baf9c9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_42a284e1e6dc",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Brazil will move R$ 88 billion in sanitation auctions by 2026",
+      "body_sha256": "aae598709837c066816be86036e756fcc9b174fddc11b8bbcd5b225bb4d619ee",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_36f02893cb6e",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Fim da paralisação nos EUA e início da COP30: o que move os mercados",
+      "body_sha256": "2dc1b57730b523d55d1db7fc2692f4a96ced51172d79e2c4399f34a2b20c2c1f",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_026cd707034c",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical em SP deve causar tempestades com granizo e ventos de 115 km",
+      "body_sha256": "b50670984dcf9f36122af8b22f4f4a9ec09740b6e092929166a7fc6d883e9d6e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_72d40a42a747",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Com visitas guiadas e debates, São Paulo recebe o maior evento pré-COP do Brasil",
+      "body_sha256": "5e6850f63a1410f2dc1f5c9eeeb03984bc6a244d1a2a34686fb62f4096a7c259",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_60083589541b",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "SXSW 2026: como será a nova SP House em Austin",
+      "body_sha256": "8c64afdbbea2e49da54ed13839e939c5f13dc874a0301552fe2e54b39f31e620",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_7c51cbc1e9da",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Governo de SP discute ações preventivas para chuvas no litoral no Ano Novo",
+      "body_sha256": "2bada5452b501e992ba041d16fe47ee5bf52fdfd02da79c655a52fe7ca0f218d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_c6d20859b2fe",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical coloca São Paulo em alerta para ventania e chuva forte",
+      "body_sha256": "21df5e7e2d8c124d2965a9a9467f036966f8744bb58977d343d8636837aabc7d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_70b14210d6a0",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q1_20261207",
+      "publication_date": null,
+      "title": "Veja quais empresas vão pagar dividendos em abril",
+      "body_sha256": "f49e261499e11cb0ee8ca7d5100bcba790a75905c05f67c9d6ca09824c108607",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_3c4675d88c9d",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q1_20261207",
+      "publication_date": null,
+      "title": "Evento em SP discutirá inovação, nova economia e transição sustentável",
+      "body_sha256": "7f620426140b86fa7126a21d274ca972d20438b61b39ac0537305016770b5e52",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_3e2672418ba9",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q2_20261207",
+      "publication_date": null,
+      "title": "O que abre e o que fecha na Páscoa? Veja os serviços que funcionam no feriado",
+      "body_sha256": "5db15941eb65f9e2047dc9834e147edafbbcdad21996d6143faf8c8dc8c8c095",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "exame_954c2ded63e4",
+      "source": "exame",
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q2_20261207",
+      "publication_date": null,
+      "title": "Dona do João Rock se torna sócia da organizadora de turnês de Guns N’ Roses e Avril Lavigne",
+      "body_sha256": "40d44241d85ec260b9897d01c01fc840d86d95a298bc983f17d34528b9c9a1c5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_e52b8f812d66",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q2_20261207",
+      "publication_date": null,
+      "title": "Conta de água vai aumentar 9,56% em SP a partir de maio",
+      "body_sha256": "4de1cbf3ef9decbfd3062e020571710d731ef6994f8c31625a47972b7c57e81a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_ea21a42c4b28",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q3_20261207",
+      "publication_date": null,
+      "title": "Parceria entre projetos sociais leva banho solidário para moradores em situação de rua e seus pets no Centro",
+      "body_sha256": "2f9a1c3e6418e915be919ad40927e8eeba583981a8cebe2106fd1fb9192b78bf",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_7b43d2645f6a",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q3_20261207",
+      "publication_date": null,
+      "title": "Governo do estado vai distribuir água nas ruas de São Paulo até domingo, devido a onda de calor; veja endereços",
+      "body_sha256": "102a79cd458f3989f37e8177dbfb2ad50d5bdb3901845c82771eb13c137d3d34",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_9eb40c193db9",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q1_20261207",
+      "publication_date": null,
+      "title": "Calçada afunda em condomínio de Quiririm e preocupa moradores",
+      "body_sha256": "138b0668236ddba57b61948f3fd3798bf6d4db8348cfe28ef3374691da724db5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_2f1d7a5ce49f",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q2_20261207",
+      "publication_date": null,
+      "title": "Problemas da indústria gaúcha afetam a cadeia de produção em outros estados",
+      "body_sha256": "0b55b53dc90df1d5ea589dcf5893513936803cf52ee8e5b4039170caafb5dbfd",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_cef62e0c8db1",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207",
+      "publication_date": null,
+      "title": "Tabata no g1: prefeito tem 'medo do Bolsonaro' e se recusa a cumprir lei do aborto",
+      "body_sha256": "a325c93f17df15544b64807d1d21d3d30122b1fa8f6439cd4349267d9c47e6e6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_14b0a82b8841",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207",
+      "publication_date": null,
+      "title": "Qualidade do ar na capital paulista atinge pior momento desde o início das queimadas no estado",
+      "body_sha256": "75b0133c84269fff5628b00fcc58cf7e1e0354106fd02589e58ec1a41be922db",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_20d92b32d235",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q4_20261207",
+      "publication_date": null,
+      "title": "Alvo de piada do prefeito do Rio, 'prainha' com quadra de beach tennis às margens do Pinheiros tem baixa adesão, lixo boiando e pernilongos",
+      "body_sha256": "43209e818a5fd270717ef79d4cf1ae33b99f61fd3aa17b92e83168574f3ca7c3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_042bdb21baa0",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q1_20261207",
+      "publication_date": null,
+      "title": "Carnaval 2025: Prefeitura de SP vai distribuir 1 copo de água para cada 7 foliões; veja locais",
+      "body_sha256": "a0c23db3e97dae7787d2f4bbc191ca34c035bf8b317a125fc22c95a36025f883",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_ebe6cc0f332f",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Com seca, represa Jaguari/Jacareí atinge menor nível de água dos últimos 9 anos; veja FOTOS",
+      "body_sha256": "9083347e61e2a7125b8e04f39e6c643e313f1c12e0e48657ff2370b0f15e23fb",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_2f3dd9787ec6",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Incêndio subterrâneo em depósito de lixo é extinto após 12 dias ativo em Presidente Prudente",
+      "body_sha256": "e69f8ffd1bacacc31ec74b25b22fb582d8bfe97da335d64eb7fb4d7bc66f4716",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_259a5a508204",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "MP investiga danos ambientais e à saúde causados por incêndio subterrâneo que dura mais de 10 dias em Presidente Prudente",
+      "body_sha256": "7af521cb09950ebee05c304ee3a5821aa5042e587503d5606d2504c77586dfaf",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_1d9812b21cf4",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical deve causar tempestades fortes e granizo em várias regiões do estado de SP, alerta Defesa Civil",
+      "body_sha256": "5fa5be22a05ea93230ab622b38a908e4c0539a1c27e0d145f128d17169c49009",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_2ab2a7d701f4",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Defesa Civil de SP dispara alerta severo para chuva e rajadas de vento nas próximas horas; ciclone extratropical passa pelo Sudeste",
+      "body_sha256": "a7d5865f0ec6090190e09102d57e10de1d3ce48ecb6b7e4ab2bc3aab5e159bc6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_73849e570c2b",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical em SP: Enel monta plano especial para garantir energia durante Enem",
+      "body_sha256": "d84ae8ef25b9e59a0b8dba6e29b9b23dc92a150ea7061066ec919a1c712e27cd",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_b5099b9298cd",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical coloca Vale, Serra e Litoral Norte em alerta para tempestades e ventos intensos",
+      "body_sha256": "59a3c712a13ccf2afd9f5fb0a5e5d4c589bb6ee32d9a4cafc80cb2f4ddd32654",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_0bac870dd5db",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Ciclone extratropical deixa litoral de SP em alerta para tempestades e ventos fortes",
+      "body_sha256": "61029dac2cfc2b28cfa59f16f1b7b724f16d0ab2db417f49dcb154908bbfbfc2",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_df1db7265cc6",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "publication_date": null,
+      "title": "Governo de SP convoca reunião com prefeitos diante de previsão de chuva no Ano Novo",
+      "body_sha256": "73c439ae1918ac07587e4307776e930934e5e4e3280395a30283a909c09e5693",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "g1_economia_45ce588d879f",
+      "source": "g1_economia",
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2026q1_20261207",
+      "publication_date": null,
+      "title": "Peruíbe abre janeiro com segundo evento do Verão no Clima",
+      "body_sha256": "bb847d9d62675a24bdd92f65adbde230d4849322216907a92398ae941bd178b0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_d41d434acfe1",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208",
+      "publication_date": null,
+      "title": "Futuros dos EUA e bolsas da Europa recuam após pior dia do Dow Jones desde 2020; emprego nos EUA e mais assuntos do mercado hoje",
+      "body_sha256": "39372194442353c3b99aa01526695dc36a739cb4efbab1595fb82702cbeed7cc",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_a6021732f0dc",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2023q2_20261207",
+      "publication_date": null,
+      "title": "InfoMorning e Radar InfoMoney repercutem resultados de Petrobras e mais empresas nesta sexta",
+      "body_sha256": "022332aa9d2a80ff3899e877a4d319b159b1f47d35fffb93fafb945543f1d7b3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_e690efb49298",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q1_20261207",
+      "publication_date": null,
+      "title": "Temporal corta energia e pode afetar distribuição de água em partes de SP; veja o que fazer",
+      "body_sha256": "53f3beeff860795f5e836d043288e81d311c378897f06784ee7529326c841f8a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_9551c213d96c",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q3_20261207",
+      "publication_date": null,
+      "title": "Ambipar recebe certificação de Ações Verdes pela B3 e Standard & Poors",
+      "body_sha256": "8a91f0f76e62fc9ecc88823406204730ea04337af5986b0688a016be3b850d4c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_82674e7b099b",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q4_20261207",
+      "publication_date": null,
+      "title": "Incêndio no Brás pode ter atingido cerca de 200 lojas; veja imagens",
+      "body_sha256": "1419e519cade6581de83718822c65f0d63199629382c967f16cd88211b04d952",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_5c6031ae949b",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q4_20261207",
+      "publication_date": null,
+      "title": "Quais melhores ações globais para investir em dezembro? Veja apostas dos analistas",
+      "body_sha256": "366c8358bc9d6fe599ddebeb4067b6b2f7f3140927a11cf9c6e95b640735cc58",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_6408e7ae5194",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q4_20261207",
+      "publication_date": null,
+      "title": "As 7 melhores criptomoedas para dezembro; spoiler: Bitcoin perde liderança",
+      "body_sha256": "64ddf0f3f5e27c6e271bfd6538dcedf503698e62e33181a5e0272f0afda9db8e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_cc7ea1e777d0",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q1_20261207",
+      "publication_date": null,
+      "title": "Taesa anuncia Catia Pereira como CFO a partir de 10 de fevereiro",
+      "body_sha256": "897b18993ca8cdb237f93886e1b634e5dfc97177d4323fef35cf930f6cba586c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_5018b40a3cd8",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q2_20261207",
+      "publication_date": null,
+      "title": "Petróleo atinge máxima de duas semanas com redução de tarifas entre EUA e China",
+      "body_sha256": "025503b41458ec0969776272385f4a99488b3ea9a9a755d1b996cac54fbded9f",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_f0b602050b35",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "Tarcísio promete operações contra o crime organizado e alega que Cracolândia “acabou”",
+      "body_sha256": "87c41fc684dfabce6e33306eb54d825b30922019feea7ef10da0b56160cc14e2",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_1b76b7b663ac",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "Tarcísio evita falar sobre 2026, mas diz que Brasil não pode se limitar a commodities",
+      "body_sha256": "78a2fd471a559bcc08a2569c4905e7fc75fd947c124baf565bdab0c56d9e56b1",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_0736702c380b",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "Auren abaixo, Copel em linha e Equatorial com boa notícia: as elétricas no 3T",
+      "body_sha256": "f19234d4ae00ea1c7f72a818693ccf2fd3fc72dcb1ea70347036f2b730484fb9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_3545d6dd5410",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "Teve o carro danificado em enchente? Entenda se o seguro paga",
+      "body_sha256": "c6483e2bbdf3d3cc714406ec26e2d86d67ae28aa780ac0aa1eb6fee178f1cac2",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_84ce8a30a29f",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "Quem paga o prejuízo se o carro é atingindo por árvore?",
+      "body_sha256": "f1b055bc58277c7ff215b01ac5522dd2f4be39d03af52c109e1d7150ae6fbf22",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_ec6e16e69381",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "publication_date": null,
+      "title": "XP inicia cobertura de Eneva com recomendação de compra e vê potencial subvalorizado",
+      "body_sha256": "daabd89a26a9c675316f63d4dd312b05c1e8c3d152c73a40efb6548e87a146c4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_813289879aa1",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q1_20261207",
+      "publication_date": null,
+      "title": "Tarcísio desembarca em Brasília e tenta articular domiciliar a Bolsonaro",
+      "body_sha256": "1a85ef4dd2e1180e103ee6ae30feba9c02d9a7bcfd4a2b5c69699b0c04e62cc9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_5da8263ce7bd",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q2_20261207",
+      "publication_date": null,
+      "title": "Ações listadas na B3 podem ser impactadas com o El Niño deste ano; veja quais",
+      "body_sha256": "2012f762d07eb7c3ad37513ee4b15e429aa67fa840f7bf5ad28d791a13575426",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_99d05db76def",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "publication_date": null,
+      "title": "Confira o calendário de resultados do 2º trimestre de 2026 da Bolsa brasileira",
+      "body_sha256": "984aec46407b2852170598494b19c7aea83cc1e2eb99ef8b5a97c2a1330a23b5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_873bfcabeb64",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "publication_date": null,
+      "title": "TRE manda tirar do ar vídeo que retrata Tarcísio como o boneco Chucky",
+      "body_sha256": "5d3c17416e2295e7f75fba3a86ab263bdd9bb3ba5dbb93685fbee082d5fee76a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_92906a0a7c4f",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "publication_date": null,
+      "title": "Tarcísio abre campanha com favoritismo, ampla aliança e discurso voltado à gestão",
+      "body_sha256": "6624d40e8bcd3ad823d195098a8b1b490796d595283adb7d05443e8ee59d3927",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "infomoney_2f6dd5020303",
+      "source": "infomoney",
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "publication_date": null,
+      "title": "Citi monta estratégia para diferentes resultados eleitorais e eleva ações de duration",
+      "body_sha256": "b372892e53746c47c279ca30bc4ab85161286e8df79633c4f5f3fccd2474c3f9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "midia_ninja_17dc7d9ea706",
+      "source": "midia_ninja",
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2023q3_20261207",
+      "publication_date": null,
+      "title": "Atleta de Linha de Frente: conheça Rosana Fernandes, que foi uma das pioneiras no Futebol Feminino no Brasil",
+      "body_sha256": "692257a3e708cfedeb22268994bf79073fa168941c3ceeb4c5a35be9a9275c07",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_51010994d6b8",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2022q4_20261207",
+      "publication_date": null,
+      "title": "Petrobras (PETR4) tem mais um impulso após eleições; ação sustenta alta até o 2º turno?",
+      "body_sha256": "c574768fd466055c916a81b156a9a244bea745859513c260de67f1dfde87f4aa",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_a552ce344200",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2022q4_20261207",
+      "publication_date": null,
+      "title": "Muito além de PETR4 e BBAS3: Mudanças na Lei das Estatais impactam CMIG4, SBSP3 e CSMG3?",
+      "body_sha256": "93d422f80b7a10647b29cb15028911be2ce6c5d2702dffa8c7431f3b5a1fb9f4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_28d148851b57",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q4_20261207",
+      "publication_date": null,
+      "title": "Dividendos: 5 ações para buscar retornos de até 29,2% em novembro, segundo Órama",
+      "body_sha256": "34efcf50f0d4abbc5b92a41a503b7d6c4ee4e4ad7c92765de3bcb8248e15aa42",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_ebe35a249676",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q4_20261207",
+      "publication_date": null,
+      "title": "Efeito S&P: Petrobras (PETR4) e outras empresas têm notas de crédito elevadas após Brasil",
+      "body_sha256": "257b62784eb4932cb15dd3d84d31e9758b4ab6206718d507e7173d14c4ad63e8",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_dc8f76e678a3",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q1_20261207",
+      "publication_date": null,
+      "title": "Para encher o bolso de dividendos: Órama indica 5 ações para buscar retornos de até 13,9% em fevereiro",
+      "body_sha256": "c501f302fdf9b709d79a0a07d94a051851df042320a1c6c317192f6d2bcd7ae5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_c4d81b538dda",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q1_20261207",
+      "publication_date": null,
+      "title": "Petroleira top pick da XP e dividendos para o mês; veja 5 destaques em Comprar ou Vender",
+      "body_sha256": "e07acaef5d600e6a9bc904ee9b9ef809443729d0c432cb3a48aa1668db71c6cb",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_33d1aa7f0f22",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q2_20261207",
+      "publication_date": null,
+      "title": "Dividendos bilionários da BB Seguridade (BBSE3) são destaques no Money Times; veja as manchetes dos jornais hoje (22)",
+      "body_sha256": "640d8d6845832ea85ebed006d3156e8d06dae79354df809408223c7aeeb13059",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_89350f800513",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q2_20261207",
+      "publication_date": null,
+      "title": "Sanepar (SAPR11): Metade do valor de mercado pode pingar na conta (e isso não está no preço); entenda",
+      "body_sha256": "fe26d67f8905f07f0153363a50ab0f8d5a2610dcd55615a9874358904aaa0891",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_0b436d8c0ca9",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q4_20261207",
+      "publication_date": null,
+      "title": "Petrobras (PETR4) e mais 9 ações para investir em outubro, segundo a Planner",
+      "body_sha256": "892913d5b563b4e0d13e5c62d7d9006d10726079a943d786b56ef6fda3ff2501",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_b894d070507d",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q1_20261207",
+      "publication_date": null,
+      "title": "Taesa (TAEE11) anuncia novo nome para a diretoria financeira",
+      "body_sha256": "e53211a7f013a2803245e5537ab712800d600f20b57d4bc41c1245446579a5bc",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_0d2cabd2bab3",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q3_20261207",
+      "publication_date": null,
+      "title": "Crédito privado bate recorde e movimenta R$ 517 bi no 1º semestre de 2025; veja os títulos mais negociados",
+      "body_sha256": "bb5524878ed274df92b944095e84c71e49c2b89fcbbdfb5e621f407b200e2617",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_ddd4cb28fbe4",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q3_20261207",
+      "publication_date": null,
+      "title": "Equatorial (EQTL3) e Energisa (ENGI11): Apenas uma é compra para o Bradesco BBI; veja",
+      "body_sha256": "3887faa2cb1c5c292c92c0370ae30bf4db479e9b293ec1e12901f9c790e272ff",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "money_times_83e011cdb1b6",
+      "source": "money_times",
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q4_20261207",
+      "publication_date": null,
+      "title": "Rendimentos de até 11,8%: as 10 ações do BTG Pactual para lucrar com dividendos em outubro",
+      "body_sha256": "8d6b79c2e9f2b9109505e97bdcc18d0c59d7c0ea4677aadb9ce663347f59e8f9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_e06aff4766f5",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207",
+      "publication_date": null,
+      "title": "Sistema Cantareira chega a 39,3% da capacidade e opera em alerta",
+      "body_sha256": "5e33061361c9a770ef82699f00b753dc13468ac8fedb60559113322ea37867e0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_986352ea4755",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207",
+      "publication_date": null,
+      "title": "Veja o que é #FATO ou #FAKE na sabatina de Fernando Haddad para O Globo, Valor e CBN",
+      "body_sha256": "748ad29d846b49aa0fce65ae414aea5d418062f1f3ea0009722999aa0fa32ce9",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_ade17619bba0",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207",
+      "publication_date": null,
+      "title": "Abin diz serem 'inverídicas' informações que ligam agência a tiroteio em Paraisópolis",
+      "body_sha256": "353edabdfc529a5bdab3db92186e9ca29216c6bec6486641834ead26a4a193c6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_687ac54dfe7d",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207",
+      "publication_date": null,
+      "title": "Haddad critica uso político da sede do governo paulista em favor de Bolsonaro e Tarcísio",
+      "body_sha256": "a781ebddc635f56a9d400c270ab1fcb0a352a6b4049420b4b2e8cf4b2e28b36a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_fa3caff5db12",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207",
+      "publication_date": null,
+      "title": "Governo de SP cria força-tarefa para agilizar licenciamento de casas em São Sebastião",
+      "body_sha256": "edb495c4993d441fab36e3f2a2e6caaf5367e7de87b82e58db5235af7ddcf3d3",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_61e3b557fdd7",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q3_20261207",
+      "publication_date": null,
+      "title": "SP Gastronomia tem chefs premiados e música; veja horários",
+      "body_sha256": "913efc4edc1daf812ef7cd7811181a2d6e6b664bbf24bdeaa920d8b753c1188a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_d30bbf7b0304",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207",
+      "publication_date": null,
+      "title": "Empresas buscam mais eficiência na gestão dos recursos hídricos",
+      "body_sha256": "1826fa5d4b7b35f4200d8298f7964332dbee51f677f59d5fc28217ae84740aa4",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_c4a9dd3890ce",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207",
+      "publication_date": null,
+      "title": "Em aceno ao centro, Boulos elogia legados de Kassab e Covas em São Paulo",
+      "body_sha256": "ce89525eecbd8c19a458b20841d48243eec1b0fa11892eb8723230ef439752e0",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_3bd2e13e8914",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207",
+      "publication_date": null,
+      "title": "Nunes cola em Bolsonaro e Boulos faz acenos ao centro",
+      "body_sha256": "d7cb5bee973597f43fa7b5676ebccb0995d424658781323a2cfa4618d11750df",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_10a2f6674acd",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207",
+      "publication_date": null,
+      "title": "S&P eleva nota de crédito de Petrobras, Ambev e outras 22 empresas após aumento de rating do Brasil",
+      "body_sha256": "4d9d4742f39941347761fb77dc07e5609fa01853b5ee31ce1ba7874fe7810c35",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_18c707363644",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207",
+      "publication_date": null,
+      "title": "Veja o que abre e fecha na Páscoa 2024",
+      "body_sha256": "8121b0c0d5e9670a33bda6c675fd6d21ee7a63b15a638177d2d1d0f3693d413d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_c141699e8799",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207",
+      "publication_date": null,
+      "title": "Goldman Sachs recomenda que investidor aposte contra estatais brasileiras",
+      "body_sha256": "66951b8d236f04eb947d4b7a96ce2529b3ba2ccd09f0f0965ee49972f956c2ad",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_e71cb508964f",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q2_20261207",
+      "publication_date": null,
+      "title": "Energia não foi retomada totalmente no RS porque cidades continuam inundadas, diz Silveira",
+      "body_sha256": "102215d3f94e6c9a581aacec8669b7d217c14f1f20daeb6e0104e32fb2636efb",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_7bfb5af4a3a8",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q3_20261207",
+      "publication_date": null,
+      "title": "'Eles vão sair dessa', diz diretor financeiro da Embraer sobre a Azul",
+      "body_sha256": "624cdc40112321d19d064dc2d53b55b9be1acad66b21865f87980f6c7dca176e",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_146545415954",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207",
+      "publication_date": null,
+      "title": "Além de restaurantes premiados, SP Gastronomia tem shows, brindes e opções veganas criativas",
+      "body_sha256": "1c296e1b6ebcaaf6202a127153f656d222e3dc009447e42c05101990f5aea69a",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_575757600dd7",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207",
+      "publication_date": null,
+      "title": "SP Gastronomia tem pratos, workshops e shows neste sábado",
+      "body_sha256": "d048d1e1ccf340c39337d768f434d75c6a37638fe6e77432b13d2b3eca1d941d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_80b6fc365013",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207",
+      "publication_date": null,
+      "title": "PIB da construção deve desacelerar em 2025, para alta de 3%, apontam dados do FGV Ibre e Sinduscon-SP",
+      "body_sha256": "ed2531436e7ab6401021f6fa74ec7e9e44f3e1a94096a967854d0978ec0f1679",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_20a1cf459a4d",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q1_20261207",
+      "publication_date": null,
+      "title": "Governo apresentará SP como 'hub de inovação e criatividade' no SXSW",
+      "body_sha256": "6e044647d1e4be004f2501f079048596f2f43cce4765efadf1701e3f5e080ab1",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_6c0cf40014f1",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207",
+      "publication_date": null,
+      "title": "27 de outubro: o que abre e o que fecha no dia do servidor publico em São Paulo",
+      "body_sha256": "50c54617746bc601f59dcc56ede1519c493249fab4fac8cabeeb189be1216809",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_edaefb19bfa0",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207",
+      "publication_date": null,
+      "title": "Aquarius une popular e clássico amanhã em SP",
+      "body_sha256": "9ef80942773afe0ab38a82f804ec607a260f33fd696ba6093b39e3e1d027b100",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_bf64e7ef30bd",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207",
+      "publication_date": null,
+      "title": "Diretora-presidente da Emae renuncia",
+      "body_sha256": "ab68eda1ee2473f00584f351f80b276f2ec01a7396d92aff37abca260fbdaf99",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_906689ae47d0",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207",
+      "publication_date": null,
+      "title": "Lula reforça agendas em SP e disputa 'paternidade' de projetos com Tarcísio",
+      "body_sha256": "9c4a6a260c5ee9b022aff948bacd64c2a2ebdd870fca6e8c208cf82ef3041ffc",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_c763362b8d2f",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207",
+      "publication_date": null,
+      "title": "Antes de volatilidade eleitoral, janela para bonds brasileiros será movimentada, diz BofA",
+      "body_sha256": "ef02dcf2c4499ad77a111b1f3833d95e47cef742d7aea29fad75b34d853f9ce6",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_4e255609924a",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207",
+      "publication_date": null,
+      "title": "Aquarius leva música à Zona Leste de São Paulo",
+      "body_sha256": "93fc6f87908b26926f349f8a84334a633347e06ca68a1a7bb17a1b40efc7ac7c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_9a715769d6c7",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "Gabriel O Pensador, Bento Gil e Flor Gil farão shows no SP Gastronomia; confira a programação",
+      "body_sha256": "38c2643825a11f094b862124cef499c8763c4d8bb88597e0df4505a70a4bbb5d",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_39a870bab0cc",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "SP Gastronomia volta ao Parque Villa-Lobos com show de Gabriel O Pensador e cerveja 'liberada' no começo da noite",
+      "body_sha256": "8128b38e3429c608d123e5407f96ee8479bdf86b31eb5c7715d434cef809b2d5",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_a7d00650e5d9",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "SP Gastronomia: Ferrugem encerra primeiro fim de semana do festival em clima de festa",
+      "body_sha256": "f0d12bf7e63541c090aa3c08a01db8bb04f3ec704dde4a287b83fc9b06c4a9af",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_c15adcbdb62c",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "Cinco sanduíches imperdíveis para provar no SP Gastronomia",
+      "body_sha256": "a16a911075a94a593185c37fea42b1818cf9299adb09bc42557ed1994c46a79b",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_9f0e74c81dee",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "SP Gastronomia começa hoje no Villa-Lobos",
+      "body_sha256": "9f52641f30ba91f616c73577811847ef1f41988d4a23edc22450d945e99748cf",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_0fe5494643ab",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "publication_date": null,
+      "title": "Show e restaurantes inéditos estão na nova edição do SP Gastronomia",
+      "body_sha256": "1cb02eaa4b8039c3867e99c7275f9e9e709d5dce21c084306d3dc6047b2abe6c",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    },
+    {
+      "record_id": "valor_e42891700c78",
+      "source": "valor",
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q4_20261207",
+      "publication_date": null,
+      "title": "Qual é o número de Vivian Mendes, candidata a governadora de São Paulo em 2026?",
+      "body_sha256": "0c1eff3ab313adf8e7876a0afb6d5d9250596079f96b23f89f71ed73f6f17eba",
+      "terminal_disposition": "pertinence_review",
+      "human_review_required": true
+    }
+  ]
+}

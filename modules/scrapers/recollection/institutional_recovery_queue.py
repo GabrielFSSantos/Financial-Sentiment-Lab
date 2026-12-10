@@ -86,58 +86,11 @@ def _resolve_publication_provenance(
     meta: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Vincula data pública apenas com evidência explícita no meta/sidecar."""
-    if meta.get("publication_date"):
-        return {
-            "publication_date": str(meta.get("publication_date"))[:10],
-            "publication_timestamp": meta.get("publication_timestamp"),
-            "publication_timezone": meta.get("publication_timezone"),
-            "publication_date_source": meta.get("publication_date_source")
-            or "sidecar_publication_date",
-            "publication_evidence": meta.get("publication_evidence"),
-            "publication_status": meta.get("publication_status") or "proven",
-        }
-    if source == "cvm_ipe":
-        delivery = str(meta.get("delivery_date") or "").strip()
-        if len(delivery) >= 10:
-            return {
-                "publication_date": delivery[:10],
-                "publication_timestamp": None,
-                "publication_timezone": None,
-                "publication_date_source": "cvm_sidecar_delivery_date",
-                "publication_evidence": "delivery_date",
-                "publication_status": "proven",
-            }
-    if source == "sabesp_ri":
-        published = str(meta.get("published_at_utc") or meta.get("published_at") or "").strip()
-        if published:
-            day = published[:10]
-            if len(day) == 10 and day[4] == "-":
-                return {
-                    "publication_date": day,
-                    "publication_timestamp": published,
-                    "publication_timezone": "UTC" if "utc" in str(meta.get("published_at_utc") or "").lower() else None,
-                    "publication_date_source": "sabesp_ri_api_published_at",
-                    "publication_evidence": "published_at_utc",
-                    "publication_status": "proven",
-                }
-    csv_data = str(meta.get("csv_data") or "").strip()
-    if csv_data and len(csv_data) >= 10 and csv_data[4] == "-":
-        return {
-            "publication_date": csv_data[:10],
-            "publication_timestamp": None,
-            "publication_timezone": None,
-            "publication_date_source": "csv_data_field",
-            "publication_evidence": "csv_data",
-            "publication_status": "proven",
-        }
-    return {
-        "publication_date": None,
-        "publication_timestamp": None,
-        "publication_timezone": None,
-        "publication_date_source": None,
-        "publication_evidence": None,
-        "publication_status": "unknown",
-    }
+    from modules.datasets.institutional_publication_provenance import (
+        resolve_institutional_publication_provenance,
+    )
+
+    return resolve_institutional_publication_provenance(source=source, meta=meta)
 
 
 def classify_institutional_disposition(*, source: str, meta: Mapping[str, Any]) -> str:

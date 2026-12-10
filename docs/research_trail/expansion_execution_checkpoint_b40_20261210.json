@@ -1,0 +1,13 @@
+{
+  "wave": "B40",
+  "inventory_stamp": "20261210_001333",
+  "candidate_ids": 5772,
+  "benchmark_hashes_unchanged": true,
+  "views": {
+    "V0": 5772,
+    "V1": 5630,
+    "V2": 5760,
+    "V3": 5642,
+    "V4": 576
+  }
+}

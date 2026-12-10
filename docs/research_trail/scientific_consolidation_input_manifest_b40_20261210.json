@@ -1,0 +1,32 @@
+{
+  "schema_version": "scientific_consolidation_input_manifest_v1",
+  "wave": "B40",
+  "generated_at": "2026-12-10T01:17:02.254902-03:00",
+  "inventory_stamp": "20261210_001333",
+  "inventory_path": "docs/research_trail/full_recollection_inventory_b39_20261210_001333.json",
+  "inventory_sha256": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+  "summary_sha256": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+  "coverage_matrix_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+  "inventory_rules_version": "recollection_inventory_b37_20261210",
+  "collection_round": "full_recollection_b11",
+  "campaign_id": "sabesp_expansao_2026",
+  "temporal_cut": "2026-12-07",
+  "code_head": "7ddbfbfba4f8ed9e0efe7ac27abdc8438a72ef4a",
+  "candidate_distinct_ids": 5772,
+  "candidate_distinct_body_sha256": 5630,
+  "expected_candidate_ids": 5772,
+  "expected_body_hashes": 5630,
+  "validation": {
+    "ids_match_expected": true,
+    "body_hashes_match_expected": true
+  },
+  "reproduction_files": [
+    "docs/research_trail/full_recollection_inventory_b39_20261210_001333.json",
+    "docs/research_trail/full_recollection_inventory_summary_b39_20261210_001333.json",
+    "docs/research_trail/global_coverage_matrix_b39_recoleta_20261210_001333.json"
+  ],
+  "known_external_blockers": [
+    "ocr_runtime_optional"
+  ],
+  "content_sha256": "02741308b054221eae6d80e5d111620def7bbda7e476884830b125d53599c8a9"
+}
