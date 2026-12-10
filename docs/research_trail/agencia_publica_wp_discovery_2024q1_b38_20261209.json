@@ -1,0 +1,24 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:51:07.828353-03:00",
+  "site": "agencia_publica",
+  "since": "2024-01-01",
+  "until": "2024-03-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "wordpress_api",
+  "raw_count": 2,
+  "filtered_count": 2,
+  "in_window_count": 2,
+  "urls_in_window": [
+    {
+      "url": "https://apublica.org/2024/03/a-greve-dos-boias-frias-de-guariba-que-desafiou-usineiros-e-policiais-na-ditadura-militar/",
+      "published": "2024-03-31"
+    },
+    {
+      "url": "https://apublica.org/2024/02/bairros-perifericos-e-de-maioria-negra-sao-os-mais-afetados-por-desastres-em-sao-paulo/",
+      "published": "2024-02-19"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

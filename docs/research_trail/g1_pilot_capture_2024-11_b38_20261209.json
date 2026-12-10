@@ -1,0 +1,84 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:55:31.276602-03:00",
+  "site": "g1_economia",
+  "since": "2024-11-01",
+  "until": "2024-11-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 41,
+  "filtered_count": 21,
+  "in_window_count": 17,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/27/manutencao-da-sabesp-afeta-fornecimento-de-agua-em-itapetininga.ghtml",
+      "published": "2024-11-27"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/11/04/manutencao-da-sabesp-pode-afetar-abastecimento-de-agua-em-sao-jose-dos-campos.ghtml",
+      "published": "2024-11-04"
+    },
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/22/prefeitura-pede-fiscalizacao-de-agencia-reguladora-contra-a-sabesp-apos-falta-de-agua-recorrente-em-boituva.ghtml",
+      "published": "2024-11-22"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/11/12/moradores-reclamam-de-despejo-irregular-de-esgoto-da-sabesp-em-sao-jose-dos-campos-sp.ghtml",
+      "published": "2024-11-12"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/11/13/manutencao-da-sabesp-pode-afetar-abastecimento-de-agua-na-zona-norte-de-sao-jose-dos-campos.ghtml",
+      "published": "2024-11-13"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/11/21/funcionario-terceirizado-que-prestava-servicos-para-a-sabesp-morre-atingido-por-retroescavadeira-enquanto-trabalhava-em-ubatuba-sp.ghtml",
+      "published": "2024-11-21"
+    },
+    {
+      "url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2024/11/06/vazamento-de-esgoto-atinge-tubulacao-da-sabesp-na-avenida-14-de-setembro-no-parque-do-povo-em-presidente-prudente.ghtml",
+      "published": "2024-11-06"
+    },
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/29/prefeitura-de-boituva-aciona-agencia-reguladora-pela-2a-vez-por-falta-dagua.ghtml",
+      "published": "2024-11-29"
+    },
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/09/tatui-interdita-ponte-e-rua-as-margens-do-ribeirao-do-manduca.ghtml",
+      "published": "2024-11-09"
+    },
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/20/manutencao-emergencial-afeta-abastecimento-de-agua-em-boituva-e-taquarituba.ghtml",
+      "published": "2024-11-20"
+    },
+    {
+      "url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2024/11/19/manutencao-afeta-fornecimento-de-agua-em-avare.ghtml",
+      "published": "2024-11-19"
+    },
+    {
+      "url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2024/11/22/linhas-de-onibus-da-jandaia-sofrerao-alteracao-em-local-de-embarque-e-desembarque-a-partir-deste-domingo.ghtml",
+      "published": "2024-11-22"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/11/16/vazamento-de-gas-faz-corpo-de-bombeiros-evacuar-uma-casa-em-sao-jose-dos-campos-sp.ghtml",
+      "published": "2024-11-16"
+    },
+    {
+      "url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2024/11/13/com-uso-de-gravidade-e-placas-solares-policia-civil-investiga-suposto-desvio-irregular-de-agua-em-estacao-de-tratamento-em-caiabu.ghtml",
+      "published": "2024-11-13"
+    },
+    {
+      "url": "https://g1.globo.com/guia/guia-sp/noticia/2024/11/05/festival-blues-bossa-jam-session-comeca-nesta-terca-em-sp-com-nuno-mindelis-andreas-kisser-e-banda-mantiqueira-entre-outros.ghtml",
+      "published": "2024-11-05"
+    },
+    {
+      "url": "https://g1.globo.com/jornal-nacional/noticia/2024/11/23/mais-de-4-milhoes-de-brasileiros-nao-tem-banheiro-em-casa.ghtml",
+      "published": "2024-11-23"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/11/18/moradores-cantam-parabens-para-valeta-aberta-ha-cerca-de-um-ano-em-itupeva-mostrar-nossa-indignacao.ghtml",
+      "published": "2024-11-18"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

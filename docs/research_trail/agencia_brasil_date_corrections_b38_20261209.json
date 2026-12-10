@@ -1,0 +1,16 @@
+{
+  "schema_version": "agencia_brasil_date_corrections_v1",
+  "wave": "B38",
+  "generated_at": "2026-12-09T22:50:00-03:00",
+  "policy": "resolve_complementary_canonical_publication_date — adapter_observed prevalece",
+  "cases": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+      "manifest_date_iso": "2024-04-17",
+      "adapter_canonical_date_iso": "2024-04-17",
+      "csv_succ_b36_date": "2024-04-18",
+      "provenance": "Página editorial Publicado em 17/04/2024; manifesto b36 index; CSV sucessor B.36 manteve 18/04 por snapshot anterior — canônico do adapter é 2024-04-17",
+      "resolution": "primary_page_over_manifest_hypothesis documentada; sem sobrescrita arbitrária"
+    }
+  ]
+}

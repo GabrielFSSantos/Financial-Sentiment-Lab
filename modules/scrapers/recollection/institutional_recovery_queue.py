@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Mapping
 
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    load_cvm_quarantine_recoverable_index,
     load_cvm_sidecar_index,
     structural_status_from_sidecar,
 )
@@ -41,8 +43,16 @@ def _sha256_file(path: Path) -> str | None:
 
 
 def _identity_key(source: str, meta: Mapping[str, Any]) -> str:
+    if source == "cvm_ipe":
+        url = str(meta.get("url") or "")
+        proto_num = re.search(r"numProtocolo=(\d+)", url, flags=re.IGNORECASE)
+        if proto_num:
+            return f"{source}::num_protocolo::{proto_num.group(1)}"
+        protocol = str(meta.get("protocol") or "").strip()
+        if protocol:
+            return f"{source}::protocol::{protocol}"
     rid = str(meta.get("record_id") or "").strip()
-    if rid:
+    if rid and not rid.startswith("quarantine_"):
         return f"{source}::{rid}"
     stable = str(meta.get("stable_id") or "").strip()
     if stable:
@@ -121,6 +131,7 @@ def _meta_snapshot(
         or ("ri_directed_fetch" if source == "sabesp_ri" else "directed_protocol"),
         "current_disposition": disp,
         "_evidence_key": f"{run_id}|{meta.get('record_id') or meta.get('stable_id')}|{meta.get('protocol')}",
+        "quarantine_recoverable_evidence_path": meta.get("_quarantine_recoverable_evidence_path"),
     }
 
 
@@ -129,11 +140,16 @@ def _merge_identity_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         rows,
         key=lambda r: (
             0 if r.get("current_disposition") == "already_valid" else 1,
+            1 if str(r.get("record_id") or "").startswith("quarantine_") else 0,
             str(r.get("extraction_status") or ""),
             str(r.get("original_run_id") or ""),
         ),
     )
     base = dict(ranked[0])
+    for row in rows:
+        qpath = row.get("quarantine_recoverable_evidence_path")
+        if qpath and not base.get("quarantine_recoverable_evidence_path"):
+            base["quarantine_recoverable_evidence_path"] = qpath
     base["related_run_ids"] = sorted({str(r.get("original_run_id") or "") for r in rows if r.get("original_run_id")})
     base["duplicate_evidence_count"] = max(0, len(rows) - 1)
     if len(rows) > 1:
@@ -143,27 +159,55 @@ def _merge_identity_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return base
 
 
+def _iter_sidecar_metas(
+    index: Mapping[str, Any],
+    *,
+    list_value: bool,
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for _key, value in index.items():
+        if list_value:
+            if not isinstance(value, list):
+                continue
+            for meta in value:
+                if isinstance(meta, dict):
+                    rows.append(meta)
+        elif isinstance(value, dict):
+            rows.append(value)
+    return rows
+
+
 def build_institutional_recovery_payload(
     *,
     campaign_id: str = "sabesp_expansao_2026",
     run_ids: set[str] | None = None,
     prior_evidence_count: int | None = None,
+    prior_wave_stats: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Gera inventário de evidências e fila acionável reconciliada."""
     cvm_index = load_cvm_sidecar_index(campaign_id=campaign_id, run_ids=run_ids)
     ri_index = load_ri_sidecar_index(campaign_id=campaign_id, run_ids=run_ids)
+    quarantine_index = load_cvm_quarantine_recoverable_index(
+        campaign_id=campaign_id, run_ids=run_ids
+    )
 
     evidence_rows: list[dict[str, Any]] = []
-    for source, index in (("cvm_ipe", cvm_index), ("sabesp_ri", ri_index)):
-        for _key, metas in index.items():
-            for meta in metas:
-                if not isinstance(meta, dict):
-                    continue
-                run_id = str(meta.get("_sidecar_run_id") or "")
-                if run_ids is not None and run_id and run_id not in run_ids:
-                    continue
-                snap = _meta_snapshot(source=source, meta=meta, run_id=run_id)
-                evidence_rows.append(snap)
+    seen_evidence: set[str] = set()
+    for source, index, list_value in (
+        ("cvm_ipe", cvm_index, True),
+        ("sabesp_ri", ri_index, False),
+        ("cvm_ipe", quarantine_index, True),
+    ):
+        for meta in _iter_sidecar_metas(index, list_value=list_value):
+            run_id = str(meta.get("_sidecar_run_id") or "")
+            if run_ids is not None and run_id and run_id not in run_ids:
+                continue
+            key = f"{source}|{run_id}|{meta.get('record_id')}|{meta.get('protocol')}"
+            if key in seen_evidence:
+                continue
+            seen_evidence.add(key)
+            snap = _meta_snapshot(source=source, meta=meta, run_id=run_id)
+            evidence_rows.append(snap)
 
     by_identity: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in evidence_rows:
@@ -185,9 +229,32 @@ def build_institutional_recovery_payload(
     ]
     duplicate_evidence = sum(int(r.get("duplicate_evidence_count") or 0) for r in reconciled_identities)
 
+    wave_comparison: dict[str, Any] = {}
+    if prior_wave_stats:
+        for wave_key, stats in prior_wave_stats.items():
+            if isinstance(stats, Mapping):
+                wave_comparison[wave_key] = {
+                    "evidence_observations": stats.get("evidence_observations")
+                    or stats.get("document_count"),
+                    "identities_reconciled": stats.get("identities_reconciled"),
+                    "actionable_queue_count": stats.get("actionable_queue_count")
+                    or stats.get("actionable"),
+                }
+
     reconciliation = {
         "prior_b36_evidence_entries": prior_evidence_count,
+        "wave_comparison": wave_comparison or None,
         "evidence_observations": len(evidence_rows),
+        "cvm_identities": sum(
+            1
+            for r in reconciled_identities
+            if str(r.get("source") or "") == "cvm_ipe"
+        ),
+        "ri_identities": sum(
+            1
+            for r in reconciled_identities
+            if str(r.get("source") or "") == "sabesp_ri"
+        ),
         "identities_reconciled": len(reconciled_identities),
         "duplicate_evidence_rows": duplicate_evidence,
         "already_valid": disposition_ctr.get("already_valid", 0),

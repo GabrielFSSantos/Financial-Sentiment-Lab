@@ -1,0 +1,14 @@
+{
+  "schema_version": "pdf_ocr_runtime_audit_v1",
+  "wave": "B38",
+  "generated_at": "2026-12-09T22:45:07.311123-03:00",
+  "requested": true,
+  "tesseract_path": null,
+  "poppler_path": null,
+  "por_lang_available": null,
+  "blocker": "tesseract_not_in_path",
+  "ocr_can_run": false,
+  "apt_install_attempted": true,
+  "apt_install_ok": false,
+  "apt_install_note": "sudo requer senha neste host WSL"
+}

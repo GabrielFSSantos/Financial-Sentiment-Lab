@@ -1,0 +1,92 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:56:19.905255-03:00",
+  "site": "valor",
+  "since": "2023-12-01",
+  "until": "2023-12-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 43,
+  "filtered_count": 39,
+  "in_window_count": 19,
+  "urls_in_window": [
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/29/mercado-de-saneamento-preve-retomada-de-leiloes-com-investimentos-de-r-27-bi.ghtml",
+      "published": "2023-12-29"
+    },
+    {
+      "url": "https://valor.globo.com/impresso/noticia/2023/12/29/saneamento-pode-gerar-r-27-bi-em-investimentos.ghtml",
+      "published": "2023-12-29"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2023/12/28/com-volta-de-ipos-ofertas-de-acoes-tem-potencial-de-r-70-bi.ghtml",
+      "published": "2023-12-28"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/27/aumento-do-plano-de-investimentos-da-sabesp-no-dever-alterar-ratings-diz-fitch.ghtml",
+      "published": "2023-12-27"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2023/12/22/mendona-nega-liminar-em-ao-que-poderia-barrar-a-privatizao-da-sabesp.ghtml",
+      "published": "2023-12-22"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/22/agenda-de-empresas-enauta-compra-campos-da-petrobras-por-ate-us-35-milhoes.ghtml",
+      "published": "2023-12-22"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/22/sabesp-contrata-quatro-bancos-para-coordenar-oferta-de-aes-da-sua-privatizao.ghtml",
+      "published": "2023-12-22"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/20/sp-eleva-nota-de-crdito-de-petrobras-ambev-e-outras-22-empresas-aps-aumento-de-nota-soberana-do-brasil.ghtml",
+      "published": "2023-12-20"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/20/equinor-contrata-azevedo-travassos-para-duto-de-r-500-mi.ghtml",
+      "published": "2023-12-20"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2023/12/19/tarcisio-diz-estar-insatisfeito-com-seguranca-em-sp-area-comandada-por-bolsonaristas.ghtml",
+      "published": "2023-12-19"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/19/b493c084-curtas.ghtml",
+      "published": "2023-12-19"
+    },
+    {
+      "url": "https://valor.globo.com/legislacao/noticia/2023/12/18/trt-sp-sabesp-deve-pagar-complementos-de-pensao-que-somam-r-12-bi.ghtml",
+      "published": "2023-12-18"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/18/sem-efeitos-da-privatizacao-sabesp-preve-investimentos-de-r-474-bilhoes-ate-2028.ghtml",
+      "published": "2023-12-18"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2023/12/14/pgr-v-afronta-e-inconstitucionalidade-em-decreto-de-tarcsio-que-facilita-privatizao-da-sabesp.ghtml",
+      "published": "2023-12-14"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/13/ca09ccd9-curta.ghtml",
+      "published": "2023-12-13"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/13/i-squared-mira-ativos-de-logistica-energia-e-digital.ghtml",
+      "published": "2023-12-13"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2023/12/12/assembleia-de-sp-aprova-reforma-administrativa-proposta-por-tarcsio.ghtml",
+      "published": "2023-12-12"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2023/12/12/rui-costa-e-tarcsio-anunciam-investimento-de-r-10-bi-para-obras-de-mobilidade-em-sp.ghtml",
+      "published": "2023-12-12"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/12/tarifa-da-sabesp-vai-cair-no-primeiro-momento-da-privatizacao-e-alta-futura-sera-inferior-a-projecao-atual-diz-secretaria.ghtml",
+      "published": "2023-12-12"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

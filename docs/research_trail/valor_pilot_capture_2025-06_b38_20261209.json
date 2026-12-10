@@ -1,0 +1,20 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:56:07.648396-03:00",
+  "site": "valor",
+  "since": "2025-06-01",
+  "until": "2025-06-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 25,
+  "filtered_count": 21,
+  "in_window_count": 1,
+  "urls_in_window": [
+    {
+      "url": "https://valor.globo.com/executivo-de-valor/noticia/2025/06/16/executivo-de-valor-destaque-como-presidente-de-conselho-alexandre-goncalves-silva-valoriza-o-aprendizado-no-chao-de-fabrica.ghtml",
+      "published": "2025-06-16"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

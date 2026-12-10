@@ -1,0 +1,15 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:51:04.498630-03:00",
+  "site": "midia_ninja",
+  "since": "2025-04-01",
+  "until": "2025-06-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "wordpress_api",
+  "raw_count": 0,
+  "filtered_count": 0,
+  "in_window_count": 0,
+  "urls_in_window": [],
+  "legacy_log_sample_count": 0
+}

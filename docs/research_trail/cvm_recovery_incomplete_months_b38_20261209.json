@@ -1,0 +1,321 @@
+{
+  "schema_version": "cvm_recovery_incomplete_report_v2",
+  "wave": "B38",
+  "generated_at": "2026-12-09T22:48:59.221836-03:00",
+  "matrix_source": "docs/research_trail/global_coverage_matrix_b38_recoleta_20261209_224552.json",
+  "matrix_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+  "recovery_incomplete_month_count": {
+    "cvm_ipe": 21,
+    "sabesp_ri": 4
+  },
+  "pending_documents_by_month": {
+    "cvm_ipe": [
+      {
+        "source": "cvm_ipe",
+        "year": 2022,
+        "month": 5,
+        "window_since": "2022-05-02",
+        "window_until": "2022-05-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2022,
+        "month": 9,
+        "window_since": "2022-09-01",
+        "window_until": "2022-09-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2023,
+        "month": 3,
+        "window_since": "2023-03-01",
+        "window_until": "2023-03-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2023,
+        "month": 7,
+        "window_since": "2023-07-01",
+        "window_until": "2023-07-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2023,
+        "month": 11,
+        "window_since": "2023-11-01",
+        "window_until": "2023-11-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2023,
+        "month": 12,
+        "window_since": "2023-12-01",
+        "window_until": "2023-12-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 1,
+        "window_since": "2024-01-01",
+        "window_until": "2024-01-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 3,
+        "window_since": "2024-03-01",
+        "window_until": "2024-03-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 4,
+        "window_since": "2024-04-01",
+        "window_until": "2024-04-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 5,
+        "window_since": "2024-05-01",
+        "window_until": "2024-05-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 6,
+        "window_since": "2024-06-01",
+        "window_until": "2024-06-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2024,
+        "month": 8,
+        "window_since": "2024-08-01",
+        "window_until": "2024-08-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 3,
+        "window_since": "2025-03-01",
+        "window_until": "2025-03-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 4,
+        "window_since": "2025-04-01",
+        "window_until": "2025-04-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 6,
+        "window_since": "2025-06-01",
+        "window_until": "2025-06-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 10,
+        "window_since": "2025-10-01",
+        "window_until": "2025-10-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 11,
+        "window_since": "2025-11-01",
+        "window_until": "2025-11-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2025,
+        "month": 12,
+        "window_since": "2025-12-01",
+        "window_until": "2025-12-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2026,
+        "month": 3,
+        "window_since": "2026-03-01",
+        "window_until": "2026-03-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2026,
+        "month": 4,
+        "window_since": "2026-04-01",
+        "window_until": "2026-04-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "cvm_ipe",
+        "year": 2026,
+        "month": 10,
+        "window_since": "2026-10-01",
+        "window_until": "2026-10-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      }
+    ],
+    "sabesp_ri": [
+      {
+        "source": "sabesp_ri",
+        "year": 2022,
+        "month": 5,
+        "window_since": "2022-05-02",
+        "window_until": "2022-05-31",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207_succ_b14_20261208",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "sabesp_ri",
+        "year": 2024,
+        "month": 4,
+        "window_since": "2024-04-01",
+        "window_until": "2024-04-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "sabesp_ri",
+        "year": 2024,
+        "month": 11,
+        "window_since": "2024-11-01",
+        "window_until": "2024-11-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q4_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      },
+      {
+        "source": "sabesp_ri",
+        "year": 2026,
+        "month": 4,
+        "window_since": "2026-04-01",
+        "window_until": "2026-04-30",
+        "record_count": null,
+        "added_rows": 0,
+        "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_ri_2026q2_20261207",
+        "last_coverage_status": "recovery_incomplete",
+        "pending_document_level": null
+      }
+    ]
+  },
+  "notes": [
+    "record_count: linhas no CSV canônico da célula; added_rows: delta da rodada.",
+    "Documentos pendentes individuais exigem sidecar/catálogo por protocolo."
+  ]
+}

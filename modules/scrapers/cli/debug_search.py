@@ -37,8 +37,11 @@ def main(argv: list[str] | None = None) -> int:
 
     site = sites[0]
     strategy = str(site.scraping.get("search_strategy", "")).strip().lower()
-    if strategy != "playwright":
-        parser.error(f"Site {args.site} não usa search_strategy: playwright")
+    if strategy not in {"playwright", "wordpress_api", "drupal_fulltext"}:
+        parser.error(
+            f"Site {args.site} usa search_strategy={strategy!r}; "
+            "suportado: playwright, wordpress_api, drupal_fulltext"
+        )
 
     timeout = float(configuration.defaults.get("request_timeout", 30.0))
     stats = debug_discover_links(

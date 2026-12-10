@@ -118,6 +118,56 @@ def load_site_sidecar_index(
     return by_record
 
 
+def load_cvm_quarantine_recoverable_index(
+    *,
+    campaign_id: str,
+    run_ids: set[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Quarentena com bytes locais e extração parcial — candidatos a recuperação dirigida."""
+    by_record: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    meta_root = (
+        PROJECT_ROOT
+        / "outputs"
+        / "campaigns"
+        / campaign_id
+        / "scrape"
+        / "meta"
+        / "runs"
+    )
+    if not meta_root.is_dir():
+        return by_record
+    candidates: list[Path] = []
+    if run_ids:
+        for rid in sorted(run_ids):
+            candidates.append(
+                default_sidecar_path(campaign=campaign_id, site_key="cvm_ipe", run_id=rid)
+            )
+    else:
+        candidates = list(meta_root.glob("*/cvm_ipe_document_meta.jsonl"))
+
+    for path in candidates:
+        if not path.is_file():
+            continue
+        run_id = path.parent.name
+        for row in _iter_sidecar_lines(path):
+            rec_id = str(row.get("record_id") or "").strip()
+            if not rec_id.startswith("quarantine_"):
+                continue
+            if not row.get("quarantine"):
+                continue
+            ext = row.get("extraction") or {}
+            st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
+            raw_sha = str(row.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
+            if not raw_sha or st not in {"partial", "failed", "error", "ocr_pending", "ocr_required"}:
+                continue
+            enriched = dict(row)
+            enriched["_sidecar_path"] = path.relative_to(PROJECT_ROOT).as_posix()
+            enriched["_sidecar_run_id"] = run_id
+            enriched["_quarantine_recoverable_evidence_path"] = enriched["_sidecar_path"]
+            by_record[rec_id].append(enriched)
+    return dict(by_record)
+
+
 def load_regulator_sidecar_index(
     *,
     campaign_id: str,

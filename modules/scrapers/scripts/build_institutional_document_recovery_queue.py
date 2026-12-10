@@ -39,27 +39,39 @@ def main() -> int:
     parser.add_argument(
         "--prior-queue-json",
         type=Path,
+        default=PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b37_20261209.json",
+    )
+    parser.add_argument(
+        "--prior-b36-queue-json",
+        type=Path,
         default=PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b36_20261209.json",
     )
-    parser.add_argument("--wave", default="B37")
+    parser.add_argument("--wave", default="B38")
     parser.add_argument("--all-sidecars", action="store_true", help="Todos os sidecars (default).")
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args()
 
     matrix = json.loads(args.matrix_json.read_text(encoding="utf-8"))
     prior_count = None
+    prior_wave_stats: dict[str, Any] = {}
     if args.prior_queue_json.is_file():
         prior = json.loads(args.prior_queue_json.read_text(encoding="utf-8"))
-        prior_count = int(prior.get("document_count") or len(prior.get("documents") or []))
+        recon_b37 = prior.get("reconciliation") or {}
+        prior_count = int(recon_b37.get("prior_b36_evidence_entries") or prior.get("document_count") or 0)
+        prior_wave_stats["B37"] = recon_b37 or prior
+    if args.prior_b36_queue_json.is_file():
+        prior36 = json.loads(args.prior_b36_queue_json.read_text(encoding="utf-8"))
+        prior_wave_stats["B36"] = prior36.get("reconciliation") or prior36
 
     run_ids = None if args.all_sidecars else _run_ids_from_matrix(matrix) or None
     payload = build_institutional_recovery_payload(
         run_ids=run_ids,
         prior_evidence_count=prior_count,
+        prior_wave_stats=prior_wave_stats or None,
     )
     stamp = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y%m%d")
     out = args.json_out or (
-        PROJECT_ROOT / f"docs/research_trail/institutional_document_recovery_queue_b37_{stamp}.json"
+        PROJECT_ROOT / f"docs/research_trail/institutional_document_recovery_queue_b38_{stamp}.json"
     )
     payload["wave"] = args.wave
     payload["generated_at"] = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()

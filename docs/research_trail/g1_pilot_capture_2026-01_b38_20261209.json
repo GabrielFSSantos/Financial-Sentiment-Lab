@@ -1,0 +1,24 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:55:43.175891-03:00",
+  "site": "g1_economia",
+  "since": "2026-01-01",
+  "until": "2026-01-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 41,
+  "filtered_count": 6,
+  "in_window_count": 2,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/01/31/cano-da-sabesp-estoura-e-forma-chafariz-em-rua-de-itaquaquecetuba.ghtml",
+      "published": "2026-01-31"
+    },
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2026/01/13/tubulacao-da-sabesp-rompe-e-alaga-avenida-de-ferraz-de-vasconcelos.ghtml",
+      "published": "2026-01-13"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

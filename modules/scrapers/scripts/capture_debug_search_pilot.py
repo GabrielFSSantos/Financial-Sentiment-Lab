@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -14,7 +14,7 @@ from modules.scrapers.config.loader import load_scrapers_configuration
 from modules.scrapers.core.search import (
     _date_from_article_url,
     _playwright_collect_query,
-    debug_discover_links,
+    discover_links_with_report,
 )
 
 
@@ -30,6 +30,60 @@ def _parse_log_samples(path: Path) -> list[tuple[str, str]]:
         date_part, url_part = line.split("|", 1)
         pairs.append((date_part.strip(), url_part.strip()))
     return pairs
+
+
+def _urls_in_window(
+    *,
+    scraping: dict,
+    query: str,
+    timeout: float,
+    since: str,
+    until: str,
+) -> tuple[int, int, list[dict[str, str]]]:
+    strategy = str(scraping.get("search_strategy") or "playwright").strip().lower()
+    since_d = date.fromisoformat(since[:10]) if since else None
+    until_d = date.fromisoformat(until[:10]) if until else None
+    urls: list[dict[str, str]] = []
+
+    if strategy == "playwright":
+        link_sets = _playwright_collect_query(scraping=scraping, query=query, timeout=timeout)
+        for link in link_sets.in_window:
+            item_date = _date_from_article_url(link)
+            urls.append(
+                {
+                    "url": link,
+                    "published": item_date.isoformat() if item_date else "",
+                }
+            )
+        return len(link_sets.raw), len(link_sets.filtered), urls
+
+    hits, _report = discover_links_with_report(
+        strategy=strategy,
+        queries=(query,),
+        scraping=scraping,
+        timeout=timeout,
+        since=since,
+        until=until,
+    )
+    for hit in hits:
+        link = str(hit.url or "")
+        if not link:
+            continue
+        item_date = _date_from_article_url(link)
+        if item_date is None and hit.published:
+            try:
+                item_date = date.fromisoformat(str(hit.published)[:10])
+            except ValueError:
+                item_date = None
+        if since_d and until_d and item_date and not (since_d <= item_date <= until_d):
+            continue
+        urls.append(
+            {
+                "url": link,
+                "published": item_date.isoformat() if item_date else str(hit.published or ""),
+            }
+        )
+    return len(hits), len(hits), urls
 
 
 def main() -> int:
@@ -57,29 +111,14 @@ def main() -> int:
         scraping["playwright_since"] = args.since
     if args.until:
         scraping["playwright_until"] = args.until
-    link_sets = _playwright_collect_query(
+
+    raw_count, filtered_count, urls = _urls_in_window(
         scraping=scraping,
         query=args.query,
-        timeout=timeout,
-    )
-    urls = []
-    for link in link_sets.in_window:
-        item_date = _date_from_article_url(link)
-        urls.append(
-            {
-                "url": link,
-                "published": item_date.isoformat() if item_date else "",
-            }
-        )
-    stats = debug_discover_links(
-        scraping=site.scraping,
-        queries=(args.query,),
         timeout=timeout,
         since=args.since,
         until=args.until,
     )
-    summary = stats[0] if stats else None
-
     legacy = _parse_log_samples(args.legacy_log) if args.legacy_log else []
 
     payload = {
@@ -90,9 +129,10 @@ def main() -> int:
         "until": args.until,
         "query": args.query,
         "config": args.config,
-        "raw_count": summary.raw_count if summary else 0,
-        "filtered_count": summary.filtered_count if summary else 0,
-        "in_window_count": summary.in_window_count if summary else len(urls),
+        "search_strategy": str(scraping.get("search_strategy") or "playwright"),
+        "raw_count": raw_count,
+        "filtered_count": filtered_count,
+        "in_window_count": len(urls),
         "urls_in_window": urls,
         "legacy_log_sample_count": len(legacy),
     }

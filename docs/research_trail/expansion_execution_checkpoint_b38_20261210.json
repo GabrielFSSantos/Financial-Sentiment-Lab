@@ -1,0 +1,36 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.38",
+  "generated_at": "2026-12-09T22:55:00-03:00",
+  "inventory_stamp": "20261209_224552",
+  "inventory_rules_version": "recollection_inventory_b38_20261210",
+  "l2_head_start": "a8efd843d638e89fbe30a041fcf2680b9d1258",
+  "fixes": [
+    "institutional_recovery_queue_cvm_ri_iteration_all_sidecars",
+    "quarantine_recoverable_evidence_path_num_protocolo_identity",
+    "pdf_ocr_runtime_audit_b38",
+    "debug_search_wordpress_drupal_native",
+    "capture_debug_search_single_pass",
+    "candidate_duplicate_groups_full_json"
+  ],
+  "institutional_queue": {
+    "prior_b37_identities": 897,
+    "identities_reconciled": 1144,
+    "cvm_identities": 929,
+    "ri_identities": 215,
+    "actionable": 1,
+    "evidence_observations": 1439
+  },
+  "operational_runs": [
+    "ab_residual_drupal_discovery_b38_20261209",
+    "midia_ninja_wp_discovery_6cells_b38",
+    "agencia_publica_wp_discovery_6cells_b38",
+    "g1_valor_discovery_pilots_b38"
+  ],
+  "skipped": {
+    "ocr_system_install": "sudo apt requer senha — tesseract ausente",
+    "cvm_984465_reintegration": "partial + scanned_pages=1; blocker tesseract_not_in_path",
+    "cetesb_mp_sp_sabesp_noticias": "sem nova rota verificada nesta onda",
+    "promote_pilots": "promote_automatically false"
+  }
+}

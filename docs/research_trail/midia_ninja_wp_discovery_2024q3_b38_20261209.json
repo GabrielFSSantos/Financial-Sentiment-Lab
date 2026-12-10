@@ -1,0 +1,32 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:51:02.172228-03:00",
+  "site": "midia_ninja",
+  "since": "2024-07-01",
+  "until": "2024-09-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "wordpress_api",
+  "raw_count": 4,
+  "filtered_count": 4,
+  "in_window_count": 4,
+  "urls_in_window": [
+    {
+      "url": "https://midianinja.org/reservatorios-de-sp-operam-abaixo-da-metade-da-capacidade/",
+      "published": "2024-09-30"
+    },
+    {
+      "url": "https://midianinja.org/enquanto-cidades-como-berlim-e-paris-apostam-em-reestatizacao-tarcisio-insiste-na-privatizacao-da-sabesp/",
+      "published": "2024-07-25"
+    },
+    {
+      "url": "https://midianinja.org/barroso-da-24-horas-para-governo-de-sp-explicar-privatizacao-da-sabesp/",
+      "published": "2024-07-19"
+    },
+    {
+      "url": "https://midianinja.org/movimentos-sociais-alertam-para-aumento-da-tarifa-de-agua-com-privatizacao-da-sabesp/",
+      "published": "2024-07-18"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

@@ -1,0 +1,39 @@
+{
+  "wave": "B38",
+  "quarters": [
+    {
+      "tag": "2022q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "in_window": 0
+    },
+    {
+      "tag": "2023q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "in_window": 0,
+      "log_excerpt": "=== debug-search: agencia_brasil (2023-01-01 → 2023-03-31) ===\n\nQuery: Sabesp\n  Links brutos:     0\n  Após filtros:     0\n  Na janela:        0\n  Amostra: (vazia)\n"
+    },
+    {
+      "tag": "2023q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "in_window": 0,
+      "log_excerpt": "=== debug-search: agencia_brasil (2023-07-01 → 2023-09-30) ===\n\nQuery: Sabesp\n  Links brutos:     0\n  Após filtros:     0\n  Na janela:        0\n  Amostra: (vazia)\n"
+    },
+    {
+      "tag": "2024q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "in_window": 0,
+      "log_excerpt": "=== debug-search: agencia_brasil (2024-01-01 → 2024-03-31) ===\n\nQuery: Sabesp\n  Links brutos:     0\n  Após filtros:     0\n  Na janela:        0\n  Amostra: (vazia)\n"
+    },
+    {
+      "tag": "2024q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "in_window": 0,
+      "log_excerpt": "=== debug-search: agencia_brasil (2024-10-01 → 2024-12-31) ===\n\nQuery: Sabesp\n  Links brutos:     0\n  Após filtros:     0\n  Na janela:        0\n  Amostra: (vazia)\n"
+    }
+  ]
+}

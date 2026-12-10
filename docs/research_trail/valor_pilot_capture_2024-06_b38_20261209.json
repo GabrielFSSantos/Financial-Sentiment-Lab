@@ -1,0 +1,96 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:55:55.567999-03:00",
+  "site": "valor",
+  "since": "2024-06-01",
+  "until": "2024-06-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 43,
+  "filtered_count": 40,
+  "in_window_count": 20,
+  "urls_in_window": [
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/28/equatorial-oferta-r-67-por-ao-para-ser-scio-de-referncia-em-privatizao-da-sabesp.ghtml",
+      "published": "2024-06-28"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/28/sabesp-deve-ter-alta-de-investimentos-e-dividendos-compensada-por-ganhos-de-eficincia-diz-fitch.ghtml",
+      "published": "2024-06-28"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/27/analise-por-que-a-privatizacao-da-sabesp-atraiu-apenas-uma-oferta-e-o-que-isso-significa.ghtml",
+      "published": "2024-06-27"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/27/agenda-de-empresas-operacao-da-pf-mira-ex-diretores-da-americanas-suzano-desiste-da-ip.ghtml",
+      "published": "2024-06-27"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/27/equatorial-e-a-unica-a-entregar-oferta-por-sabesp.ghtml",
+      "published": "2024-06-27"
+    },
+    {
+      "url": "https://valor.globo.com/impresso/noticia/2024/06/27/equatorial-e-a-unica-a-entregar-oferta-pela-sabesp.ghtml",
+      "published": "2024-06-27"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/26/exclusivo-apenas-equatorial-entrega-oferta-por-sabesp-dizem-fontes.ghtml",
+      "published": "2024-06-26"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/26/agenda-de-empresas-suzano-adia-inicio-de-operacoes-do-projeto-cerrado.ghtml",
+      "published": "2024-06-26"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/26/sabesp-recebe-oferta-de-interessados-ate-hoje.ghtml",
+      "published": "2024-06-26"
+    },
+    {
+      "url": "https://valor.globo.com/impresso/noticia/2024/06/26/disputa-pela-sabesp-entra-na-reta-final.ghtml",
+      "published": "2024-06-26"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2024/06/25/moraes-da-10-dias-para-tarcisio-explicar-escolas-civico-militares-em-sp.ghtml",
+      "published": "2024-06-25"
+    },
+    {
+      "url": "https://valor.globo.com/politica/noticia/2024/06/25/tj-sp-suspende-lei-que-autoriza-privatizao-da-sabesp-em-guarulhos.ghtml",
+      "published": "2024-06-25"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/25/exclusivo-o-embate-entre-aegea-e-equatorial-para-levar-a-sabesp.ghtml",
+      "published": "2024-06-25"
+    },
+    {
+      "url": "https://valor.globo.com/brasil/noticia/2024/06/24/governo-de-sp-mantm-datas-de-entrega-da-linha-6-laranja-do-metr-apesar-de-problemas-geolgicos.ghtml",
+      "published": "2024-06-24"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/24/agenda-de-empresas-oferta-de-acoes-da-sabesp-esta-na-rua-ibri-e-abrasca-promovem-encontro-de-ri.ghtml",
+      "published": "2024-06-24"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2024/06/24/brasil-perde-posicoes-em-oferta-de-acoes-entre-emergentes.ghtml",
+      "published": "2024-06-24"
+    },
+    {
+      "url": "https://valor.globo.com/impresso/noticia/2024/06/24/brasil-fica-para-tras-no-ranking-de-oferta-de-acoes-entre-emergentes.ghtml",
+      "published": "2024-06-24"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/22/entenda-a-privatizacao-da-sabesp.ghtml",
+      "published": "2024-06-22"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2024/06/21/governo-de-sp-lanca-oferta-de-privatizacao-da-sabesp-com-a-liberacao-do-prospecto-inicial.ghtml",
+      "published": "2024-06-21"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2024/06/21/ativos-locais-exibem-melhora-nos-ltimos-minutos-de-negcios-com-ajuste-de-posies.ghtml",
+      "published": "2024-06-21"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

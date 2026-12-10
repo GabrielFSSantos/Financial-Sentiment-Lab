@@ -179,21 +179,63 @@ def debug_discover_links(
     since: str = "",
     until: str = "",
 ) -> list[QueryDebugStats]:
-    """Diagnóstico Playwright: links brutos, filtrados e dentro da janela."""
+    """Diagnóstico de descoberta: Playwright ou estratégia nativa do portal."""
     scraping_with_dates = dict(scraping)
     if since:
         scraping_with_dates["playwright_since"] = since
     if until:
         scraping_with_dates["playwright_until"] = until
 
+    strategy = str(scraping.get("search_strategy") or "playwright").strip().lower()
     stats: list[QueryDebugStats] = []
     for query in queries:
+        if strategy != "playwright":
+            hits, _report = discover_links_with_report(
+                strategy=strategy,
+                queries=(str(query),),
+                scraping=scraping_with_dates,
+                timeout=timeout,
+                since=since,
+                until=until,
+            )
+            since_d = date.fromisoformat(since[:10]) if since else None
+            until_d = date.fromisoformat(until[:10]) if until else None
+            in_window: list[str] = []
+            for hit in hits:
+                url = str(hit.url or "")
+                if not url:
+                    continue
+                item_date = _date_from_article_url(url) or (
+                    date.fromisoformat(str(hit.published or "")[:10])
+                    if hit.published
+                    else None
+                )
+                if since_d and until_d and item_date:
+                    if since_d <= item_date <= until_d:
+                        in_window.append(url)
+                elif since_d is None or until_d is None:
+                    in_window.append(url)
+            samples: list[tuple[str, str]] = []
+            for link in in_window[:5]:
+                item_date = _date_from_article_url(link)
+                samples.append((link, item_date.isoformat() if item_date else "?"))
+            stats.append(
+                QueryDebugStats(
+                    query=str(query),
+                    raw_count=len(hits),
+                    filtered_count=len(hits),
+                    in_window_count=len(in_window),
+                    samples=tuple(samples),
+                )
+            )
+            continue
+
         link_sets = _playwright_collect_query(
             scraping=scraping_with_dates,
             query=str(query),
             timeout=timeout,
         )
-        samples: list[tuple[str, str]] = []
+        samples = []
         for link in link_sets.in_window[:5]:
             item_date = _date_from_article_url(link)
             samples.append((link, item_date.isoformat() if item_date else "?"))

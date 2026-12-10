@@ -1,0 +1,32 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:51:00.389553-03:00",
+  "site": "midia_ninja",
+  "since": "2024-04-01",
+  "until": "2024-06-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "wordpress_api",
+  "raw_count": 4,
+  "filtered_count": 4,
+  "in_window_count": 4,
+  "urls_in_window": [
+    {
+      "url": "https://midianinja.org/rs-bairro-alagado-recebe-bomba-movel-mais-de-20-dias-apos-enchente/",
+      "published": "2024-05-28"
+    },
+    {
+      "url": "https://midianinja.org/metade-acredita-que-seguranca-publica-piorou-em-sao-paulo-indica-pesquisa/",
+      "published": "2024-05-20"
+    },
+    {
+      "url": "https://midianinja.org/justica-anula-votacao-que-autorizou-privatizacao-da-sabesp-na-camara-de-sao-paulo/",
+      "published": "2024-05-03"
+    },
+    {
+      "url": "https://midianinja.org/contra-vontade-popular-vereadores-aprovam-privatizacao-da-sabesp/",
+      "published": "2024-05-03"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

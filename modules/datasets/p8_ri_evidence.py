@@ -13,10 +13,24 @@ from modules.scrapers.schema.document_meta import default_sidecar_path
 def load_ri_sidecar_index(
     *,
     campaign_id: str,
-    run_ids: set[str],
+    run_ids: set[str] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """record_id -> meta (preferência por run_id quando duplicado)."""
     index: dict[str, dict[str, Any]] = {}
+    if run_ids is None:
+        from modules.scrapers.benchmark.cvm_sidecar_evidence import load_site_sidecar_index
+
+        by_record = load_site_sidecar_index(
+            campaign_id=campaign_id, site_key="sabesp_ri", run_ids=None
+        )
+        for rid, entries in by_record.items():
+            for meta in entries:
+                if not isinstance(meta, dict):
+                    continue
+                run_id = str(meta.get("_sidecar_run_id") or "")
+                _merge_ri_sidecar_meta(index, rid, meta, run_id)
+        return index
+
     for run_id in sorted(run_ids):
         path = default_sidecar_path(campaign=campaign_id, site_key="sabesp_ri", run_id=run_id)
         if not path.is_file():
@@ -36,28 +50,37 @@ def load_ri_sidecar_index(
                 continue
             meta = dict(meta)
             meta["_sidecar_run_id"] = run_id
-            prev = index.get(rid)
-            if prev is not None:
-                prev_hash = str(prev.get("text_sha256") or "").strip()
-                new_hash = str(meta.get("text_sha256") or "").strip()
-                if prev_hash and new_hash and prev_hash != new_hash:
-                    conflict = {
-                        **prev,
-                        "sidecar_identity_conflict": True,
-                        "conflict_with_run_id": run_id,
-                    }
-                    index[rid] = conflict
-                    continue
-                if (
-                    str(prev.get("_sidecar_run_id") or "") != run_id
-                    and prev_hash
-                    and new_hash
-                    and prev_hash == new_hash
-                ):
-                    continue
-            if prev is None or str(prev.get("_sidecar_run_id")) != run_id:
-                index[rid] = meta
+            _merge_ri_sidecar_meta(index, rid, meta, run_id)
     return index
+
+
+def _merge_ri_sidecar_meta(
+    index: dict[str, dict[str, Any]],
+    rid: str,
+    meta: dict[str, Any],
+    run_id: str,
+) -> None:
+    prev = index.get(rid)
+    if prev is not None:
+        prev_hash = str(prev.get("text_sha256") or "").strip()
+        new_hash = str(meta.get("text_sha256") or "").strip()
+        if prev_hash and new_hash and prev_hash != new_hash:
+            conflict = {
+                **prev,
+                "sidecar_identity_conflict": True,
+                "conflict_with_run_id": run_id,
+            }
+            index[rid] = conflict
+            return
+        if (
+            str(prev.get("_sidecar_run_id") or "") != run_id
+            and prev_hash
+            and new_hash
+            and prev_hash == new_hash
+        ):
+            return
+    if prev is None or str(prev.get("_sidecar_run_id")) != run_id:
+        index[rid] = meta
 
 
 def structural_status_from_ri_meta(meta: dict[str, Any] | None) -> str:

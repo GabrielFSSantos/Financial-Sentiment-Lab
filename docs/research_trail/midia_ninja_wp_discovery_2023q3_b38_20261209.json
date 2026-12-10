@@ -1,0 +1,28 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:50:57.233278-03:00",
+  "site": "midia_ninja",
+  "since": "2023-07-01",
+  "until": "2023-09-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "wordpress_api",
+  "raw_count": 3,
+  "filtered_count": 3,
+  "in_window_count": 3,
+  "urls_in_window": [
+    {
+      "url": "https://midianinja.org/governos-de-sp-e-mg-trabalham-para-privatizar-agua-e-movimentos-reagem/",
+      "published": "2023-09-26"
+    },
+    {
+      "url": "https://midianinja.org/solidariedade-expulsa-advogado-de-bolsonarista-que-atacou-o-stf/",
+      "published": "2023-09-15"
+    },
+    {
+      "url": "https://midianinja.org/atleta-de-linha-de-frente-conheca-rosana-fernandes-que-foi-uma-das-pioneiras-no-futebol-feminino-no-brasil/",
+      "published": "2023-07-26"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

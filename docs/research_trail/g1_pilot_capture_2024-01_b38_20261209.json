@@ -1,0 +1,48 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T22:55:19.229273-03:00",
+  "site": "g1_economia",
+  "since": "2024-01-01",
+  "until": "2024-01-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "playwright",
+  "raw_count": 41,
+  "filtered_count": 14,
+  "in_window_count": 8,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/01/02/tarcisio-volta-a-prometer-reducao-na-conta-de-agua-com-privatizacao-da-sabesp.ghtml",
+      "published": "2024-01-02"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/05/moradores-das-regioes-de-jundiai-e-itapetininga-podem-renegociar-dividas-com-a-sabesp-durante-mutirao.ghtml",
+      "published": "2024-01-05"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/08/furto-e-vandalismo-em-estacoes-da-sabesp-deixam-moradores-sem-agua-em-taubate-e-redencao-da-serra.ghtml",
+      "published": "2024-01-08"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/10/manutencao-emergencial-pode-afetar-abastecimento-de-agua-nesta-quarta-em-sao-jose.ghtml",
+      "published": "2024-01-10"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/15/moradores-reclamam-de-cheiro-e-gosto-da-agua-em-taubate-sp.ghtml",
+      "published": "2024-01-15"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/19/obras-danificam-tubulacao-e-vazamento-afeta-abastecimento-de-agua-em-sao-jose.ghtml",
+      "published": "2024-01-19"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/16/cheiro-forte-e-gosto-muito-ruim-diz-morador-que-reclama-da-agua-em-taubate-sp.ghtml",
+      "published": "2024-01-16"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/11/moradores-reclamam-de-falta-de-agua-em-salto-de-pirapora.ghtml",
+      "published": "2024-01-11"
+    }
+  ],
+  "legacy_log_sample_count": 0
+}

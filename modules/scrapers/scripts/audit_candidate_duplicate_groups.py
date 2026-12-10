@@ -55,6 +55,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory-json", type=Path, required=True)
     parser.add_argument("--md-out", type=Path, default=None)
+    parser.add_argument("--json-out", type=Path, default=None)
+    parser.add_argument("--wave", default="B38")
     args = parser.parse_args()
     inv = json.loads(args.inventory_json.read_text(encoding="utf-8"))
     candidates = _candidate_rows_from_inventory(inv)
@@ -89,11 +91,15 @@ def main() -> int:
         )
 
     stamp = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y%m%d")
+    wave_slug = str(args.wave).lower().replace(".", "")
     md_out = args.md_out or (
-        PROJECT_ROOT / f"docs/research_trail/candidate_duplicate_audit_b37_{stamp}.md"
+        PROJECT_ROOT / f"docs/research_trail/candidate_duplicate_audit_{wave_slug}_{stamp}.md"
+    )
+    json_out = args.json_out or (
+        PROJECT_ROOT / f"docs/research_trail/candidate_duplicate_groups_{wave_slug}_{stamp}.json"
     )
     lines = [
-        "# Auditoria de duplicatas candidatas (B.37)",
+        f"# Auditoria de duplicatas candidatas ({args.wave})",
         "",
         f"Inventário: `{args.inventory_json.name}`",
         f"Candidatos `eligible_proven` examinados: **{examined}**",
@@ -108,9 +114,34 @@ def main() -> int:
         lines.append(
             f"| `{g['sha256'][:12]}` | {g['count']} | {g['excess']} | {', '.join(g['sources'])} |"
         )
-    if md_out.exists() and md_out.stat().st_size > 0:
-        raise SystemExit(f"refusing to overwrite: {md_out}")
+    full_groups = []
+    for sha, rows in sorted(by_hash.items(), key=lambda x: -len(x[1])):
+        if len(rows) < 2:
+            continue
+        full_groups.append(
+            {
+                "sha256": sha,
+                "count": len(rows),
+                "excess": len(rows) - 1,
+                "records": rows,
+            }
+        )
+
+    payload = {
+        "schema_version": "candidate_duplicate_groups_v1",
+        "wave": args.wave,
+        "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
+        "inventory_source": args.inventory_json.relative_to(PROJECT_ROOT).as_posix(),
+        "examined_eligible_proven": examined,
+        "groups": full_groups,
+        "group_count": len(full_groups),
+        "excess_occurrences": excess,
+    }
+    for path in (md_out, json_out):
+        if path.exists() and path.stat().st_size > 0:
+            raise SystemExit(f"refusing to overwrite: {path}")
     md_out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    json_out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         json.dumps(
             {
@@ -118,6 +149,7 @@ def main() -> int:
                 "groups": len(groups),
                 "excess": excess,
                 "md_out": str(md_out),
+                "json_out": str(json_out),
             }
         )
     )
