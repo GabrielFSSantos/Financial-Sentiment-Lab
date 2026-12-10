@@ -1,0 +1,14 @@
+{
+  "schema_version": "scientific_candidate_ledger_v1",
+  "wave": "B42",
+  "row_count": 5772,
+  "expected_row_count": 5772,
+  "hash_verification_counts": {
+    "first_time_hash": 5772
+  },
+  "verified_or_first_time_count": 5772,
+  "historical_hash_unavailable_count": 5772,
+  "fail_closed": true,
+  "failures_sample": [],
+  "ledger_jsonl": "scientific_candidate_ledger_b42_20261210_082957.jsonl"
+}

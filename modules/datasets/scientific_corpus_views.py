@@ -28,7 +28,7 @@ from modules.scrapers.benchmark.cvm_sidecar_evidence import text_sha256_from_bod
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
 
-POLICY_VERSION = "scientific_corpus_views_b41_v1"
+POLICY_VERSION = "scientific_corpus_views_b42_v1"
 VIEW_TEMPORAL_POLICY = "utc_civil_from_timestamp_else_inventory_date"
 _VIEW_DAY_POLICY = "utc_civil_from_timestamp_else_inventory_date"
 _CSV_ROW_CACHE: dict[tuple[str, str, str], list[dict[str, str]]] = {}
@@ -49,6 +49,7 @@ class CandidateDocument:
     integrity_status: str | None = None
     noticia: str = ""
     publication_day_view: str | None = None
+    publication_provenance: dict[str, Any] | None = None
 
     def as_manifest_row(self) -> dict[str, Any]:
         return {
@@ -121,6 +122,52 @@ def _resolve_view_publication_day(
     return publication_day_for_views(prov, policy=_VIEW_DAY_POLICY)
 
 
+def resolve_publication_provenance_for_row(
+    *,
+    source: str,
+    record_id: str,
+    run_id: str,
+    csv_row: dict[str, str] | None,
+    body_sha256: str,
+    cvm_index: dict[str, list[dict[str, Any]]] | None,
+    ri_index: dict[str, dict[str, Any]] | None,
+) -> dict[str, Any]:
+    meta: dict[str, Any] = {}
+    if csv_row:
+        meta["csv_data"] = str(csv_row.get("data") or "")[:10]
+    if source == "cvm_ipe" and cvm_index is not None:
+        sidecar, _link = link_csv_row_to_sidecar(
+            record_id=record_id,
+            run_id=run_id,
+            sidecar_index=cvm_index,
+            body_text_sha256=body_sha256,
+        )
+        if sidecar:
+            meta.update(sidecar)
+    elif source == "sabesp_ri" and ri_index is not None:
+        sidecar, _link = link_ri_csv_row(
+            record_id=record_id,
+            run_id=run_id,
+            sidecar_index=ri_index,
+            body_text_sha256=body_sha256,
+        )
+        if sidecar:
+            meta.update(sidecar)
+    return resolve_institutional_publication_provenance(source=source, meta=meta)
+
+
+def _doc_publication_day(doc: CandidateDocument, *, policy: str) -> str | None:
+    if doc.publication_provenance:
+        day = publication_day_for_views(doc.publication_provenance, policy=policy)
+        if day:
+            return day[:10]
+    if doc.publication_day_view and policy == _VIEW_DAY_POLICY:
+        return doc.publication_day_view[:10]
+    if doc.data and policy == "inventory_date":
+        return doc.data[:10]
+    return doc.data[:10] if doc.data else None
+
+
 def load_candidate_documents_from_inventory(
     inv: dict[str, Any],
     *,
@@ -166,7 +213,7 @@ def load_candidate_documents_from_inventory(
         sha = text_sha256_from_body(body) if body.strip() else ""
         if not sha:
             continue
-        view_day = _resolve_view_publication_day(
+        provenance = resolve_publication_provenance_for_row(
             source=src,
             record_id=rid,
             run_id=run_id,
@@ -175,6 +222,7 @@ def load_candidate_documents_from_inventory(
             cvm_index=cvm_index,
             ri_index=ri_index,
         )
+        view_day = publication_day_for_views(provenance, policy=_VIEW_DAY_POLICY)
         docs.append(
             CandidateDocument(
                 record_id=rid,
@@ -190,6 +238,7 @@ def load_candidate_documents_from_inventory(
                 integrity_status=doc.get("integrity_status"),
                 noticia=body,
                 publication_day_view=view_day or pub,
+                publication_provenance=provenance,
             )
         )
     return docs
@@ -220,25 +269,40 @@ def load_pertinence_review_from_inventory(inv: dict[str, Any]) -> list[dict[str,
             run_id = str(doc.get("run_id") or "").strip()
             body = ""
             titulo = str(doc.get("titulo") or doc.get("title") or "")
-            pub = str(doc.get("data") or "").strip()[:10] or None
+            pub = str(doc.get("data") or doc.get("publication_date") or "").strip()
+            pub = pub[:10] if len(pub) >= 10 else None
+            pub_source = "inventory" if pub else None
+            bucket = str(doc.get("pertinence_bucket") or doc.get("review_bucket") or "").strip()
+            csv_row = None
             if rid and run_id and src:
-                path = resolve_run_csv(campaign_id=campaign_id, run_id=run_id, source=src)
-                if path.is_file():
-                    for row in read_csv(path):
-                        if str(row.get("id") or "") == rid:
-                            body = str(row.get("noticia") or "")
-                            titulo = titulo or str(row.get("titulo") or "")
-                            break
+                csv_row = _lookup_csv_row(
+                    campaign_id=campaign_id,
+                    run_id=run_id,
+                    source=src,
+                    record_id=rid,
+                )
+                if csv_row:
+                    body = str(csv_row.get("noticia") or "")
+                    titulo = titulo or str(csv_row.get("titulo") or csv_row.get("title") or "")
+                    if not pub:
+                        raw = str(csv_row.get("data") or "").strip()
+                        pub = raw[:10] if len(raw) >= 10 else None
+                        pub_source = "csv_data" if pub else None
             sha = text_sha256_from_body(body) if body.strip() else ""
+            reason = bucket or "terminal_disposition_pertinence_review"
+            if bucket:
+                reason = f"pertinence_bucket:{bucket}"
             rows.append(
                 {
                     "record_id": rid,
                     "source": src,
                     "run_id": run_id,
                     "publication_date": pub,
+                    "publication_date_source": pub_source,
                     "title": titulo,
                     "body_sha256": sha or None,
                     "terminal_disposition": "pertinence_review",
+                    "review_reason": reason,
                     "human_review_required": True,
                 }
             )
@@ -283,6 +347,18 @@ class ViewBuildResult:
         input_sha256: str,
         generated_at: str,
     ) -> dict[str, Any]:
+        units_digest = [
+            {
+                "unit_id": u.get("unit_id"),
+                "representative_id": u.get("representative_id"),
+                "representative_publication_date": u.get("representative_publication_date"),
+                "representative_publication_day_view": u.get("representative_publication_day_view"),
+                "member_ids": sorted(u.get("member_ids") or []),
+                "body_sha256": u.get("body_sha256"),
+                "compatibility": u.get("compatibility"),
+            }
+            for u in self.units
+        ]
         scientific_body = {
             "view_id": self.view_id,
             "view_version": POLICY_VERSION,
@@ -298,6 +374,7 @@ class ViewBuildResult:
             "selected_representatives": self.representative_by_unit,
             "unresolved_cases": self.unresolved_cases,
             "temporal_coverage": _count_temporal(self.units),
+            "units_digest": units_digest,
         }
         scientific_hash = hashlib.sha256(
             json.dumps(scientific_body, sort_keys=True, ensure_ascii=False).encode()
@@ -485,12 +562,16 @@ def build_view_v2(documents: list[CandidateDocument]) -> ViewBuildResult:
     )
 
 
-def build_view_v2_normalized(documents: list[CandidateDocument]) -> ViewBuildResult:
-    """V2 com dia civil derivado de proveniência institucional quando disponível."""
+def build_view_v2_normalized(
+    documents: list[CandidateDocument],
+    *,
+    day_policy: str = "utc_civil_from_timestamp_else_inventory",
+) -> ViewBuildResult:
+    """V2 com dia civil derivado de proveniência (UTC ou local conforme ``day_policy``)."""
     by_key: dict[tuple[str, str], list[CandidateDocument]] = defaultdict(list)
     unknown_bucket: list[CandidateDocument] = []
     for doc in documents:
-        day = doc.publication_day_view or doc.data
+        day = _doc_publication_day(doc, policy=day_policy) or doc.publication_day_view or doc.data
         if not day:
             unknown_bucket.append(doc)
             continue
@@ -502,14 +583,16 @@ def build_view_v2_normalized(documents: list[CandidateDocument]) -> ViewBuildRes
     doc_rep: dict[str, str] = {}
     for (sha, day), members in sorted(by_key.items(), key=lambda x: (x[0][1], x[0][0])):
         rep = min(members, key=_rep_key)
-        uid = f"v2n_day:{day}:{sha[:12]}"
+        prefix = "v2utc" if day_policy != "local_civil" else "v2loc"
+        uid = f"{prefix}_day:{day}:{sha[:12]}"
         member_ids = sorted({m.record_id for m in members})
         units.append(
             _unit_record(
                 unit_id=uid,
                 representative=rep,
                 member_ids=member_ids,
-                normalization="publication_day_for_views",
+                normalization=f"publication_day_for_views:{day_policy}",
+                temporal_policy=day_policy,
             )
         )
         membership[uid] = member_ids
@@ -526,9 +609,19 @@ def build_view_v2_normalized(documents: list[CandidateDocument]) -> ViewBuildRes
         doc_unit[doc.record_id] = uid
         doc_rep[doc.record_id] = doc.record_id
         unresolved.append({"record_id": doc.record_id, "reason": "publication_date_missing"})
+    view_id = (
+        "V2norm_utc_text_per_day"
+        if day_policy != "local_civil"
+        else "V2norm_local_text_per_day"
+    )
+    policy_description = (
+        "Hash de corpo + dia civil UTC derivado de proveniência."
+        if day_policy != "local_civil"
+        else "Hash de corpo + dia civil America/Sao_Paulo derivado de proveniência."
+    )
     return ViewBuildResult(
-        view_id="V2_normalized_text_per_day",
-        policy_description="Hash de corpo + dia civil normalizado (sidecar/UTC quando aplicável).",
+        view_id=view_id,
+        policy_description=policy_description,
         candidate_count=len(documents),
         unit_count=len(units),
         units=units,
@@ -575,30 +668,9 @@ def _classify_group_for_v3_evidence(
     *,
     doc_by_id: dict[str, CandidateDocument],
 ) -> str:
-    """Só colapsa com evidência explícita de timestamp ou defasagem <= 1 dia normalizada."""
-    heuristic = _classify_group_for_v3(group)
-    if heuristic not in {"same_document_cross_channel", "same_document_same_channel"}:
-        return heuristic
-    records = list(group.get("records") or [])
-    view_days: list[str] = []
-    timestamp_hits = 0
-    for rec in records:
-        rid = str(rec.get("record_id") or "")
-        doc = doc_by_id.get(rid)
-        if doc and doc.publication_day_view:
-            view_days.append(doc.publication_day_view[:10])
-        if rec.get("publication_timestamp"):
-            timestamp_hits += 1
-    if not view_days:
-        return "unresolved_relationship"
-    try:
-        parsed = [date.fromisoformat(d) for d in view_days if len(d) == 10]
-        span = (max(parsed) - min(parsed)).days if parsed else 99
-    except ValueError:
-        span = 99
-    if span <= 1 and (timestamp_hits > 0 or str(group.get("source_combination") or "").endswith("+sabesp_ri")):
-        return heuristic
-    return "distinct_event_same_content"
+    from modules.datasets.scientific_evidence_v3e import classify_group_v3_evidence
+
+    return classify_group_v3_evidence(group, doc_by_id=doc_by_id)
 
 
 def _build_view_v3(
@@ -752,6 +824,7 @@ def build_view_v4(
     population_ids: set[str],
     definitive_ids: set[str],
     candidate_by_id: dict[str, CandidateDocument],
+    crosswalk_compat_by_id: dict[str, str] | None = None,
 ) -> ViewBuildResult:
     units = []
     membership: dict[str, list[str]] = {}
@@ -762,19 +835,22 @@ def build_view_v4(
     all_historical = official_ids | population_ids | definitive_ids
     for hid in sorted(all_historical):
         cand = candidate_by_id.get(hid)
+        compat = (crosswalk_compat_by_id or {}).get(hid)
         if cand is None:
+            compat = compat or "historical_only"
             units.append(
                 {
                     "unit_id": f"v4_hist:{hid}",
                     "historical_id": hid,
-                    "compatibility": "historical_only",
+                    "compatibility": compat,
                     "member_ids": [],
                 }
             )
             membership[f"v4_hist:{hid}"] = []
             unresolved.append({"historical_id": hid, "reason": "candidate_only_absent"})
             continue
-        compat = "exact_identity_exact_text"
+        if not compat:
+            compat = "insufficient_evidence"
         units.append(
             {
                 "unit_id": f"v4_cmp:{hid}",
@@ -785,6 +861,7 @@ def build_view_v4(
                 "in_official_v2": hid in official_ids,
                 "in_population_475": hid in population_ids,
                 "in_definitive_120": hid in definitive_ids,
+                "candidate_body_sha256": cand.body_sha256,
             }
         )
         uid = f"v4_cmp:{hid}"
@@ -816,6 +893,7 @@ def build_all_views(
     input_stamp: str,
     input_sha256: str,
     generated_at: str,
+    crosswalk_compat_by_id: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     cvm_index, ri_index = load_sidecar_indices_for_inventory(inv)
     documents = load_candidate_documents_from_inventory(inv, cvm_index=cvm_index, ri_index=ri_index)
@@ -823,7 +901,8 @@ def build_all_views(
     v0 = build_view_v0(documents)
     v1 = build_view_v1(documents)
     v2 = build_view_v2(documents)
-    v2n = build_view_v2_normalized(documents)
+    v2n_utc = build_view_v2_normalized(documents, day_policy=_VIEW_DAY_POLICY)
+    v2n_local = build_view_v2_normalized(documents, day_policy="local_civil")
     v3h = build_view_v3_heuristic(documents, duplicate_groups)
     v3e = build_view_v3_evidence(documents, duplicate_groups)
     v4 = build_view_v4(
@@ -832,6 +911,7 @@ def build_all_views(
         population_ids=population_ids,
         definitive_ids=definitive_ids,
         candidate_by_id=by_id,
+        crosswalk_compat_by_id=crosswalk_compat_by_id,
     )
     return {
         "documents_loaded": len(documents),
@@ -845,7 +925,10 @@ def build_all_views(
             "V2": v2.manifest_payload(
                 input_stamp=input_stamp, input_sha256=input_sha256, generated_at=generated_at
             ),
-            "V2norm": v2n.manifest_payload(
+            "V2norm_UTC": v2n_utc.manifest_payload(
+                input_stamp=input_stamp, input_sha256=input_sha256, generated_at=generated_at
+            ),
+            "V2norm_local": v2n_local.manifest_payload(
                 input_stamp=input_stamp, input_sha256=input_sha256, generated_at=generated_at
             ),
             "V3_H": v3h.manifest_payload(
@@ -862,7 +945,8 @@ def build_all_views(
             "V0": v0,
             "V1": v1,
             "V2": v2,
-            "V2norm": v2n,
+            "V2norm_UTC": v2n_utc,
+            "V2norm_local": v2n_local,
             "V3_H": v3h,
             "V3_E": v3e,
             "V4": v4,

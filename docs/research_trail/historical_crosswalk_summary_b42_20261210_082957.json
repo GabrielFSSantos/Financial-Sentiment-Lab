@@ -1,0 +1,37 @@
+{
+  "schema_version": "historical_crosswalk_summary_v1",
+  "wave": "B42",
+  "row_count": 2425,
+  "compatibility_counts": {
+    "exact_identity_exact_frozen_text": 833,
+    "same_identity_body_drift": 1438,
+    "historical_only": 154
+  },
+  "per_universe_counts": {
+    "corpus_official_v2": {
+      "exact_identity_exact_frozen_text": 249,
+      "same_identity_body_drift": 312,
+      "historical_only": 15
+    },
+    "population_475": {
+      "exact_identity_exact_frozen_text": 207,
+      "same_identity_body_drift": 256,
+      "historical_only": 12
+    },
+    "definitive_120": {
+      "same_identity_body_drift": 67,
+      "exact_identity_exact_frozen_text": 50,
+      "historical_only": 3
+    },
+    "strict_historical": {
+      "same_identity_body_drift": 803,
+      "exact_identity_exact_frozen_text": 327,
+      "historical_only": 124
+    }
+  },
+  "missing_counts": {
+    "official_v2": 15,
+    "population_475": 12,
+    "definitive_120": 3
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "candidate_documental_baseline_v1",
+  "wave": "B42",
+  "stamp": "20261210_082957",
+  "generated_at": "2026-12-10T08:29:57.374344-03:00",
+  "inventory_stamp": "20261210_001333",
+  "policy_version": "scientific_corpus_views_b42_v1",
+  "code_head": "6eded20f80bb487000e6aecf2917422f9a9fcdca",
+  "ledger_row_count": 5772,
+  "ledger_fail_closed": true,
+  "snapshot_fail_closed": true,
+  "view_unit_counts": {
+    "V0": 5772,
+    "V1": 5630,
+    "V2": 5760,
+    "V2norm_UTC": 5647,
+    "V2norm_local": 5760,
+    "V3_H": 5642,
+    "V3_E": 5643,
+    "V4": 576
+  },
+  "artifact_paths": [
+    "scientific_candidate_ledger_b42_20261210_082957.jsonl",
+    "scientific_corpus_views_manifest_b42_20261210_082957.json",
+    "candidate_freeze_readiness_b42_20261210_082957.json"
+  ]
+}

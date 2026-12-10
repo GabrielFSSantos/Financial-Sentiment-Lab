@@ -1,0 +1,7 @@
+{
+  "schema_version": "scientific_snapshot_validation_v1",
+  "wave": "B42",
+  "snapshot_fail_closed": true,
+  "failure_count": 0,
+  "failures": []
+}

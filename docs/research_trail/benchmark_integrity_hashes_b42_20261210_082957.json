@@ -1,0 +1,46 @@
+{
+  "schema_version": "benchmark_integrity_hashes_v1",
+  "wave": "B41",
+  "phase": "single_pass",
+  "files": {
+    "corpus_official_v2_csv": {
+      "path": "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv",
+      "exists": true,
+      "sha256": "1ecc6d7f05f62f2eae9de9bde966dd1f7221f74a287d54d03f41b1758faf57d0"
+    },
+    "corpus_official_v2_jsonl": {
+      "path": "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.jsonl",
+      "exists": true,
+      "sha256": "5b7ffa015ba46bcee248c42907df5512fa64cae6ddd77dbce8be8447849ae939"
+    },
+    "corpus_official_manifest_v2": {
+      "path": "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_manifest_v2.json",
+      "exists": true,
+      "sha256": "a7c03f8767e1a805590e00cca0f8072a6a1b2dd604fc4feed126070737ad1934"
+    },
+    "articles_strict_sabesp_csv": {
+      "path": "data/water_utilities_corpus/articles_strict_sabesp.csv",
+      "exists": true,
+      "sha256": "c38da4d58bbf0172698ee6a9cbfe0a4cdb51e3929c6c4cefa54d7512869a2cd4"
+    },
+    "population_manifest_20261202": {
+      "path": null,
+      "storage_tier": "formation_plans_host",
+      "exists": true,
+      "sha256": "d679554f70c04924079ceb68d3093cbdf2814af60ca6ba5f0a32cab80e8ee0ed"
+    },
+    "sampling_definitive_20261202": {
+      "path": null,
+      "storage_tier": "formation_plans_host",
+      "exists": true,
+      "sha256": "9e6e5ba136e37b5435ee78e78d3eb335c677deac3147c50e5c7ddafd0cc93fe3"
+    }
+  },
+  "documented_reference_hashes": {
+    "corpus_official_v2_csv": "1ecc6d7f05f62f2eae9de9bde966dd1f7221f74a287d54d03f41b1758faf57d0",
+    "articles_strict_sabesp_csv": "c38da4d58bbf0172698ee6a9cbfe0a4cdb51e3929c6c4cefa54d7512869a2cd4",
+    "articles_strict_sabesp_csv_manifest_v1": "57c39f0f0e6b7b014abbb7ea6aa6518b6c72b5f85b2c0bf44add78f6956c1f96"
+  },
+  "benchmark_protection_rule": "document_id_absent_from_protection_manifest_is_not_protected",
+  "unchanged_vs_start": true
+}
