@@ -1,0 +1,107 @@
+{
+  "schema_version": "p6_acceptance_demonstration_v1",
+  "generated_at": "2026-12-10T16:10:30.204638-03:00",
+  "exec_reference": "§11–§12, §16 P6",
+  "integrity_gate": {
+    "gate": "integrity",
+    "ok": true,
+    "state": "integrity_ok",
+    "errors": [],
+    "recounted": {
+      "development_total": 161,
+      "acceptance_candidates": 53,
+      "development_by_source": {
+        "cvm_ipe": 37,
+        "sabesp_ri": 6,
+        "midia_ninja": 15,
+        "agencia_publica": 4,
+        "exame": 99
+      },
+      "acceptance_by_source": {
+        "exame": 53
+      },
+      "shared_family_ids_dev_acc": [],
+      "cvm_unlinked": 0
+    }
+  },
+  "scientific_gate": {
+    "gate": "scientific_acceptance",
+    "ok": true,
+    "approved": false,
+    "approved_sources": [],
+    "required_frozen_sources": [
+      "cvm_ipe"
+    ],
+    "global_state": "frozen_pending_evaluation",
+    "errors": [],
+    "warnings": [],
+    "per_source": [
+      {
+        "source": "cvm_ipe",
+        "state": "frozen_pending_evaluation",
+        "approved": false,
+        "reason": "extraction_metrics_missing"
+      },
+      {
+        "source": "exame",
+        "state": "reserved",
+        "approved": false
+      }
+    ],
+    "pending": true
+  },
+  "development_shortfalls": [
+    {
+      "source": "sabesp_ri",
+      "n_available": 6,
+      "n_target": 30,
+      "status": "frozen_dev_partial"
+    },
+    {
+      "source": "midia_ninja",
+      "n_available": 15,
+      "n_target": 30,
+      "status": "frozen_dev_partial"
+    },
+    {
+      "source": "agencia_publica",
+      "n_available": 4,
+      "n_target": 30,
+      "status": "frozen_dev_partial"
+    },
+    {
+      "source": "agencia_brasil",
+      "n_available": 0,
+      "n_target": 30,
+      "status": "partial"
+    }
+  ],
+  "acceptance_gaps": [
+    {
+      "source": "cvm_ipe",
+      "state": "frozen_pending_evaluation",
+      "approved": false,
+      "reason": "extraction_metrics_missing"
+    },
+    {
+      "source": "exame",
+      "state": "reserved",
+      "approved": false
+    }
+  ],
+  "metrics_thresholds": {
+    "extraction": {
+      "precision_min": 0.95,
+      "recall_min": 0.95,
+      "f1_min": 0.95
+    },
+    "pertinence": {
+      "precision_min": 0.9,
+      "recall_min": 0.9,
+      "f1_min": 0.9
+    },
+    "critical_cases_pass_rate": 1.0
+  },
+  "demonstration_complete": false,
+  "note": "Métricas humanas de pertinência/extração permanecem pendentes onde scientific_state != scientifically_approved."
+}

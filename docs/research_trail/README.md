@@ -21,3 +21,7 @@ Narrativa metodológica (Trilha A, Sabesp). Números oficiais na **Parte 4**; f�
 | --- | --- |
 | Banca / orientador | Partes 0–2, 4 + [Dissertacao](../dissertacao_ppgcc/) |
 | Dev / reprodução | Parte 4 + [11_end_to_end_flow](../documentation/11_end_to_end_flow.md) |
+
+## Corpus candidato Sabesp (expansão, sem promoção)
+
+Pacote de entrega atual (onda B.47, plano `exec.md` 06/12/2026): `candidate_delivery_package_b47_20261210_161030.json` e matriz `exec_plan_compliance_matrix_b47_20261210_161030.json`. Baseline documental: ledger `scientific_candidate_ledger_b43_20261210_090650.jsonl` (**5772** IDs; corte `2026-12-07`).

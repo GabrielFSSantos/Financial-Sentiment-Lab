@@ -1,0 +1,247 @@
+{
+  "schema_version": "source_contract_verification_v1",
+  "verified_at": "2026-12-10T16:10:30.198022-03:00",
+  "sources_expected": 14,
+  "sources_passing": 14,
+  "all_pass": true,
+  "sources": [
+    {
+      "source_id": "g1_economia",
+      "group": "journalistic_existing",
+      "registry_status": "enabled_revalidate",
+      "scrapers_key": "g1_economia",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "site_search",
+        "editorial_paths"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "infomoney",
+      "group": "journalistic_existing",
+      "registry_status": "enabled_revalidate",
+      "scrapers_key": "infomoney",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "site_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "money_times",
+      "group": "journalistic_existing",
+      "registry_status": "enabled_revalidate",
+      "scrapers_key": "money_times",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "site_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "valor",
+      "group": "journalistic_existing",
+      "registry_status": "enabled_revalidate",
+      "scrapers_key": "valor",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "site_search",
+        "paywall_risk"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "exame",
+      "group": "journalistic_existing",
+      "registry_status": "enabled_revalidate",
+      "scrapers_key": "exame",
+      "adapter": "modules.scrapers.sites.exame.ExameScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "wordpress_api",
+        "html_fallback",
+        "insight_sentinel"
+      ],
+      "sentinel_urls": [
+        "https://exame.com/insight/exclusivo-oferta-de-sabesp-deve-ter-fatia-primaria-de-r-5-bi-a-r-6-bi/"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "source_id": "agencia_brasil",
+      "group": "journalistic_new",
+      "registry_status": "enabled_limited",
+      "scrapers_key": "agencia_brasil",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "listing_crawl",
+        "sitemap_supplement",
+        "historical_search_pending"
+      ],
+      "sentinel_urls": [
+        "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/sabesp-alivia-restricao-sobre-consumo-de-agua"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "source_id": "midia_ninja",
+      "group": "journalistic_new",
+      "registry_status": "enabled_limited",
+      "scrapers_key": "midia_ninja",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "rss_search_feed",
+        "wp_search_pending"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "agencia_publica",
+      "group": "journalistic_new",
+      "registry_status": "enabled",
+      "scrapers_key": "agencia_publica",
+      "adapter": "modules.scrapers.sites.base.SiteScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "wordpress_api_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "sabesp_noticias",
+      "group": "institutional_corporate",
+      "registry_status": "enabled_limited",
+      "scrapers_key": "sabesp_noticias",
+      "adapter": "modules.scrapers.sites.sabesp_portal.SabespPortalScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "playwright_listing"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "sabesp_ri",
+      "group": "institutional_corporate",
+      "registry_status": "implemented_smoke",
+      "scrapers_key": "sabesp_ri",
+      "adapter": "modules.scrapers.sites.sabesp_portal.SabespRiScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "mziq_filemanager"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "arsesp",
+      "group": "institutional_public",
+      "registry_status": "enabled_pilot",
+      "scrapers_key": "arsesp",
+      "adapter": "modules.scrapers.sites.institutional_public.InstitutionalPublicScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "route_listing",
+        "playwright_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "cetesb",
+      "group": "institutional_public",
+      "registry_status": "enabled_pilot",
+      "scrapers_key": "cetesb",
+      "adapter": "modules.scrapers.sites.institutional_public.InstitutionalPublicScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "route_listing",
+        "playwright_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "mp_sp",
+      "group": "institutional_public",
+      "registry_status": "enabled_pilot",
+      "scrapers_key": "mp_sp",
+      "adapter": "modules.scrapers.sites.institutional_public.InstitutionalPublicScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "route_listing",
+        "playwright_search"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    },
+    {
+      "source_id": "cvm_ipe",
+      "group": "regulated_distribution",
+      "registry_status": "implemented_smoke",
+      "scrapers_key": "cvm_ipe",
+      "adapter": "modules.scrapers.sites.cvm_ipe.CvmIpeScraper",
+      "adapter_importable": true,
+      "adapter_error": null,
+      "scrapers_config_present": true,
+      "in_campaign_yaml": true,
+      "discovery_routes": [
+        "cvm_ipe_catalog"
+      ],
+      "sentinel_urls": null,
+      "verification": "PASS"
+    }
+  ]
+}
