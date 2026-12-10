@@ -1,0 +1,72 @@
+{
+  "schema_version": "valor_residual_url_reconciliation_v1",
+  "wave": "B39",
+  "generated_at": "2026-12-10T00:16:10.530566-03:00",
+  "inventory_stamp_b38": "20261209_224552",
+  "fetch_executed": false,
+  "rows": [
+    {
+      "url": "https://valor.globo.com/financas/noticia/2023/12/28/com-volta-de-ipos-ofertas-de-acoes-tem-potencial-de-r-70-bi.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; mercado/IPOs — sem menção Sabesp substantiva"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/20/equinor-contrata-azevedo-travassos-para-duto-de-r-500-mi.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; Equinor/duto — outro emissor"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/19/b493c084-curtas.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; coluna Curtas — roundup"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2023/12/13/i-squared-mira-ativos-de-logistica-energia-e-digital.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; fundo infra — sem Sabesp"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2024/06/24/brasil-perde-posicoes-em-oferta-de-acoes-entre-emergentes.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; ranking ofertas — incidental"
+    },
+    {
+      "url": "https://valor.globo.com/impresso/noticia/2024/06/24/brasil-fica-para-tras-no-ranking-de-oferta-de-acoes-entre-emergentes.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; versão impresso do ranking — incidental"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2024/06/21/ativos-locais-exibem-melhora-nos-ltimos-minutos-de-negocios-com-ajuste-de-posies.ghtml",
+      "identity": null,
+      "fetch": "not_needed",
+      "integrity": "n/a",
+      "pertinence": "not_target_substantive",
+      "final_disposition": "pilot_discovery_only_not_admitted",
+      "evidence": "Ausente do inventário candidato; piloto B.38 listou URL na janela; fechamento mercado — URL coordenador com typo negocios vs pilot negcios"
+    }
+  ]
+}

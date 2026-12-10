@@ -63,9 +63,87 @@ def _identity_key(source: str, meta: Mapping[str, Any]) -> str:
     return f"{source}::anon::{hashlib.sha256(json.dumps(dict(meta), sort_keys=True).encode()).hexdigest()[:16]}"
 
 
+def _scientific_exclusion_reason(meta: Mapping[str, Any]) -> str | None:
+    """Motivo explícito de exclusão científica — quarentena operacional não basta."""
+    for key in (
+        "scientific_exclusion_reason",
+        "scientifically_excluded_reason",
+        "quarantine_scientific_reason",
+    ):
+        reason = str(meta.get(key) or "").strip()
+        if reason:
+            return reason
+    if meta.get("scientifically_excluded") is True:
+        reason = str(meta.get("failure_reason") or meta.get("quarantine_reason") or "").strip()
+        if reason:
+            return reason
+    return None
+
+
+def _resolve_publication_provenance(
+    *,
+    source: str,
+    meta: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Vincula data pública apenas com evidência explícita no meta/sidecar."""
+    if meta.get("publication_date"):
+        return {
+            "publication_date": str(meta.get("publication_date"))[:10],
+            "publication_timestamp": meta.get("publication_timestamp"),
+            "publication_timezone": meta.get("publication_timezone"),
+            "publication_date_source": meta.get("publication_date_source")
+            or "sidecar_publication_date",
+            "publication_evidence": meta.get("publication_evidence"),
+            "publication_status": meta.get("publication_status") or "proven",
+        }
+    if source == "cvm_ipe":
+        delivery = str(meta.get("delivery_date") or "").strip()
+        if len(delivery) >= 10:
+            return {
+                "publication_date": delivery[:10],
+                "publication_timestamp": None,
+                "publication_timezone": None,
+                "publication_date_source": "cvm_sidecar_delivery_date",
+                "publication_evidence": "delivery_date",
+                "publication_status": "proven",
+            }
+    if source == "sabesp_ri":
+        published = str(meta.get("published_at_utc") or meta.get("published_at") or "").strip()
+        if published:
+            day = published[:10]
+            if len(day) == 10 and day[4] == "-":
+                return {
+                    "publication_date": day,
+                    "publication_timestamp": published,
+                    "publication_timezone": "UTC" if "utc" in str(meta.get("published_at_utc") or "").lower() else None,
+                    "publication_date_source": "sabesp_ri_api_published_at",
+                    "publication_evidence": "published_at_utc",
+                    "publication_status": "proven",
+                }
+    csv_data = str(meta.get("csv_data") or "").strip()
+    if csv_data and len(csv_data) >= 10 and csv_data[4] == "-":
+        return {
+            "publication_date": csv_data[:10],
+            "publication_timestamp": None,
+            "publication_timezone": None,
+            "publication_date_source": "csv_data_field",
+            "publication_evidence": "csv_data",
+            "publication_status": "proven",
+        }
+    return {
+        "publication_date": None,
+        "publication_timestamp": None,
+        "publication_timezone": None,
+        "publication_date_source": None,
+        "publication_evidence": None,
+        "publication_status": "unknown",
+    }
+
+
 def classify_institutional_disposition(*, source: str, meta: Mapping[str, Any]) -> str:
     """Classifica disposição sem presumir recovery_incomplete por ausência de campo."""
-    if meta.get("quarantine"):
+    sci_reason = _scientific_exclusion_reason(meta)
+    if sci_reason:
         return "scientifically_excluded"
     if source == "sabesp_ri":
         structural = structural_status_from_ri_meta(dict(meta))
@@ -77,17 +155,31 @@ def classify_institutional_disposition(*, source: str, meta: Mapping[str, Any]) 
     st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
     if st == "complete" and structural == "pdf_complete_sidecar":
         return "already_valid"
+    if meta.get("quarantine") and st == "complete":
+        if structural in _COMPLETE_SIDEcar_STATUSES:
+            return "already_valid"
     if meta.get("ocr_required") or st in {"ocr_pending", "ocr_required"}:
         return "recoverable_ocr"
     raw_sha = str(meta.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
     if st in {"partial", "failed", "error"} and raw_sha:
         return "recoverable_parsing"
+    if meta.get("quarantine") and st in {"partial", "ocr_pending", "failed", "error"}:
+        if raw_sha:
+            return "recoverable_parsing" if st != "ocr_pending" else "recoverable_ocr"
+        url = str(meta.get("url") or "").strip()
+        if url:
+            return "recoverable_fetch"
     url = str(meta.get("url") or "").strip()
     if url and st not in {"complete"}:
         return "recoverable_fetch"
     if not url and not raw_sha and not st:
         return "insufficient_evidence"
     if meta.get("directed_recovery") and str(meta.get("directed_recovery_disposition") or "") == "recovery_incomplete":
+        return "recovery_pending"
+    if meta.get("quarantine"):
+        qreason = str(meta.get("quarantine_reason") or ext.get("failure_reason") or "").strip()
+        if qreason and not raw_sha and not url:
+            return "insufficient_evidence"
         return "recovery_pending"
     if st:
         return "recovery_pending"
@@ -101,8 +193,13 @@ def _meta_snapshot(
     run_id: str,
 ) -> dict[str, Any]:
     ext = _nested_extraction(meta)
-    pdf_path = Path(str(meta.get("pdf_path") or meta.get("document_path") or ""))
+    pdf_raw = str(meta.get("pdf_path") or meta.get("document_path") or "").strip()
+    pdf_path = Path(pdf_raw) if pdf_raw else Path()
+    if pdf_raw and not pdf_path.is_absolute():
+        pdf_path = PROJECT_ROOT / pdf_raw
     disp = classify_institutional_disposition(source=source, meta=meta)
+    pub = _resolve_publication_provenance(source=source, meta=meta)
+    sci_reason = _scientific_exclusion_reason(meta)
     return {
         "source": source,
         "record_id": meta.get("record_id"),
@@ -110,7 +207,12 @@ def _meta_snapshot(
         "protocol": meta.get("protocol"),
         "num_protocolo": meta.get("num_protocolo"),
         "url": meta.get("url"),
-        "publication_date": meta.get("publication_date") or meta.get("csv_data"),
+        "publication_date": pub.get("publication_date"),
+        "publication_timestamp": pub.get("publication_timestamp"),
+        "publication_timezone": pub.get("publication_timezone"),
+        "publication_date_source": pub.get("publication_date_source"),
+        "publication_evidence": pub.get("publication_evidence"),
+        "publication_status": pub.get("publication_status"),
         "original_run_id": run_id,
         "related_run_ids": [run_id],
         "raw_sha256": meta.get("raw_sha256") or ext.get("raw_sha256") or _sha256_file(pdf_path),
@@ -130,6 +232,8 @@ def _meta_snapshot(
         "proposed_recovery": meta.get("recovery_hint")
         or ("ri_directed_fetch" if source == "sabesp_ri" else "directed_protocol"),
         "current_disposition": disp,
+        "scientific_exclusion_reason": sci_reason,
+        "quarantine_flag": bool(meta.get("quarantine")),
         "_evidence_key": f"{run_id}|{meta.get('record_id') or meta.get('stable_id')}|{meta.get('protocol')}",
         "quarantine_recoverable_evidence_path": meta.get("_quarantine_recoverable_evidence_path"),
     }
@@ -276,3 +380,39 @@ def build_institutional_recovery_payload(
         "actionable_documents": actionable,
         "reconciliation": reconciliation,
     }
+
+
+def build_quarantine_reconciliation_records(
+    reconciled_identities: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Reconciliação item a item dos registros com prefixo quarantine_ ou flag de quarentena."""
+    rows: list[dict[str, Any]] = []
+    for ident in reconciled_identities:
+        rid = str(ident.get("record_id") or "")
+        if not rid.startswith("quarantine_") and not ident.get("quarantine_flag"):
+            continue
+        rows.append(
+            {
+                "record_id": rid,
+                "stable_id": ident.get("stable_id"),
+                "protocol": ident.get("protocol"),
+                "num_protocolo": ident.get("num_protocolo"),
+                "url": ident.get("url"),
+                "original_run_id": ident.get("original_run_id"),
+                "raw_sha256": ident.get("raw_sha256"),
+                "extraction_status": ident.get("extraction_status"),
+                "integrity_status": ident.get("integrity_status"),
+                "local_bytes_available": ident.get("local_bytes_available"),
+                "current_disposition": ident.get("current_disposition"),
+                "scientific_exclusion_reason": ident.get("scientific_exclusion_reason"),
+                "publication_date": ident.get("publication_date"),
+                "publication_status": ident.get("publication_status"),
+                "disposition_conflict": ident.get("disposition_conflict"),
+                "duplicate_evidence_count": ident.get("duplicate_evidence_count"),
+                "quarantine_recoverable_evidence_path": ident.get(
+                    "quarantine_recoverable_evidence_path"
+                ),
+                "proposed_recovery": ident.get("proposed_recovery"),
+            }
+        )
+    return rows

@@ -1,0 +1,34 @@
+{
+  "schema_version": "arsesp_document_reconciliation_v1",
+  "wave": "B39",
+  "generated_at": "2026-12-10T00:16:10.963116-03:00",
+  "documents": [
+    {
+      "cache_label": "72f260cca5d6",
+      "sha256_prefix": "72f260cca5d6a8ed",
+      "bytes": 202037,
+      "extraction_status": "complete",
+      "page_count": 3,
+      "text_len": 4890,
+      "disposition": "complete"
+    },
+    {
+      "cache_label": "672f366c05ce",
+      "sha256_prefix": "672f366c05ce2eb5",
+      "bytes": 1206593,
+      "extraction_status": "partial",
+      "page_count": 7,
+      "text_len": 8166,
+      "disposition": "partial_no_ocr_runtime"
+    },
+    {
+      "cache_label": "0986552bc804",
+      "sha256_prefix": "0986552bc8041abb",
+      "bytes": 228554,
+      "extraction_status": "complete",
+      "page_count": 3,
+      "text_len": 5122,
+      "disposition": "complete"
+    }
+  ]
+}

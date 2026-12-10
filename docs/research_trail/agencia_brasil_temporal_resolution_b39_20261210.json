@@ -1,0 +1,16 @@
+{
+  "schema_version": "agencia_brasil_temporal_resolution_v1",
+  "wave": "B39",
+  "generated_at": "2026-12-10T00:16:10.530666-03:00",
+  "case": {
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+    "record_id": "agencia_brasil_514b8a6dbbd9",
+    "selected_run": "wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209",
+    "manifest_date_iso": "2024-04-17",
+    "observed_data_succ_b36": "2024-04-18",
+    "observed_data_b34": "2024-04-18",
+    "materialized_publication_date": "2024-04-18",
+    "publication_date_source": "complementary_recovery_summary observed_data",
+    "resolution": "Representação sucessora B.36 já materializa 2024-04-18 comprovado no pós-fetch; divergência 17/04 restrita a manifesto/hypothesis adapter"
+  }
+}

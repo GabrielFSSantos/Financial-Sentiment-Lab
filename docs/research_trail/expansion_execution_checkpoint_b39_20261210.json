@@ -1,0 +1,50 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.39",
+  "generated_at": "2026-12-10T00:16:10.963577-03:00",
+  "inventory_stamp": "20261210_001333",
+  "fixes": [
+    "institutional_quarantine_disposition_b39",
+    "publication_date_linkage_cvm_delivery_ri_published",
+    "candidate_duplicate_groups_metadata_only_v2",
+    "institutional_queue_reclass_33_actionable"
+  ],
+  "institutional_queue": {
+    "prior_b36_evidence_entries": 2482,
+    "wave_comparison": {
+      "B37": {
+        "evidence_observations": 1439,
+        "identities_reconciled": 1144,
+        "actionable_queue_count": 1
+      },
+      "B36": {
+        "evidence_observations": 2482,
+        "identities_reconciled": null,
+        "actionable_queue_count": null
+      }
+    },
+    "evidence_observations": 1439,
+    "cvm_identities": 929,
+    "ri_identities": 215,
+    "identities_reconciled": 1144,
+    "duplicate_evidence_rows": 295,
+    "already_valid": 1111,
+    "scientifically_excluded": 0,
+    "insufficient_evidence": 0,
+    "recoverable_ocr": 1,
+    "recoverable_fetch": 0,
+    "recoverable_parsing": 32,
+    "recovery_pending": 0,
+    "actionable_queue_count": 33,
+    "disposition_counts": {
+      "already_valid": 1111,
+      "recoverable_parsing": 32,
+      "recoverable_ocr": 1
+    }
+  },
+  "ocr": {
+    "functional": false,
+    "blocker": "tesseract_not_in_path"
+  },
+  "scientific_readiness": "GO_CONDICIONAL"
+}

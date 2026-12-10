@@ -25,11 +25,23 @@ def test_nested_extraction_complete_is_already_valid() -> None:
     assert disp == "already_valid"
 
 
-def test_quarantine_is_scientifically_excluded_but_evidence_path_preserved() -> None:
+def test_quarantine_partial_is_recoverable_not_scientific_exclusion() -> None:
     meta = {
         "record_id": "quarantine_ipe_x",
         "quarantine": True,
         "raw_sha256": "f" * 64,
+        "extraction": {"extraction_status": "partial"},
+    }
+    disp = classify_institutional_disposition(source="cvm_ipe", meta=meta)
+    assert disp == "recoverable_parsing"
+
+
+def test_scientific_exclusion_requires_explicit_reason() -> None:
+    meta = {
+        "record_id": "quarantine_ipe_y",
+        "quarantine": True,
+        "scientifically_excluded": True,
+        "scientific_exclusion_reason": "confirmed_irrelevant_subject",
         "extraction": {"extraction_status": "partial"},
     }
     disp = classify_institutional_disposition(source="cvm_ipe", meta=meta)

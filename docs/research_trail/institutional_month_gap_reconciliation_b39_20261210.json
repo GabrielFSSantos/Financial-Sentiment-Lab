@@ -1,0 +1,12 @@
+{
+  "schema_version": "institutional_month_gap_reconciliation_v1",
+  "wave": "B39",
+  "generated_at": "2026-12-10T00:20:00-03:00",
+  "prior_artifact": "cvm_recovery_incomplete_months_b38_20261209.json",
+  "cvm_incomplete_months": 21,
+  "ri_incomplete_months": 4,
+  "quarantine_recoverable_identities": 32,
+  "actionable_after_reclass": 33,
+  "month_closure_claim": false,
+  "note": "Lacunas mensais não equivalem à fila acionável; document-level reasons enriquecidos na fila B.39 e reconciliação de quarentena."
+}

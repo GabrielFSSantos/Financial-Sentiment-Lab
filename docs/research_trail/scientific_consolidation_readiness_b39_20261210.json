@@ -1,0 +1,21 @@
+{
+  "schema_version": "scientific_consolidation_readiness_v1",
+  "wave": "B39",
+  "decision": "GO_CONDICIONAL",
+  "generated_at": "2026-12-10T00:16:10.963453-03:00",
+  "blockers_for_full_go": [
+    "OCR runtime indisponível — 33 pendências institucionais técnicas",
+    "672f366c05ce Arsesp partial sem OCR"
+  ],
+  "accepted_limitations": [
+    "7 URLs Valor discovery-only",
+    "5 trimestres AB Drupal zero com controle residual",
+    "cetesb/mp_sp/sabesp_noticias sem rota"
+  ],
+  "b40_outline": [
+    "unidade informacional",
+    "deduplicação científica",
+    "proteção corpus rotulado",
+    "sem promoção automática"
+  ]
+}

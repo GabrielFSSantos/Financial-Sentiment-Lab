@@ -39,14 +39,14 @@ def main() -> int:
     parser.add_argument(
         "--prior-queue-json",
         type=Path,
-        default=PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b37_20261209.json",
+        default=PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b38_20261209.json",
     )
     parser.add_argument(
         "--prior-b36-queue-json",
         type=Path,
         default=PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b36_20261209.json",
     )
-    parser.add_argument("--wave", default="B38")
+    parser.add_argument("--wave", default="B39")
     parser.add_argument("--all-sidecars", action="store_true", help="Todos os sidecars (default).")
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args()
@@ -70,8 +70,9 @@ def main() -> int:
         prior_wave_stats=prior_wave_stats or None,
     )
     stamp = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y%m%d")
+    wave_slug = str(args.wave).lower().replace(".", "")
     out = args.json_out or (
-        PROJECT_ROOT / f"docs/research_trail/institutional_document_recovery_queue_b38_{stamp}.json"
+        PROJECT_ROOT / f"docs/research_trail/institutional_document_recovery_queue_{wave_slug}_{stamp}.json"
     )
     payload["wave"] = args.wave
     payload["generated_at"] = datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat()

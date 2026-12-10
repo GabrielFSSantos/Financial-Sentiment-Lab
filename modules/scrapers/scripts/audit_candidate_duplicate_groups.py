@@ -27,6 +27,7 @@ def _candidate_rows_from_inventory(inv: dict) -> list[dict]:
             rid = str(doc.get("record_id") or "").strip()
             run_id = str(doc.get("run_id") or "").strip()
             body = ""
+            path: Path | None = None
             if rid and run_id and src:
                 path = resolve_run_csv(
                     campaign_id=str(inv.get("campaign_id") or "sabesp_expansao_2026"),
@@ -41,14 +42,56 @@ def _candidate_rows_from_inventory(inv: dict) -> list[dict]:
             rows.append(
                 {
                     "record_id": rid,
+                    "stable_id": doc.get("stable_id"),
                     "source": src,
                     "run_id": run_id,
                     "url": doc.get("url"),
                     "fonte": src,
                     "noticia": body,
+                    "titulo": doc.get("titulo") or doc.get("title"),
+                    "data": doc.get("data") or doc.get("publication_date"),
+                    "integrity_status": doc.get("integrity_status"),
+                    "document_version": doc.get("document_version") or doc.get("version"),
                 }
             )
+            if not rows[-1]["titulo"] or not rows[-1]["data"]:
+                if path is not None and path.is_file():
+                    for row in read_csv(path):
+                        if str(row.get("id") or "") == rid:
+                            if not rows[-1]["titulo"]:
+                                rows[-1]["titulo"] = row.get("titulo") or row.get("title")
+                            if not rows[-1]["data"]:
+                                rows[-1]["data"] = (row.get("data") or "")[:10] or None
+                            break
     return rows
+
+
+_FORBIDDEN_SERIALIZED_KEYS = frozenset(
+    {"noticia", "text", "body", "documental_text", "content", "html"}
+)
+
+
+def _metadata_record(row: dict) -> dict:
+    body = str(row.get("noticia") or row.get("text") or "")
+    body_sha = text_sha256_from_body(body) if body.strip() else ""
+    pub = str(row.get("data") or row.get("publication_date") or "").strip() or None
+    if pub and len(pub) >= 10:
+        pub = pub[:10]
+    return {
+        "record_id": row.get("record_id") or row.get("id"),
+        "stable_id": row.get("stable_id"),
+        "source": row.get("source") or row.get("fonte"),
+        "canonical_url": row.get("url"),
+        "publication_date": pub,
+        "publication_timestamp": row.get("publication_timestamp"),
+        "publication_date_source": "inventory_or_csv_data" if pub else None,
+        "title": row.get("titulo") or row.get("title"),
+        "run_id": row.get("run_id"),
+        "document_version": row.get("document_version"),
+        "integrity_status": row.get("integrity_status"),
+        "body_sha256": body_sha or None,
+        "body_length": len(body) if body else 0,
+    }
 
 
 def main() -> int:
@@ -65,12 +108,14 @@ def main() -> int:
 
     by_hash: dict[str, list[dict]] = defaultdict(list)
     examined = 0
+    resolved = 0
     for row in candidates:
         examined += 1
         body = str(row.get("noticia") or row.get("text") or "")
         sha = text_sha256_from_body(body) if body.strip() else ""
         if not sha:
             continue
+        resolved += 1
         by_hash[sha].append(row)
 
     groups = []
@@ -118,25 +163,36 @@ def main() -> int:
     for sha, rows in sorted(by_hash.items(), key=lambda x: -len(x[1])):
         if len(rows) < 2:
             continue
+        meta_rows = [_metadata_record(r) for r in rows]
+        sources = sorted({str(m.get("source") or "") for m in meta_rows if m.get("source")})
         full_groups.append(
             {
-                "sha256": sha,
-                "count": len(rows),
-                "excess": len(rows) - 1,
-                "records": rows,
+                "text_sha256": sha,
+                "group_size": len(rows),
+                "excess_count": len(rows) - 1,
+                "source_combination": "+".join(sources),
+                "records": meta_rows,
             }
         )
 
     payload = {
-        "schema_version": "candidate_duplicate_groups_v1",
+        "schema_version": "candidate_duplicate_groups_v2",
+        "hashing_method": "sha256_utf8_body_text_sha256_from_body",
         "wave": args.wave,
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "inventory_source": args.inventory_json.relative_to(PROJECT_ROOT).as_posix(),
-        "examined_eligible_proven": examined,
-        "groups": full_groups,
+        "candidate_count": examined,
+        "resolved_candidate_count": resolved,
+        "missing_candidate_count": examined - resolved,
+        "distinct_hash_count": len(by_hash),
         "group_count": len(full_groups),
         "excess_occurrences": excess,
+        "groups": full_groups,
     }
+    serialized = json.dumps(payload, ensure_ascii=False)
+    for forbidden in _FORBIDDEN_SERIALIZED_KEYS:
+        if f'"{forbidden}"' in serialized:
+            raise SystemExit(f"refusing to serialize forbidden key in payload: {forbidden}")
     for path in (md_out, json_out):
         if path.exists() and path.stat().st_size > 0:
             raise SystemExit(f"refusing to overwrite: {path}")

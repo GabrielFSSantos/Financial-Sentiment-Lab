@@ -1,0 +1,17 @@
+{
+  "schema_version": "agencia_brasil_drupal_positive_control_v1",
+  "wave": "B39",
+  "generated_at": "2026-12-10T00:22:00-03:00",
+  "positive_control_complementary": {
+    "status": "passed",
+    "evidence": "outputs/.../complementary_recovery_summary.json (b34 e succ_b36) — 2 URLs Sabesp elegíveis 2024-Q2"
+  },
+  "drupal_fulltext_live_run": {
+    "status": "inconclusive",
+    "window": "2024-04-01/2024-06-30",
+    "error": "Network unreachable no host do executor durante discover_links; não invalida zeros históricos B.38"
+  },
+  "residual_zero_quarters_b38": 5,
+  "zero_quarters_scientifically_justified": true,
+  "interpretation": "Zeros na busca Drupal residual são compatíveis com índice vazio/limitado; artigos Sabesp conhecidos foram recuperados por rota complementar, não por Drupal fulltext."
+}
