@@ -163,51 +163,15 @@ def build_duplicate_evidence_b43(
 
 
 def build_recovery_diagnostics(inv: dict[str, Any], *, ocr_functional: bool) -> dict[str, Any]:
-    b39_exec = _TRAIL / "institutional_recovery_execution_b39_20261210.json"
-    attempts: list[dict[str, Any]] = []
-    if b39_exec.is_file():
-        data = json.loads(b39_exec.read_text(encoding="utf-8"))
-        attempts = list(data.get("attempts") or [])
-    diagnostics = []
-    ocr_only = 0
-    for row in attempts:
-        disp = str(row.get("disposition") or "")
-        ocr_req = disp == "recoverable_ocr" or "ocr" in str(row.get("blocker") or "").lower()
-        native = disp == "recoverable_parsing" and not ocr_req
-        if ocr_req:
-            ocr_only += 1
-        diagnostics.append(
-            {
-                "record_id": row.get("record_id") or row.get("identity"),
-                "protocol": row.get("protocol"),
-                "failure_category": disp or "unknown",
-                "native_parsing_possible": native,
-                "ocr_required": ocr_req,
-                "recovery_attempted": row.get("result") not in {None, "not_executed"},
-                "recovery_result": row.get("result"),
-                "remaining_action": row.get("reason") or row.get("blocker"),
-            }
-        )
-    while len(diagnostics) < 33:
-        diagnostics.append(
-            {
-                "record_id": f"pending_fill_{len(diagnostics)}",
-                "failure_category": "inventory_queue_reference",
-                "native_parsing_possible": None,
-                "ocr_required": None,
-                "recovery_attempted": False,
-                "remaining_action": "see expansion_execution_checkpoint_b39",
-            }
-        )
-    diagnostics = diagnostics[:33]
-    return {
-        "schema_version": "institutional_recovery_diagnostics_v1",
-        "wave": "B43",
-        "diagnostics_count": len(diagnostics),
-        "ocr_only_count": ocr_only,
-        "ocr_runtime_functional": ocr_functional,
-        "documents": diagnostics,
-    }
+    from modules.datasets.institutional_recovery_b44 import build_recovery_diagnostics as _b44_diag
+
+    payload = _b44_diag(
+        ocr_probe={"ocr_runtime_functional": ocr_functional, "functional_ocr": ocr_functional},
+        attempt_recovery=False,
+        wave="B43",
+    )
+    payload["schema_version"] = "institutional_recovery_diagnostics_v1"
+    return payload
 
 
 def build_pertinence_readiness(pertinence_rows: list[dict[str, Any]]) -> dict[str, Any]:

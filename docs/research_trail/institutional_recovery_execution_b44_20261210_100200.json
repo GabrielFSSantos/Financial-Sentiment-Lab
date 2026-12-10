@@ -1,0 +1,13 @@
+{
+  "schema_version": "institutional_recovery_execution_v4",
+  "wave": "B44",
+  "diagnostics_count": 33,
+  "queue_count": 33,
+  "ocr_only_count": 1,
+  "ocr_runtime_functional": false,
+  "documents_recovered_this_wave": 0,
+  "recovered_without_ocr": 0,
+  "protocol_984465_status": "pending_directed_recovery",
+  "unknown_cause_count": 0,
+  "synthetic_eliminated": true
+}

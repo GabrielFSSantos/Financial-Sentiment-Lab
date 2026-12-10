@@ -127,6 +127,15 @@ def test_ac01_detects_producer_lie() -> None:
     assert any(a["status"] == "FAIL" for a in assertions)
 
 
+def test_ac01_fixture_index_shifted() -> None:
+    adv = adversarial_fail_examples()[0]
+    assertions = validate_ac01_baseline_identity(
+        ledger_rows=adv["ledger_rows"],
+        input_manifest={"snapshot_fail_closed": False, "temporal_cut": "2026-12-07"},
+    )
+    assert any(a["status"] == "FAIL" for a in assertions)
+
+
 def test_g3_blocked_when_g1_no_go() -> None:
     ledger = {"fail_closed": False, "row_count": 5772}
     manifest = {"snapshot_fail_closed": False}

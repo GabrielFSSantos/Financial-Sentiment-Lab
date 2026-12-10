@@ -1,0 +1,83 @@
+{
+  "schema_version": "source_artifact_provenance_v1",
+  "wave": "B44",
+  "stamp": "20261210_100200",
+  "inventory_stamp": "20261210_001333",
+  "ledger_reference_stamp": "20261210_090650",
+  "ledger_materialized_this_wave": false,
+  "distinct_run_ids": 163,
+  "sidecar_files_sampled": 0,
+  "artifacts": [
+    {
+      "artifact_id": "inventory_b39",
+      "artifact_type": "full_recollection_inventory",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/full_recollection_inventory_b39_20261210_001333.json",
+      "file_sha256": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+      "file_size": 5705320,
+      "record_count": 200,
+      "used_record_count": 5772,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "inventory_summary_b39",
+      "artifact_type": "inventory_summary",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/full_recollection_inventory_summary_b39_20261210_001333.json",
+      "file_sha256": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+      "file_size": 14397,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "coverage_matrix_b39",
+      "artifact_type": "coverage_matrix",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/global_coverage_matrix_b39_recoleta_20261210_001333.json",
+      "file_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+      "file_size": 557107,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "duplicate_groups_b39",
+      "artifact_type": "duplicate_groups",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/candidate_duplicate_groups_b39_20261210.json",
+      "file_sha256": "37ec52bc15acb97440521393ff7d2e082d8b415517a606090ffaa2c36bba1fde",
+      "file_size": 266723,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "scientific_candidate_ledger_b43",
+      "artifact_type": "candidate_ledger_reference",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/scientific_candidate_ledger_b43_20261210_090650.jsonl",
+      "file_sha256": "a12a37fe3a223ff15410a7de2843f02dc8326c35839c5cca58b91441499809b2",
+      "file_size": 4363156,
+      "record_count": null,
+      "used_record_count": 5772,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    }
+  ],
+  "content_sha256": "af680dcd42ae784e4e054437aa9d58d00bcd7ddc3b7524aa81394408a0065d7e"
+}

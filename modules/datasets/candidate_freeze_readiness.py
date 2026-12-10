@@ -70,6 +70,7 @@ def evaluate_freeze_readiness(
     ocr_functional: bool,
     exposure_registry_available: bool,
     exposure_duplicate_map_available: bool,
+    exposure_validation: dict[str, Any] | None = None,
     methodological_approval: bool = False,
     acceptance_results: dict[str, Any] | None = None,
     v3e_validation_ok: bool | None = None,
@@ -218,6 +219,21 @@ def evaluate_freeze_readiness(
             reason="rotulação humana não autorizada nesta onda",
         )
     ]
+    exposure_validated = bool(
+        (exposure_validation or {}).get("confirmatory_independence_ready")
+    )
+    exposure_fail_closed = (exposure_validation or {}).get("fail_closed", True)
+    if exposure_validation is not None:
+        exp_status = "passed" if exposure_validated else "failed"
+        exp_reason = (
+            "registro validado estritamente"
+            if exposure_validated
+            else "registry inválido ou incompleto — fail-closed"
+        )
+    else:
+        exp_status = "passed" if exposure_registry_available else "conditional"
+        exp_reason = "registro carregado (validação B.44 não fornecida)"
+
     g6_reqs = [
         _req(
             "G6.confirmatory_experiment",
@@ -228,10 +244,10 @@ def evaluate_freeze_readiness(
         ),
         _req(
             "G6.exposure_registry",
-            "passed" if exposure_registry_available else "conditional",
-            severity="limitation",
+            exp_status,
+            severity="blocking" if exposure_validation is not None else "limitation",
             evidence_reference="exposure_registry",
-            reason="registro real de exposição carregado ou indisponível explícito",
+            reason=exp_reason,
         ),
         _req(
             "G6.duplicate_relation_map",
@@ -262,7 +278,10 @@ def evaluate_freeze_readiness(
     tech_limitations = []
     if not ocr_functional:
         tech_limitations.append("ocr_runtime")
-    if not exposure_registry_available:
+    if exposure_validation is not None:
+        if not exposure_validated:
+            tech_limitations.append("exposure_registry_invalid")
+    elif not exposure_registry_available:
         tech_limitations.append("exposure_registry_unavailable")
     if gates["G2_methodological_policy"] == "GO_CONDICIONAL":
         tech_limitations.append("advisor_methodology_pending")

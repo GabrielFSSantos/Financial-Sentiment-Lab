@@ -70,6 +70,34 @@ def test_strict_rejects_incomplete_meta(tmp_path: Path) -> None:
         load_registry(p, required=True, strict=True)
 
 
+def test_external_holdout_allowed_outside_candidate(tmp_path: Path) -> None:
+    from modules.datasets.exposure_registry_validation import validate_exposure_registry
+
+    reg = {
+        "policy_version": "2026-11-28",
+        "manifest_sha256": "a" * 64,
+        "by_id": {
+            "in_corpus": {"blocks_evaluation": True, "exposure_class": "none"},
+            "holdout_only": {
+                "blocks_evaluation": True,
+                "exposure_class": "holdout_temporal",
+            },
+        },
+    }
+    p = tmp_path / "reg.json"
+    p.write_text(json.dumps(reg), encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}", encoding="utf-8")
+    out = validate_exposure_registry(
+        p,
+        strict=False,
+        expected_manifest_path=manifest,
+        candidate_ids=frozenset({"in_corpus"}),
+    )
+    assert out["registry_coverage_verified"] is True
+    assert out["external_exposure_ids"] == 1
+
+
 def test_blocks_evaluation_invalid_type(tmp_path: Path) -> None:
     data = _valid_registry()
     data["by_id"]["a"]["blocks_evaluation"] = "yes"
