@@ -17,8 +17,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--query", default="Sabesp", help="Termo de busca (default: Sabesp)")
     parser.add_argument(
         "--config",
-        default="configs/scrapers.yaml",
-        help="Caminho do YAML de scrapers",
+        default="configs/scrapers_expansion.yaml",
+        help="Caminho do YAML de scrapers (expansão Sabesp)",
     )
     return parser
 

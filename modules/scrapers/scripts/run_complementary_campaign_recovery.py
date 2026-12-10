@@ -409,11 +409,10 @@ def main() -> int:
         if entry_is_diagnostic_fetch(entry, manifest):
             continue
         row = {k: str(record.get(k) or "") for k in _CSV_FIELDS}
-        if str(manifest.get("correction_policy") or "").strip():
-            manifest_date = str(date_meta_ok.get("manifest_date_iso") or "").strip()[:10]
-            if manifest_date and row.get("data", "")[:10] != manifest_date:
-                row["data"] = manifest_date
-                attempt["canonical_date_applied"] = manifest_date
+        canonical = str(date_meta_ok.get("canonical_date_iso") or row.get("data") or "").strip()[:10]
+        if canonical:
+            row["data"] = canonical
+            attempt["canonical_date_persisted"] = canonical
         staging_path = staging_dir / f"{len(eligible):04d}_{hashlib.sha256(url.encode()).hexdigest()[:12]}.json"
         staging_path.write_text(json.dumps(row, ensure_ascii=False), encoding="utf-8")
         eligible.append(row)

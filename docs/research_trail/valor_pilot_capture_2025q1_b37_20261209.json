@@ -1,0 +1,23 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T21:30:51.592529-03:00",
+  "site": "valor",
+  "since": "2025-01-01",
+  "until": "2025-03-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "raw_count": 26,
+  "filtered_count": 22,
+  "in_window_count": 2,
+  "urls_in_window": [
+    {
+      "url": "https://valor.globo.com/empresas/marketing/noticia/2025/03/07/governo-apresentara-sp-como-hub-de-inovacao-e-criatividade-no-sxsw.ghtml",
+      "published": "2025-03-07"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2025/02/27/companhias-se-blindam-contra-ofertas-nao-solicitadas.ghtml",
+      "published": "2025-02-27"
+    }
+  ],
+  "legacy_log_sample_count": 2
+}

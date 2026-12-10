@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b36_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b37_20261210"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -107,6 +107,41 @@ def _successor_rank(run_id: str) -> tuple[int, str]:
             wave_num = int(wave[1:])
         return (wave_num, stamp)
     return (0, run_id)
+
+
+_TERMINAL_MERGE_RANK: dict[str, int] = {
+    "eligible_proven": 90,
+    "eligible_basic_unproven": 70,
+    "structural_review_extraction": 45,
+    "structural_review_evidence": 40,
+    "structural_review_title_only": 35,
+    "pertinence_review": 25,
+    "quarantine_documental": 15,
+    "exclude_other_entity": 8,
+    "exclude_incidental": 8,
+    "exclude_pertinence": 8,
+    "document_invalid_empty": 0,
+}
+
+
+def _document_merge_precedence(entry: Mapping[str, Any]) -> tuple[int, int, tuple[int, str]]:
+    """Precedência de merge: qualidade estrutural > onda sucessora."""
+    terminal = str(entry.get("terminal_disposition") or "")
+    term_rank = _TERMINAL_MERGE_RANK.get(terminal, 20)
+    proven = str(entry.get("integrity_proven") or "")
+    basic = str(entry.get("integrity_basic") or "")
+    proven_rank = 35 if proven in _PROVEN_STRUCTURAL else 0
+    if basic == "structurally_ok" and proven_rank == 0:
+        proven_rank = 18
+    if any(
+        token in proven
+        for token in ("partial", "incomplete", "unverified", "review", "unknown", "missing")
+    ):
+        proven_rank = min(proven_rank, 12)
+    run_rank = entry.get("_run_rank")
+    if not isinstance(run_rank, tuple):
+        run_rank = _successor_rank(str(entry.get("run_id") or ""))
+    return (term_rank, proven_rank, run_rank)
 
 
 def job_has_stable_attempt_artifacts(job: Mapping[str, Any]) -> bool:
@@ -531,11 +566,16 @@ def _merge_job_documents(
                 "_run_rank": rank,
             }
             prev = by_dedupe.get(key)
-            if prev is None or rank > prev.get("_run_rank", (0, "")):
+            new_prec = _document_merge_precedence(entry)
+            if prev is None:
                 by_dedupe[key] = entry
-            elif rank == prev.get("_run_rank") and run_id != prev.get("run_id"):
-                entry["lineage_conflict"] = True
-                prev["lineage_conflict"] = True
+            else:
+                prev_prec = _document_merge_precedence(prev)
+                if new_prec > prev_prec:
+                    by_dedupe[key] = entry
+                elif new_prec == prev_prec and run_id != prev.get("run_id"):
+                    entry["lineage_conflict"] = True
+                    prev["lineage_conflict"] = True
     merged = []
     for item in by_dedupe.values():
         item.pop("_run_rank", None)

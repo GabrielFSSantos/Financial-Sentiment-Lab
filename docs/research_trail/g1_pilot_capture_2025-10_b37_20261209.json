@@ -1,0 +1,23 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T21:30:51.198986-03:00",
+  "site": "g1_economia",
+  "since": "2025-10-01",
+  "until": "2025-10-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "raw_count": 41,
+  "filtered_count": 7,
+  "in_window_count": 3,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2025/10/28/sabesp-ja-retira-mais-agua-de-represas-do-que-antes-da-crise-hidrica-de-2014-diz-estudo.ghtml",
+      "published": "2025-10-28"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2025/10/28/crise-hidrica-sabesp-vai-dar-caixas-dagua-gratuitas-veja-quem-pode-ter-acesso.ghtml",
+      "published": "2025-10-28"
+    }
+  ],
+  "legacy_log_sample_count": 2
+}

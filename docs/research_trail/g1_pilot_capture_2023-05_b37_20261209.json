@@ -1,0 +1,47 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T21:30:20.898637-03:00",
+  "site": "g1_economia",
+  "since": "2023-05-01",
+  "until": "2023-05-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "raw_count": 40,
+  "filtered_count": 13,
+  "in_window_count": 8,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/05/03/sabesp-realiza-mutirao-de-negociacao-de-dividas-no-litoral-norte-de-sp.ghtml",
+      "published": "2023-05-03"
+    },
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/17/jardim-dulce-em-guararema-recebe-van-de-atendimento-da-sabesp-a-partir-desta-quinta-feira.ghtml",
+      "published": "2023-05-17"
+    },
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/05/22/agencia-movel-da-sabesp-realiza-atendimento-em-itanhaem-sp-a-partir-desta-segunda-feira.ghtml",
+      "published": "2023-05-22"
+    },
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/05/14/sabesp-inicia-obras-para-levar-agua-tratada-ao-vale-verde-em-cubatao-sp.ghtml",
+      "published": "2023-05-14"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2023/05/10/conta-de-agua-aumenta-956percent-em-sao-joao-da-boa-vista-e-mais-5-cidades-atendidas-pela-sabesp.ghtml",
+      "published": "2023-05-10"
+    },
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/05/01/distribuicao-de-agua-sera-afetada-em-morros-de-santos-nesta-terca-feira-confira-as-regioes-afetadas.ghtml",
+      "published": "2023-05-01"
+    },
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/31/pelo-quarto-ano-seguido-volume-de-chuva-nas-represas-do-alto-tiete-fica-abaixo-do-esperado-para-maio.ghtml",
+      "published": "2023-05-31"
+    },
+    {
+      "url": "https://g1.globo.com/sp/piracicaba-regiao/noticia/2023/05/30/entenda-por-que-estacao-com-potencial-para-tratar-100percent-do-esgoto-de-rio-das-pedras-ainda-esta-inoperante.ghtml",
+      "published": "2023-05-30"
+    }
+  ],
+  "legacy_log_sample_count": 5
+}

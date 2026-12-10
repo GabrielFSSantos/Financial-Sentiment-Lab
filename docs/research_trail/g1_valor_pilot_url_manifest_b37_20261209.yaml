@@ -1,0 +1,36 @@
+portals:
+  g1:
+    urls:
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2024/08/27/prefeitura-de-sao-vicente-sp-notifica-sabesp-por-falta-de-agua-em-diversos-bairros.ghtml
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/04/manutencao-da-sabesp-pode-deixar-moradores-de-quase-30-bairros-de-pindamonhangaba-sem-agua.ghtml
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2024/08/24/prefeitura-de-guaruja-sp-notifica-sabesp-a-regularizar-abastecimento-de-agua-em-48-horas.ghtml
+    - url: https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2024/08/04/sabesp-interrompe-distribuicao-de-agua-em-70-bairros-de-mogi-nesta-terca-feira.ghtml
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/05/obra-da-sabesp-afeta-abastecimento-de-agua-em-cerca-de-30-bairros-em-pinda-veja-lista.ghtml
+    - url: https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2024/08/06/sabesp-cancela-manutencao-prevista-para-acontecer-nesta-terca-feira-em-mogi-das-cruzes.ghtml
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2024/08/27/fornecimento-de-agua-em-13-bairros-de-sao-vicente-pode-ser-afetado-por-testes-da-sabesp.ghtml
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/24/obra-emergencial-da-sabesp-causa-interdicao-na-regiao-central-de-sao-jose-dos-campos-sp.ghtml
+    - url: https://g1.globo.com/sp/sao-paulo/eleicoes/2024/noticia/2024/08/05/tabata-no-g1-trecho-a-sabesp-nao-teria-sido-privatizada-desse-jeito-se-o-prefeito-tivesse-se-imposto.ghtml
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2024/08/04/manutencao-da-sabesp-em-sp-deixa-3-milhoes-de-pessoas-sem-agua-na-tarde-de-domingo-veja-lista-dos-bairros.ghtml
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2024/08/15/laudo-contratado-pelo-governo-de-sp-diz-que-cratera-na-marginal-tiete-foi-provocada-por-vazamento-da-sabesp-e-nao-pelo-tatuzao.ghtml
+    - url: https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/05/03/sabesp-realiza-mutirao-de-negociacao-de-dividas-no-litoral-norte-de-sp.ghtml
+    - url: https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/17/jardim-dulce-em-guararema-recebe-van-de-atendimento-da-sabesp-a-partir-desta-quinta-feira.ghtml
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2023/05/22/agencia-movel-da-sabesp-realiza-atendimento-em-itanhaem-sp-a-partir-desta-segunda-feira.ghtml
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2023/05/14/sabesp-inicia-obras-para-levar-agua-tratada-ao-vale-verde-em-cubatao-sp.ghtml
+    - url: https://g1.globo.com/sp/sao-carlos-regiao/noticia/2023/05/10/conta-de-agua-aumenta-956percent-em-sao-joao-da-boa-vista-e-mais-5-cidades-atendidas-pela-sabesp.ghtml
+    - url: https://g1.globo.com/sp/santos-regiao/noticia/2023/05/01/distribuicao-de-agua-sera-afetada-em-morros-de-santos-nesta-terca-feira-confira-as-regioes-afetadas.ghtml
+    - url: https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/31/pelo-quarto-ano-seguido-volume-de-chuva-nas-represas-do-alto-tiete-fica-abaixo-do-esperado-para-maio.ghtml
+    - url: https://g1.globo.com/sp/piracicaba-regiao/noticia/2023/05/30/entenda-por-que-estacao-com-potencial-para-tratar-100percent-do-esgoto-de-rio-das-pedras-ainda-esta-inoperante.ghtml
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2025/10/28/sabesp-ja-retira-mais-agua-de-represas-do-que-antes-da-crise-hidrica-de-2014-diz-estudo.ghtml
+    - url: https://g1.globo.com/sp/sao-paulo/noticia/2025/10/28/crise-hidrica-sabesp-vai-dar-caixas-dagua-gratuitas-veja-quem-pode-ter-acesso.ghtml
+  valor:
+    urls:
+    - url: https://valor.globo.com/politica/noticia/2025/07/26/xp-expert-governadores-criticam-lula-e-defendem-uniao-da-direita-nas-eleicoes-de-2026.ghtml
+    - url: https://valor.globo.com/empresas/noticia/2025/07/24/agenda-de-empresas-azul-divulga-resultados-de-junho-acionistas-da-brava-assinam-acordo.ghtml
+    - url: https://valor.globo.com/empresas/marketing/noticia/2025/03/07/governo-apresentara-sp-como-hub-de-inovacao-e-criatividade-no-sxsw.ghtml
+    - url: https://valor.globo.com/empresas/noticia/2025/02/27/companhias-se-blindam-contra-ofertas-nao-solicitadas.ghtml
+    - url: https://valor.globo.com/executivo-de-valor/noticia/2025/06/16/executivo-de-valor-destaque-como-presidente-de-conselho-alexandre-goncalves-silva-valoriza-o-aprendizado-no-chao-de-fabrica.ghtml
+    - url: https://valor.globo.com/brasil/noticia/2025/04/17/veja-o-que-abre-e-fecha-no-feriado-da-semana-santa-e-tiradentes.ghtml
+    - url: https://valor.globo.com/empresas/noticia/2025/04/10/sabesp-estima-receber-r-148-bilho-em-acordo-sobre-precatrios.ghtml
+    - url: https://valor.globo.com/financas/noticia/2025/04/09/escalada-de-taxacao-pesa-contra-bolsas.ghtml
+    - url: https://valor.globo.com/financas/noticia/2025/04/08/ibovespa-recua-com-guerra-comercial-entre-china-e-eua-vale-perde-r-34-bi.ghtml
+    - url: https://valor.globo.com/empresas/noticia/2025/04/08/fitch-reitera-notas-de-credito-da-sabesp.ghtml

@@ -1,0 +1,39 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T21:31:21.995535-03:00",
+  "site": "valor",
+  "since": "2025-04-01",
+  "until": "2025-06-30",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "raw_count": 31,
+  "filtered_count": 26,
+  "in_window_count": 6,
+  "urls_in_window": [
+    {
+      "url": "https://valor.globo.com/executivo-de-valor/noticia/2025/06/16/executivo-de-valor-destaque-como-presidente-de-conselho-alexandre-goncalves-silva-valoriza-o-aprendizado-no-chao-de-fabrica.ghtml",
+      "published": "2025-06-16"
+    },
+    {
+      "url": "https://valor.globo.com/brasil/noticia/2025/04/17/veja-o-que-abre-e-fecha-no-feriado-da-semana-santa-e-tiradentes.ghtml",
+      "published": "2025-04-17"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2025/04/10/sabesp-estima-receber-r-148-bilho-em-acordo-sobre-precatrios.ghtml",
+      "published": "2025-04-10"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2025/04/09/escalada-de-taxacao-pesa-contra-bolsas.ghtml",
+      "published": "2025-04-09"
+    },
+    {
+      "url": "https://valor.globo.com/financas/noticia/2025/04/08/ibovespa-recua-com-guerra-comercial-entre-china-e-eua-vale-perde-r-34-bi.ghtml",
+      "published": "2025-04-08"
+    },
+    {
+      "url": "https://valor.globo.com/empresas/noticia/2025/04/08/fitch-reitera-notas-de-credito-da-sabesp.ghtml",
+      "published": "2025-04-08"
+    }
+  ],
+  "legacy_log_sample_count": 5
+}

@@ -353,6 +353,44 @@ def validate_complementary_manifest_for_execution(
     return None
 
 
+_KNOWN_CORRECTION_POLICIES = frozenset(
+    {
+        "",
+        "publication_date_primary_page_b36",
+    }
+)
+
+
+def resolve_complementary_canonical_publication_date(
+    *,
+    entry: Mapping[str, Any],
+    record: Mapping[str, Any],
+    manifest: Mapping[str, Any],
+) -> tuple[str | None, dict[str, Any], str | None]:
+    """Política única de data canônica — adapter observado; manifesto não sobrescreve."""
+    meta: dict[str, Any] = {}
+    policy = str(manifest.get("correction_policy") or "").strip()
+    if policy and policy not in _KNOWN_CORRECTION_POLICIES:
+        return None, meta, "correction_policy_unrecognized"
+    adapter_raw = str(record.get("data") or "").strip()[:10]
+    adapter_d = _parse_iso_date(adapter_raw)
+    if adapter_d is None:
+        return None, meta, "adapter_publication_date_invalid"
+    meta["adapter_date_iso"] = adapter_raw
+    meta["canonical_date_iso"] = adapter_raw
+    meta["canonical_date_source"] = "adapter_observed"
+    if policy == "publication_date_primary_page_b36":
+        meta["correction_policy_note"] = policy
+    from modules.scrapers.schema.complementary_evidence import complementary_index_evidence_from_entry
+
+    ev = complementary_index_evidence_from_entry(dict(entry))
+    manifest_pub = _parse_iso_date(ev.date_iso) if ev else None
+    if manifest_pub is not None and manifest_pub != adapter_d:
+        meta["manifest_date_iso"] = ev.date_iso if ev else None
+        meta["date_resolution"] = "primary_page_over_manifest_hypothesis"
+    return adapter_raw, meta, None
+
+
 def validate_recovered_complementary_row(
     *,
     entry: Mapping[str, Any],
@@ -366,11 +404,18 @@ def validate_recovered_complementary_row(
     meta: dict[str, Any] = {}
     if not record:
         return "post_fetch_record_missing", meta
-    raw_date = str(record.get("data") or "").strip()[:10]
-    pub_d = _parse_iso_date(raw_date)
+    canonical_raw, resolve_meta, resolve_err = resolve_complementary_canonical_publication_date(
+        entry=entry,
+        record=record,
+        manifest=manifest,
+    )
+    meta.update(resolve_meta)
+    if resolve_err:
+        return f"post_fetch_{resolve_err}", meta
+    pub_d = _parse_iso_date(str(canonical_raw or ""))
     if pub_d is None:
         return "post_fetch_publication_date_invalid", meta
-    meta["observed_date_iso"] = raw_date
+    meta["observed_date_iso"] = str(canonical_raw)
     if pub_d < _CAMPAIGN_PLAN_START:
         return "post_fetch_publication_before_campaign_plan", meta
     if pub_d > _OPERATIONAL_UNTIL:
@@ -382,13 +427,6 @@ def validate_recovered_complementary_row(
         jq0, jq1 = job_window
         if not (jq0 <= pub_d <= jq1):
             return "post_fetch_publication_incompatible_with_backlog_job", meta
-    from modules.scrapers.schema.complementary_evidence import complementary_index_evidence_from_entry
-
-    ev = complementary_index_evidence_from_entry(dict(entry))
-    manifest_pub = _parse_iso_date(ev.date_iso) if ev else None
-    if manifest_pub is not None and manifest_pub != pub_d:
-        meta["manifest_date_iso"] = ev.date_iso if ev else None
-        meta["date_resolution"] = "primary_page_over_manifest_hypothesis"
     return None, meta
 
 

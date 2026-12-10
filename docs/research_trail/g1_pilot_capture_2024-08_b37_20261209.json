@@ -1,0 +1,59 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-09T21:30:50.988863-03:00",
+  "site": "g1_economia",
+  "since": "2024-08-01",
+  "until": "2024-08-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "raw_count": 41,
+  "filtered_count": 15,
+  "in_window_count": 11,
+  "urls_in_window": [
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2024/08/27/prefeitura-de-sao-vicente-sp-notifica-sabesp-por-falta-de-agua-em-diversos-bairros.ghtml",
+      "published": "2024-08-27"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/04/manutencao-da-sabesp-pode-deixar-moradores-de-quase-30-bairros-de-pindamonhangaba-sem-agua.ghtml",
+      "published": "2024-08-04"
+    },
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2024/08/24/prefeitura-de-guaruja-sp-notifica-sabesp-a-regularizar-abastecimento-de-agua-em-48-horas.ghtml",
+      "published": "2024-08-24"
+    },
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2024/08/04/sabesp-interrompe-distribuicao-de-agua-em-70-bairros-de-mogi-nesta-terca-feira.ghtml",
+      "published": "2024-08-04"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/05/obra-da-sabesp-afeta-abastecimento-de-agua-em-cerca-de-30-bairros-em-pinda-veja-lista.ghtml",
+      "published": "2024-08-05"
+    },
+    {
+      "url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2024/08/06/sabesp-cancela-manutencao-prevista-para-acontecer-nesta-terca-feira-em-mogi-das-cruzes.ghtml",
+      "published": "2024-08-06"
+    },
+    {
+      "url": "https://g1.globo.com/sp/santos-regiao/noticia/2024/08/27/fornecimento-de-agua-em-13-bairros-de-sao-vicente-pode-ser-afetado-por-testes-da-sabesp.ghtml",
+      "published": "2024-08-27"
+    },
+    {
+      "url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/08/24/obra-emergencial-da-sabesp-causa-interdicao-na-regiao-central-de-sao-jose-dos-campos-sp.ghtml",
+      "published": "2024-08-24"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2024/noticia/2024/08/05/tabata-no-g1-trecho-a-sabesp-nao-teria-sido-privatizada-desse-jeito-se-o-prefeito-tivesse-se-imposto.ghtml",
+      "published": "2024-08-05"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/08/04/manutencao-da-sabesp-em-sp-deixa-3-milhoes-de-pessoas-sem-agua-na-tarde-de-domingo-veja-lista-dos-bairros.ghtml",
+      "published": "2024-08-04"
+    },
+    {
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/08/15/laudo-contratado-pelo-governo-de-sp-diz-que-cratera-na-marginal-tiete-foi-provocada-por-vazamento-da-sabesp-e-nao-pelo-tatuzao.ghtml",
+      "published": "2024-08-15"
+    }
+  ],
+  "legacy_log_sample_count": 5
+}

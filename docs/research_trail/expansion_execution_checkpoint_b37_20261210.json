@@ -1,0 +1,40 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.37",
+  "generated_at": "2026-12-09T21:40:00-03:00",
+  "inventory_stamp": "20261209_213201",
+  "inventory_rules_version": "recollection_inventory_b37_20261210",
+  "l2_head_start": "23a5f53dd429b1a611814217ee2a14ab817d610c",
+  "fixes": [
+    "complementary_canonical_date_single_policy_adapter_primary",
+    "merge_job_documents_quality_aware_precedence",
+    "institutional_recovery_queue_v2_reconciliation",
+    "debug_search_default_scrapers_expansion",
+    "candidate_duplicate_audit_reconciled_documents"
+  ],
+  "operational_runs": [
+    "wave_b37_g1_valor_pilot_fetch_20261209",
+    "wave_complementary_ab_2022q4_b34_20261209_b37_exec",
+    "wave_complementary_ab_2023q1_b34_20261209_b37_exec",
+    "wave_complementary_ab_2023q3_b34_20261209_b37_exec",
+    "wave_complementary_ab_2024q1_b34_20261209_b37_exec",
+    "wave_complementary_ab_2024q4_b34_20261209_b37_exec"
+  ],
+  "pilots": {
+    "g1_in_window_urls": 21,
+    "valor_in_window_urls": 10,
+    "g1_fetch_eligible": 19,
+    "valor_fetch_eligible": 7
+  },
+  "institutional_queue": {
+    "prior_b36_entries": 2482,
+    "evidence_observations": 2636,
+    "identities_reconciled": 897,
+    "actionable": 1
+  },
+  "skipped": {
+    "ocr_system_install": "tesseract/pdftoppm ausentes no PATH WSL",
+    "cvm_984465_reintegration": "bloqueado sem OCR; único item recoverable_parsing na fila",
+    "ap_ninja_debug_search_cli": "CLI debug-search exige playwright; fontes usam wordpress_api/drupal_fulltext"
+  }
+}

@@ -1,0 +1,211 @@
+"""Reconciliação documental CVM/RI — evidências vs fila acionável."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Mapping
+
+from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    load_cvm_sidecar_index,
+    structural_status_from_sidecar,
+)
+from modules.datasets.p8_ri_evidence import (
+    load_ri_sidecar_index,
+    structural_status_from_ri_meta,
+)
+
+_INSTITUTIONAL_SOURCES = frozenset({"cvm_ipe", "sabesp_ri"})
+_COMPLETE_SIDEcar_STATUSES = frozenset(
+    {
+        "pdf_complete_sidecar",
+        "institutional_ri_document_complete",
+        "institutional_regulator_document_complete",
+        "institutional_regulator_html_complete",
+    }
+)
+
+
+def _nested_extraction(meta: Mapping[str, Any]) -> dict[str, Any]:
+    ext = meta.get("extraction")
+    return ext if isinstance(ext, dict) else {}
+
+
+def _sha256_file(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _identity_key(source: str, meta: Mapping[str, Any]) -> str:
+    rid = str(meta.get("record_id") or "").strip()
+    if rid:
+        return f"{source}::{rid}"
+    stable = str(meta.get("stable_id") or "").strip()
+    if stable:
+        return f"{source}::stable::{stable}"
+    protocol = str(meta.get("protocol") or "").strip()
+    if protocol:
+        return f"{source}::protocol::{protocol}"
+    return f"{source}::anon::{hashlib.sha256(json.dumps(dict(meta), sort_keys=True).encode()).hexdigest()[:16]}"
+
+
+def classify_institutional_disposition(*, source: str, meta: Mapping[str, Any]) -> str:
+    """Classifica disposição sem presumir recovery_incomplete por ausência de campo."""
+    if meta.get("quarantine"):
+        return "scientifically_excluded"
+    if source == "sabesp_ri":
+        structural = structural_status_from_ri_meta(dict(meta))
+    else:
+        structural = structural_status_from_sidecar(dict(meta))
+    if structural in _COMPLETE_SIDEcar_STATUSES:
+        return "already_valid"
+    ext = _nested_extraction(meta)
+    st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
+    if st == "complete" and structural == "pdf_complete_sidecar":
+        return "already_valid"
+    if meta.get("ocr_required") or st in {"ocr_pending", "ocr_required"}:
+        return "recoverable_ocr"
+    raw_sha = str(meta.get("raw_sha256") or ext.get("raw_sha256") or "").strip()
+    if st in {"partial", "failed", "error"} and raw_sha:
+        return "recoverable_parsing"
+    url = str(meta.get("url") or "").strip()
+    if url and st not in {"complete"}:
+        return "recoverable_fetch"
+    if not url and not raw_sha and not st:
+        return "insufficient_evidence"
+    if meta.get("directed_recovery") and str(meta.get("directed_recovery_disposition") or "") == "recovery_incomplete":
+        return "recovery_pending"
+    if st:
+        return "recovery_pending"
+    return "insufficient_evidence"
+
+
+def _meta_snapshot(
+    *,
+    source: str,
+    meta: dict[str, Any],
+    run_id: str,
+) -> dict[str, Any]:
+    ext = _nested_extraction(meta)
+    pdf_path = Path(str(meta.get("pdf_path") or meta.get("document_path") or ""))
+    disp = classify_institutional_disposition(source=source, meta=meta)
+    return {
+        "source": source,
+        "record_id": meta.get("record_id"),
+        "stable_id": meta.get("stable_id"),
+        "protocol": meta.get("protocol"),
+        "num_protocolo": meta.get("num_protocolo"),
+        "url": meta.get("url"),
+        "publication_date": meta.get("publication_date") or meta.get("csv_data"),
+        "original_run_id": run_id,
+        "related_run_ids": [run_id],
+        "raw_sha256": meta.get("raw_sha256") or ext.get("raw_sha256") or _sha256_file(pdf_path),
+        "text_sha256": meta.get("text_sha256") or ext.get("text_sha256"),
+        "extraction_status": ext.get("extraction_status") or ext.get("status"),
+        "integrity_status": meta.get("integrity_status")
+        or (
+            structural_status_from_sidecar(meta)
+            if source == "cvm_ipe"
+            else structural_status_from_ri_meta(meta)
+        ),
+        "failure_reason": ext.get("failure_reason") or meta.get("failure_reason"),
+        "page_count": ext.get("page_count") or meta.get("page_count"),
+        "scanned_pages": ext.get("scanned_pages") or meta.get("scanned_pages"),
+        "ocr_required": meta.get("ocr_required") or ext.get("ocr_required"),
+        "local_bytes_available": pdf_path.is_file(),
+        "proposed_recovery": meta.get("recovery_hint")
+        or ("ri_directed_fetch" if source == "sabesp_ri" else "directed_protocol"),
+        "current_disposition": disp,
+        "_evidence_key": f"{run_id}|{meta.get('record_id') or meta.get('stable_id')}|{meta.get('protocol')}",
+    }
+
+
+def _merge_identity_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    ranked = sorted(
+        rows,
+        key=lambda r: (
+            0 if r.get("current_disposition") == "already_valid" else 1,
+            str(r.get("extraction_status") or ""),
+            str(r.get("original_run_id") or ""),
+        ),
+    )
+    base = dict(ranked[0])
+    base["related_run_ids"] = sorted({str(r.get("original_run_id") or "") for r in rows if r.get("original_run_id")})
+    base["duplicate_evidence_count"] = max(0, len(rows) - 1)
+    if len(rows) > 1:
+        dispositions = {str(r.get("current_disposition") or "") for r in rows}
+        if len(dispositions) > 1:
+            base["disposition_conflict"] = True
+    return base
+
+
+def build_institutional_recovery_payload(
+    *,
+    campaign_id: str = "sabesp_expansao_2026",
+    run_ids: set[str] | None = None,
+    prior_evidence_count: int | None = None,
+) -> dict[str, Any]:
+    """Gera inventário de evidências e fila acionável reconciliada."""
+    cvm_index = load_cvm_sidecar_index(campaign_id=campaign_id, run_ids=run_ids)
+    ri_index = load_ri_sidecar_index(campaign_id=campaign_id, run_ids=run_ids)
+
+    evidence_rows: list[dict[str, Any]] = []
+    for source, index in (("cvm_ipe", cvm_index), ("sabesp_ri", ri_index)):
+        for _key, metas in index.items():
+            for meta in metas:
+                if not isinstance(meta, dict):
+                    continue
+                run_id = str(meta.get("_sidecar_run_id") or "")
+                if run_ids is not None and run_id and run_id not in run_ids:
+                    continue
+                snap = _meta_snapshot(source=source, meta=meta, run_id=run_id)
+                evidence_rows.append(snap)
+
+    by_identity: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in evidence_rows:
+        ident = _identity_key(str(row.get("source") or ""), row)
+        by_identity[ident].append(row)
+
+    reconciled_identities = [_merge_identity_group(group) for group in by_identity.values()]
+    disposition_ctr = Counter(str(r.get("current_disposition") or "") for r in reconciled_identities)
+    actionable = [
+        r
+        for r in reconciled_identities
+        if str(r.get("current_disposition") or "")
+        in {
+            "recoverable_ocr",
+            "recoverable_fetch",
+            "recoverable_parsing",
+            "recovery_pending",
+        }
+    ]
+    duplicate_evidence = sum(int(r.get("duplicate_evidence_count") or 0) for r in reconciled_identities)
+
+    reconciliation = {
+        "prior_b36_evidence_entries": prior_evidence_count,
+        "evidence_observations": len(evidence_rows),
+        "identities_reconciled": len(reconciled_identities),
+        "duplicate_evidence_rows": duplicate_evidence,
+        "already_valid": disposition_ctr.get("already_valid", 0),
+        "scientifically_excluded": disposition_ctr.get("scientifically_excluded", 0),
+        "insufficient_evidence": disposition_ctr.get("insufficient_evidence", 0),
+        "recoverable_ocr": disposition_ctr.get("recoverable_ocr", 0),
+        "recoverable_fetch": disposition_ctr.get("recoverable_fetch", 0),
+        "recoverable_parsing": disposition_ctr.get("recoverable_parsing", 0),
+        "recovery_pending": disposition_ctr.get("recovery_pending", 0),
+        "actionable_queue_count": len(actionable),
+        "disposition_counts": dict(disposition_ctr),
+    }
+
+    return {
+        "schema_version": "institutional_document_recovery_queue_v2",
+        "campaign_id": campaign_id,
+        "evidence_inventory": evidence_rows,
+        "reconciled_identities": reconciled_identities,
+        "actionable_documents": actionable,
+        "reconciliation": reconciliation,
+    }
