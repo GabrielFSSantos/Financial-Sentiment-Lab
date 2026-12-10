@@ -36,7 +36,13 @@ def test_resolve_984465_via_sidecar_not_glob():
     }
     resolved = resolve_local_pdf_path(row, "sabesp_expansao_2026")
     assert resolved.current_bytes_available
-    assert resolved.resolution_method in {"sidecar_pdf_path", "sidecar_document_path", "cache_stable_id_sha"}
+    assert resolved.resolution_method in {
+        "sidecar_pdf_path",
+        "sidecar_document_path",
+        "cache_stable_id_sha",
+        "cache_stable_id_sha_verified",
+        "cache_sha256_indexed",
+    }
     assert "raw/*.pdf" not in resolved.resolution_method
 
 

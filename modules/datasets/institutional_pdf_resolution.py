@@ -220,9 +220,23 @@ def resolve_local_pdf_path(
         for key in ("pdf_path", "document_path", "local_pdf"):
             pdf_path = _normalize_pdf_path(str(meta.get(key) or ""))
             if pdf_path and pdf_path.is_file():
+                if expected_sha:
+                    sha = _sha256_file(pdf_path)
+                    if sha and sha.lower() != expected_sha.lower():
+                        pdf_path = None
+                        continue
                 method = f"sidecar_{key}"
                 break
             pdf_path = None
+        if pdf_path is None and expected_sha:
+            cached = _cache_pdf_by_sha_under_campaign(
+                campaign_id=campaign_id,
+                source=source,
+                expected_sha256=expected_sha,
+            )
+            if cached and cached.is_file():
+                pdf_path = cached
+                method = "cache_sha256_indexed"
         if pdf_path is None:
             for stable in _stable_id_candidates(
                 record_id, str(row.get("stable_id") or meta.get("stable_id") or "").strip() or None
@@ -234,18 +248,13 @@ def resolve_local_pdf_path(
                     expected_sha256=expected_sha,
                 )
                 if cached and cached.is_file():
+                    if expected_sha:
+                        sha = _sha256_file(cached)
+                        if not sha or sha.lower() != expected_sha.lower():
+                            continue
                     pdf_path = cached
-                    method = "cache_stable_id_sha"
+                    method = "cache_stable_id_sha_verified"
                     break
-        if pdf_path is None and expected_sha and meta:
-            cached = _cache_pdf_by_sha_under_campaign(
-                campaign_id=campaign_id,
-                source=source,
-                expected_sha256=expected_sha,
-            )
-            if cached and cached.is_file():
-                pdf_path = cached
-                method = "cache_sha256_indexed"
 
     current = bool(pdf_path and pdf_path.is_file())
     return ResolvedInstitutionalPdf(

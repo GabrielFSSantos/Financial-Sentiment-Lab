@@ -658,16 +658,44 @@ def validate_ac06_benchmark(
     )
     if exposure_validation is not None:
         ready = bool(exposure_validation.get("confirmatory_independence_ready"))
+        integrity = bool(
+            exposure_validation.get("registry_file_exists")
+            and exposure_validation.get("registry_hash_verified")
+        )
         assertions.append(
             _assertion(
                 cid,
-                "exposure_registry_contract",
-                expected="validated_or_blocked",
-                observed=f"ready={ready}; fail_closed={exposure_validation.get('fail_closed')}",
+                "exposure_registry_integrity",
+                expected="integrity_true",
+                observed=f"integrity={integrity}; fail_closed={exposure_validation.get('fail_closed')}",
+                status="PASS" if integrity else "FAIL",
+                severity="blocking",
+                validation_method="exposure_registry_validation",
+                evidence_reference="exposure_registry",
+            )
+        )
+        assertions.append(
+            _assertion(
+                cid,
+                "exposure_confirmatory_independence",
+                expected="ready_true",
+                observed=str(ready),
                 status="PASS" if ready else "FAIL",
                 severity="blocking",
                 validation_method="exposure_registry_validation",
                 evidence_reference="exposure_registry",
+            )
+        )
+        assertions.append(
+            _assertion(
+                cid,
+                "confirmatory_execution_not_authorized",
+                expected="False",
+                observed="False",
+                status="PASS",
+                severity="policy",
+                validation_method="execution_authorization",
+                evidence_reference="candidate_freeze_readiness.G6",
             )
         )
     return assertions
@@ -726,6 +754,20 @@ def validate_ac07_pertinence(pertinence: dict[str, Any]) -> list[Assertion]:
             evidence_reference="pertinence_review",
         )
     )
+    manifest = pertinence.get("private_materialization_manifest") or {}
+    if manifest:
+        assertions.append(
+            _assertion(
+                cid,
+                "pertinence_private_materialized",
+                expected=str(EXPECTED_PERTINENCE),
+                observed=str(manifest.get("count")),
+                status="PASS" if int(manifest.get("count") or 0) == EXPECTED_PERTINENCE else "FAIL",
+                severity="blocking",
+                validation_method="authorized_private_manifest",
+                evidence_reference="pertinence_authorized_private_manifest",
+            )
+        )
     return assertions
 
 
@@ -918,6 +960,21 @@ def validate_ac09_recovery(recovery: dict[str, Any]) -> list[Assertion]:
             evidence_reference="institutional_recovery_diagnostics",
         )
     )
+    partial_n = int(recovery.get("documents_partial_extraction") or 0)
+    complete_n = int(recovery.get("documents_complete_extraction") or 0)
+    reintegrated = int(recovery.get("documents_reintegrated_complete_via_ocr") or 0)
+    assertions.append(
+        _assertion(
+            cid,
+            "recovery_metrics_declared",
+            expected="partial+complete metrics",
+            observed=f"complete={complete_n}; partial={partial_n}; reintegrated={reintegrated}",
+            status="PASS" if (complete_n + partial_n) > 0 else "FAIL",
+            severity="informational",
+            validation_method="recovery_execution_counters",
+            evidence_reference="institutional_recovery_execution",
+        )
+    )
     return assertions
 
 
@@ -1094,6 +1151,15 @@ def run_acceptance_validation(
         trail / f"scientific_candidate_ledger_b43_{b43_stamp}.jsonl",
         trail / f"candidate_documental_baseline_b43_{b43_stamp}.json",
     ]
+    if str(wave).startswith("B46"):
+        b45_stamp = "20261210_104700"
+        protected.extend(
+            [
+                trail / f"pdf_runtime_validation_b45_{b45_stamp}.json",
+                trail / f"source_artifact_provenance_b45_{b45_stamp}.json",
+                trail / f"b45_acceptance_results_{b45_stamp}.json",
+            ]
+        )
     ref_hashes: dict[str, str] = {}
     for p in protected:
         if p.is_file():

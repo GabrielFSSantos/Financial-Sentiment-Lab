@@ -1,0 +1,221 @@
+{
+  "schema_version": "candidate_freeze_readiness_v2",
+  "wave": "B46",
+  "documental_baseline_decision": "GO_CONDICIONAL",
+  "technical_readiness": "READY_WITH_EXPLICIT_LIMITATIONS",
+  "scientific_readiness": "PENDING_ADVISOR",
+  "execution_authorization": {
+    "official_promotion": false,
+    "human_labeling": false,
+    "confirmatory_experiment": false
+  },
+  "gates": {
+    "G1_documental_baseline": "GO",
+    "G2_methodological_policy": "GO_CONDICIONAL",
+    "G3_candidate_freeze": "GO_CONDICIONAL",
+    "G4_official_promotion": "NO_GO",
+    "G5_human_labeling": "NO_GO",
+    "G6_confirmatory_experiment": "NO_GO"
+  },
+  "requirements": {
+    "G1": [
+      {
+        "requirement_id": "G1.ledger_complete",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "scientific_candidate_ledger",
+        "reason": "5772 linhas com materialização e hashes computados",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G1.snapshot_fail_closed",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "scientific_snapshot_validation",
+        "reason": "snapshot_validation sem divergências de hash",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G1.benchmark_immutable",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "benchmark_integrity_hashes",
+        "reason": "CSV/JSONL oficial inalterados na onda",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G1.acceptance_baseline",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "b43_acceptance_results",
+        "reason": "AC01/AC02/AC10 sem FAIL",
+        "owner": "consolidation",
+        "remaining_action": null
+      }
+    ],
+    "G2": [
+      {
+        "requirement_id": "G2.temporal_coherent",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "scientific_corpus_views_manifest",
+        "reason": "unit_effective_date alinhada à política da visão",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G2.v3_e_evidence",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "duplicate_group_evidence_b43",
+        "reason": "V3-E sem atalhos E3; níveis auditáveis",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G2.methodological_advisor_approval",
+        "status": "conditional",
+        "severity": "advisory",
+        "evidence_reference": "PROPOSTA_METODOLOGICA_UNIDADE_INFORMACIONAL_B43",
+        "reason": "decisão formal de unidade informacional pendente",
+        "owner": "consolidation",
+        "remaining_action": "revisão com orientador"
+      }
+    ],
+    "G3": [
+      {
+        "requirement_id": "G3.depends_on_g1",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "gate_dependency",
+        "reason": "G3 bloqueado se G1 NO_GO",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G3.depends_on_g2",
+        "status": "conditional",
+        "severity": "blocking",
+        "evidence_reference": "gate_dependency",
+        "reason": "G3 bloqueado se G2 NO_GO; condicional se pendente",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G3.crosswalk_reconciled",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "historical_crosswalk_summary",
+        "reason": "crosswalk com estados por universo",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G3.v4_uses_crosswalk",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "scientific_corpus_views_manifest/V4",
+        "reason": "V4 consome compatibilidade do crosswalk",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G3.views_integrity",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "scientific_corpus_views_manifest",
+        "reason": "visões V0–V4 reconstruídas",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G3.ocr_residual",
+        "status": "conditional",
+        "severity": "limitation",
+        "evidence_reference": "institutional_recovery_execution",
+        "reason": "tesseract ausente — protocolo 984465 parcial",
+        "owner": "consolidation",
+        "remaining_action": "OCR opcional no host"
+      }
+    ],
+    "G4": [
+      {
+        "requirement_id": "G4.official_promotion",
+        "status": "not_applicable",
+        "severity": "policy",
+        "evidence_reference": "campaign promote_automatically false",
+        "reason": "promoção oficial não autorizada nesta onda",
+        "owner": "consolidation",
+        "remaining_action": null
+      }
+    ],
+    "G5": [
+      {
+        "requirement_id": "G5.human_labeling",
+        "status": "not_applicable",
+        "severity": "policy",
+        "evidence_reference": "labeling governance",
+        "reason": "rotulação humana não autorizada nesta onda",
+        "owner": "consolidation",
+        "remaining_action": null
+      }
+    ],
+    "G6": [
+      {
+        "requirement_id": "G6.confirmatory_experiment",
+        "status": "not_applicable",
+        "severity": "policy",
+        "evidence_reference": "exposure_policy",
+        "reason": "experimento confirmatório não autorizado",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G6.exposure_registry",
+        "status": "passed",
+        "severity": "blocking",
+        "evidence_reference": "exposure_registry",
+        "reason": "registro validado estritamente",
+        "owner": "consolidation",
+        "remaining_action": null
+      },
+      {
+        "requirement_id": "G6.duplicate_relation_map",
+        "status": "passed",
+        "severity": "informational",
+        "evidence_reference": "exposure_duplicate_protection_map",
+        "reason": "grafo de duplicidade documental (risco indireto)",
+        "owner": "consolidation",
+        "remaining_action": null
+      }
+    ]
+  },
+  "gate_precedence": "NO_GO > GO_CONDICIONAL > GO",
+  "v3_evidence_level_counts": {
+    "E0": 136,
+    "E1": 5
+  },
+  "ledger_stats": {},
+  "accepted_limitations": [
+    "ocr_runtime",
+    "advisor_methodology_pending"
+  ],
+  "limitations_semantics": {
+    "identified": [
+      "ocr_runtime",
+      "advisor_methodology_pending"
+    ],
+    "formally_accepted": [],
+    "pending_advisor_acceptance": [
+      "ocr_runtime",
+      "advisor_methodology_pending"
+    ],
+    "formally_accepted_note": "limitação só entra em formally_accepted após aceite explícito do orientador"
+  },
+  "pending_decisions": [
+    "methodological_unit_policy"
+  ]
+}

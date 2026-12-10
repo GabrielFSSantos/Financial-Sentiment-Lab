@@ -157,6 +157,7 @@ def _meta_snapshot(
         "source": source,
         "record_id": meta.get("record_id"),
         "stable_id": meta.get("stable_id"),
+        "document_code": meta.get("cvm_code") or meta.get("document_code") or meta.get("doc_type"),
         "protocol": meta.get("protocol"),
         "num_protocolo": meta.get("num_protocolo"),
         "url": meta.get("url"),

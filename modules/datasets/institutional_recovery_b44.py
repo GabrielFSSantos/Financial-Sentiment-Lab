@@ -13,7 +13,7 @@ from modules.datasets.institutional_pdf_resolution import (
 )
 from modules.datasets.pdf_runtime_validation import merged_ocr_probe_for_recovery
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.core.pdf import PdfExtractionStatus, extract_pdf_text
+from modules.scrapers.core.pdf import PdfExtractionStatus, PdfPageStatus, extract_pdf_text
 
 PROTOCOL_984465_RECORD = "cvm_ipe_5c5159c52c5a"
 PROTOCOL_984465_BYTE_SHA = "fd9c08d1e026d750a06d4c8e8cc6680c695f641dc2f1832920f91cc6a0c20172"
@@ -81,10 +81,7 @@ def _native_parsing_possible(row: dict[str, Any], failure: str) -> bool | None:
 
 
 def _ocr_required_field(row: dict[str, Any], failure: str) -> bool | None:
-    if row.get("ocr_required") is True:
-        return True
-    if row.get("ocr_required") is False:
-        return False
+    """Apenas diagnóstico histórico — execução usa páginas pós-extração nativa."""
     if failure == "ocr_necessary":
         return True
     if failure == "native_parsing_recoverable":
@@ -92,7 +89,33 @@ def _ocr_required_field(row: dict[str, Any], failure: str) -> bool | None:
     ext = str(row.get("extraction_status") or "").lower()
     if ext in {"ocr_pending", "ocr_required"}:
         return True
+    if row.get("ocr_required") is True:
+        return True
+    if row.get("ocr_required") is False:
+        return False
     return None
+
+
+def _cvm_identifier_fields(row: dict[str, Any], meta: dict[str, Any] | None) -> dict[str, Any]:
+    meta = meta or {}
+    document_code = meta.get("cvm_code") or meta.get("document_code") or meta.get("doc_type")
+    num_protocolo = row.get("num_protocolo") or meta.get("num_protocolo")
+    protocol_full = row.get("protocol") or meta.get("protocol")
+    if not num_protocolo and protocol_full:
+        digits = "".join(ch for ch in str(protocol_full) if ch.isdigit())
+        if len(digits) >= 6:
+            num_protocolo = digits[:9]
+    return {
+        "document_code": document_code,
+        "num_protocolo": num_protocolo,
+        "protocol_full": protocol_full,
+    }
+
+
+def _pages_need_adaptive_ocr(result) -> bool:
+    if not result.pages:
+        return result.status == PdfExtractionStatus.OCR_PENDING
+    return any(p.status == PdfPageStatus.SCANNED_LIKELY for p in result.pages)
 
 
 def _attempt_recovery(
@@ -126,28 +149,46 @@ def _attempt_recovery(
             "byte_identity_verified": False,
             "local_byte_sha256": byte_check.get("observed_sha256"),
         }
-    ocr_req = _ocr_required_field(row, failure) is True
-    enable_ocr = ocr_req and ocr_functional
-    if ocr_req and not ocr_functional:
-        return {
-            "recovery_attempted": False,
-            "recovery_result": "blocked_missing_ocr_runtime",
-            "recovery_method": "extract_pdf_text",
-            "byte_identity_verified": True if byte_check.get("verified") else None,
-            "local_byte_sha256": byte_check.get("observed_sha256"),
-        }
     payload = pdf_path.read_bytes()
-    result = extract_pdf_text(payload, enable_ocr=enable_ocr)
+    native_result = extract_pdf_text(payload, enable_ocr=False)
+    native_status = native_result.status
+    needs_ocr = _pages_need_adaptive_ocr(native_result)
+    adaptive_applied = False
+    ocr_deferred = False
+    if needs_ocr and ocr_functional:
+        result = extract_pdf_text(payload, enable_ocr=True)
+        adaptive_applied = True
+    elif needs_ocr and not ocr_functional:
+        if native_status in {PdfExtractionStatus.COMPLETE, PdfExtractionStatus.PARTIAL}:
+            result = native_result
+            ocr_deferred = True
+        else:
+            return {
+                "recovery_attempted": False,
+                "recovery_result": "blocked_missing_ocr_runtime",
+                "recovery_method": "extract_pdf_text",
+                "native_extraction_status": native_status.value,
+                "adaptive_ocr_required": True,
+                "byte_identity_verified": True if byte_check.get("verified") else None,
+                "local_byte_sha256": byte_check.get("observed_sha256"),
+            }
+    else:
+        result = native_result
     recovery_result = _EXTRACTION_TO_RESULT.get(result.status, "extraction_unknown")
-    if result.status == PdfExtractionStatus.OCR_PENDING and not enable_ocr:
-        recovery_result = "blocked_missing_ocr_runtime"
     return {
         "recovery_attempted": True,
         "recovery_result": recovery_result,
         "recovery_method": "modules.scrapers.core.pdf.extract_pdf_text",
         "extraction_status_observed": result.status.value,
+        "native_extraction_status": native_status.value,
+        "adaptive_ocr_applied": adaptive_applied,
+        "adaptive_ocr_required": needs_ocr,
+        "ocr_deferred_missing_runtime": ocr_deferred,
         "extracted_char_count": len(result.documental_text),
         "ocr_pages_used": list(result.ocr_pages),
+        "scanned_like_pages": sum(
+            1 for p in result.pages if p.status == PdfPageStatus.SCANNED_LIKELY
+        ),
         "byte_identity_verified": True if byte_check.get("verified") else byte_check.get("required") is False,
         "local_byte_sha256": byte_check.get("observed_sha256"),
         "text_sha256_observed": result.text_sha256,
@@ -172,8 +213,6 @@ def build_recovery_diagnostics(
     for row in actionable:
         failure = _classify_failure(row)
         ocr_req = _ocr_required_field(row, failure)
-        if ocr_req is True:
-            ocr_only += 1
         resolved = resolve_local_pdf_path(row, campaign_id)
         if resolved.current_bytes_available:
             resolved_count += 1
@@ -182,10 +221,13 @@ def build_recovery_diagnostics(
             if resolved.path
             else {"required": bool(row.get("raw_sha256")), "verified": False, "observed_sha256": None}
         )
+        ident = _cvm_identifier_fields(row, resolved.meta)
         entry: dict[str, Any] = {
             "record_id": row.get("record_id"),
             "stable_id": row.get("stable_id"),
-            "protocol": row.get("protocol") or row.get("num_protocolo"),
+            "document_code": ident.get("document_code"),
+            "num_protocolo": ident.get("num_protocolo"),
+            "protocol": ident.get("protocol_full") or row.get("protocol"),
             "sequence": row.get("num_sequencia"),
             "version": row.get("num_versao"),
             "source_url": row.get("url"),
@@ -214,9 +256,13 @@ def build_recovery_diagnostics(
             )
             entry.update(attempt)
             entry["recovery_method"] = attempt.get("recovery_method")
+            if attempt.get("adaptive_ocr_required"):
+                ocr_only += 1
         else:
             entry["recovery_attempted"] = False
             entry["recovery_result"] = "diagnostics_only"
+            if ocr_req is True:
+                ocr_only += 1
         record_id = str(row.get("record_id"))
         if record_id == PROTOCOL_984465_RECORD:
             entry["protocol_984465"] = True
@@ -253,14 +299,20 @@ def build_recovery_execution(
     wave: str = "B45",
 ) -> dict[str, Any]:
     docs = diagnostics_payload.get("documents") or []
-    recovered_native = sum(
-        1
-        for d in docs
-        if str(d.get("recovery_result") or "") in {"native_text_complete", "native_text_partial"}
-    )
     recovered_complete = sum(
         1 for d in docs if str(d.get("recovery_result") or "") == "native_text_complete"
     )
+    recovered_partial = sum(
+        1 for d in docs if str(d.get("recovery_result") or "") == "native_text_partial"
+    )
+    reintegrated_complete = sum(
+        1
+        for d in docs
+        if d.get("adaptive_ocr_applied")
+        and str(d.get("recovery_result") or "") == "native_text_complete"
+        and str(d.get("native_extraction_status") or "") != "complete"
+    )
+    recovered_native = recovered_complete + recovered_partial
     p984 = next((d for d in docs if d.get("protocol_984465")), None)
     if p984:
         rr = str(p984.get("recovery_result") or "")
@@ -287,7 +339,14 @@ def build_recovery_execution(
         "ocr_runtime_functional": diagnostics_payload.get("ocr_runtime_functional"),
         "documents_recovered_this_wave": recovered_native,
         "documents_complete_extraction": recovered_complete,
-        "recovered_without_ocr": recovered_complete,
+        "documents_partial_extraction": recovered_partial,
+        "documents_reintegrated_complete_via_ocr": reintegrated_complete,
+        "recovered_without_ocr": sum(
+            1
+            for d in docs
+            if str(d.get("recovery_result") or "") == "native_text_complete"
+            and not d.get("adaptive_ocr_applied")
+        ),
         "protocol_984465_status": status_984,
         "priority_quarantine_01444327122023010452871297_status": next(
             (

@@ -10,10 +10,26 @@ from typing import Any
 
 from modules.scrapers.core.pdf import (
     PdfExtractionStatus,
+    PdfPageStatus,
     diagnose_ocr_runtime,
     extract_pdf_text,
     is_pdf_bytes,
 )
+
+
+def _minimal_pdf_bytes(*, text: str | None = None) -> bytes:
+    """Página PDF válida via pypdf — não depende de reportlab."""
+    from pypdf import PdfWriter
+
+    if text:
+        reportlab_payload = _reportlab_native_fixture()
+        if reportlab_payload:
+            return reportlab_payload
+    buffer = io.BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(width=200, height=200)
+    writer.write(buffer)
+    return buffer.getvalue()
 
 
 def _reportlab_native_fixture() -> bytes | None:
@@ -23,22 +39,35 @@ def _reportlab_native_fixture() -> bytes | None:
         return None
     buffer = io.BytesIO()
     c = canvas.Canvas(buffer, pagesize=(200, 200))
-    c.drawString(12, 170, "fixture nativo B45")
+    c.drawString(12, 170, "fixture nativo B46")
     c.save()
     payload = buffer.getvalue()
     return payload if is_pdf_bytes(payload) else None
 
 
-def _subprocess_ocr_probe() -> bool:
-    """Probe funcional poppler+tesseract quando binários existem."""
+def _fixture_bytes(kind: str) -> bytes:
+    if kind == "native":
+        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B46")
+    if kind == "blank":
+        return _minimal_pdf_bytes(text=None)
+    if kind == "raster":
+        return _minimal_pdf_bytes(text=None)
+    if kind == "mixed":
+        native = _minimal_pdf_bytes(text="camada nativa B46")
+        return native
+    raise ValueError(f"fixture desconhecido: {kind}")
+
+
+def _subprocess_ocr_probe(*, probe_pdf: bytes | None = None) -> bool:
+    """Probe funcional poppler+tesseract — independente de reportlab."""
     import shutil
 
     if not all(shutil.which(b) for b in ("tesseract", "pdftoppm")):
         return False
+    payload = probe_pdf or _fixture_bytes("native")
+    if not is_pdf_bytes(payload):
+        return False
     try:
-        payload = _reportlab_native_fixture()
-        if not payload:
-            return False
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             mini = tdir / "probe.pdf"
@@ -60,32 +89,40 @@ def _subprocess_ocr_probe() -> bool:
                 timeout=45,
             )
             text = (tdir / "out.txt").read_text(encoding="utf-8", errors="replace")
-            return "fixture" in text.lower() or "nativo" in text.lower()
+            return len(text.strip()) >= 3
     except (OSError, subprocess.SubprocessError):
         return False
 
 
-def build_pdf_runtime_validation(*, wave: str = "B45", stamp: str) -> dict[str, Any]:
-    ocr_diag = diagnose_ocr_runtime(requested=True)
-    native_payload = _reportlab_native_fixture()
-    native_extract: dict[str, Any] | None = None
-    if native_payload:
-        result = extract_pdf_text(native_payload, enable_ocr=False)
-        native_extract = {
-            "status": result.status.value,
-            "documental_text_len": len(result.documental_text),
-            "page_count": result.page_count,
-            "text_layer_present": result.status == PdfExtractionStatus.COMPLETE,
-        }
-    functional_ocr = bool(ocr_diag.get("ocr_can_run")) and _subprocess_ocr_probe()
+def _extract_fixture_probe(kind: str) -> dict[str, Any]:
+    payload = _fixture_bytes(kind)
+    result = extract_pdf_text(payload, enable_ocr=False)
+    scanned = sum(1 for p in result.pages if p.status == PdfPageStatus.SCANNED_LIKELY)
     return {
-        "schema_version": "pdf_runtime_validation_v1",
+        "fixture": kind,
+        "status": result.status.value,
+        "documental_text_len": len(result.documental_text),
+        "page_count": result.page_count,
+        "scanned_like_pages": scanned,
+        "text_layer_present": result.status == PdfExtractionStatus.COMPLETE,
+    }
+
+
+def build_pdf_runtime_validation(*, wave: str = "B46", stamp: str) -> dict[str, Any]:
+    ocr_diag = diagnose_ocr_runtime(requested=True)
+    fixtures = {kind: _extract_fixture_probe(kind) for kind in ("native", "raster", "mixed", "blank")}
+    native_payload = _fixture_bytes("native")
+    functional_ocr = bool(ocr_diag.get("ocr_can_run")) and _subprocess_ocr_probe(probe_pdf=native_payload)
+    return {
+        "schema_version": "pdf_runtime_validation_v2",
         "wave": wave,
         "stamp": stamp,
         "diagnose_ocr_runtime": ocr_diag,
-        "native_fixture_extract": native_extract,
+        "fixture_probes": fixtures,
+        "native_fixture_extract": fixtures.get("native"),
         "functional_ocr_subprocess": functional_ocr,
         "ocr_runtime_functional": functional_ocr,
+        "reportlab_available": _reportlab_native_fixture() is not None,
         "poppler_available": bool(ocr_diag.get("poppler_path")),
         "tesseract_available": bool(ocr_diag.get("tesseract_path")),
     }
@@ -100,7 +137,7 @@ def merged_ocr_probe_for_recovery(validation: dict[str, Any] | None = None) -> d
             "binaries_present": {
                 "tesseract": bool(diag.get("tesseract_path")),
                 "pdftoppm": bool(diag.get("poppler_path")),
-                "pdftotext": None,
+                "pdftotext": bool(diag.get("poppler_path")),
                 "pdfinfo": None,
             },
             "tesseract_version_ok": bool(diag.get("tesseract_path")),

@@ -134,12 +134,20 @@ def build_exposure_protection_summary_public(
     wave_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Agregado público L2 — sem IDs de notícia."""
+    registry_integrity = bool(
+        validation.get("registry_file_exists")
+        and validation.get("registry_hash_verified")
+        and not validation.get("fail_closed")
+    )
+    confirmatory_ready = bool(validation.get("confirmatory_independence_ready"))
     return {
-        "schema_version": "exposure_protection_summary_v1",
+        "schema_version": "exposure_protection_summary_v2",
         "wave": wave,
         "stamp": stamp,
+        "registry_integrity": registry_integrity,
+        "confirmatory_independence_ready": confirmatory_ready,
+        "confirmatory_execution_authorized": False,
         "registry_file_exists": validation.get("registry_file_exists"),
-        "confirmatory_independence_ready": validation.get("confirmatory_independence_ready"),
         "registry_hash_verified": validation.get("registry_hash_verified"),
         "by_id_count": validation.get("by_id_count"),
         "blocks_evaluation_count": validation.get("blocks_evaluation_count"),

@@ -1,0 +1,47 @@
+{
+  "schema_version": "scientific_acceptance_contracts_v1",
+  "contracts": [
+    {
+      "contract_id": "AC01",
+      "title": "Identidade e integridade da baseline"
+    },
+    {
+      "contract_id": "AC02",
+      "title": "Selagem por hashes e reprodução"
+    },
+    {
+      "contract_id": "AC03",
+      "title": "Coerência temporal das visões"
+    },
+    {
+      "contract_id": "AC04",
+      "title": "Evidência documental da V3-E"
+    },
+    {
+      "contract_id": "AC05",
+      "title": "Compatibilidade histórica e V4"
+    },
+    {
+      "contract_id": "AC06",
+      "title": "Proteção do benchmark e exposição"
+    },
+    {
+      "contract_id": "AC07",
+      "title": "Integridade da fila de pertinência"
+    },
+    {
+      "contract_id": "AC08",
+      "title": "Dependências dos gates"
+    },
+    {
+      "contract_id": "AC09",
+      "title": "Recuperação documental residual"
+    },
+    {
+      "contract_id": "AC10",
+      "title": "Imutabilidade dos artefatos protegidos"
+    }
+  ],
+  "stamp": "20261210_153000",
+  "wave": "B46"
+}

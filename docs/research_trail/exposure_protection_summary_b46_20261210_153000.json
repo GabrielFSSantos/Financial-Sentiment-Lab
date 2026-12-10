@@ -1,0 +1,27 @@
+{
+  "schema_version": "exposure_protection_summary_v2",
+  "wave": "B46",
+  "stamp": "20261210_153000",
+  "registry_integrity": true,
+  "confirmatory_independence_ready": true,
+  "confirmatory_execution_authorized": false,
+  "registry_file_exists": true,
+  "registry_hash_verified": true,
+  "by_id_count": 576,
+  "blocks_evaluation_count": 101,
+  "external_exposure_ids": 3,
+  "error_count": 0,
+  "wave_change_audit": {
+    "schema_version": "exposure_registry_wave_audit_v1",
+    "prior_wave": "B45",
+    "current_wave": "B46",
+    "registry_sha256_changed": false,
+    "prior_registry_sha256": "3c3bad3a594411ded6a083967c76650c181b9a3fdf091c7b12e1456e747c091a",
+    "current_registry_sha256": "3c3bad3a594411ded6a083967c76650c181b9a3fdf091c7b12e1456e747c091a",
+    "prior_manifest_sha256_verified": true,
+    "current_manifest_sha256_verified": true,
+    "prior_confirmatory_ready": true,
+    "current_confirmatory_ready": true,
+    "by_id_count_delta": 0
+  }
+}
