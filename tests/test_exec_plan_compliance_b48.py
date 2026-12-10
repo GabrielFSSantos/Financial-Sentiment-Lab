@@ -37,10 +37,26 @@ def test_p6_integrity_ok_distinct_from_scientific_approved() -> None:
 
 def test_p7_directed_includes_recovery_and_partial_window() -> None:
     p7 = build_p7_coverage_reconciliation_b48()
+    ev = load_exec_plan_evidence()
+    cells = list((ev.coverage_matrix or {}).get("cells") or [])
     assert p7["cells_match_nominal"] is True
-    assert p7["directed_cell_count"] >= 190
+    assert p7["directed_cell_count"] == sum(
+        1
+        for c in cells
+        if str(c.get("consolidated_state"))
+        in {
+            "discovery_incomplete",
+            "partial_limit_reached",
+            "blocked_access",
+            "failed_extraction",
+            "recovery_incomplete",
+            "partial_window_coverage",
+        }
+    )
     assert "recovery_incomplete" in (p7.get("directed_states_included") or [])
-    assert p7["not_executed_count"] > 200
+    assert p7["not_executed_count"] == sum(
+        1 for c in cells if str(c.get("consolidated_state")) == "not_executed"
+    )
 
 
 def test_fourteen_source_contract_tiers() -> None:

@@ -1,0 +1,35 @@
+{
+  "schema_version": "temporal_resume_runbook_v1",
+  "wave": "B49",
+  "planned_end": "2026-12-31",
+  "temporal_cut_applied": "2026-12-07",
+  "full_reopen_authorized": false,
+  "cli_commands": [
+    {
+      "purpose": "Ajuda backlog histórico",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog --help"
+    },
+    {
+      "purpose": "Investigar not_executed (first_pass nos lotes corretos)",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 2 --pass-mode not_executed --balance-sources"
+    },
+    {
+      "purpose": "Recovery em períodos já tentados",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 1 --pass-mode recovery"
+    },
+    {
+      "purpose": "Reconciliar fila × artefatos",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog reconcile"
+    },
+    {
+      "purpose": "Onda B.49 documental",
+      "command": "PYTHONPATH=. ./venv/bin/python modules/datasets/scripts/run_scientific_wave_b49.py --dry-run"
+    }
+  ],
+  "notes": [
+    "Executar após 31/12/2026 para fechar dezembro civil sem marcar dias futuros como vazios.",
+    "Usar células em p7_coverage_reconciliation_b48_* como fila direcionada."
+  ],
+  "predecessor_stamp": "20261210_181518",
+  "effective_until": null
+}

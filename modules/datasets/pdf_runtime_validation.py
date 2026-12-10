@@ -32,6 +32,37 @@ def _minimal_pdf_bytes(*, text: str | None = None) -> bytes:
     return buffer.getvalue()
 
 
+def _raster_pdf_fixture() -> bytes | None:
+    """PDF só-imagem (texto desenhado em raster) — probe OCR real, não página em branco."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    buffer = io.BytesIO()
+    img = Image.new("RGB", (320, 120), color=(255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    draw.text((12, 48), "fixture raster B49 OCR", fill=(0, 0, 0))
+    img.save(buffer, format="PDF")
+    payload = buffer.getvalue()
+    return payload if is_pdf_bytes(payload) else None
+
+
+def _mixed_pdf_fixture() -> bytes:
+    """Camada nativa + página raster — probe misto funcional."""
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter()
+    native = _reportlab_native_fixture() or _minimal_pdf_bytes(text="camada nativa B49")
+    raster = _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
+    for part in (native, raster):
+        reader = PdfReader(io.BytesIO(part))
+        for page in reader.pages:
+            writer.add_page(page)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
 def _reportlab_native_fixture() -> bytes | None:
     try:
         from reportlab.pdfgen import canvas
@@ -47,14 +78,13 @@ def _reportlab_native_fixture() -> bytes | None:
 
 def _fixture_bytes(kind: str) -> bytes:
     if kind == "native":
-        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B46")
+        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B49")
     if kind == "blank":
         return _minimal_pdf_bytes(text=None)
     if kind == "raster":
-        return _minimal_pdf_bytes(text=None)
+        return _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
     if kind == "mixed":
-        native = _minimal_pdf_bytes(text="camada nativa B46")
-        return native
+        return _mixed_pdf_fixture()
     raise ValueError(f"fixture desconhecido: {kind}")
 
 

@@ -1,0 +1,60 @@
+{
+  "schema_version": "pdf_runtime_validation_v2",
+  "wave": "B49",
+  "stamp": "20261210_194700",
+  "diagnose_ocr_runtime": {
+    "requested": true,
+    "tesseract_path": null,
+    "poppler_path": null,
+    "por_lang_available": null,
+    "blocker": "tesseract_not_in_path",
+    "ocr_can_run": false
+  },
+  "fixture_probes": {
+    "native": {
+      "fixture": "native",
+      "status": "ocr_pending",
+      "documental_text_len": 0,
+      "page_count": 1,
+      "scanned_like_pages": 1,
+      "text_layer_present": false
+    },
+    "raster": {
+      "fixture": "raster",
+      "status": "ocr_pending",
+      "documental_text_len": 0,
+      "page_count": 1,
+      "scanned_like_pages": 1,
+      "text_layer_present": false
+    },
+    "mixed": {
+      "fixture": "mixed",
+      "status": "ocr_pending",
+      "documental_text_len": 0,
+      "page_count": 2,
+      "scanned_like_pages": 2,
+      "text_layer_present": false
+    },
+    "blank": {
+      "fixture": "blank",
+      "status": "ocr_pending",
+      "documental_text_len": 0,
+      "page_count": 1,
+      "scanned_like_pages": 1,
+      "text_layer_present": false
+    }
+  },
+  "native_fixture_extract": {
+    "fixture": "native",
+    "status": "ocr_pending",
+    "documental_text_len": 0,
+    "page_count": 1,
+    "scanned_like_pages": 1,
+    "text_layer_present": false
+  },
+  "functional_ocr_subprocess": false,
+  "ocr_runtime_functional": false,
+  "reportlab_available": false,
+  "poppler_available": false,
+  "tesseract_available": false
+}

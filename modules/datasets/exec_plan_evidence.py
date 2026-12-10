@@ -68,7 +68,13 @@ class ExecPlanEvidence:
         return None
 
 
-def load_exec_plan_evidence(*, b46_stamp: str = _B46_STAMP) -> ExecPlanEvidence:
+def load_exec_plan_evidence(
+    *,
+    b46_stamp: str = _B46_STAMP,
+    b39_inv_stamp: str = _B39_INV_STAMP,
+    b43_stamp: str = _B43_STAMP,
+    benchmark_inventory_relpath: str | None = None,
+) -> ExecPlanEvidence:
     registry_path = PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/source_registry.yaml"
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) if registry_path.is_file() else None
 
@@ -80,16 +86,19 @@ def load_exec_plan_evidence(*, b46_stamp: str = _B46_STAMP) -> ExecPlanEvidence:
     )
     acc_manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
 
-    inv_individual = _load_json(_TRAIL / "benchmark_inventory_individual_20261210.json")
+    inv_path = _TRAIL / (
+        benchmark_inventory_relpath or "benchmark_inventory_individual_20261210.json"
+    )
+    inv_individual = _load_json(inv_path)
 
-    cov = _load_json(_TRAIL / f"global_coverage_matrix_b39_recoleta_{_B39_INV_STAMP}.json")
+    cov = _load_json(_TRAIL / f"global_coverage_matrix_b39_recoleta_{b39_inv_stamp}.json")
     state_counts: dict[str, int] = {}
     if cov:
         for cell in cov.get("cells") or []:
             st = str(cell.get("consolidated_state") or "unknown")
             state_counts[st] = state_counts.get(st, 0) + 1
 
-    ledger_path = _TRAIL / f"scientific_candidate_ledger_b43_{_B43_STAMP}.jsonl"
+    ledger_path = _TRAIL / f"scientific_candidate_ledger_b43_{b43_stamp}.jsonl"
     ledger_rows: int | None = None
     if ledger_path.is_file():
         ledger_rows = sum(1 for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip())
@@ -106,10 +115,10 @@ def load_exec_plan_evidence(*, b46_stamp: str = _B46_STAMP) -> ExecPlanEvidence:
         b46_acceptance=_load_json(_TRAIL / f"b46_acceptance_results_{b46_stamp}.json"),
         b46_freeze_readiness=_load_json(_TRAIL / f"candidate_freeze_readiness_b46_{b46_stamp}.json"),
         consolidation_input=_load_json(
-            _TRAIL / f"scientific_consolidation_input_manifest_b43_{_B43_STAMP}.json"
+            _TRAIL / f"scientific_consolidation_input_manifest_b43_{b43_stamp}.json"
         ),
         full_recollection_summary=_load_json(
-            _TRAIL / f"full_recollection_inventory_summary_b39_{_B39_INV_STAMP}.json"
+            _TRAIL / f"full_recollection_inventory_summary_b39_{b39_inv_stamp}.json"
         ),
         coverage_matrix=cov,
         source_registry=registry,

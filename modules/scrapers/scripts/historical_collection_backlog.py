@@ -1132,6 +1132,12 @@ def job_pass_kind(job: Mapping[str, Any]) -> str:
     return "recovery"
 
 
+def job_targets_not_executed(job: Mapping[str, Any]) -> bool:
+    """Verdadeiro quando o lote inclui células ``not_executed`` na matriz B.39."""
+    states = job.get("cell_states_before") or []
+    return "not_executed" in states
+
+
 def _parse_source_caps(raw: str | None) -> dict[str, int]:
     caps: dict[str, int] = {}
     if not raw:
@@ -1209,6 +1215,10 @@ def order_jobs_for_run(
 
     def _tier(j: dict[str, Any]) -> int:
         kind = job_pass_kind(j)
+        if pass_mode == "not_executed":
+            if not job_targets_not_executed(j) or kind != "first_pass":
+                return 2
+            return 0
         if pass_mode == "recovery":
             return 0 if kind == "recovery" else 1
         if pass_mode == "first_pass":
@@ -1262,9 +1272,12 @@ def select_runnable_jobs(
         }:
             return False
         kind = job_pass_kind(j)
-        if pass_mode == "first_pass" and kind != "first_pass":
+        if pass_mode == "not_executed":
+            if not job_targets_not_executed(j) or kind != "first_pass":
+                return False
+        elif pass_mode == "first_pass" and kind != "first_pass":
             return False
-        if pass_mode == "recovery" and kind != "recovery":
+        elif pass_mode == "recovery" and kind != "recovery":
             return False
         state = str(j.get("execution_state") or "")
         if state in {"queued", "failed", "interrupted"}:
@@ -1684,9 +1697,12 @@ def main() -> int:
     )
     r.add_argument(
         "--pass-mode",
-        choices=("first_pass", "recovery", "any"),
+        choices=("first_pass", "recovery", "not_executed", "any"),
         default="first_pass",
-        help="first_pass prioriza períodos ainda não tentados (padrão B.22)",
+        help=(
+            "first_pass: sem tentativa; recovery: reprocessar períodos já tentados; "
+            "not_executed: só first_pass em lotes com célula not_executed (não usar recovery)"
+        ),
     )
     r.add_argument(
         "--balance-sources",

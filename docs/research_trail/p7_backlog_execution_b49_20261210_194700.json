@@ -1,0 +1,25 @@
+{
+  "schema_version": "p7_backlog_execution_v1",
+  "wave": "B49",
+  "stamp": "20261210_194700",
+  "backlog_path": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+  "jobs_started": 3,
+  "steps": [
+    {
+      "cmd": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog reconcile",
+      "exit_code": 0,
+      "stdout_tail": "{\n  \"execution\": {\n    \"exited\": 11,\n    \"queued\": 30\n  },\n  \"coverage\": {\n    \"discovery_incomplete\": 2,\n    \"pending\": 30,\n    \"complete_for_defined_routes\": 9\n  }\n}\n"
+    },
+    {
+      "cmd": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog generate --merge",
+      "exit_code": 0,
+      "stdout_tail": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json\n{\n  \"jobs\": 51\n}\n"
+    },
+    {
+      "cmd": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 3 --pass-mode not_executed --balance-sources",
+      "exit_code": 0,
+      "stdout": "{\n  \"started\": 3,\n  \"states\": {\n    \"execution\": {\n      \"exited\": 12,\n      \"queued\": 39\n    },\n    \"coverage\": {\n      \"complete_for_defined_routes\": 10,\n      \"recovery_incomplete\": 1,\n      \"pending\": 37,\n      \"discovery_incomplete\": 3\n    }\n  }\n}\n",
+      "stderr": ""
+    }
+  ]
+}
