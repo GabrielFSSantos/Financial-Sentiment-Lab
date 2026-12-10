@@ -56,7 +56,7 @@ def main() -> int:
     stamp = args.date_stamp or _stamp_now()
 
     ev = load_exec_plan_evidence()
-    compliance = build_exec_plan_compliance_matrix(stamp=stamp, evidence=ev)
+    compliance = build_exec_plan_compliance_matrix(wave="B47", stamp=stamp, evidence=ev)
     sources = verify_source_contracts(ev)
     p6 = build_p6_acceptance_demonstration(ev)
     p7 = build_p7_directed_recollection_audit(ev)

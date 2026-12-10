@@ -1,0 +1,29 @@
+{
+  "schema_version": "temporal_resume_runbook_v1",
+  "wave": "B48",
+  "planned_end": "2026-12-31",
+  "temporal_cut_applied": "2026-12-07",
+  "full_reopen_authorized": false,
+  "cli_commands": [
+    {
+      "purpose": "Ajuda backlog histórico",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog --help"
+    },
+    {
+      "purpose": "Dry-run lote direcionado (1 job)",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 1 --pass-mode recovery --dry-run"
+    },
+    {
+      "purpose": "Status fila operacional",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog status"
+    },
+    {
+      "purpose": "Onda B.48 documental (dry-run)",
+      "command": "PYTHONPATH=. ./venv/bin/python modules/datasets/scripts/run_scientific_wave_b48.py --dry-run"
+    }
+  ],
+  "notes": [
+    "Executar após 31/12/2026 para fechar dezembro civil sem marcar dias futuros como vazios.",
+    "Usar células em p7_coverage_reconciliation_b48_* como fila direcionada."
+  ]
+}

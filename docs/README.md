@@ -19,6 +19,7 @@ Slides de qualificação: Google Apresentações (deck operacional fora deste re
 | --- | --- |
 | Desenvolvedor | [13_dev_reading_guide](documentation/13_dev_reading_guide.md) → [11_end_to_end_flow](documentation/11_end_to_end_flow.md) |
 | Pesquisador / banca | [research_trail](research_trail/README.md) · dissertação |
+| Corpus candidato Sabesp (sem promoção) | [research_trail/README.md § expansão](research_trail/README.md#corpus-candidato-sabesp-expansão-sem-promoção) — pacote B.48 |
 | Cluster SDumont | [07_santos_dumont](documentation/07_santos_dumont.md) |
 
 Prosa em PT-BR; paths e código em inglês — [CONTRIBUTING.md](../CONTRIBUTING.md).

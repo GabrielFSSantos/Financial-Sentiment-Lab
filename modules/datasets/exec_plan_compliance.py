@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
+from modules.datasets.corpus_integrity import evaluate_corpus_integrity, evaluate_delivery_threshold
 from modules.datasets.exec_plan_evidence import ExecPlanEvidence, load_exec_plan_evidence
 
 Status = str  # valores do schema B.47
@@ -96,13 +97,17 @@ def _benchmark_gap_count(ev: ExecPlanEvidence) -> int:
 
 def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
     ac = _ac_summary(ev)
+    integrity = evaluate_corpus_integrity(ev)
     cand = ev.candidate_count
     cov = ev.coverage_state_counts
     complete_routes = cov.get("complete_for_defined_routes", 0)
     nominal = int((ev.coverage_matrix or {}).get("nominal_cells") or 784)
     partial_period = cov.get("partial_current_period", 0)
     discovery_inc = cov.get("discovery_incomplete", 0)
+    not_executed = cov.get("not_executed", 0)
     tech_ready = (ev.b46_freeze_readiness or {}).get("technical_readiness")
+    matrix_cells = list((ev.coverage_matrix or {}).get("cells") or [])
+    matrix_cells_ok = len(matrix_cells) == nominal == 784
 
     rows: list[dict[str, Any]] = []
 
@@ -117,7 +122,10 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             category="P0",
             description="Baseline de auditoria sem alterações destrutivas (HEAD, configs, contratos).",
             existing_implementation="Ondas B.2–B.46; expansion_p0_baseline_audit.json",
-            existing_evidence=f"L2 HEAD {ev.l2_head}; ledger {ev.ledger_row_count} linhas",
+            existing_evidence=(
+                f"L2 HEAD {ev.l2_head}; ledger_rows={ev.ledger_row_count}; "
+                f"integrity_ok={integrity.get('integrity_ok')}"
+            ),
             status="COMPLETE_VERIFIED" if ev.l2_head and ev.source_registry else "PARTIALLY_COMPLETE",
             remaining_action=None,
             dependency=None,
@@ -224,11 +232,17 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             category="P7",
             description="Recoleta integral full_recollection_b11 desde 2022-05-02 com matriz e ledger.",
             existing_implementation="Rodada B.11–B.39; corte temporal 2026-12-07",
-            existing_evidence=f"matriz {nominal} células; complete_for_defined_routes={complete_routes}; discovery_incomplete={discovery_inc}",
+            existing_evidence=(
+                f"matriz {len(matrix_cells)}/{nominal} células; complete_for_defined_routes={complete_routes}; "
+                f"discovery_incomplete={discovery_inc}; not_executed={not_executed}"
+            ),
             status="COMPLETE_WITH_DOCUMENTED_LIMITATION"
-            if cand == 5772 and discovery_inc < nominal
+            if matrix_cells_ok
             else "PARTIALLY_COMPLETE",
-            remaining_action="Retomada pós-31/12/2026 e células discovery_incomplete (sem reabrir total antes do corte)",
+            remaining_action=(
+                "Retomada pós-31/12/2026 e fila direcionada (discovery/recovery/partial_window; "
+                "sem reabrir total antes do corte)"
+            ),
             dependency="temporal_cut e rotas por fonte",
             owner="engineering",
             acceptance_condition="Ledger candidato auditável com status explícito por célula.",
@@ -239,14 +253,19 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             requirement_id="P8.consolidation_views",
             original_plan_section="§14, §16 P8",
             category="P8",
-            description="Deduplicação, views, comparação v2, corpus candidato 5772.",
+            description="Deduplicação, views, comparação v2, corpus candidato selado.",
             existing_implementation="B.41–B.43 scientific_corpus_views, duplicate_group_evidence",
-            existing_evidence=f"scientific_candidate_ledger_b43; AC01={ac.get('AC01', 'n/a')}",
-            status="COMPLETE_VERIFIED" if cand == 5772 and ac.get("AC01") == "PASS" else "PARTIALLY_COMPLETE",
+            existing_evidence=(
+                f"ledger integrity={integrity.get('integrity_ok')}; AC01={ac.get('AC01', 'n/a')}; "
+                f"candidate_ids={cand}"
+            ),
+            status="COMPLETE_VERIFIED"
+            if integrity.get("integrity_ok") and ac.get("AC01") == "PASS"
+            else "PARTIALLY_COMPLETE",
             remaining_action=None,
             dependency=None,
             owner="consolidation",
-            acceptance_condition="5772 IDs únicos, views manifestadas, sem promoção.",
+            acceptance_condition="IDs únicos = manifesto B.43, views manifestadas, sem promoção.",
         )
     )
     add(
@@ -258,8 +277,8 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             existing_implementation="full_recollection_inventory_summary by_source",
             existing_evidence="docs/research_trail/full_recollection_inventory_summary_b39_*.json",
             status="COMPLETE_WITH_DOCUMENTED_LIMITATION",
-            remaining_action="Emitir relatório B.47 per-source com recomendação formal",
-            dependency="P9 deliverable B.47",
+            remaining_action=None,
+            dependency=None,
             owner="engineering",
             acceptance_condition="14 relatórios agregados com denominadores e limitações.",
         )
@@ -275,7 +294,7 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             status="COMPLETE_WITH_DOCUMENTED_LIMITATION"
             if tech_ready == "READY_WITH_EXPLICIT_LIMITATIONS"
             else "PARTIALLY_COMPLETE",
-            remaining_action="Pacote entrega B.47 com índice único de artefatos",
+            remaining_action=None,
             dependency=None,
             owner="engineering",
             acceptance_condition="Linguagem simples §19 respondida; G4 promoção NO_GO.",
@@ -455,10 +474,10 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             category="docs",
             description="Índices canônicos sem fichas divergentes; distinção medido vs pendente.",
             existing_implementation="docs/README.md, research_trail",
-            existing_evidence="pacote B.47 entrega",
+            existing_evidence="docs/README.md + research_trail/README.md",
             status="ACTIONABLE_REMAINING",
-            remaining_action="Atualizar índice com matriz B.47",
-            dependency="P10 package",
+            remaining_action="Manter índice único apontando para pacote B.48 vigente",
+            dependency="P10 package B.48",
             owner="engineering",
             acceptance_condition="Um pacote candidato apontado como atual.",
         )
@@ -499,11 +518,15 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
 
 def build_exec_plan_compliance_matrix(
     *,
-    wave: str = "B47",
+    wave: str = "B48",
     stamp: str,
     evidence: ExecPlanEvidence | None = None,
+    exec_plan_sha256: str | None = None,
+    sources_all_contract_pass: bool | None = None,
+    p6_integrity_ok: bool | None = None,
 ) -> dict[str, Any]:
     ev = evidence or load_exec_plan_evidence()
+    integrity = evaluate_corpus_integrity(ev)
     requirements = _build_requirements(ev)
     by_status: dict[str, int] = {}
     for r in requirements:
@@ -515,27 +538,36 @@ def build_exec_plan_compliance_matrix(
         if cat in p_stages:
             p_stages[cat].append(r["requirement_id"])
 
-    delivery_met = (
-        ev.candidate_count == 5772
-        and (ev.b46_freeze_readiness or {}).get("technical_readiness")
-        == "READY_WITH_EXPLICIT_LIMITATIONS"
-        and (ev.b46_freeze_readiness or {}).get("gates", {}).get("G4_official_promotion") == "NO_GO"
+    contract_pass = sources_all_contract_pass if sources_all_contract_pass is not None else (
+        ev.sources_verified_count == 14
+    )
+    p6_ok = p6_integrity_ok if p6_integrity_ok is not None else True
+    delivery_threshold = evaluate_delivery_threshold(
+        ev,
+        integrity=integrity,
+        sources_all_contract_pass=contract_pass,
+        p6_integrity_ok=p6_ok,
     )
 
     return {
-        "schema_version": "exec_plan_compliance_matrix_v1",
+        "schema_version": "exec_plan_compliance_matrix_v2",
         "wave": wave,
         "stamp": stamp,
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "plan_reference": "exec.md (preparado 2026-12-06, 20 seções)",
+        "exec_plan_sha256": exec_plan_sha256,
         "l2_head": ev.l2_head,
-        "baseline_wave": "B46",
-        "baseline_stamp": "20261210_153000",
+        "baseline_wave": "B47",
+        "baseline_stamp": "20261210_161030",
         "candidate_corpus_count": ev.candidate_count,
+        "corpus_integrity": integrity,
         "collection_round": (ev.full_recollection_summary or {}).get("collection_round"),
         "temporal_cut": (ev.consolidation_input or {}).get("temporal_cut"),
         "promote_automatically": False,
-        "original_plan_delivery_threshold_met": delivery_met,
+        "delivery_threshold": delivery_threshold,
+        "original_plan_delivery_threshold_met": delivery_threshold.get(
+            "original_plan_delivery_threshold_met"
+        ),
         "status_counts": by_status,
         "p0_p10_requirement_ids": {k: v for k, v in p_stages.items() if v},
         "requirements": requirements,
@@ -543,8 +575,10 @@ def build_exec_plan_compliance_matrix(
 
 
 def compliance_matrix_markdown(payload: dict[str, Any]) -> str:
+    wave = payload.get("wave") or "B48"
+    delivery = payload.get("delivery_threshold") or {}
     lines = [
-        "# Matriz de conformidade — exec.md (B.47)",
+        f"# Matriz de conformidade — exec.md ({wave})",
         "",
         f"**Stamp:** `{payload.get('stamp')}` · **HEAD L2:** `{payload.get('l2_head')}`",
         "",
@@ -559,7 +593,9 @@ def compliance_matrix_markdown(payload: dict[str, Any]) -> str:
         [
             "",
             f"**Limiar entrega candidato (§19):** {'SIM' if payload.get('original_plan_delivery_threshold_met') else 'NÃO'}",
-            f"**Candidatos:** {payload.get('candidate_corpus_count')}",
+            f"**Escopo §19:** {delivery.get('delivery_scope', 'n/a')}",
+            f"**Candidatos (manifesto):** {payload.get('candidate_corpus_count')}",
+            f"**Integridade ledger:** {(payload.get('corpus_integrity') or {}).get('integrity_ok')}",
             "",
             "## P0–P10 (resumo)",
             "",

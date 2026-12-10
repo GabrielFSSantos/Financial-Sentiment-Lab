@@ -1,0 +1,22 @@
+{
+  "schema_version": "pertinence_review_split_v1",
+  "wave": "B48",
+  "generated_at": "2026-12-10T18:15:18.766629-03:00",
+  "expected_human_queue": 202,
+  "inventory_pertinence_review_total": 202,
+  "technical_preparation": {
+    "instrument_waves": [
+      "B44",
+      "B45",
+      "B46"
+    ],
+    "private_instrument_pattern": "pertinence_review_instrument_private_b46_* (harness)",
+    "finbert_as_arbiter": false,
+    "owner": "research"
+  },
+  "human_pending": {
+    "adjudication_required": true,
+    "remaining_action": "Adjudicar 202 IDs com instrumento humano (sem FinBERT)",
+    "gate_blocked_until": "orientador/pesquisador"
+  }
+}
