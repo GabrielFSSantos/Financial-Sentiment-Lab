@@ -241,13 +241,15 @@ def test_normalize_preserves_recovery_mode() -> None:
     assert entry_is_diagnostic_fetch(row, doc)
 
 
-def test_legacy_b34_eligible_manifest_still_valid() -> None:
+def test_legacy_b34_conflict_manifest_blocked_after_b36_integration() -> None:
     path = (
         PROJECT_ROOT
         / "configs/campaigns/sabesp_expansao_2026/datasets/complementary_discovery_agencia_brasil_2024q3_b34.json"
     )
     doc = json.loads(path.read_text(encoding="utf-8"))
-    assert validate_complementary_manifest_for_execution(doc) is None
+    assert (
+        validate_complementary_manifest_for_execution(doc) == "publication_limitations_conflict_at_0"
+    )
 
 
 def test_diagnostic_entry_estimated_not_promoted_via_execution_gate() -> None:

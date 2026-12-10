@@ -26,6 +26,7 @@ from modules.scrapers.campaign.complementary_discovery import (
     validate_complementary_manifest_for_execution,
     validate_complementary_run_id,
     validate_effective_backlog_job_id,
+    validate_recovered_complementary_row,
 )
 from modules.scrapers.campaign.loader import campaign_fingerprint, load_campaign, write_run_manifest
 from modules.scrapers.config.loader import load_scrapers_configuration
@@ -343,6 +344,33 @@ def main() -> int:
 
         body = (record or {}).get("noticia") or ""
         is_diagnostic = diagnostic_only_run or entry_is_diagnostic_fetch(entry, manifest)
+        date_meta_ok: dict[str, Any] = {}
+        if record and miss == "ok" and not is_diagnostic:
+            date_err, date_meta_ok = validate_recovered_complementary_row(
+                entry=entry,
+                record=record,
+                manifest=manifest,
+                since_d=since_d,
+                until_d=until_d,
+                backlog_job_id=backlog_job_id,
+            )
+            if date_err:
+                attempt = {
+                    "url": url,
+                    "index_url": entry.get("index_url"),
+                    "query": entry.get("query") or manifest.get("query"),
+                    "provider": manifest.get("provider"),
+                    "status": "rejected",
+                    "reject_reason": date_err,
+                    "phase": "post_fetch_date_validation",
+                    "body_len": len(body),
+                    "observed_title": (record or {}).get("titulo") or "",
+                    "observed_data": (record or {}).get("data") or "",
+                    **date_meta_ok,
+                }
+                attempts.append(attempt)
+                continue
+
         if is_diagnostic:
             diag_ok = bool(record) and miss == "ok"
             attempt = {
@@ -373,6 +401,7 @@ def main() -> int:
             "body_len": len(body),
             "observed_title": (record or {}).get("titulo") or "",
             "observed_data": (record or {}).get("data") or "",
+            **date_meta_ok,
         }
         attempts.append(attempt)
         if status != "eligible":
@@ -380,6 +409,11 @@ def main() -> int:
         if entry_is_diagnostic_fetch(entry, manifest):
             continue
         row = {k: str(record.get(k) or "") for k in _CSV_FIELDS}
+        if str(manifest.get("correction_policy") or "").strip():
+            manifest_date = str(date_meta_ok.get("manifest_date_iso") or "").strip()[:10]
+            if manifest_date and row.get("data", "")[:10] != manifest_date:
+                row["data"] = manifest_date
+                attempt["canonical_date_applied"] = manifest_date
         staging_path = staging_dir / f"{len(eligible):04d}_{hashlib.sha256(url.encode()).hexdigest()[:12]}.json"
         staging_path.write_text(json.dumps(row, ensure_ascii=False), encoding="utf-8")
         eligible.append(row)

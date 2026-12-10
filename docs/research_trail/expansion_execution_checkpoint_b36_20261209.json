@@ -1,0 +1,37 @@
+{
+  "schema_version": "expansion_execution_checkpoint_v1",
+  "wave": "B.36",
+  "generated_at": "2026-12-09T21:00:00-03:00",
+  "inventory_stamp": "20261209_204835",
+  "inventory_rules_version": "recollection_inventory_b36_20261209",
+  "l2_head_start": "fec23b46f3b09af392a7d0367db7e1e2cfe3cffe",
+  "fixes": [
+    "publication_limitations_conflict_integrated_in_execution_gate",
+    "post_fetch_date_validation_complementary_recovery",
+    "successor_rank_numeric_wave_ordering",
+    "canonical_date_correction_policy_on_recovery"
+  ],
+  "operational_runs": [
+    "wave_complementary_ab_2022q2_b34_20261209_succ_b36_20261209",
+    "wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209",
+    "wave_complementary_ab_2024q3_b34_20261209_succ_b36_20261209"
+  ],
+  "pilots": {
+    "g1_debug_search": [
+      "2023-05",
+      "2024-08",
+      "2025-10"
+    ],
+    "valor_debug_search": [
+      "2025-Q1",
+      "2025-Q2",
+      "2025-Q3"
+    ]
+  },
+  "skipped": {
+    "ocr_system_install": "tesseract/pdftoppm ausentes no WSL",
+    "cvm_984465_reintegration": "bloqueado sem OCR",
+    "ab_residual_native_debug_search": "agencia_brasil desabilitado no CLI nativo — complementar apenas",
+    "ap_ninja_debug_search": "fontes fora do config default do CLI smoke/debug-search"
+  }
+}

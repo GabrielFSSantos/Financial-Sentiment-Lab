@@ -1,0 +1,27 @@
+[
+  {
+    "record_id": "agencia_brasil_60da782941d5",
+    "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2022-06/sistema-cantareira-fechou-maio-com-416-da-capacidade",
+    "data_anterior": "2022-06-02",
+    "data_correta": "2022-06-01",
+    "evidencia": "datePublished / Publicado em 01/06/2022",
+    "run_anterior": "wave_complementary_ab_2022q2_b34_20261209",
+    "run_sucessor": "wave_complementary_ab_2022q2_b34_20261209_succ_b36_20261209"
+  },
+  {
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+    "data_correta": "2024-04-17",
+    "run_sucessor": "wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209"
+  },
+  {
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-06/oferta-publica-de-acoes-da-sabesp-e-aberta",
+    "data_correta": "2024-06-22",
+    "nota": "limitação B.34 citava 21/06; manifesto B.36 alinhado ao datePublished 22/06",
+    "run_sucessor": "wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209"
+  },
+  {
+    "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2024-07/governo-de-sp-conclui-privatizacao-da-sabesp-ao-vender-32-dos-papeis",
+    "data_correta": "2024-07-23",
+    "run_sucessor": "wave_complementary_ab_2024q3_b34_20261209_succ_b36_20261209"
+  }
+]

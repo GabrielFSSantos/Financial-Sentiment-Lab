@@ -300,6 +300,10 @@ def validate_complementary_manifest_for_execution(
     until_d = _parse_iso_date(str(doc.get("until") or ""))
     if since_d is None or until_d is None:
         return "window_invalid"
+    if since_d < _CAMPAIGN_PLAN_START:
+        return "manifest_window_before_campaign_plan"
+    if until_d > _OPERATIONAL_UNTIL:
+        return "window_beyond_operational_cutoff"
     job_window = backlog_job_quarter_window(effective_job)
     from modules.scrapers.schema.complementary_evidence import (
         NON_PUBLICATION_DATE_KINDS,
@@ -331,6 +335,8 @@ def validate_complementary_manifest_for_execution(
             return f"non_publication_date_kind_at_{idx}"
         if not ev.transports_publication_day():
             return f"publication_evidence_insufficient_at_{idx}"
+        if publication_limitations_conflict_with_date_iso(ev):
+            return f"publication_limitations_conflict_at_{idx}"
         pub_d = _parse_iso_date(ev.date_iso)
         if pub_d is None:
             return f"publication_date_invalid_at_{idx}"
@@ -345,6 +351,45 @@ def validate_complementary_manifest_for_execution(
             if not (jq0 <= pub_d <= jq1):
                 return f"publication_incompatible_with_backlog_job_at_{idx}"
     return None
+
+
+def validate_recovered_complementary_row(
+    *,
+    entry: Mapping[str, Any],
+    record: Mapping[str, Any] | None,
+    manifest: Mapping[str, Any],
+    since_d: date,
+    until_d: date,
+    backlog_job_id: str | None = None,
+) -> tuple[str | None, dict[str, Any]]:
+    """Validação pós-fetch da data pública antes de materializar elegível."""
+    meta: dict[str, Any] = {}
+    if not record:
+        return "post_fetch_record_missing", meta
+    raw_date = str(record.get("data") or "").strip()[:10]
+    pub_d = _parse_iso_date(raw_date)
+    if pub_d is None:
+        return "post_fetch_publication_date_invalid", meta
+    meta["observed_date_iso"] = raw_date
+    if pub_d < _CAMPAIGN_PLAN_START:
+        return "post_fetch_publication_before_campaign_plan", meta
+    if pub_d > _OPERATIONAL_UNTIL:
+        return "post_fetch_publication_beyond_operational_cutoff", meta
+    if not (since_d <= pub_d <= until_d):
+        return "post_fetch_publication_outside_manifest_window", meta
+    job_window = backlog_job_quarter_window(backlog_job_id or "")
+    if job_window is not None:
+        jq0, jq1 = job_window
+        if not (jq0 <= pub_d <= jq1):
+            return "post_fetch_publication_incompatible_with_backlog_job", meta
+    from modules.scrapers.schema.complementary_evidence import complementary_index_evidence_from_entry
+
+    ev = complementary_index_evidence_from_entry(dict(entry))
+    manifest_pub = _parse_iso_date(ev.date_iso) if ev else None
+    if manifest_pub is not None and manifest_pub != pub_d:
+        meta["manifest_date_iso"] = ev.date_iso if ev else None
+        meta["date_resolution"] = "primary_page_over_manifest_hypothesis"
+    return None, meta
 
 
 def _parse_row_publication_iso(row: Mapping[str, Any]) -> str:

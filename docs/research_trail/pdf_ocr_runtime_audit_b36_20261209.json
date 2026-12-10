@@ -1,0 +1,12 @@
+{
+  "wave": "B36",
+  "generated_at": "2026-12-09T21:00:00-03:00",
+  "binaries": {
+    "tesseract": null,
+    "pdftoppm": null,
+    "pdftotext": null,
+    "pdfinfo": null
+  },
+  "status": "blocked_install_os_packages",
+  "impact": ["M8 CVM 984465 OCR", "M7 functional OCR tests"]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T21:00:00-03:00",
+  "query": "correção sucessora B.36 Cantareira 2022-06-01",
+  "since": "2022-05-02",
+  "until": "2022-06-30",
+  "campaign_revision": "b36_20261209",
+  "backlog_job_id": "agencia_brasil::2022-Q2::full_recollection_b11",
+  "predecessor_run_id": "wave_complementary_ab_2022q2_b34_20261209",
+  "correction_policy": "publication_date_primary_page_b36",
+  "limitations": [
+    "Run sucessor B.36: corrige data pública do CSV B.34 (02/06→01/06) sem sobrescrever raw histórico."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2022-06/sistema-cantareira-fechou-maio-com-416-da-capacidade",
+      "query": "Sabesp",
+      "rank": 1,
+      "publication_evidence": {
+        "date_iso": "2022-06-01",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "high",
+        "title_observed": "Sistema Cantareira fechou maio com 41,6% da capacidade",
+        "limitations": "Data Publicado em 01/06/2022 conforme página editorial (auditoria B.35)."
+      }
+    }
+  ]
+}

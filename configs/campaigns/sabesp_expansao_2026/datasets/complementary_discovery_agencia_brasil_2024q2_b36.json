@@ -1,0 +1,41 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T21:00:00-03:00",
+  "query": "correção sucessora B.36 privatização e oferta 2024-Q2",
+  "since": "2024-04-01",
+  "until": "2024-06-30",
+  "campaign_revision": "b36_20261209",
+  "backlog_job_id": "agencia_brasil::2024-Q2::full_recollection_b11",
+  "predecessor_run_id": "wave_complementary_ab_2024q2_b34_20261209",
+  "correction_policy": "publication_date_primary_page_b36",
+  "limitations": [
+    "Datas alinhadas ao sinal estruturado datePublished da página (auditoria B.35)."
+  ],
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-04/vereadores-de-sp-aprovam-1a-votacao-da-privatizacao-da-sabesp",
+      "publication_evidence": {
+        "date_iso": "2024-04-17",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "high",
+        "limitations": "Data Publicado em 17/04/2024 conforme página editorial."
+      }
+    },
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-06/oferta-publica-de-acoes-da-sabesp-e-aberta",
+      "publication_evidence": {
+        "date_iso": "2024-06-22",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "high",
+        "limitations": "Data Publicado em 22/06/2024 conforme datePublished estruturado (21/06 era nota editorial incorreta B.34)."
+      }
+    }
+  ]
+}

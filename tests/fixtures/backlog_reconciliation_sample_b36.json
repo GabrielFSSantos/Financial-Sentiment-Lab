@@ -1,0 +1,19 @@
+{
+  "schema_version": "historical_collection_backlog_v1",
+  "jobs": [
+    {
+      "job_id": "g1_economia::2023-Q1::full_recollection_b11",
+      "source": "g1_economia",
+      "execution_state": "queued",
+      "attempts": 2,
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207_succ_b13_20261208"
+    },
+    {
+      "job_id": "valor::2025-Q1::full_recollection_b11",
+      "source": "valor",
+      "execution_state": "exited",
+      "attempts": 1,
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q1_20261207"
+    }
+  ]
+}

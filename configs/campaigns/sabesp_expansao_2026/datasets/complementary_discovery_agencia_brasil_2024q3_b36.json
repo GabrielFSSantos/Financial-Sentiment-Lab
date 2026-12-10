@@ -1,0 +1,28 @@
+{
+  "schema_version": "complementary_discovery_v1",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "source": "agencia_brasil",
+  "discovery_mode": "complementary_discovery",
+  "provider": "documented_public_web_index",
+  "queried_at": "2026-12-09T21:00:00-03:00",
+  "query": "correção sucessora B.36 conclusão privatização 2024-Q3",
+  "since": "2024-07-01",
+  "until": "2024-09-30",
+  "campaign_revision": "b36_20261209",
+  "backlog_job_id": "agencia_brasil::2024-Q3::full_recollection_b11",
+  "predecessor_run_id": "wave_complementary_ab_2024q3_b34_20261209",
+  "correction_policy": "publication_date_primary_page_b36",
+  "discovered_urls": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2024-07/governo-de-sp-conclui-privatizacao-da-sabesp-ao-vender-32-dos-papeis",
+      "publication_evidence": {
+        "date_iso": "2024-07-23",
+        "date_kind": "publication_date",
+        "precision": "day",
+        "confidence": "high",
+        "limitations": "Data Publicado em 23/07/2024 conforme página editorial."
+      }
+    }
+  ]
+}

@@ -35,7 +35,7 @@ from modules.scrapers.schema.csv import dedupe_key, read_csv, url_identity_key
 _TZ = ZoneInfo("America/Sao_Paulo")
 _CAMPAIGN = "sabesp_expansao_2026"
 _COLLECTION_ROUND = "full_recollection_b11"
-_INVENTORY_RULES_VERSION = "recollection_inventory_b33_20261209"
+_INVENTORY_RULES_VERSION = "recollection_inventory_b36_20261209"
 
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
@@ -97,12 +97,15 @@ def _parse_row_date(raw: str) -> date | None:
 
 
 def _successor_rank(run_id: str) -> tuple[int, str]:
+    """Ordena runs sucessores pelo número da onda em ``_succ_b{N}_YYYYMMDD``."""
     m = _SUCCESSOR_RE.search(run_id)
     if m:
-        wave = m.group(1)
+        wave = m.group(1).lower()
         stamp = m.group(2)
-        wave_ord = {"b13": 1, "b14": 2, "b15": 3, "b16": 4, "b17": 5}.get(wave, 0)
-        return (wave_ord, stamp)
+        wave_num = 0
+        if wave.startswith("b") and wave[1:].isdigit():
+            wave_num = int(wave[1:])
+        return (wave_num, stamp)
     return (0, run_id)
 
 
