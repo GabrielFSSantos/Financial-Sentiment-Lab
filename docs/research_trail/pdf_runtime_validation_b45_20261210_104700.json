@@ -1,0 +1,18 @@
+{
+  "schema_version": "pdf_runtime_validation_v1",
+  "wave": "B45",
+  "stamp": "20261210_104700",
+  "diagnose_ocr_runtime": {
+    "requested": true,
+    "tesseract_path": null,
+    "poppler_path": null,
+    "por_lang_available": null,
+    "blocker": "tesseract_not_in_path",
+    "ocr_can_run": false
+  },
+  "native_fixture_extract": null,
+  "functional_ocr_subprocess": false,
+  "ocr_runtime_functional": false,
+  "poppler_available": false,
+  "tesseract_available": false
+}

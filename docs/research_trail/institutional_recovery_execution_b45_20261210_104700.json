@@ -1,0 +1,16 @@
+{
+  "schema_version": "institutional_recovery_execution_v5",
+  "wave": "B45",
+  "diagnostics_count": 33,
+  "queue_count": 33,
+  "pdf_resolved_current_bytes_count": 33,
+  "ocr_only_count": 1,
+  "ocr_runtime_functional": false,
+  "documents_recovered_this_wave": 32,
+  "documents_complete_extraction": 0,
+  "recovered_without_ocr": 0,
+  "protocol_984465_status": "native_partial_improved",
+  "priority_quarantine_01444327122023010452871297_status": "blocked_missing_ocr_runtime",
+  "unknown_cause_count": 0,
+  "synthetic_eliminated": true
+}

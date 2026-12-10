@@ -1,29 +1,37 @@
-"""Recuperação institucional B.44 — fila real B.39, sem preenchimento sintético."""
+"""Recuperação institucional — fila real B.39, sem preenchimento sintético."""
 
 from __future__ import annotations
 
-import hashlib
 import json
-import shutil
-import subprocess
-import tempfile
 from pathlib import Path
 from typing import Any
 
+from modules.datasets.institutional_pdf_resolution import (
+    ResolvedInstitutionalPdf,
+    resolve_local_pdf_path,
+    verify_expected_byte_sha,
+)
+from modules.datasets.pdf_runtime_validation import merged_ocr_probe_for_recovery
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.core.pdf import PdfExtractionStatus, extract_pdf_text
 
 PROTOCOL_984465_RECORD = "cvm_ipe_5c5159c52c5a"
 PROTOCOL_984465_BYTE_SHA = "fd9c08d1e026d750a06d4c8e8cc6680c695f641dc2f1832920f91cc6a0c20172"
+PRIORITY_QUARANTINE_RECORD = "quarantine_ipe_01444327122023010452871297_1"
 QUEUE_B39 = PROJECT_ROOT / "docs/research_trail/institutional_document_recovery_queue_b39_20261210.json"
 
 SYNTHETIC_RECORD_PREFIXES = ("pending_fill_",)
 SYNTHETIC_FAILURE_CATEGORIES = frozenset({"inventory_queue_reference"})
 
-
-def _sha256_file(path: Path) -> str | None:
-    if not path.is_file():
-        return None
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+_EXTRACTION_TO_RESULT = {
+    PdfExtractionStatus.COMPLETE: "native_text_complete",
+    PdfExtractionStatus.PARTIAL: "native_text_partial",
+    PdfExtractionStatus.OCR_PENDING: "ocr_pending",
+    PdfExtractionStatus.ENCRYPTED: "pdf_encrypted",
+    PdfExtractionStatus.CORRUPT: "pdf_corrupt",
+    PdfExtractionStatus.NON_PDF: "not_pdf",
+    PdfExtractionStatus.HTML_WRAPPER: "html_wrapper",
+}
 
 
 def load_actionable_documents(queue_path: Path | None = None) -> list[dict[str, Any]]:
@@ -37,79 +45,8 @@ def load_actionable_documents(queue_path: Path | None = None) -> list[dict[str, 
     return docs
 
 
-def ocr_runtime_probe() -> dict[str, Any]:
-    """Sonda OCR/PDF — não basta `tesseract --version`."""
-    bins = {
-        "tesseract": shutil.which("tesseract"),
-        "pdftoppm": shutil.which("pdftoppm"),
-        "pdftotext": shutil.which("pdftotext"),
-        "pdfinfo": shutil.which("pdfinfo"),
-    }
-    present = {k: v is not None for k, v in bins.items()}
-    languages: list[str] = []
-    version_ok = False
-    functional_ocr = False
-    if bins["tesseract"]:
-        try:
-            out = subprocess.run(
-                ["tesseract", "--version"],
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=15,
-            )
-            version_ok = "tesseract" in (out.stdout or "").lower()
-            lang_out = subprocess.run(
-                ["tesseract", "--list-langs"],
-                capture_output=True,
-                text=True,
-                timeout=15,
-            )
-            for line in (lang_out.stdout or "").splitlines():
-                code = line.strip()
-                if code and not code.startswith("List of"):
-                    languages.append(code)
-        except (subprocess.SubprocessError, OSError):
-            version_ok = False
-    if all(present.values()) and version_ok and "por" in languages:
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                tdir = Path(tmp)
-                # PDF mínimo com texto (hex stream)
-                mini = tdir / "probe.pdf"
-                mini.write_bytes(
-                    b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
-                    b"2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
-                    b"3 0 obj<</Type/Page/MediaBox[0 0 200 200]/Parent 2 0 R/Contents 4 0 R>>endobj\n"
-                    b"4 0 obj<</Length 44>>stream\nBT /F1 12 Tf 50 150 Td (teste) Tj ET\nendstream\n"
-                    b"endobj\nxref\n0 5\ntrailer<</Size 5/Root 1 0 R>>\nstartxref\n0\n%%EOF\n"
-                )
-                prefix = tdir / "page"
-                subprocess.run(
-                    ["pdftoppm", "-png", "-f", "1", "-l", "1", str(mini), str(prefix)],
-                    check=True,
-                    capture_output=True,
-                    timeout=30,
-                )
-                png = next(tdir.glob("page*.png"), None)
-                if png and png.is_file():
-                    subprocess.run(
-                        ["tesseract", str(png), str(tdir / "out"), "-l", "por"],
-                        check=True,
-                        capture_output=True,
-                        timeout=30,
-                    )
-                    ocr_text = (tdir / "out.txt").read_text(encoding="utf-8", errors="replace")
-                    functional_ocr = "teste" in ocr_text.lower()
-        except (subprocess.SubprocessError, OSError, StopIteration):
-            functional_ocr = False
-    return {
-        "binaries_present": present,
-        "tesseract_version_ok": version_ok,
-        "languages": languages,
-        "functional_ocr": functional_ocr,
-        "ocr_runtime_functional": functional_ocr,
-    }
+def ocr_runtime_probe(pdf_validation: dict[str, Any] | None = None) -> dict[str, Any]:
+    return merged_ocr_probe_for_recovery(pdf_validation)
 
 
 def _classify_failure(row: dict[str, Any]) -> str:
@@ -152,76 +89,69 @@ def _ocr_required_field(row: dict[str, Any], failure: str) -> bool | None:
         return True
     if failure == "native_parsing_recoverable":
         return False
+    ext = str(row.get("extraction_status") or "").lower()
+    if ext in {"ocr_pending", "ocr_required"}:
+        return True
     return None
 
 
-def _resolve_local_pdf_path(row: dict[str, Any], campaign_id: str) -> Path | None:
-    run_id = str(row.get("original_run_id") or row.get("run_id") or "").strip()
-    record_id = str(row.get("record_id") or "").strip()
-    if not run_id or not record_id:
-        return None
-    base = PROJECT_ROOT / "outputs/campaigns" / campaign_id / "runs" / run_id
-    for pattern in (f"**/{record_id}*.pdf", f"**/*{record_id}*", "**/raw/*.pdf"):
-        matches = sorted(base.glob(pattern))
-        if matches:
-            return matches[0]
-    sidecar = base / "sidecars" / f"{record_id}.json"
-    if sidecar.is_file():
-        try:
-            meta = json.loads(sidecar.read_text(encoding="utf-8"))
-            rel = str(meta.get("pdf_path") or meta.get("local_pdf") or "").strip()
-            if rel:
-                candidate = base / rel
-                if candidate.is_file():
-                    return candidate
-        except json.JSONDecodeError:
-            pass
-    return None
-
-
-def _attempt_native_recovery(row: dict[str, Any], *, campaign_id: str) -> dict[str, Any]:
+def _attempt_recovery(
+    row: dict[str, Any],
+    *,
+    campaign_id: str,
+    resolved: ResolvedInstitutionalPdf,
+    ocr_functional: bool,
+) -> dict[str, Any]:
     failure = _classify_failure(row)
-    if failure != "native_parsing_recoverable":
+    if failure == "document_already_recovered":
         return {
             "recovery_attempted": False,
-            "recovery_result": "not_applicable",
+            "recovery_result": "already_valid",
             "recovery_method": None,
         }
-    pdf_path = _resolve_local_pdf_path(row, campaign_id)
-    if not pdf_path or not shutil.which("pdftotext"):
+    pdf_path = resolved.path
+    if not pdf_path:
         return {
-            "recovery_attempted": bool(pdf_path),
-            "recovery_result": "blocked_missing_runtime",
-            "recovery_method": "pdftotext",
+            "recovery_attempted": False,
+            "recovery_result": "pdf_not_resolved",
+            "recovery_method": resolved.resolution_method,
         }
-    try:
-        out = subprocess.run(
-            ["pdftotext", "-layout", str(pdf_path), "-"],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=120,
-        )
-        text = (out.stdout or "").strip()
-        if len(text) >= 80:
-            return {
-                "recovery_attempted": True,
-                "recovery_result": "native_text_extracted",
-                "recovery_method": "pdftotext",
-                "extracted_char_count": len(text),
-            }
+    expected_sha = str(row.get("raw_sha256") or "").strip() or None
+    byte_check = verify_expected_byte_sha(pdf_path, expected_sha)
+    if byte_check.get("required") and not byte_check.get("verified"):
         return {
-            "recovery_attempted": True,
-            "recovery_result": "native_text_insufficient",
-            "recovery_method": "pdftotext",
-            "extracted_char_count": len(text),
+            "recovery_attempted": False,
+            "recovery_result": "byte_hash_mismatch",
+            "recovery_method": resolved.resolution_method,
+            "byte_identity_verified": False,
+            "local_byte_sha256": byte_check.get("observed_sha256"),
         }
-    except (subprocess.SubprocessError, OSError) as exc:
+    ocr_req = _ocr_required_field(row, failure) is True
+    enable_ocr = ocr_req and ocr_functional
+    if ocr_req and not ocr_functional:
         return {
-            "recovery_attempted": True,
-            "recovery_result": f"native_failed:{type(exc).__name__}",
-            "recovery_method": "pdftotext",
+            "recovery_attempted": False,
+            "recovery_result": "blocked_missing_ocr_runtime",
+            "recovery_method": "extract_pdf_text",
+            "byte_identity_verified": True if byte_check.get("verified") else None,
+            "local_byte_sha256": byte_check.get("observed_sha256"),
         }
+    payload = pdf_path.read_bytes()
+    result = extract_pdf_text(payload, enable_ocr=enable_ocr)
+    recovery_result = _EXTRACTION_TO_RESULT.get(result.status, "extraction_unknown")
+    if result.status == PdfExtractionStatus.OCR_PENDING and not enable_ocr:
+        recovery_result = "blocked_missing_ocr_runtime"
+    return {
+        "recovery_attempted": True,
+        "recovery_result": recovery_result,
+        "recovery_method": "modules.scrapers.core.pdf.extract_pdf_text",
+        "extraction_status_observed": result.status.value,
+        "extracted_char_count": len(result.documental_text),
+        "ocr_pages_used": list(result.ocr_pages),
+        "byte_identity_verified": True if byte_check.get("verified") else byte_check.get("required") is False,
+        "local_byte_sha256": byte_check.get("observed_sha256"),
+        "text_sha256_observed": result.text_sha256,
+    }
 
 
 def build_recovery_diagnostics(
@@ -229,21 +159,29 @@ def build_recovery_diagnostics(
     queue_path: Path | None = None,
     campaign_id: str = "sabesp_expansao_2026",
     ocr_probe: dict[str, Any] | None = None,
+    pdf_runtime_validation: dict[str, Any] | None = None,
     attempt_recovery: bool = True,
-    wave: str = "B44",
+    wave: str = "B45",
 ) -> dict[str, Any]:
-    probe = ocr_probe or ocr_runtime_probe()
+    probe = ocr_probe or ocr_runtime_probe(pdf_runtime_validation)
+    ocr_functional = bool(probe.get("ocr_runtime_functional"))
     actionable = load_actionable_documents(queue_path)
     diagnostics: list[dict[str, Any]] = []
     ocr_only = 0
+    resolved_count = 0
     for row in actionable:
         failure = _classify_failure(row)
         ocr_req = _ocr_required_field(row, failure)
         if ocr_req is True:
             ocr_only += 1
-        pdf_path = _resolve_local_pdf_path(row, campaign_id)
-        local_bytes = row.get("local_bytes_available")
-        local_sha = _sha256_file(pdf_path) if pdf_path else None
+        resolved = resolve_local_pdf_path(row, campaign_id)
+        if resolved.current_bytes_available:
+            resolved_count += 1
+        byte_check = (
+            verify_expected_byte_sha(resolved.path, str(row.get("raw_sha256") or "").strip() or None)
+            if resolved.path
+            else {"required": bool(row.get("raw_sha256")), "verified": False, "observed_sha256": None}
+        )
         entry: dict[str, Any] = {
             "record_id": row.get("record_id"),
             "stable_id": row.get("stable_id"),
@@ -253,11 +191,16 @@ def build_recovery_diagnostics(
             "source_url": row.get("url"),
             "original_run_id": row.get("original_run_id"),
             "expected_byte_sha256": row.get("raw_sha256"),
-            "local_bytes_available": bool(local_bytes) if local_bytes is not None else bool(pdf_path),
-            "local_byte_sha256": local_sha,
+            "historical_local_bytes_available": resolved.historical_bytes_available,
+            "current_local_bytes_available": resolved.current_bytes_available,
+            "local_bytes_available": resolved.current_bytes_available,
+            "local_byte_sha256": byte_check.get("observed_sha256"),
+            "byte_hash_verified": byte_check.get("verified"),
+            "pdf_resolution_method": resolved.resolution_method,
+            "sidecar_reference": resolved.sidecar_path,
             "page_count": row.get("page_count"),
             "affected_pages": row.get("scanned_pages"),
-            "extraction_status": row.get("extraction_status"),
+            "queue_extraction_status": row.get("extraction_status"),
             "integrity_status": row.get("integrity_status"),
             "failure_category": failure,
             "native_parsing_possible": _native_parsing_possible(row, failure),
@@ -266,18 +209,20 @@ def build_recovery_diagnostics(
             "evidence_reference": row.get("_evidence_key") or "institutional_document_recovery_queue_b39",
         }
         if attempt_recovery:
-            attempt = _attempt_native_recovery(row, campaign_id=campaign_id)
+            attempt = _attempt_recovery(
+                row, campaign_id=campaign_id, resolved=resolved, ocr_functional=ocr_functional
+            )
             entry.update(attempt)
             entry["recovery_method"] = attempt.get("recovery_method")
         else:
             entry["recovery_attempted"] = False
             entry["recovery_result"] = "diagnostics_only"
-        if str(row.get("record_id")) == PROTOCOL_984465_RECORD:
+        record_id = str(row.get("record_id"))
+        if record_id == PROTOCOL_984465_RECORD:
             entry["protocol_984465"] = True
-            if local_sha and local_sha.lower() == PROTOCOL_984465_BYTE_SHA.lower():
-                entry["byte_identity_verified"] = True
-            else:
-                entry["byte_identity_verified"] = False
+            entry["byte_identity_verified"] = bool(byte_check.get("verified"))
+        if record_id == PRIORITY_QUARANTINE_RECORD:
+            entry["priority_quarantine_01444327122023010452871297"] = True
         diagnostics.append(entry)
     synthetic = [
         d
@@ -288,15 +233,16 @@ def build_recovery_diagnostics(
     if synthetic:
         raise ValueError(f"registros sintéticos na fila: {len(synthetic)}")
     return {
-        "schema_version": "institutional_recovery_diagnostics_v2",
+        "schema_version": "institutional_recovery_diagnostics_v3",
         "wave": wave,
         "queue_source": (queue_path or QUEUE_B39).name,
         "diagnostics_count": len(diagnostics),
         "queue_actionable_count": len(actionable),
+        "pdf_resolved_current_bytes_count": resolved_count,
         "ocr_only_count": ocr_only,
         "synthetic_records_count": 0,
         "ocr_runtime_probe": probe,
-        "ocr_runtime_functional": bool(probe.get("ocr_runtime_functional")),
+        "ocr_runtime_functional": ocr_functional,
         "documents": diagnostics,
     }
 
@@ -304,35 +250,53 @@ def build_recovery_diagnostics(
 def build_recovery_execution(
     diagnostics_payload: dict[str, Any],
     *,
-    wave: str = "B44",
+    wave: str = "B45",
 ) -> dict[str, Any]:
     docs = diagnostics_payload.get("documents") or []
-    recovered = sum(
+    recovered_native = sum(
         1
         for d in docs
-        if str(d.get("recovery_result") or "") in {"native_text_extracted", "recovered", "byte_verified"}
+        if str(d.get("recovery_result") or "") in {"native_text_complete", "native_text_partial"}
+    )
+    recovered_complete = sum(
+        1 for d in docs if str(d.get("recovery_result") or "") == "native_text_complete"
     )
     p984 = next((d for d in docs if d.get("protocol_984465")), None)
     if p984:
-        if p984.get("recovery_result") == "native_text_extracted":
+        rr = str(p984.get("recovery_result") or "")
+        if rr == "native_text_complete":
+            status_984 = "native_complete"
+        elif rr == "native_text_partial":
             status_984 = "native_partial_improved"
         elif p984.get("byte_identity_verified"):
             status_984 = "identity_verified_extraction_partial"
+        elif rr == "blocked_missing_ocr_runtime":
+            status_984 = "identity_verified_ocr_blocked"
         else:
             status_984 = "pending_directed_recovery"
     else:
         status_984 = "record_not_in_actionable_queue"
     unknown = sum(1 for d in docs if d.get("failure_category") == "cause_unknown")
     return {
-        "schema_version": "institutional_recovery_execution_v4",
+        "schema_version": "institutional_recovery_execution_v5",
         "wave": wave,
         "diagnostics_count": diagnostics_payload.get("diagnostics_count"),
         "queue_count": diagnostics_payload.get("queue_actionable_count"),
+        "pdf_resolved_current_bytes_count": diagnostics_payload.get("pdf_resolved_current_bytes_count"),
         "ocr_only_count": diagnostics_payload.get("ocr_only_count"),
         "ocr_runtime_functional": diagnostics_payload.get("ocr_runtime_functional"),
-        "documents_recovered_this_wave": recovered,
-        "recovered_without_ocr": recovered,
+        "documents_recovered_this_wave": recovered_native,
+        "documents_complete_extraction": recovered_complete,
+        "recovered_without_ocr": recovered_complete,
         "protocol_984465_status": status_984,
+        "priority_quarantine_01444327122023010452871297_status": next(
+            (
+                str(d.get("recovery_result"))
+                for d in docs
+                if d.get("priority_quarantine_01444327122023010452871297")
+            ),
+            "not_in_queue",
+        ),
         "unknown_cause_count": unknown,
         "synthetic_eliminated": True,
     }

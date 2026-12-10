@@ -1,0 +1,18 @@
+{
+  "schema_version": "baseline_validation_b44_v1",
+  "wave": "B45",
+  "stamp": "20261210_104700",
+  "reference_ledger": "scientific_candidate_ledger_b43_20261210_090650.jsonl",
+  "reference_ledger_sha256": "a12a37fe3a223ff15410a7de2843f02dc8326c35839c5cca58b91441499809b2",
+  "material_delta_detected": false,
+  "new_ledger_required": false,
+  "reproduction_counts": {
+    "matches_b42_baseline": 5772,
+    "body_drift_since_b42": 0,
+    "frozen_text_drift_since_b42": 0,
+    "metadata_drift_since_b42": 0,
+    "missing_candidate": 0,
+    "unexpected_candidate": 0
+  },
+  "validation_method": "reuse_b43_ledger"
+}

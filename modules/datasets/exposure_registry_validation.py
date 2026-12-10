@@ -98,6 +98,57 @@ def validate_exposure_registry(
     return out
 
 
+def audit_exposure_registry_wave_change(
+    *,
+    prior_validation: dict[str, Any] | None,
+    current_validation: dict[str, Any],
+    prior_wave: str = "B43",
+    current_wave: str = "B45",
+) -> dict[str, Any]:
+    """Reconcilia manifest_sha256 / cobertura entre ondas (sem expor IDs)."""
+    prior_sha = (prior_validation or {}).get("registry_sha256")
+    cur_sha = current_validation.get("registry_sha256")
+    prior_manifest_ok = (prior_validation or {}).get("registry_hash_verified")
+    cur_manifest_ok = current_validation.get("registry_hash_verified")
+    return {
+        "schema_version": "exposure_registry_wave_audit_v1",
+        "prior_wave": prior_wave,
+        "current_wave": current_wave,
+        "registry_sha256_changed": bool(prior_sha and cur_sha and prior_sha != cur_sha),
+        "prior_registry_sha256": prior_sha,
+        "current_registry_sha256": cur_sha,
+        "prior_manifest_sha256_verified": prior_manifest_ok,
+        "current_manifest_sha256_verified": cur_manifest_ok,
+        "prior_confirmatory_ready": (prior_validation or {}).get("confirmatory_independence_ready"),
+        "current_confirmatory_ready": current_validation.get("confirmatory_independence_ready"),
+        "by_id_count_delta": int(current_validation.get("by_id_count") or 0)
+        - int((prior_validation or {}).get("by_id_count") or 0),
+    }
+
+
+def build_exposure_protection_summary_public(
+    validation: dict[str, Any],
+    *,
+    wave: str,
+    stamp: str,
+    wave_audit: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Agregado público L2 — sem IDs de notícia."""
+    return {
+        "schema_version": "exposure_protection_summary_v1",
+        "wave": wave,
+        "stamp": stamp,
+        "registry_file_exists": validation.get("registry_file_exists"),
+        "confirmatory_independence_ready": validation.get("confirmatory_independence_ready"),
+        "registry_hash_verified": validation.get("registry_hash_verified"),
+        "by_id_count": validation.get("by_id_count"),
+        "blocks_evaluation_count": validation.get("blocks_evaluation_count"),
+        "external_exposure_ids": validation.get("external_exposure_ids"),
+        "error_count": len(validation.get("errors") or []),
+        "wave_change_audit": wave_audit,
+    }
+
+
 def materialize_exposure_protection_report(
     validation: dict[str, Any],
     *,

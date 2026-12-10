@@ -1,0 +1,2883 @@
+{
+  "schema_version": "source_artifact_provenance_v2",
+  "wave": "B45",
+  "stamp": "20261210_104700",
+  "inventory_stamp": "20261210_001333",
+  "ledger_reference_stamp": "20261210_090650",
+  "ledger_materialized_this_wave": false,
+  "distinct_run_ids": 163,
+  "campaign_runs_used": [
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2023q4_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2023q4_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2024q1_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2024q1_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2024q4_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2024q4_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2025q3_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2025q3_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2025q4_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 6,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2025q4_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2026q1_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q1_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2026q3_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q3_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_agencia_publica_2026q4_20261207",
+      "sources": [
+        "agencia_publica"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_publica",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q4_20261207/agencia_publica_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_arsesp_2022q3_20261207",
+      "sources": [
+        "arsesp"
+      ],
+      "eligible_proven_count": 5,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "arsesp",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_arsesp_2022q3_20261207/arsesp_document_meta.jsonl",
+          "file_sha256": "1f9049ab29642ebb35e8c7a2338e881c85febcad5ebc0e7ace34c38aeaa423ac",
+          "sidecar_line_count": 44,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 23,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2022q2_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "954994d43415f6bacb286d645e977f55fd6171312668bab4cc78cd8fb1f6fe48",
+          "sidecar_line_count": 91,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 9,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2022q3_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "117a065f8622e5ab58e29be9e0fd1c26744467bc205c5fcd2465ace179bb5399",
+          "sidecar_line_count": 30,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2022q4_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 20,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2022q4_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "48d54bdabc9f2022abc898c982f14651774b88da1b4650652707e5be89a6f346",
+          "sidecar_line_count": 23,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 33,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "99c1abc89f25ad3a403e043d72e557f853ca96e2ec4b7c87cc1d67953b3d8625",
+          "sidecar_line_count": 117,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 44,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2023q2_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "6d17e851b3b70c38b6ff88da534c36b071ba899d52f49f767b564686ce678ad7",
+          "sidecar_line_count": 48,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 33,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2023q3_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "9a3ecef7b29c96f2d92adb23715db384c5061d69540bcd4a6918d233ecf3bbbe",
+          "sidecar_line_count": 89,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 21,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "7ff5b47ac28a51b35f6c3fa5046e17aa153e205c4af3fee4fd22350af0ba552e",
+          "sidecar_line_count": 108,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 32,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2024q1_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "6a4c163a4364b475b630dd51eff8045e8bf0519847dba9b2de8038dd278d2982",
+          "sidecar_line_count": 169,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 120,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2024q2_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "eec05353d18e935f76581857a4eb30c213e066991dc0620324389423098c8e8e",
+          "sidecar_line_count": 659,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 51,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2024q3_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "72d00e9333519d632c2f32fce36ccf60f40de83d353b2a418d8a15b14a4f4c61",
+          "sidecar_line_count": 114,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2024q4_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 30,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2024q4_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "3f06525792cbf45526bf3388f56e772b4a60aba0dec0df6467adab0ea9e1f84c",
+          "sidecar_line_count": 33,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 22,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2025q1_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "e81c2d966e7a1aba8261b83be962b464f0009934a3c1f3d7867c73269d763d6e",
+          "sidecar_line_count": 70,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 40,
+      "pertinence_review_count": 5,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2025q2_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "7cd8aafb0d0e78be9c22b195888034ec0f7021a7244abe2e5ebcc7e8d956fff4",
+          "sidecar_line_count": 179,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q3_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 41,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2025q3_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "6ab5aeb6de1208d14d41021be19044b7fe4ee83d3b686ec4f1f632c01dfb7f10",
+          "sidecar_line_count": 44,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 36,
+      "pertinence_review_count": 11,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "3eba5474810b41f39aa6773aac23f17398749d9e821dbe2d0f6a5a21f108717a",
+          "sidecar_line_count": 250,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 59,
+      "pertinence_review_count": 9,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "28494dedf31e068ba07b89bec64e7bc71d3ec488b15188af972312172f535090",
+          "sidecar_line_count": 205,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 69,
+      "pertinence_review_count": 8,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "5a09e97b00729ba85f6b73c850f290497b5921538b360b235f584ed69351603c",
+          "sidecar_line_count": 257,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 63,
+      "pertinence_review_count": 6,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2026q3_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "0cae16b47305f9a86dc6353a3fc166aa90815b0619873e3eaa625f62eb1f97a4",
+          "sidecar_line_count": 69,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207",
+      "sources": [
+        "cvm_ipe"
+      ],
+      "eligible_proven_count": 64,
+      "pertinence_review_count": 5,
+      "sidecars": [
+        {
+          "source": "cvm_ipe",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207/cvm_ipe_document_meta.jsonl",
+          "file_sha256": "9097b7394aed6f8a2ae25de86fda1cdcad1bbb89c3bd4a7198145632daa0d279",
+          "sidecar_line_count": 247,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q2_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 7,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q2_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q3_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 11,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q3_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2022q4_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 30,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q4_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q1_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 29,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q1_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q2_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 16,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q2_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q3_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 32,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q3_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2023q4_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 119,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q4_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q1_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 36,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q1_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q2_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 59,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q2_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q3_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 41,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q3_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2024q4_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 33,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q4_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q1_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 26,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2025q1_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q2_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 34,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2025q2_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q3_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 46,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2025q3_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2025q4_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 39,
+      "pertinence_review_count": 8,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2025q4_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q1_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 16,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2026q1_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q2_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 19,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2026q2_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q3_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 21,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2026q3_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_exame_2026q4_20261207",
+      "sources": [
+        "exame"
+      ],
+      "eligible_proven_count": 24,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "exame",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2026q4_20261207/exame_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q2_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 28,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2022q2_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q3_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 45,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2022q3_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2022q4_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 58,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2022q4_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 91,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2023q1_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q2_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 62,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2023q2_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q3_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 55,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2023q3_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2023q4_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 135,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2023q4_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q1_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 72,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2024q1_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q2_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 68,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2024q2_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 87,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2024q3_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2024q4_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 84,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2024q4_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q1_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 21,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2025q1_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q2_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 16,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2025q2_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q3_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 40,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2025q3_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 62,
+      "pertinence_review_count": 9,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2025q4_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2026q1_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 109,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2026q1_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2026q2_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 116,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2026q2_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2026q3_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 111,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2026q3_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_g1_economia_2026q4_20261207",
+      "sources": [
+        "g1_economia"
+      ],
+      "eligible_proven_count": 88,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "g1_economia",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_g1_economia_2026q4_20261207/g1_economia_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 10,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2022q2_20261207_succ_b13_20261208/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2022q3_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 11,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2022q3_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2022q4_20261207_succ_b13_20261208",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 46,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2022q4_20261207_succ_b13_20261208/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2023q1_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 31,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2023q1_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2023q2_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 41,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2023q2_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2023q3_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 43,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2023q3_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2023q4_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 79,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2023q4_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q1_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 47,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2024q1_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q2_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 73,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2024q2_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q3_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 67,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2024q3_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2024q4_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 51,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2024q4_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q1_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 51,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2025q1_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q2_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 47,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2025q2_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q3_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 74,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2025q3_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2025q4_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 66,
+      "pertinence_review_count": 6,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2025q4_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q1_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 68,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2026q1_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q2_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 75,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2026q2_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q3_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 64,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2026q3_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_infomoney_2026q4_20261207",
+      "sources": [
+        "infomoney"
+      ],
+      "eligible_proven_count": 70,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "infomoney",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_infomoney_2026q4_20261207/infomoney_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2022q4_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2022q4_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2023q1_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2023q1_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2023q3_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2023q3_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2023q4_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 11,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2023q4_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2024q2_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2024q2_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2024q3_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2024q3_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2024q4_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2024q4_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2025q4_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2025q4_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2026q2_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2026q2_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_midia_ninja_2026q3_20261207",
+      "sources": [
+        "midia_ninja"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "midia_ninja",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_midia_ninja_2026q3_20261207/midia_ninja_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2022q2_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 10,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2022q2_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2022q3_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 30,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2022q3_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2022q4_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 48,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2022q4_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q1_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 44,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2023q1_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q2_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 35,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2023q2_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q3_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 34,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2023q3_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2023q4_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 89,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2023q4_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q1_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 31,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2024q1_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q2_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 63,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2024q2_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q3_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 87,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2024q3_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2024q4_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 49,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2024q4_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q1_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 42,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2025q1_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q2_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 55,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2025q2_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q3_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 53,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2025q3_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2025q4_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 45,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2025q4_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q1_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 62,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2026q1_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q2_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 57,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2026q2_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q3_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 62,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2026q3_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_money_times_2026q4_20261207",
+      "sources": [
+        "money_times"
+      ],
+      "eligible_proven_count": 46,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "money_times",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_money_times_2026q4_20261207/money_times_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207_succ_b14_20261208",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2022q2_20261207_succ_b14_20261208/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "3e5539d552870ad1dfe47132b278f06e03a021216918ad69b1c7d8cdd9ca3a66",
+          "sidecar_line_count": 17,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207_succ_b14_20261208",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 3,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2022q3_20261207_succ_b14_20261208/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "236c2ec04c9fca7f088cf14168eae0b8dc95b5d8fdeaf6444ca559f3b4ea8aed",
+          "sidecar_line_count": 3,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2022q4_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 11,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2022q4_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "71227e8632f6be971a721971ff94625f33ad018ae58caba30cd73cd699424501",
+          "sidecar_line_count": 11,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2023q1_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 10,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2023q1_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "84138b90a77f98da3038fdc5390367c9d784a96b60839d94da545e50ea298dc8",
+          "sidecar_line_count": 10,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2023q2_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 15,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2023q2_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "0eeb9fd93760eb4d3590907fadca77ecec5690175bc6bdc94405ac60c2bbf221",
+          "sidecar_line_count": 15,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2023q3_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 14,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2023q3_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "aac5de4d224433b856d65aad97c8888a2e54e2612435de669a35f9e05adeeaed",
+          "sidecar_line_count": 14,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2023q4_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 8,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2023q4_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "f189d69e052a0bef131b5c890a02c436a690c82cc7e312c5713774aff5bd16f0",
+          "sidecar_line_count": 8,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q1_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 6,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2024q1_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "aa39e719c7f9f57c0255790b91905b8b1fef4985bef3e936554929a75655a15a",
+          "sidecar_line_count": 6,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q2_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 29,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2024q2_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "479f3e0b820aa969030550d8135e37629760f23637aefd7df476ed68f0825765",
+          "sidecar_line_count": 74,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q3_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 12,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2024q3_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "e80c2b11fc2ad9a16406f5ca4284257b640f92919c81c0982c6b0caa268e98a1",
+          "sidecar_line_count": 12,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2024q4_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 14,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2024q4_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "f90798c2cca8d16c652d2c7141215d7995349f5e458be6e464fe7dd1a573e54d",
+          "sidecar_line_count": 35,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2025q1_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2025q1_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "352644b26d025f34cc4c4771eb848e15a536bd2395ab30c02d5d6fcca94838ab",
+          "sidecar_line_count": 4,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2025q2_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 13,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2025q2_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "2749ff7a4f5411a0477108ff5565854dd9b18f3d33d81d6fac09f9b7243fc152",
+          "sidecar_line_count": 13,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2025q3_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 11,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2025q3_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "80d0bcd56b2b7a889d6425738b31a9fa6faea8e050dfbf9bd44e300391f4eb6a",
+          "sidecar_line_count": 11,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2025q4_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 12,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2025q4_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "3ba35920ce1c088acca771b90a466292a2492bdfd684364ba815d38405042631",
+          "sidecar_line_count": 12,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2026q1_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 19,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2026q1_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "809039cd9da5853040a89685bf8c5126f9e073ae31b494d75fa5cd7fa98a3700",
+          "sidecar_line_count": 19,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2026q2_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 16,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2026q2_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "03f6125b9de3f3ca678372ea447b76db5d29a911a61c6eac01a4592807f1e510",
+          "sidecar_line_count": 45,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2026q3_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2026q3_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "85aad8a0f84b6314e58615311f1bc58fd357f474a4689a9af7eb7ffbae6766e6",
+          "sidecar_line_count": 4,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_sabesp_ri_2026q4_20261207",
+      "sources": [
+        "sabesp_ri"
+      ],
+      "eligible_proven_count": 10,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "sabesp_ri",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_sabesp_ri_2026q4_20261207/sabesp_ri_document_meta.jsonl",
+          "file_sha256": "796ed1e1d0922887c5096f871821b02b745e6553c6010df5b141f901bf1a8f43",
+          "sidecar_line_count": 10,
+          "availability_status": "available"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q2_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 17,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2022q2_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 23,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2022q3_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 48,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2022q4_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 34,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2023q1_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q2_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 5,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2023q2_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q3_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 51,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2023q3_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 89,
+      "pertinence_review_count": 4,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2023q4_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 41,
+      "pertinence_review_count": 2,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2024q1_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q2_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 85,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2024q2_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q3_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 79,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2024q3_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 49,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2024q4_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q1_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 0,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2025q1_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q2_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 3,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2025q2_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q3_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 4,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2025q3_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 37,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2025q4_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q1_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 52,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2026q1_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 48,
+      "pertinence_review_count": 3,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2026q2_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 45,
+      "pertinence_review_count": 6,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2026q3_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_cand_full_recollection_b11_valor_2026q4_20261207",
+      "sources": [
+        "valor"
+      ],
+      "eligible_proven_count": 29,
+      "pertinence_review_count": 1,
+      "sidecars": [
+        {
+          "source": "valor",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_valor_2026q4_20261207/valor_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2022q2_b34_20261209_succ_b36_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2022q2_b34_20261209_succ_b36_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2022q3_b34_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2022q3_b34_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2023q2_b34_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2023q2_b34_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2023q4_b34_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2023q4_b34_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2024q2_b34_20261209_succ_b36_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2024q3_b34_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2024q3_b34_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2024q3_b34_20261209_succ_b36_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2024q3_b34_20261209_succ_b36_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2025q4_b31_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2025q4_b31_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_2026q1_b31_20261209",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 1,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_2026q1_b31_20261209/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    },
+    {
+      "run_id": "wave_complementary_ab_b29_20261209_114200",
+      "sources": [
+        "agencia_brasil"
+      ],
+      "eligible_proven_count": 2,
+      "pertinence_review_count": 0,
+      "sidecars": [
+        {
+          "source": "agencia_brasil",
+          "relative_path": "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_complementary_ab_b29_20261209_114200/agencia_brasil_document_meta.jsonl",
+          "file_sha256": null,
+          "sidecar_line_count": 0,
+          "availability_status": "missing"
+        }
+      ]
+    }
+  ],
+  "sidecar_lines_enumerated": 0,
+  "artifacts": [
+    {
+      "artifact_id": "inventory_b39",
+      "artifact_type": "full_recollection_inventory",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/full_recollection_inventory_b39_20261210_001333.json",
+      "file_sha256": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+      "file_size": 5705320,
+      "record_count": 200,
+      "used_record_count": 5772,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "inventory_summary_b39",
+      "artifact_type": "inventory_summary",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/full_recollection_inventory_summary_b39_20261210_001333.json",
+      "file_sha256": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+      "file_size": 14397,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "coverage_matrix_b39",
+      "artifact_type": "coverage_matrix",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/global_coverage_matrix_b39_recoleta_20261210_001333.json",
+      "file_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+      "file_size": 557107,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "duplicate_groups_b39",
+      "artifact_type": "duplicate_groups",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/candidate_duplicate_groups_b39_20261210.json",
+      "file_sha256": "37ec52bc15acb97440521393ff7d2e082d8b415517a606090ffaa2c36bba1fde",
+      "file_size": 266723,
+      "record_count": null,
+      "used_record_count": null,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    },
+    {
+      "artifact_id": "scientific_candidate_ledger_b43",
+      "artifact_type": "candidate_ledger_reference",
+      "source": null,
+      "campaign_id": "sabesp_expansao_2026",
+      "run_id": null,
+      "relative_reference": "docs/research_trail/scientific_candidate_ledger_b43_20261210_090650.jsonl",
+      "file_sha256": "a12a37fe3a223ff15410a7de2843f02dc8326c35839c5cca58b91441499809b2",
+      "file_size": 4363156,
+      "record_count": null,
+      "used_record_count": 5772,
+      "availability_status": "available",
+      "hash_method": "sha256_file_bytes"
+    }
+  ],
+  "content_sha256": "af680dcd42ae784e4e054437aa9d58d00bcd7ddc3b7524aa81394408a0065d7e",
+  "provenance_validation": {
+    "run_rows_enumerated": 163,
+    "missing_sidecar_paths_count": 124,
+    "missing_sidecar_samples": [
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2022q2_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2023q4_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2024q1_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2024q4_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2025q3_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2025q4_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q1_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q3_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_agencia_publica_2026q4_20261207/agencia_publica_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q2_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q3_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2022q4_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q1_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q2_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q3_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2023q4_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q1_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q2_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q3_20261207/exame_document_meta.jsonl",
+      "outputs/campaigns/sabesp_expansao_2026/scrape/meta/runs/wave_cand_full_recollection_b11_exame_2024q4_20261207/exame_document_meta.jsonl"
+    ],
+    "resolver_alignment": "load_sidecar_indices_for_inventory+default_sidecar_path"
+  }
+}

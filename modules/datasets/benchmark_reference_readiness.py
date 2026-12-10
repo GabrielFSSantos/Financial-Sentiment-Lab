@@ -63,9 +63,22 @@ def build_benchmark_reference_readiness(
         campaign_state["definitive_manifest_present"] = True
         campaign_state["definitive_sample_size"] = len(_load_json_ids(def_path))
     rot_dir = formation / "deliverables/rotulacao_sheets/official_120"
+    label_rows_total = 0
+    label_rows_with_sentiment = 0
     if rot_dir.is_dir():
-        campaign_state["label_files_detected"] = len(list(rot_dir.glob("rotulacao-*.csv")))
-        campaign_state["annotation_rows_present"] = campaign_state["label_files_detected"] > 0
+        import csv
+
+        files = list(rot_dir.glob("rotulacao-*.csv"))
+        campaign_state["label_files_detected"] = len(files)
+        for path in files:
+            with path.open(encoding="utf-8", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    label_rows_total += 1
+                    if str(row.get("sentimento") or row.get("label") or "").strip():
+                        label_rows_with_sentiment += 1
+        campaign_state["annotation_rows_present"] = label_rows_total > 0
+    campaign_state["annotation_rows_counted"] = label_rows_total
+    campaign_state["annotation_rows_with_label"] = label_rows_with_sentiment
     official_csv = PROJECT_ROOT / "data/campaigns/sabesp_mestrado/datasets/releases/corpus_official_v2.csv"
     official_ids = _load_ids_from_csv(official_csv, "id") if official_csv.is_file() else set()
     return {
@@ -98,6 +111,64 @@ def build_benchmark_reference_readiness(
 def _load_json_ids(path: Path) -> set[str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     return {str(x) for x in data.get("news_ids") or data.get("sample") or []}
+
+
+def build_pertinence_review_readiness_b45(
+    pertinence_rows: list[dict[str, Any]],
+    *,
+    stamp: str,
+    include_document_text: bool = False,
+    wave: str = "B45",
+) -> dict[str, Any]:
+    base = build_pertinence_review_readiness_b44(pertinence_rows, stamp=stamp, wave=wave)
+    public_docs = []
+    for row in base.get("documents") or []:
+        slim = {k: v for k, v in row.items() if k not in {"noticia", "body", "frozen_review_text"}}
+        if not include_document_text:
+            slim["title"] = str(slim.get("title") or "")[:240]
+        public_docs.append(slim)
+    base["documents"] = public_docs
+    base["queue"] = public_docs
+    base["public_text_redacted"] = not include_document_text
+    base["schema_version"] = "pertinence_review_readiness_v3"
+    return base
+
+
+def materialize_pertinence_private_instrument(
+    pertinence_rows: list[dict[str, Any]],
+    *,
+    stamp: str,
+    wave: str = "B45",
+) -> dict[str, Any]:
+    """Instrumento privado harness — metadados, sem corpo integral."""
+    enriched = build_pertinence_review_readiness_b44(
+        pertinence_rows, stamp=stamp, wave=wave
+    ).get("documents") or []
+    items = []
+    for idx, row in enumerate(
+        sorted(enriched, key=lambda r: str(r.get("record_id") or "")), start=1
+    ):
+        items.append(
+            {
+                "review_item_id": f"PERT-{idx:04d}",
+                "document_id": row.get("record_id"),
+                "title": str(row.get("title") or "")[:240],
+                "publication_date": row.get("publication_date"),
+                "publication_date_provenance": row.get("publication_date_source"),
+                "source": row.get("source"),
+                "body_sha256": row.get("body_sha256"),
+                "pertinence_reason_code": row.get("pertinence_reason_code") or row.get("review_reason"),
+                "human_review_required": True,
+                "full_text_instrument": "withheld_private_harness",
+            }
+        )
+    return {
+        "schema_version": "pertinence_human_review_instrument_materialized_v1",
+        "wave": wave,
+        "stamp": stamp,
+        "count": len(items),
+        "items": items,
+    }
 
 
 def build_pertinence_review_readiness_b44(

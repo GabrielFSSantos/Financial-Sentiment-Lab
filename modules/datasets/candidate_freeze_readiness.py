@@ -317,5 +317,16 @@ def evaluate_freeze_readiness(
         "v3_evidence_level_counts": v3e_counts,
         "ledger_stats": ledger.get("hash_verification_counts"),
         "accepted_limitations": tech_limitations,
+        "limitations_semantics": {
+            "identified": tech_limitations,
+            "formally_accepted": [
+                lim
+                for lim in tech_limitations
+                if lim in {"ocr_runtime"} and ocr_functional is False
+            ],
+            "pending_advisor_acceptance": [
+                lim for lim in tech_limitations if lim not in {"ocr_runtime"}
+            ],
+        },
         "pending_decisions": ["methodological_unit_policy"] if not methodological_approval else [],
     }

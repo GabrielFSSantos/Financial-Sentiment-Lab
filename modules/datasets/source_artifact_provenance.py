@@ -1,4 +1,4 @@
-"""Proveniência normalizada de artefatos de origem (B.44)."""
+"""Proveniência normalizada de artefatos de origem (B.44+)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+from modules.datasets.annotation_eligibility import frozen_text_sha256
+from modules.datasets.scientific_corpus_views import (
+    load_candidate_documents_from_inventory,
+    load_sidecar_indices_for_inventory,
+)
 from modules.datasets.scripts.run_scientific_consolidation_b41 import (
     _B39_DUP,
     _B39_INV,
@@ -15,6 +20,7 @@ from modules.datasets.scripts.run_scientific_consolidation_b41 import (
     _B39_SUM,
 )
 from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.schema.document_meta import default_sidecar_path
 
 
 def _sha256_file(path: Path) -> str | None:
@@ -108,24 +114,158 @@ def build_source_artifact_provenance(
             used_record_count=5772 if b43_ledger.is_file() else None,
         )
     )
-    sidecar_sample = 0
-    for run_id in sorted(run_ids)[:5]:
-        side_dir = PROJECT_ROOT / "outputs/campaigns" / campaign_id / "runs" / run_id / "sidecars"
-        if side_dir.is_dir():
-            sidecar_sample += len(list(side_dir.glob("*.json")))
-    return {
-        "schema_version": "source_artifact_provenance_v1",
+    run_rows = build_campaign_run_provenance_rows(inv)
+    sidecar_files = sum(int(r.get("sidecar_line_count") or 0) for r in run_rows)
+    payload: dict[str, Any] = {
+        "schema_version": "source_artifact_provenance_v2"
+        if str(wave).startswith("B45")
+        else "source_artifact_provenance_v1",
         "wave": wave,
         "stamp": stamp,
         "inventory_stamp": _B39_STAMP,
         "ledger_reference_stamp": b43_ledger_stamp,
         "ledger_materialized_this_wave": False,
         "distinct_run_ids": len(run_ids),
-        "sidecar_files_sampled": sidecar_sample,
+        "campaign_runs_used": run_rows,
+        "sidecar_lines_enumerated": sidecar_files,
         "artifacts": artifacts,
         "content_sha256": hashlib.sha256(
             json.dumps(artifacts, sort_keys=True, ensure_ascii=False).encode()
         ).hexdigest(),
+    }
+    if str(wave).startswith("B45"):
+        payload["provenance_validation"] = build_provenance_validation_artifact(inv)
+    return payload
+
+
+def _count_jsonl_lines(path: Path) -> int:
+    if not path.is_file():
+        return 0
+    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def build_campaign_run_provenance_rows(inv: dict[str, Any]) -> list[dict[str, Any]]:
+    """Runs efetivamente referenciados no inventário B.39 (sem amostra de 5)."""
+    campaign_id = str(inv.get("campaign_id") or "sabesp_expansao_2026")
+    by_run: dict[str, dict[str, Any]] = {}
+    for job in inv.get("jobs") or []:
+        src = str(job.get("source") or "")
+        site_key = "cvm_ipe" if src == "cvm_ipe" else ("sabesp_ri" if src == "sabesp_ri" else src)
+        for doc in (job.get("dedupe_merge") or {}).get("reconciled_documents") or []:
+            run_id = str(doc.get("run_id") or "").strip()
+            if not run_id:
+                continue
+            row = by_run.setdefault(
+                run_id,
+                {
+                    "run_id": run_id,
+                    "sources": set(),
+                    "eligible_proven_count": 0,
+                    "pertinence_review_count": 0,
+                },
+            )
+            row["sources"].add(src)
+            disp = str(doc.get("terminal_disposition") or "")
+            if disp == "eligible_proven":
+                row["eligible_proven_count"] += 1
+            elif disp == "pertinence_review":
+                row["pertinence_review_count"] += 1
+    rows: list[dict[str, Any]] = []
+    for run_id in sorted(by_run):
+        meta = by_run[run_id]
+        sources = sorted(meta["sources"])
+        sidecars: list[dict[str, Any]] = []
+        for src in sources:
+            site_key = "cvm_ipe" if src == "cvm_ipe" else ("sabesp_ri" if src == "sabesp_ri" else src)
+            path = default_sidecar_path(campaign=campaign_id, site_key=site_key, run_id=run_id)
+            sidecars.append(
+                {
+                    "source": src,
+                    "relative_path": path.relative_to(PROJECT_ROOT).as_posix(),
+                    "file_sha256": _sha256_file(path),
+                    "sidecar_line_count": _count_jsonl_lines(path),
+                    "availability_status": "available" if path.is_file() else "missing",
+                }
+            )
+        rows.append(
+            {
+                "run_id": run_id,
+                "sources": sources,
+                "eligible_proven_count": meta["eligible_proven_count"],
+                "pertinence_review_count": meta["pertinence_review_count"],
+                "sidecars": sidecars,
+            }
+        )
+    return rows
+
+
+def build_provenance_drift_report(
+    inv: dict[str, Any],
+    *,
+    cvm_index: dict[str, list[dict[str, Any]]] | None = None,
+    ri_index: dict[str, dict[str, Any]] | None = None,
+    wave: str = "B45",
+    stamp: str,
+    sample_limit: int = 25,
+) -> dict[str, Any]:
+    if cvm_index is None or ri_index is None:
+        cvm_index, ri_index = load_sidecar_indices_for_inventory(inv)
+    documents = load_candidate_documents_from_inventory(inv, cvm_index=cvm_index, ri_index=ri_index)
+    doc_by_id = {d.record_id: d for d in documents}
+    title_drifts: list[dict[str, Any]] = []
+    metadata_drifts: list[dict[str, Any]] = []
+    frozen_drifts: list[dict[str, Any]] = []
+    for job in inv.get("jobs") or []:
+        for doc in (job.get("dedupe_merge") or {}).get("reconciled_documents") or []:
+            if str(doc.get("terminal_disposition") or "") != "eligible_proven":
+                continue
+            rid = str(doc.get("record_id") or "")
+            cand = doc_by_id.get(rid)
+            if not cand:
+                continue
+            inv_title = str(doc.get("titulo") or doc.get("title") or "").strip()
+            if inv_title and cand.titulo and inv_title != cand.titulo:
+                title_drifts.append(
+                    {"record_id": rid, "inventory_title": inv_title[:120], "resolved_title": cand.titulo[:120]}
+                )
+            inv_pub = str(doc.get("data") or doc.get("publication_date") or "")[:10]
+            cand_pub = str(cand.data or cand.publication_day_view or "")[:10]
+            if inv_pub and cand_pub and inv_pub != cand_pub:
+                metadata_drifts.append({"record_id": rid, "inventory_date": inv_pub, "resolved_date": cand_pub})
+            inv_frozen = doc.get("frozen_text_sha256")
+            if inv_frozen:
+                computed = frozen_text_sha256(cand.titulo, cand.noticia)
+                if computed != inv_frozen:
+                    frozen_drifts.append({"record_id": rid, "inventory_frozen": inv_frozen, "computed_frozen": computed})
+    def _sample(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return items[:sample_limit]
+
+    return {
+        "schema_version": "source_artifact_provenance_drift_v1",
+        "wave": wave,
+        "stamp": stamp,
+        "title_drift_count": len(title_drifts),
+        "metadata_drift_count": len(metadata_drifts),
+        "frozen_text_drift_count": len(frozen_drifts),
+        "title_drift_samples": _sample(title_drifts),
+        "metadata_drift_samples": _sample(metadata_drifts),
+        "frozen_text_drift_samples": _sample(frozen_drifts),
+    }
+
+
+def build_provenance_validation_artifact(inv: dict[str, Any]) -> dict[str, Any]:
+    rows = build_campaign_run_provenance_rows(inv)
+    missing_sidecars = [
+        sc["relative_path"]
+        for row in rows
+        for sc in row.get("sidecars") or []
+        if sc.get("availability_status") != "available"
+    ]
+    return {
+        "run_rows_enumerated": len(rows),
+        "missing_sidecar_paths_count": len(missing_sidecars),
+        "missing_sidecar_samples": missing_sidecars[:20],
+        "resolver_alignment": "load_sidecar_indices_for_inventory+default_sidecar_path",
     }
 
 

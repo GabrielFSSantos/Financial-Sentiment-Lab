@@ -887,6 +887,37 @@ def validate_ac09_recovery(recovery: dict[str, Any]) -> list[Assertion]:
             evidence_reference="institutional_recovery_execution",
         )
     )
+    resolved = int(recovery.get("pdf_resolved_current_bytes_count") or 0)
+    assertions.append(
+        _assertion(
+            cid,
+            "pdf_resolution_current_bytes",
+            expected=">0",
+            observed=str(resolved),
+            status="PASS" if resolved > 0 else "FAIL",
+            severity="blocking",
+            validation_method="institutional_pdf_resolution",
+            evidence_reference="institutional_recovery_diagnostics",
+        )
+    )
+    bad_methods = [
+        d
+        for d in docs
+        if "raw/*.pdf" in str(d.get("pdf_resolution_method") or "")
+        or str(d.get("pdf_resolution_method") or "").startswith("glob")
+    ]
+    assertions.append(
+        _assertion(
+            cid,
+            "no_arbitrary_pdf_glob",
+            expected="0",
+            observed=str(len(bad_methods)),
+            status="PASS" if not bad_methods else "FAIL",
+            severity="blocking",
+            validation_method="pdf_resolution_method",
+            evidence_reference="institutional_recovery_diagnostics",
+        )
+    )
     return assertions
 
 

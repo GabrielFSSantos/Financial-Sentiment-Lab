@@ -1,0 +1,11 @@
+{
+  "schema_version": "source_artifact_provenance_drift_v1",
+  "wave": "B45",
+  "stamp": "20261210_104700",
+  "title_drift_count": 0,
+  "metadata_drift_count": 0,
+  "frozen_text_drift_count": 0,
+  "title_drift_samples": [],
+  "metadata_drift_samples": [],
+  "frozen_text_drift_samples": []
+}
