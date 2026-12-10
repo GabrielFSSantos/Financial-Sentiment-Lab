@@ -1,0 +1,2272 @@
+{
+  "schema_version": "historical_candidate_crosswalk_v2",
+  "wave": "B41",
+  "row_count": 2425,
+  "compatibility_counts": {
+    "exact_identity_exact_text": 833,
+    "exact_identity_body_text_drift": 1438,
+    "historical_only": 154
+  },
+  "population_475_count": 475,
+  "definitive_120_count": 120,
+  "official_v2_count": 576,
+  "official_v2_missing_in_candidate": 15,
+  "population_475_missing_in_candidate": 12,
+  "definitive_120_missing_in_candidate": 3,
+  "strict_count": 1254,
+  "candidate_count": 5772,
+  "rows_sample": [
+    {
+      "historical_id": "g1_economia_00549f5fd6ce",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3222f29fbf39e21044f4ac8e7f43296bb12336a0d7230ec5f3f78889c134446d",
+      "candidate_body_sha256": "3222f29fbf39e21044f4ac8e7f43296bb12336a0d7230ec5f3f78889c134446d",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/12/09/taubate-pode-ter-problemas-no-abastecimento-de-agua-ate-segunda-feira-diz-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0249e4b49280",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4e4e1c5d9f54036d134cc9d082f4dbfed1a42d970ce8ed1fcccbfa6988bbdc0c",
+      "candidate_body_sha256": "4e4e1c5d9f54036d134cc9d082f4dbfed1a42d970ce8ed1fcccbfa6988bbdc0c",
+      "candidate_url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2023/07/08/manutencao-afeta-abastecimento-de-agua-em-itapetininga-neste-domingo.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_02d23a462e30",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2742ff6f597fb1e3d20223545c4b2b6eacad6e8bd141fd44f15b64213ad74cf1",
+      "candidate_body_sha256": "2742ff6f597fb1e3d20223545c4b2b6eacad6e8bd141fd44f15b64213ad74cf1",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/04/10/tragedia-no-litoral-norte-atentado-a-escola-greve-no-metro-cannabis-e-policia-letal-veja-10-momentos-dos-100-dias-do-governo-tarcisio.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0307f6067541",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ffb28ad6c81c5af10e85424d057a74feb339b2fd09eaab725b6ec147ad7b2167",
+      "candidate_body_sha256": "ffb28ad6c81c5af10e85424d057a74feb339b2fd09eaab725b6ec147ad7b2167",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/08/10/vandalismo-e-furto-prejudicam-abastecimento-de-agua-em-adamantina-e-mobilizam-reparos-pela-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_058af5d8456e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6a7ea9e3aba67ee952d3f804920dd40adb97b7090034756bc7aa21d3358114ce",
+      "candidate_body_sha256": "6a7ea9e3aba67ee952d3f804920dd40adb97b7090034756bc7aa21d3358114ce",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/01/31/volume-de-chuva-nas-represas-do-alto-tiete-cai-175percent-em-pouco-mais-de-oito-anos-aponta-levantamento.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_05ab31e37ea0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0d3d9ac23ae970784f0cb064921cd52dd7b3a4b10425f3aa005f864a3a9ab420",
+      "candidate_body_sha256": "60238c9dbc577373e0d43a5b619185e022caf7bc71388f983fc71def587efeec",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/10/03/funcionarios-de-metro-cptm-e-sabesp-decidem-encerrar-greve-as-23h59-desta-terca.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0642bdd7dc81",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8b6dfd7dbe2bc459640ec57b74853fd06cf6cbb615110f1b672ded0fae079641",
+      "candidate_body_sha256": "cb53225adef574c0b45591485f8f5adfec4d8abd30f307205d0163b17e94f058",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/06/05/moradores-de-suzano-cobram-conclusao-de-obra-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_091fb1eb60fd",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3c29f88644f18f5dd3abd1777aac706081b279978e9b81fafb5fa4945785ec8d",
+      "candidate_body_sha256": "3c29f88644f18f5dd3abd1777aac706081b279978e9b81fafb5fa4945785ec8d",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/08/12/furto-de-fiacao-eletrica-em-reservacao-da-sabesp-prejudica-fornecimento-de-agua-em-bairros-de-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_099d15133279",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b1a365246bab25a2680311fc89ac1e4cbcd3093fbfc56b550daca744123df4e2",
+      "candidate_body_sha256": "b1a365246bab25a2680311fc89ac1e4cbcd3093fbfc56b550daca744123df4e2",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/07/05/sabesp-vai-a-justica-contra-prefeitura-por-divida-de-quase-r-1-milhao-de-hospital-e-unidade-de-saude-em-sao-sebastiao-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0c65cd10b876",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "eae9c4d3a7c4a183103f223fa45b2f7a7e17d99df0f6c5a9cea03f54bf826820",
+      "candidate_body_sha256": "eae9c4d3a7c4a183103f223fa45b2f7a7e17d99df0f6c5a9cea03f54bf826820",
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2024/01/05/moradores-das-regioes-de-jundiai-e-itapetininga-podem-renegociar-dividas-com-a-sabesp-durante-mutirao.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_13c4caddd272",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "443f626ce746f031e97b82acba2499228e2d3f98598309355496f92407a4e106",
+      "candidate_body_sha256": "443f626ce746f031e97b82acba2499228e2d3f98598309355496f92407a4e106",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/12/09/sabesp-vai-ser-grande-privatizacao-do-estado-diz-tarcisio-de-freitas.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_142d470f4bd7",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "796d09f69adb7b05c45249c8fcd79020ebfbca6b034f929ea12acb0d11cb9adc",
+      "candidate_body_sha256": "796d09f69adb7b05c45249c8fcd79020ebfbca6b034f929ea12acb0d11cb9adc",
+      "candidate_url": "https://g1.globo.com/sp/bauru-marilia/especial-publicitario/prefeitura-de-tupa/tupa-e-minha-cidade/noticia/2024/03/26/alunos-da-rede-publica-participaram-de-atividades-de-educacao-ambiental.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1538f11fd5a8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "84f9ee139491eb46fd9ffed47fb8f147f3148a3df4a25f6ff7abcdeef3f36438",
+      "candidate_body_sha256": "84f9ee139491eb46fd9ffed47fb8f147f3148a3df4a25f6ff7abcdeef3f36438",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/02/17/pista-de-avenida-da-zona-oeste-de-sp-em-que-cratera-se-abriu-e-liberada-nesta-sexta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_153ae2660aaa",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c98dcf1844677435680348290734ff557660ddbcda1c461d85fc793e0a143619",
+      "candidate_body_sha256": "c98dcf1844677435680348290734ff557660ddbcda1c461d85fc793e0a143619",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/12/15/manutencao-emergencial-da-sabesp-pode-afetar-o-abastecimento-de-agua-em-santos-e-sao-vicente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_166d08e383f5",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f5617698978b919112ead62ddf0ba9b77b53c76d5a57e98f76df6fe9d44aec30",
+      "candidate_body_sha256": "98e281bf644ab213191be67962b6c77b58c60a66974cd7c81fe4906003d361a2",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/10/privatizacao-da-sabesp-comeca-a-ser-discutida-em-audiencias-publicas-na-camara-de-sp-a-partir-de-segunda.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_178d773f6082",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ce8db70f84113e715ce9c6fbf1e70e9ee6d36b76b793cce409f97ebca1fe1e00",
+      "candidate_body_sha256": "a0e85d470d6cdf8b51a073428ea18b4c97f0b1531cf3455ecd609de88271f080",
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2024/03/05/privatizacao-da-sabesp-veja-como-participar-de-audiencia-publica-em-franca-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_18374e32d60d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "dd32c84b4f96673eb4389c7c42dbb6dcc5d69abcb2740c5eb83336ef7a0f6fed",
+      "candidate_body_sha256": "dd32c84b4f96673eb4389c7c42dbb6dcc5d69abcb2740c5eb83336ef7a0f6fed",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/01/19/obras-danificam-tubulacao-e-vazamento-afeta-abastecimento-de-agua-em-sao-jose.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_18d0ef6fac28",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d8247ed64d82b43bba59ce4288ea0ea854f22931e68766b77258c6ee60aeba4c",
+      "candidate_body_sha256": "d8247ed64d82b43bba59ce4288ea0ea854f22931e68766b77258c6ee60aeba4c",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/28/tce-pede-informacoes-sobre-nomeacao-de-procuradora-para-conselho-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_19fd25dd0a11",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "993b0223c10c2e6b9bbd4df2d947785b0d7aee5f46e834aefce6634b6afb196f",
+      "candidate_body_sha256": "d0987d8080e99afed393193283ddc2865722792988198fade708d0b1e27d52eb",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/09/01/cantareira-fecha-agosto-com-o-menor-nivel-dos-ultimos-sete-anos-para-o-periodo-e-continua-em-estado-de-alerta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1cba12605019",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7ad07cbb09469c1458e6d443cc403286bb82fce1ce51409783b020064c82c16f",
+      "candidate_body_sha256": "7ad07cbb09469c1458e6d443cc403286bb82fce1ce51409783b020064c82c16f",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/11/30/ministerio-publico-investiga-falhas-no-fornecimento-de-agua-em-guaruja-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1e438c518f87",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7f1f96608573fd3f72c52cbb5b16dce81f35aa98531c8019583acd8dd17dcd75",
+      "candidate_body_sha256": "7f1f96608573fd3f72c52cbb5b16dce81f35aa98531c8019583acd8dd17dcd75",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/04/06/justica-decreta-multa-diaria-para-sabesp-ate-que-fornecimento-de-agua-seja-restabelecido-em-guararema.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_1e6fd1ccfe10",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e784d590d437da7ecc1f18692198692634cbc9a3e0b883c479f289d113224ad9",
+      "candidate_body_sha256": "e784d590d437da7ecc1f18692198692634cbc9a3e0b883c479f289d113224ad9",
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2022/06/21/apos-9-anos-de-espera-sabesp-inaugura-estacao-que-deve-dobrar-abastecimento-de-agua-em-franca-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_206013d2c395",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "18dbf98896117ee81d04f4fd0f1ac58781d04337bf4bd43966bf0be98651b257",
+      "candidate_body_sha256": "18dbf98896117ee81d04f4fd0f1ac58781d04337bf4bd43966bf0be98651b257",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/29/funcionario-terceirizado-da-sabesp-morre-durante-reparo-de-encanamento-na-grande-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_227b6e2b0dd4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7a6905c6440c25da80634536d0e708ce074464b14a5d4c1d5aa53b5873813c12",
+      "candidate_body_sha256": "7a6905c6440c25da80634536d0e708ce074464b14a5d4c1d5aa53b5873813c12",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/01/30/manutencao-da-sabesp-pode-afetar-o-abastecimento-de-agua-em-bertioga-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_22d6cdbab62a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e9f22c6bb64f1e677e318648bb98a2b9f64a368b93a53aaf222f8eb779d35446",
+      "candidate_body_sha256": "85baff91dcefa788f1578fb7dc6186184d891ac3332a92c43d2bf892af770650",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/04/10/datafolha-53percent-dos-paulistas-sao-contra-privatizacao-da-sabesp-40percent-a-favor.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_231597d86cc4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "814731f73e4223954e3a5b40502b4b61c074c0a44a49cb455a04a590234e16c9",
+      "candidate_body_sha256": "814731f73e4223954e3a5b40502b4b61c074c0a44a49cb455a04a590234e16c9",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/08/19/manutencao-no-sistema-cantareira-pode-provocar-falta-de-agua-na-capital-e-em-outras-7-cidades-da-grande-sp-no-final-de-semana.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_24b27e5a9098",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "bd5a5f4a5826c0b640ba98ea0798aab7ad77171658fb42acf4734cb3aa196985",
+      "candidate_body_sha256": "bd5a5f4a5826c0b640ba98ea0798aab7ad77171658fb42acf4734cb3aa196985",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/11/03/moradores-de-ocupacao-protestam-no-centro-de-sp-apos-sabesp-suspender-agua-de-predio-em-que-vivem-av-sao-joao-foi-bloqueada.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_24ca66ed3168",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e5732e27e76e45e9a2e68c91dcd6c973c1ddc3dea48409360041b0c2e00e67d9",
+      "candidate_body_sha256": "ed43742da53cb03e64605085fa05b521d8e8305fb045f88265f17aa479d4ce8f",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/01/22/sabesp-prorroga-mutirao-de-negociacao-de-dividas-de-clientes-inadimplentes-em-37-cidades-da-regiao-de-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_271cd71d17be",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "16a845a0781651f89a3b19e1359bea5cc1e7c0e2f4a80425fe11a1a34771ea48",
+      "candidate_body_sha256": "16a845a0781651f89a3b19e1359bea5cc1e7c0e2f4a80425fe11a1a34771ea48",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/11/23/furto-em-instalacao-da-sabesp-afeta-abastecimento-de-agua-em-pindamonhangaba.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_275003174d7d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "616781b2e581355ef25af632da3a72768ace26e07ab770c18264e207c9642185",
+      "candidate_body_sha256": "e73551795ab16e1dbff0655153816b7f81f6c4b47954046f09c021f87eddef91",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/06/23/sabesp-utiliza-explosivos-para-implantar-coletor-de-esgoto-e-causa-transtornos-a-moradores-do-capao-redondo-na-zona-sul-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_27e9e6c4fd92",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "277322f6cea8d3e5fc7aa9ada94ed31a852acf1a02f8e032bc9d6c7d3bf3db72",
+      "candidate_body_sha256": "96ae7b056f70744fbd697835880e8d835fb43cc977bac60bacfa2746a3f32ffd",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/25/acidente-em-obra-da-linha-6-laranja-do-metro-que-abriu-cratera-na-marginal-tiete-ha-quase-1-ano-segue-sem-explicacao-oficial.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_292962c43286",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c3b540097068990160be57ec24065d3c736528abd313e2911e700b6e8acd76a0",
+      "candidate_body_sha256": "c3b540097068990160be57ec24065d3c736528abd313e2911e700b6e8acd76a0",
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/eleicoes/2022/noticia/2022/09/21/tarcisio-de-freitas-participa-de-entrevista-ao-vivo-no-tem-noticias.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2a52ef07ef9a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "10c1b3da6a502d0044390b27f5aee569b6182782bff0609e610511581b54f267",
+      "candidate_body_sha256": "4455f939c29e63c8be632fb6b31982279ea05aadd4d92f18b39662bc8213763f",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/12/a-gente-nao-vai-fazer-nada-sem-baixar-tarifa-diz-secretaria-de-infraestrutura-do-governo-de-sp-sobre-a-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2c6ad4634ce2",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b6f55af5a252f0d7bc88edb44ef64f3cf5632ded9b1d8016add47d031fdb7494",
+      "candidate_body_sha256": "7462dc69db62b2660e6da2deb4244ceb7a5ad70d64d2d8e6c5b3092517c4bbca",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/12/28/bertioga-tera-atendimento-movel-da-sabesp-na-segunda-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2da918a10dfd",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "420bd51385a4c3431c65fc58e39bd2d9fcabea91585c5fdaa0d0d94c9830b262",
+      "candidate_body_sha256": "e300c9de82a4dd3656bedf43465abad37e143ec6c38b29d5310f28c81aca0022",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/10/06/sabesp-realiza-manutencao-no-sistema-de-abastecimento-de-agua-na-vila-sao-jorge-em-sao-vicente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2e4dac4f01f3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "793d4440f835da2ed2a7ee653a5ff28e1c2360ea3c1ff186f02290ad6389070e",
+      "candidate_body_sha256": "793d4440f835da2ed2a7ee653a5ff28e1c2360ea3c1ff186f02290ad6389070e",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/12/16/sabesp-realiza-plantao-de-negociacao-de-dividas-neste-sabado-na-praca-nove-de-julho-em-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3108b8fc2906",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b728bc2bbfb1f3dbba2a5ad0b23589528ee291edbd01e7ea55cfc81a229e1bad",
+      "candidate_body_sha256": "b728bc2bbfb1f3dbba2a5ad0b23589528ee291edbd01e7ea55cfc81a229e1bad",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/02/22/abastecimento-de-agua-e-restabelecido-em-sao-sebastiao-diz-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_316bc75c9928",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c59f94f59c8048ff1ba2e0bbbc5dbb17276065195db65e4031a16ea706cdfe6f",
+      "candidate_body_sha256": "08444fbec04da20fbd602b98e87aebe8da9adf41c5a7691993241b84f4be713a",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/17/jardim-dulce-em-guararema-recebe-van-de-atendimento-da-sabesp-a-partir-desta-quinta-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3212e0bdcd79",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d17a04a68e24246be78f10e9a83828ae26eb1a7723654fcd7c0bd58842e63452",
+      "candidate_body_sha256": "d17a04a68e24246be78f10e9a83828ae26eb1a7723654fcd7c0bd58842e63452",
+      "candidate_url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2023/05/10/conta-de-agua-aumenta-956percent-em-sao-joao-da-boa-vista-e-mais-5-cidades-atendidas-pela-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_36914e5e3ce3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b1f44ae36e93c3d5c4eddf9e1696e1484c4e87aff0d69809c085051f0e6f99a5",
+      "candidate_body_sha256": "b1f44ae36e93c3d5c4eddf9e1696e1484c4e87aff0d69809c085051f0e6f99a5",
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2023/07/31/regiao-de-jundiai-recebe-mutirao-para-renegociacao-de-dividas-com-a-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_376dc520c815",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "05746b96df721d7067e9bfefea5fc775158d894e980ae13128ab5b526de55f1a",
+      "candidate_body_sha256": "05746b96df721d7067e9bfefea5fc775158d894e980ae13128ab5b526de55f1a",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/10/17/criminosos-rendem-funcionarios-da-sabesp-e-roubam-2-toneladas-de-cabos-em-braganca-paulista.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_393b88c1cae1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "83ef4403393741159ea8bfe88d789354c3fb2dd65ef4e545a6d13580c877d2b3",
+      "candidate_body_sha256": "83ef4403393741159ea8bfe88d789354c3fb2dd65ef4e545a6d13580c877d2b3",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/09/15/vandalismo-e-tentativa-de-furto-de-equipamentos-da-sabesp-deixa-moradores-sem-agua-na-zona-sul-de-sao-jose.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_39fd22bafb0f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0df8ffe493ab3c0ca8fbe897b368666085a1c35f93b40e342e33b12b5abbb87d",
+      "candidate_body_sha256": "05b7d4b4c9c4be39472986b1d700a1d9c1ae6dc38735939501eb45aef31f3fd2",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2022/noticia/2022/10/28/tarcisio-e-haddad-debatem-salario-minimo-e-outros-temas-nacionais-e-trocam-acusacoes-sobre-a-cracolandia-e-o-tiroteio-em-paraisopolis.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3b1187b40faa",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2bde9b5bd08bc01c318541b421416bffaa02c9a8b494ba4935f468f50ae583a9",
+      "candidate_body_sha256": "2bde9b5bd08bc01c318541b421416bffaa02c9a8b494ba4935f468f50ae583a9",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/05/02/rompimento-de-tubulacao-abre-cratera-e-provoca-alagamento-na-marginal-pinheiros-em-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3b48bbd9b130",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2a745589c67a5b949ae58eb4b8b10ea624823b8474fe3538c2ea0acc3a3e96ea",
+      "candidate_body_sha256": "642ca45efede774db49834fd30b60eed620835d1bb218ce96c9b6d471c50046b",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/03/05/deputado-de-sp-aciona-justica-e-pede-suspensao-imediata-de-lei-que-autoriza-privatizacao-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3cb4e1a40f90",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "099e7b135765e691c65ee79132403bdae979976fb3750641e46e240a3267d347",
+      "candidate_body_sha256": "099e7b135765e691c65ee79132403bdae979976fb3750641e46e240a3267d347",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/09/01/presidente-da-camara-de-sp-acredita-que-cassacao-de-cristofaro-em-caso-de-racismo-deve-ser-aprovada-pelos-vereadores-no-dia-19.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3e16b1a50221",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "42dbebfbdebf78741f7d15ef5b1fff83c6518efad5fb9ed08d7c8c4a9f380747",
+      "candidate_body_sha256": "7854c953492f2150da5a0723bb5fbc5e64c0adf6508e926ddd3dd337371185fe",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/09/uniao-brasil-substitui-deputado-que-se-manifestou-contra-a-privatizacao-da-sabesp-camara-discute-tema.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_401115c539e8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d094edd2e278439abe0da3577e7909bf226a3898227de7f5f1c4ad221ee4ea02",
+      "candidate_body_sha256": "496f972ccaa13f479b8a57d26f685cc4c58be3287a312014a09ee8bcbf18db83",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/08/20/unidade-movel-da-sabesp-presta-atendimento-em-poa-nesta-terca-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_449eb9e21695",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d3440c7689222e415b7cb83d3004c93334dbb0c31a4f81db4dc308542c9ad620",
+      "candidate_body_sha256": "4a75be5abf5bb99a1d24165f82c667cac8bffe019d48e7a7a34bdbca624fee7c",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/17/audiencia-publica-pela-privatizacao-da-sabesp-gera-protestos-e-tumulto-na-camara-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_481ce2b262bf",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_exact_text",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2edd909ec47d2217c4f2fc3e3d6767b76ed50f0ec9ef4f2c4e603ee1d09acb37",
+      "candidate_body_sha256": "2edd909ec47d2217c4f2fc3e3d6767b76ed50f0ec9ef4f2c4e603ee1d09acb37",
+      "candidate_url": "https://g1.globo.com/especial-publicitario/sabesp/noticia/2022/12/23/tres-milhoes-de-pessoas-sao-beneficiadas-com-trabalho-de-saneamento-basico-do-programa-novo-rio-pinheiros.ghtml"
+    }
+  ],
+  "non_exact_rows": [
+    {
+      "historical_id": "g1_economia_05ab31e37ea0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0d3d9ac23ae970784f0cb064921cd52dd7b3a4b10425f3aa005f864a3a9ab420",
+      "candidate_body_sha256": "60238c9dbc577373e0d43a5b619185e022caf7bc71388f983fc71def587efeec",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/10/03/funcionarios-de-metro-cptm-e-sabesp-decidem-encerrar-greve-as-23h59-desta-terca.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_0642bdd7dc81",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8b6dfd7dbe2bc459640ec57b74853fd06cf6cbb615110f1b672ded0fae079641",
+      "candidate_body_sha256": "cb53225adef574c0b45591485f8f5adfec4d8abd30f307205d0163b17e94f058",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/06/05/moradores-de-suzano-cobram-conclusao-de-obra-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_166d08e383f5",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f5617698978b919112ead62ddf0ba9b77b53c76d5a57e98f76df6fe9d44aec30",
+      "candidate_body_sha256": "98e281bf644ab213191be67962b6c77b58c60a66974cd7c81fe4906003d361a2",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/10/privatizacao-da-sabesp-comeca-a-ser-discutida-em-audiencias-publicas-na-camara-de-sp-a-partir-de-segunda.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_178d773f6082",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ce8db70f84113e715ce9c6fbf1e70e9ee6d36b76b793cce409f97ebca1fe1e00",
+      "candidate_body_sha256": "a0e85d470d6cdf8b51a073428ea18b4c97f0b1531cf3455ecd609de88271f080",
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2024/03/05/privatizacao-da-sabesp-veja-como-participar-de-audiencia-publica-em-franca-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_19fd25dd0a11",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "993b0223c10c2e6b9bbd4df2d947785b0d7aee5f46e834aefce6634b6afb196f",
+      "candidate_body_sha256": "d0987d8080e99afed393193283ddc2865722792988198fade708d0b1e27d52eb",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/09/01/cantareira-fecha-agosto-com-o-menor-nivel-dos-ultimos-sete-anos-para-o-periodo-e-continua-em-estado-de-alerta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_22d6cdbab62a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e9f22c6bb64f1e677e318648bb98a2b9f64a368b93a53aaf222f8eb779d35446",
+      "candidate_body_sha256": "85baff91dcefa788f1578fb7dc6186184d891ac3332a92c43d2bf892af770650",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/04/10/datafolha-53percent-dos-paulistas-sao-contra-privatizacao-da-sabesp-40percent-a-favor.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_24ca66ed3168",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e5732e27e76e45e9a2e68c91dcd6c973c1ddc3dea48409360041b0c2e00e67d9",
+      "candidate_body_sha256": "ed43742da53cb03e64605085fa05b521d8e8305fb045f88265f17aa479d4ce8f",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/01/22/sabesp-prorroga-mutirao-de-negociacao-de-dividas-de-clientes-inadimplentes-em-37-cidades-da-regiao-de-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_275003174d7d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "616781b2e581355ef25af632da3a72768ace26e07ab770c18264e207c9642185",
+      "candidate_body_sha256": "e73551795ab16e1dbff0655153816b7f81f6c4b47954046f09c021f87eddef91",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/06/23/sabesp-utiliza-explosivos-para-implantar-coletor-de-esgoto-e-causa-transtornos-a-moradores-do-capao-redondo-na-zona-sul-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_27e9e6c4fd92",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "277322f6cea8d3e5fc7aa9ada94ed31a852acf1a02f8e032bc9d6c7d3bf3db72",
+      "candidate_body_sha256": "96ae7b056f70744fbd697835880e8d835fb43cc977bac60bacfa2746a3f32ffd",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/25/acidente-em-obra-da-linha-6-laranja-do-metro-que-abriu-cratera-na-marginal-tiete-ha-quase-1-ano-segue-sem-explicacao-oficial.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2a52ef07ef9a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "10c1b3da6a502d0044390b27f5aee569b6182782bff0609e610511581b54f267",
+      "candidate_body_sha256": "4455f939c29e63c8be632fb6b31982279ea05aadd4d92f18b39662bc8213763f",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/12/a-gente-nao-vai-fazer-nada-sem-baixar-tarifa-diz-secretaria-de-infraestrutura-do-governo-de-sp-sobre-a-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2c6ad4634ce2",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b6f55af5a252f0d7bc88edb44ef64f3cf5632ded9b1d8016add47d031fdb7494",
+      "candidate_body_sha256": "7462dc69db62b2660e6da2deb4244ceb7a5ad70d64d2d8e6c5b3092517c4bbca",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/12/28/bertioga-tera-atendimento-movel-da-sabesp-na-segunda-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_2da918a10dfd",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "420bd51385a4c3431c65fc58e39bd2d9fcabea91585c5fdaa0d0d94c9830b262",
+      "candidate_body_sha256": "e300c9de82a4dd3656bedf43465abad37e143ec6c38b29d5310f28c81aca0022",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/10/06/sabesp-realiza-manutencao-no-sistema-de-abastecimento-de-agua-na-vila-sao-jorge-em-sao-vicente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_316bc75c9928",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c59f94f59c8048ff1ba2e0bbbc5dbb17276065195db65e4031a16ea706cdfe6f",
+      "candidate_body_sha256": "08444fbec04da20fbd602b98e87aebe8da9adf41c5a7691993241b84f4be713a",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/05/17/jardim-dulce-em-guararema-recebe-van-de-atendimento-da-sabesp-a-partir-desta-quinta-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_39fd22bafb0f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0df8ffe493ab3c0ca8fbe897b368666085a1c35f93b40e342e33b12b5abbb87d",
+      "candidate_body_sha256": "05b7d4b4c9c4be39472986b1d700a1d9c1ae6dc38735939501eb45aef31f3fd2",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2022/noticia/2022/10/28/tarcisio-e-haddad-debatem-salario-minimo-e-outros-temas-nacionais-e-trocam-acusacoes-sobre-a-cracolandia-e-o-tiroteio-em-paraisopolis.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3b48bbd9b130",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2a745589c67a5b949ae58eb4b8b10ea624823b8474fe3538c2ea0acc3a3e96ea",
+      "candidate_body_sha256": "642ca45efede774db49834fd30b60eed620835d1bb218ce96c9b6d471c50046b",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/03/05/deputado-de-sp-aciona-justica-e-pede-suspensao-imediata-de-lei-que-autoriza-privatizacao-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_3e16b1a50221",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "42dbebfbdebf78741f7d15ef5b1fff83c6518efad5fb9ed08d7c8c4a9f380747",
+      "candidate_body_sha256": "7854c953492f2150da5a0723bb5fbc5e64c0adf6508e926ddd3dd337371185fe",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/09/uniao-brasil-substitui-deputado-que-se-manifestou-contra-a-privatizacao-da-sabesp-camara-discute-tema.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_401115c539e8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d094edd2e278439abe0da3577e7909bf226a3898227de7f5f1c4ad221ee4ea02",
+      "candidate_body_sha256": "496f972ccaa13f479b8a57d26f685cc4c58be3287a312014a09ee8bcbf18db83",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/08/20/unidade-movel-da-sabesp-presta-atendimento-em-poa-nesta-terca-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_449eb9e21695",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d3440c7689222e415b7cb83d3004c93334dbb0c31a4f81db4dc308542c9ad620",
+      "candidate_body_sha256": "4a75be5abf5bb99a1d24165f82c667cac8bffe019d48e7a7a34bdbca624fee7c",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/17/audiencia-publica-pela-privatizacao-da-sabesp-gera-protestos-e-tumulto-na-camara-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_4c30083e1773",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "cee7075d181cc9dc89f62aadb6a5cd1b15ce3c63bc22b265f2087821a6b56e4d",
+      "candidate_body_sha256": "4e6e1a1db68067da61c6e56be60c06675b2f847978cab8978f726590df41f31a",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/01/02/tarcisio-volta-a-prometer-reducao-na-conta-de-agua-com-privatizacao-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_4d5a36ca17b6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "52b3da671a2a65fd73a36e71a9e173dd7ddec51861d0b4393b309a83356a155e",
+      "candidate_body_sha256": "b8ac7ed7807b9df828f170c4e48fceacd0b075addf8db007c17e627e666e09a9",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2022/11/29/muro-de-escola-desaba-apos-tempestade-em-itaquaquecetuba-veja-balanco-das-chuvas-em-outras-cidades.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_4fee6e493dbe",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e51971a789f4be39fc2fcb3f91c0e84b072650a9e32f09767e4b956e13716ae4",
+      "candidate_body_sha256": "de6b66d0050a125691aa9c99035052f9167e262f23e619fb70247e8baca6f34b",
+      "candidate_url": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2024/03/05/com-privatizacao-da-sabesp-franca-deve-receber-r-3858-milhoes-em-investimentos-ate-2029-diz-semil.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_505f328440a8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b7159e62cf81e74207fb834a5eb85a4a46048b70d68032acd4ac87a00f58dc62",
+      "candidate_body_sha256": "9579adce7e340e0941f2e72561ff56e8c20f7718de13fa6f4f249fc348a98575",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/09/02/agencia-movel-da-sabesp-atende-na-baixada-santista-em-setembro-confira-programacao.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_52084d722f88",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2a99083d64c662158e97dc83a374762e689800946bf0fac3c5aeaaba36dafd5a",
+      "candidate_body_sha256": "09fad36a2d7b63ddbbc71aefa062b6aeec3183cb0f119cd8b1c4b48969d8d64d",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/04/01/sabesp-vai-analisar-rede-de-esgoto-em-areas-proximas-a-rua-goias-em-santos-sp-para-evitar-novas-crateras.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_53ef0757ffdb",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "03b6ef864ce0f20a4008b7d1907b6c6e4b3ceda91d225528127f626c9b0e50ab",
+      "candidate_body_sha256": "e6ccd255cb35e2039d4fee9c5c88943d41e5f5bc2186cd4c165e48351eac8ad9",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/02/15/tarcisio-abre-consulta-publica-para-privatizacao-da-sabesp-previsao-e-de-investir-r-68-bilhoes-ate-2029.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_5a9c109f84c2",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "be9830e4ac322bf59a6e2610b6e56babcc017f4bd44ad8e4d1f4a343ac1ebefa",
+      "candidate_body_sha256": "bdd0929ad3ec991fba9f3ae676d120d307c7c05040779663920626982fd9b8ca",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/05/22/agencia-movel-da-sabesp-realiza-atendimento-em-itanhaem-sp-a-partir-desta-segunda-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_5aa0681f9cb1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7715f35418ba743bfd2a06b7ae98a533df4c26d4caafc569642e043b3b1fc1f9",
+      "candidate_body_sha256": "fb691d10f37e7297522f16197c619f9c8ade86083218a661fcfa97aa92b6ebd8",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2024/03/23/avenida-de-sao-jose-dos-campos-e-interditada-para-obras-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_8860e122ffc6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "92954cd3b584db7c2f0c53adfb3c793e66a3f548583d7d48d26b83952ef89135",
+      "candidate_body_sha256": "8be221aec544c10565ec5313168ae693bed07b0309352431ebc7ff072b58e7d4",
+      "candidate_url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2022/05/03/inauguracao-de-call-center-oferece-mais-de-500-vagas-em-itapetininga-veja-como-se-candidatar.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_88e2abd66d83",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6e6a3eff9d2e11005b63b30d6a9dcbb97fc4285ed139152f2722a591b7642a9c",
+      "candidate_body_sha256": "8805dcf5edfc21df3b5e42e3a0f96802305d72c5c63887d8140fcd2210d66e73",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2022/09/01/volume-de-chuva-em-agosto-deste-ano-no-sistema-alto-tiete-e-436percent-maior-do-que-no-mesmo-mes-de-2021-aponta-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_8987f8cc7cb1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "de7a00e5ec50857f1ece5f84e5ded76f74381c1f4a67737d0b74c78144857e09",
+      "candidate_body_sha256": "9565b5746cce013ca816e43987a7d01aaf107d09db812db1afb52ce35071bcf0",
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/eleicoes/2022/noticia/2022/10/13/eleicoes-2022-fernando-haddad-participa-de-entrevista-no-tem-noticias.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_8cf96e3fd16c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d92ba2ff07bf7e57aa63d9fea58e12443bcdc117239a4ac855600e9d4e0f80df",
+      "candidate_body_sha256": "513e291e6a3d83a416d07d885f764ffcbaf5c2ca4ba0890e522e8a2857a803e4",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/11/16/audiencia-publica-sobre-privatizacao-da-sabesp-e-marcada-por-tumulto-e-protesto-na-alesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_91c79024c5fb",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e5dba04ed315186a48b9fafa6a75f2ba50f5e4ecb4595b4dd3974ef2135698f7",
+      "candidate_body_sha256": "77b4da4a6da29b9538a86171a0b6f14b20374e716180cb01fd0df9ae854c804c",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/01/02/apos-1a-reuniao-tarcisio-confirma-que-vai-sancionar-aumento-de-salario-dele-e-de-secretarios-e-que-pretende-privatizar-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_96578e1f2799",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "85652930dfceec364dd7b4233498462951ae59637134b4c45b1d6e1f1abfface",
+      "candidate_body_sha256": "0e5c22d0efd871ce96457bf2429112ea058760fb95809e92a5336d8ec41e2276",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2023/04/27/seis-homens-sao-presos-por-furto-de-fios-de-cobre-em-estacao-da-sabesp-em-tremembe.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_991d91fad15d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ecfecf0078a5f520889cbe5a01c6e6961585902e9c17aefadeae90988f674fc4",
+      "candidate_body_sha256": "6b664910143277e44d77c91f86b38d03616a55a6a2b1486742845d862205006b",
+      "candidate_url": "https://g1.globo.com/economia/noticia/2023/08/01/privatizacao-da-sabesp-sera-por-follow-on-com-investidor-de-referencia-diz-tarcisio.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_9eb40c193db9",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "138b0668236ddba57b61948f3fd3798bf6d4db8348cfe28ef3374691da724db5",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_9ecb6e0bc08b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "eeeca0ff31ece3294c7d309c81f9c7fd4919cf0c80ea0d2eed90d19c4c904053",
+      "candidate_body_sha256": "646ac64055ac16f9c36ed3c8878199d02c9733f2009ed6079139b1f94f31c0b3",
+      "candidate_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2023/07/25/sabesp-faz-manutencao-emergencial-para-conter-vazamento-de-agua-em-avenida-de-sao-roque.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_a465711332b0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4c73bb51c43d3b69ab6b374a507d075fcf4ccd21cda6beb128f0139d0bf21b29",
+      "candidate_body_sha256": "691baa08d5ce9597f8c4fb1062c075602c06dfdd7dd74111649668401eb4e459",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/02/14/por-risco-de-desabamento-subprefeitura-notifica-posto-de-combustiveis-e-interdita-bar-em-avenida-da-zona-oeste-em-que-cratera-se-abriu.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_a9cd6c5e8d4c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b1fdbac0795475fa13504c6f327147971d7cdf36548611afe3601f0f30932093",
+      "candidate_body_sha256": "402ffcd37ecd561c14c873ec096b44a355e3247aee501fecdac4b5356118780d",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2022/07/22/sabesp-repara-canalizacao-que-despejava-esgoto-a-ceu-aberto-em-parque-ecologico-em-presidente-prudente.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ae1447019cd4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "322e5bc76700109bf1a6b56241f7b19b683241362dcf1ca518c5ca2105df35e4",
+      "candidate_body_sha256": "50ffb79e5ae6fcfccbe4b138d7a8cd84bc7394c3b78606fc5fd8d9d876e69c6d",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2022/noticia/2022/10/24/haddad-diz-que-tratamento-de-usuarios-de-drogas-vai-da-reducao-de-danos-a-internacao-promete-bilhete-unico-metropolitano-e-quer-preservar-patrimonio-historico.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b20b2c83a8cb",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "09f457119fe030fc5b8fabf3fd6e752001b13c423c17b8c0305a704ee435c801",
+      "candidate_body_sha256": "e62cec3087ccb8bfee58c86a7f7849d3decead24f4ccfeed90b1b091c122d887",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/10/04/em-reuniao-com-kassab-tcm-apresenta-cinco-pontos-de-preocupacao-com-privatizacao-da-sabesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b37a5eedfc8d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b0cc407cb2c473d2950128ab5ec8fecbe7d4716254b67811db53cf4255274a3d",
+      "candidate_body_sha256": "c1caa2992208a38d4e3f40d0b29618f34f2bec44e353377b19e76a0745b9f88a",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2023/12/06/privatizacao-da-sabesp-e-aprovada-na-alesp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b3befa8f0d9e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f739178dd5de0bdd5572c9b7d287fa35e83c04fc9bfc7889d5b6b06783595866",
+      "candidate_body_sha256": "2f1382570af97762f04254114645878b952586d8ec49fb2647885cde1098d25b",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/06/05/trecho-da-avenida-bernardino-de-campos-em-santos-sp-deve-ficar-interditado-por-um-mes-obras-comecam-nesta-segunda-feira.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b45ffac0402a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "decf3290372791df40315bfb42c8f7d239cb29078cf777a9f69d874281aa6216",
+      "candidate_body_sha256": "0a400177b86cacaa067211d8e05d2e14da6fb8fe15040123dd6eaca16874d095",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/12/01/alivio-no-teto-era-fundamental-para-corrigir-distorcoes-diz-tarcisio-sobre-reajuste-de-50percent-em-seu-futuro-salario.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b4bdddfb9a76",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d1bd566b429828b56d81b7050582de0deded5f5eba9affba81342e812a29f159",
+      "candidate_body_sha256": "1f04331404fc49f4341261e45f358671bf2c1c2a9d1a5656f316931f75c41091",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/07/14/criminosos-furtam-fios-de-estacao-da-sabesp-e-deixam-moradores-sem-agua-em-pindamonhangaba.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_b8b552e6709a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "475dcf628256cf113c1ebde3313dac1a850e8d1257d4fdc6444365891c55764c",
+      "candidate_body_sha256": "8c7b565c938a77af0ee8ad7a1f60989fbc54563374a69ec6c82cf2551f77986e",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/08/31/obra-da-sabesp-na-vila-maria-de-maggi-em-suzano-e-entregue-apos-12-anos.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_bab116408bf9",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "23fccf13ca0a677e90b9387e2075331a95e87ec0bdc47777e0f0b8f4e920a73f",
+      "candidate_body_sha256": "474df360f14da8d45fa278b16d63d14549a9025cc38df465ae9b5d92b9c71b6b",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2022/05/09/imagens-ineditas-mostram-obra-e-tatuzao-do-metro-3-meses-apos-esgoto-que-vazou-de-tunel-da-sabesp-abrir-cratera-na-marginal-tiete-em-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_c0c9582f5c73",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f6fe025fe9db6c3cd4ca71e2ecb832a23ca8cef0f85948d1123027a069eee5a8",
+      "candidate_body_sha256": "e883dd0c307174ada74619327b23e0d6e9577bd19db80f41935cf14d335f3425",
+      "candidate_url": "https://g1.globo.com/sp/presidente-prudente-regiao/noticia/2023/02/21/agencias-da-sabesp-na-regiao-de-presidente-prudente-recolhem-doacoes-para-vitimas-das-fortes-chuvas-no-litoral-norte-paulista.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_c8ee6e28b4be",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0fb63f3ba848aab2a0efbc267ebd88c2093f5e0f67c8ca734ec689356bedf275",
+      "candidate_body_sha256": "7de21c5d25aa67485996331f1d688263125b4f2d53eef60639ca76bcc6118362",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/15/pesquisa-quaest-privatizacao-sabesp-sao-paulo.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ce93530b9b0e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "a80410e12b5bddc58021700083dae36a2b3567aac5536147bad63c8a9cb749cb",
+      "candidate_body_sha256": "38391c2b7ce66d4da76501cf97416759cffe556d00cb7a0fa72896a397af15b5",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/03/19/um-dia-apos-apagao-nem-enel-nem-sabesp-assumem-responsabilidade-pelo-problema-no-centro-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_d860246981f5",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f738ad699654114dff7faffe13e1296c6d3600450caa9d7bef9f6f50e0238edf",
+      "candidate_body_sha256": "123ebb1348e76170cd23eee16a30d63da8bff92e257467103c8e39748d7451c1",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/11/20/bairros-afastados-de-mogi-das-cruzes-ainda-sofrem-com-a-falta-de-saneamento-basico.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_e15534459fb7",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "a87d7172094cfe286159ddd0feaa7ce92ccf1384ec48dd47064ee68bf656720c",
+      "candidate_body_sha256": "74504bf1a2b924aa7a341ce233af01a497e4d3b8d79cb9e7e078ebec59862d34",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/17/em-meio-a-tumulto-privatizacao-da-sabesp-e-aprovada-em-1a-votacao-na-camara-de-sp.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_e52b8f812d66",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "d546f3d138f4543f52a6295bf695c836aed87d7a10179518c82ac909dfe94a51",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "g1_economia_e95870b9d2fe",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4687047e2c9fbd39df8a48b580f775285862b6f288ce976e2b745f3b82d8329a",
+      "candidate_body_sha256": "34571d12489a9bc0d1a4ad5863b1e6d9303a67735ad309044517dc1241a75d7f",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/02/01/camara-de-sp-retoma-trabalhos-e-tem-na-pauta-privatizacao-da-sabesp-lei-de-zoneamento-e-analise-de-cpi-contra-padre-julio.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_e95b9322e9a3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "1731f9b1e8ac434ad4867c5c281c56e246f49e234b7169fb9c4324b8e9dad953",
+      "candidate_body_sha256": "e09eb8a391b56b745b6ce13ffa7f3ae499b146f760f61314fdf81de6b72bd554",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2023/10/03/funcionarios-da-sabesp-na-baixada-santista-e-vale-do-ribeira-aderem-a-greve-contra-privatizacao.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ea80844fc27b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2ecfef9fb8e30b7eb2570a3896e9f9683eba7fcb15e34cf911e2eab89f7a9d28",
+      "candidate_body_sha256": "5d82de4c2d1b382f6bf335a5083d6d25af09cff41cbab690359e42d934ae47db",
+      "candidate_url": "https://g1.globo.com/sp/itapetininga-regiao/noticia/2023/07/22/incendio-em-veiculo-da-sabesp-mobiliza-corpo-de-bombeiros-em-itapetininga.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ebb19be63f05",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "636625a1c36f71b54968f8aad5eab5bc4fd0dbca28c40dd8b4cbe4a6d021ad9e",
+      "candidate_body_sha256": "80d13ca8922c6e1fa6b7c391a2db7f6775e9369642e92ad1577d5967a4cbb06d",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/noticia/2024/04/18/veja-vereadores-que-votaram-a-favor-da-privatizacao-da-sabesp-na-cidade-de-sp-em-1turno-e-contra-a-proposta.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ec72cf3ac0ca",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6520be40b325ced45ba7147beef339992beda978d4bb89526f8441543d5a1921",
+      "candidate_body_sha256": "2a2d007ead004678ea1af957562114da1364c1564ba185874a11c72fa16c28fd",
+      "candidate_url": "https://g1.globo.com/sp/campinas-regiao/noticia/2023/06/13/policia-detem-dupla-suspeita-de-roubo-de-maquinas-de-sabesp-em-hortolandia.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_f2205fab61ff",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "94bc7cd31ee8e63b66e181e0bb8a52d65beeac68eb775bb8abb6cef7ca37c9c9",
+      "candidate_body_sha256": "d0d367f93c34cb65c26fd324408b6ee94743e90bcd1e89b39fd456498c7fa568",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/09/13/video-salao-de-beleza-e-inundado-por-esgoto-em-sao-jose-dos-campos.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_f526915c8de1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "53a717feb58e26250442dd7689efce3b0d96263c0872e2c1fd7c4b9fbd1c60d9",
+      "candidate_body_sha256": "8d151d4c7ab3fab8f947c2a2adc542de6ad3862fab789cd6aadbdba87ba8817c",
+      "candidate_url": "https://g1.globo.com/sp/santos-regiao/noticia/2022/08/02/moradores-se-desdobram-para-driblar-falta-de-agua-que-ocorre-ha-dias-em-guaruja-privados-de-coisas-basicas.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_f6a25cf704a5",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d6f7e1b7dc97fda5eb5a05ea955e111da2a91dd912a9ac66e42943878f158e10",
+      "candidate_body_sha256": "b61970a45de54ba5eb25c8e023f54a652242004356f535fcea55b21cd817b8d6",
+      "candidate_url": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/noticia/2023/07/31/obras-da-sabesp-na-avenida-major-pinheiro-froes-em-suzano-ja-duram-doze-anos.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_fd7c64c40b04",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "33777517535d0248c303c0c6b05dd5dcb316fb1b1fdf3e20dda8c8c7589fe2a0",
+      "candidate_body_sha256": "d3401f6b1ee4573817d7b84503219bc74e9322c73755748a2ddbf295066f55a4",
+      "candidate_url": "https://g1.globo.com/sp/sao-paulo/eleicoes/2022/noticia/2022/10/24/tarcisio-diz-zelar-pela-liberdade-de-escolha-na-vacinacao-que-privatizar-sabesp-e-caminho-possivel-e-vai-manter-montante-repassado-a-universidades.ghtml"
+    },
+    {
+      "historical_id": "g1_economia_ffb39248499f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "fdd07a839724fa7f389276cab42a8d18bf43ccb296d396de46494bf5a51a3ae4",
+      "candidate_body_sha256": "f6b62526f54ec24bdd9276e54af1a51655c77af0a8c1587543c07e7aa598bd65",
+      "candidate_url": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2022/11/21/asfalto-cede-e-caminhao-fica-preso-em-cratera-em-taubate.ghtml"
+    },
+    {
+      "historical_id": "infomoney_0038b9a6ac47",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0b3e136320408286efad991ebfec2f15f374c5b942ca801668f9e862b225a0dd",
+      "candidate_body_sha256": "13d337708f242ff2ad7aa1377a300890bebb7133d97a17974524c1975255bc31",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-arsesp-fara-consulta-publica-para-revisar-tarifas-em-637-acoes-sobem-apesar-de-visoes-divergentes/"
+    },
+    {
+      "historical_id": "infomoney_01239ce9046b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d9628ce6401533f7a913ecd334b2c9ab5a147d6f4b1158b9d125cb4ea9190510",
+      "candidate_body_sha256": "fca19e07a740949a625bb74994b39f3f5ff3f7d73880f0386325c13f5f000d7c",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-informa-adesao-de-1-862-empregados-ao-pdi-log-cp-logg3-vende-ativos-por-r-103-mi-e-blackrock-eleva-posicao-em-usiminas-usim5/"
+    },
+    {
+      "historical_id": "infomoney_035aa2573661",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6fe70f49ea80bb8e203f4ba55b23c6ee03fe4006a5e24a63aa987a8d8c6c8937",
+      "candidate_body_sha256": "f4b3e6ac5c5a028894ea5f2274d2ad62eee80787adf488092a74cdd972db6869",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-tarcisio-diz-que-enviara-amanha-projeto-de-lei-a-alesp/"
+    },
+    {
+      "historical_id": "infomoney_044f90917427",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6017d9916cfc81b343450c2e1a175116b8a0a5ea13fc5018b38445ab84521d9d",
+      "candidate_body_sha256": "c4865ff95da18c6837df08132e7120b340668f5b1cbd87b8a749ec647f1f2cb4",
+      "candidate_url": "https://www.infomoney.com.br/mercados/o-que-falta-para-a-oferta-da-sabesp-sbsp3-ser-um-sucesso-bbi-aponta-melhorias-esperadas/"
+    },
+    {
+      "historical_id": "infomoney_057325b13949",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8aeb8f142e4554fff6460f4521864d76436d897d5993a5a1b94fd416c0007b53",
+      "candidate_body_sha256": "31d3e492173e03dc8ba6f8ad98bd50f6b66b7779baef325683bf0bfe2f91ef48",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-comecara-a-ser-discutida-em-plenario-na-segunda-feira/"
+    },
+    {
+      "historical_id": "infomoney_09c67ce33f99",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "292589f80c23deb8d4cad0ed4149ae2d027fb32e57b896da75aeef3190ffe950",
+      "candidate_body_sha256": "393d6f6e48e2d63262572c5ac6932510458cebcddab368567bcc2be14afd489e",
+      "candidate_url": "https://www.infomoney.com.br/mercados/dividendos-de-sabesp-engie-e-caixa-seguridade-copasa-emite-debentures-e-mais/"
+    },
+    {
+      "historical_id": "infomoney_0c53428d47bb",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ed4bb217f0a2794b583d6c4d6f97864bb8e3414318e9cb01f8d02b78b6e68bf7",
+      "candidate_body_sha256": "2df56d6aa59a4bf068e6f92c9d0fcc6b0c5384edadd676258e4b30a76932b68a",
+      "candidate_url": "https://www.infomoney.com.br/politica/nao-adianta-fazer-greve-vamos-continuar-estudando-privatizacoes-em-sp-diz-tarcisio-de-freitas/"
+    },
+    {
+      "historical_id": "infomoney_0d7ef380c6a1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "bf6743b364095ada2c91c6676bc1a47a56860b8e6701f971dc1198e3abb7e172",
+      "candidate_body_sha256": "8c1d9952c14c0f2580ae4285eb6a4ad0e81576008d0e0b87cdcded80c2ae2db7",
+      "candidate_url": "https://www.infomoney.com.br/politica/acao-na-justica-questiona-parecer-que-autoriza-venda-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_0e712253050a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "acde674b4dc0c90977feec5c6f528393426104d818958078a3c7a09963ee69d0",
+      "candidate_body_sha256": "499118dd279e673f0b34100d2f39eb38da6d8b4311ce88f445ba48d0ad082c14",
+      "candidate_url": "https://www.infomoney.com.br/consumo/sabesp-sbsp3-aumenta-valor-da-conta-de-agua-em-956-para-capital-e-mais-370-cidades-de-sp/"
+    },
+    {
+      "historical_id": "infomoney_0e9a877c4798",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8a01ac48226d4b2f32690e5b6386bdcdd2f9f28330f9ec5639ebabdc5b1b5ae7",
+      "candidate_body_sha256": "0f3f104f5ada77e462d85d10235b12a6db7b1d9e6396590ea7f2e45194093868",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-projeto-de-lei-follow-on-golden-share-veja-detalhes/"
+    },
+    {
+      "historical_id": "infomoney_102638d3576a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "9ec2e659104b4996039a03a3413053223e7ed508f8035253df36a426fb9e1032",
+      "candidate_body_sha256": "fee4e76f56b737254afbd471e88c464a009f1693f929807332ccca9731918a77",
+      "candidate_url": "https://www.infomoney.com.br/business/aumento-de-investimentos-anunciado-pela-sabesp-nao-deve-afetar-rating-da-companhia-diz-fitch/"
+    },
+    {
+      "historical_id": "infomoney_12ced611d379",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c38d99f9ed96bf261e38ea3794c10bde04b4057119ffa31fae6d1faa0e1e9fee",
+      "candidate_body_sha256": "dddddc5f9c6eaa1a818fa2684ba9f554290018f75ed4d77bb5b20d2fbe0c1653",
+      "candidate_url": "https://www.infomoney.com.br/mercados/eletrobras-elet3elet6-fecha-spe-centro-de-solucoes-estrategicas-anuncios-de-dividendos-balancos-e-mais-noticias/"
+    },
+    {
+      "historical_id": "infomoney_192bc16d0d56",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3a99dd966253070a3ca7e656ec886a612c0e801bb4cd51e74cf960164480e664",
+      "candidate_body_sha256": "5e0baa1b449a0841f80e64ecd129a8d659192cd1f94c09ca93dff1496402ec15",
+      "candidate_url": "https://www.infomoney.com.br/politica/sabesp-privatizacao-preve-investimentos-de-r-70-bilhoes-e-vai-fortalecer-arsesp-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_1cad05acc990",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c52c27e8ff0062df8aeb0e14cdc6ff4918f68107912a83e8096e0dd8bda85ee0",
+      "candidate_body_sha256": "4a2934ed92dccdbc9947dfc78eb12c5475012a71de9a281c9bcca4c6dcfc2432",
+      "candidate_url": "https://www.infomoney.com.br/mercados/com-privatizacao-a-vista-bancos-elevam-preco-da-sabesp-sbsp3-na-bolsa/"
+    },
+    {
+      "historical_id": "infomoney_23a5e003f86c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "861c56efc114f7c562d07a1530282120e5f967b4f122e4cc7c90f10b8052f333",
+      "candidate_body_sha256": "60d297d340c67729e5e79a56487c7baef7d4d4913a0faa120a229911ae83aa9d",
+      "candidate_url": "https://www.infomoney.com.br/mercados/governo-de-sp-lanca-guia-sobre-desestatizacao-da-sabesp-sbsp3/"
+    },
+    {
+      "historical_id": "infomoney_23db19dec799",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "34107728625015810f29689402a7e6aecb01909cb1bdbfa08b8dd7ecc21b2864",
+      "candidate_body_sha256": "7bfc5c8da4533429140851a8bef348631d5c6f864e9a9730a988fd449d61497d",
+      "candidate_url": "https://www.infomoney.com.br/mercados/possivel-oferta-de-acoes-da-taesa-taee11-previa-da-aura-minerals-aura33-reajuste-da-sabesp-sbsp3-e-mais-noticias/"
+    },
+    {
+      "historical_id": "infomoney_26b0a4d02788",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3ef7727677b2b08172e2160b30796f6ace5a68fc71fe6da460bdcf47f035114a",
+      "candidate_body_sha256": "9c92aaad1ebf144e4cafa02e1c7cd79240fc1202bc8d2b6d99d1fe549d32d631",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-camara-de-sp-aprova-em-primeiro-turno-adesao-da-cidade-a-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_2783e5ac4574",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "1b5708ac0ff840cb0441cf3c3ea19403256de9cb7c34071d66ca6976cd76765e",
+      "candidate_body_sha256": "75161ab6bb8ef06b1cf8f0b5172db9d280504dc780b3e7fcdc2efe5d33c2db5b",
+      "candidate_url": "https://www.infomoney.com.br/mercados/estudo-para-privatizacao-da-sabesp-fica-pronto-ate-o-fim-de-marco-diz-secretario-acoes/"
+    },
+    {
+      "historical_id": "infomoney_2a721a38892f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "fd57b6bd94abdc4f88bd65dbd2d1bb555af66ba6f212bc749cf38c21a1079079",
+      "candidate_body_sha256": "d153efa8204de1e0fd0512f16505c3ecf05cce5faba0c18b18c340cf1dfb27f6",
+      "candidate_url": "https://www.infomoney.com.br/mercados/quais-sao-as-privatizacoes-que-estao-no-radar-dos-governadores-eleitos-tarcisio-de-freitas-eduardo-leite-e-romeu-zema/"
+    },
+    {
+      "historical_id": "infomoney_2aa6131eba05",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2481d790ee3b1523e37313725dfc7bf821d624df1cd2bea53be2d3cf65ed5c01",
+      "candidate_body_sha256": "5006ae3fc40bf8dbd61652d8077181d70433725ff811fb9b7767d69d65e691ee",
+      "candidate_url": "https://www.infomoney.com.br/business/sabesp-tera-interesse-por-concessoes-fora-de-sp-apos-privatizacao-diz-presidente/"
+    },
+    {
+      "historical_id": "infomoney_2b7d8e65389b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d02ba228c3295ad34fe39e6c749e2d597fe89102cd6a655874d16d2ebbc3a2a5",
+      "candidate_body_sha256": "0ebf232996216605c477edcf8cea449507bfd2fc9e2b08da5a2e41a72c1321c5",
+      "candidate_url": "https://www.infomoney.com.br/business/a-sabesp-vai-ao-mercado-de-capitais-em-breve-mas-ainda-nao-sera-a-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_2e0497bbf27a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "9455011eb8a439d986ae53c5cb6c93c85faaea264350b6b3688b690a39c11ff6",
+      "candidate_body_sha256": "2103f81b3c138493d49b9b0d56998141475a9e69c19bb414e1a4e1420d5fb938",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-governo-tera-de-discutir-privatizacao-com-camaras-municipais/"
+    },
+    {
+      "historical_id": "infomoney_2e55d43a2041",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "229df1a444e13038978cc370609f01936e246859cd62af48fbc3d49ef40fb3fc",
+      "candidate_body_sha256": "011b735eb31cf483e9dd000158e15b8b9ecb1dcac29ecd60554a368d21dfa13c",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-analistas-falam-em-resultados-positivos-e-executivos-enderecam-questoes-sobre-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_314ac361f313",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "bd356c726bf24401052c8c96a2b05109a7e97eb7c27754fcea709b3b4f3239ca",
+      "candidate_body_sha256": "e4eac5cd7cc248d05da8e0581d2c887863d7a94f2a472356fe1eef9cc70f728b",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-tera-reestruturacao-na-busca-por-reduzir-custos-e-pretende-despoluir-rio-tiete/"
+    },
+    {
+      "historical_id": "infomoney_325a9b5e2816",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b35fc272416355eae0edcdfa4b47b788f191c3919d6a9e65e71313151b29f557",
+      "candidate_body_sha256": "086445b06f5f5ef29095fcfe86369e444ab3e48d466adacf08858a95430b69d6",
+      "candidate_url": "https://www.infomoney.com.br/negocios/tendencia-e-que-privatizacao-da-sabesp-sbsp3-ocorra-no-ano-que-vem-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_3572a6f03d5b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "a7760c5797a0da98e2d218f255410e134c74c14aa65fedbb023d9c6d6e693dfa",
+      "candidate_body_sha256": "7cb6a638688a9a8bcfd3bfd76eca9a4ec3dcb7393c5bbbd0790948802c2557b9",
+      "candidate_url": "https://www.infomoney.com.br/mercados/itau-itub4-faz-aporte-de-r-21-bi-em-controlada-da-equatorial-eqtl3-b3-b3sa3-e-localiza-rent3-pagarao-jcp/"
+    },
+    {
+      "historical_id": "infomoney_35d3e757d9ab",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0c657b80b869bbda2da7d232841cbae6f715edfe80ae38885d1c20f54ab49a0c",
+      "candidate_body_sha256": "67b2f28af22844bddf6f382285509bde8b148728ab689b385f9f3ba33cee348b",
+      "candidate_url": "https://www.infomoney.com.br/negocios/especialista-nao-ve-justificativa-para-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_37141717814a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c0e147c099fef298696239cfbf51c332137338b6bb132c7a6656db057bfc0ebb",
+      "candidate_body_sha256": "35cca9c0a172f66204441ee58dc03cee8a97fb4b7cb9916069c90ab7fc625b07",
+      "candidate_url": "https://www.infomoney.com.br/consumo/novo-golpe-utiliza-sites-falsos-para-emitir-segunda-via-de-contas-de-sabesp-cpfl-copasa-e-light/"
+    },
+    {
+      "historical_id": "infomoney_39c8a7955da0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "97b24c677628b5bdb4c41d907fc3a0d7aa44d90b66f2e865d01d2502730ca189",
+      "candidate_body_sha256": "cdcbf79181d12e319427129b7efe06d3cc5ee3d13593a8dd65fd1235e88dce7d",
+      "candidate_url": "https://www.infomoney.com.br/mercados/revogacao-de-decretos-de-saneamento-e-positiva-para-competicao-mas-nao-muda-tese-de-privatizacao-de-sabesp-sbsp3-e-copasa-csmg3/"
+    },
+    {
+      "historical_id": "infomoney_3a9ef3041b31",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "461448a15c720eda76af5b51f91fefc24caab998289d4818507e5b63ff01e6f2",
+      "candidate_body_sha256": "6987a44082990d9f78799e24da3e989381acfbe71dfd8a10ca946d75bae76805",
+      "candidate_url": "https://www.infomoney.com.br/business/cinemas-paulista-abertos-para-negocio/"
+    },
+    {
+      "historical_id": "infomoney_3c2d879a0798",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b6540db5d9965ab0805cf9874d0c94960832c1e8fdf086b4e8ce865a1d667413",
+      "candidate_body_sha256": "6e5f64641be520eb88be461655816678646f9650ea3d78abd4678274330ba44e",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-xp-ve-chance-de-privatizacao-de-80-e-eleva-preco-alvo-para-r-110/"
+    },
+    {
+      "historical_id": "infomoney_41e5aa60c0ff",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "04e7ec6268616a2a6ecc46402a41e1a88305eb97b247af339e96b9ad2c51ecba",
+      "candidate_body_sha256": "3a5a667f10a53e6b0399a0ceea2d4b820afc1aa5a4072118abf1afc7dd7ad726",
+      "candidate_url": "https://www.infomoney.com.br/negocios/empresas-de-saneamento-demonstram-apetite-mas-cobram-regulatorio-firme-para-seguir-com-investimentos/"
+    },
+    {
+      "historical_id": "infomoney_42e48836ae02",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "1d77cac917e044c9717a89092506294ce5ceefb13df21aaeb3b10d1cb3bcbdcd",
+      "candidate_body_sha256": "a93bf5f55b81a89a095f4c12cb01436998a77557ed0b6e94f716746e75b17a6c",
+      "candidate_url": "https://www.infomoney.com.br/politica/secretaria-de-sp-corrige-estudos-para-privatizacao-da-sabesp-sbsp3-comecam-em-marco/"
+    },
+    {
+      "historical_id": "infomoney_42fb1a635b96",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d0d92c864de1af15d37417529d5754d84b92c9afdc047c3c7e17e152ca6e5dd5",
+      "candidate_body_sha256": "c2692821252ce49bd63c31102fa4111652139dd0b748dee9b3fa5e27a540e3b6",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-bradesco-bbi-ve-acao-podendo-disparar-ate-134-a-r-180-com-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_43e38c3ee162",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d4bb6497ca903f6c19cd9b1cb48e7e71d0821ffcfc742d129fe1d794dae37140",
+      "candidate_body_sha256": "86747b4a12e62fb401f4c8a682ac91aa05820f1c4d8a2a0c69554a3c9bada878",
+      "candidate_url": "https://www.infomoney.com.br/mercados/tarcisio-diz-que-estado-vai-manter-participacao-na-sabesp-sbsp3-mesmo-com-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_46a4d25ce430",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8ed6ec9d31a4315e5f95b631a97defc8b551fce477fa3005f8bf3763b6d74973",
+      "candidate_body_sha256": "d2b19989cf5dfcb16beff9f755480fa27107275e26c331b6e8ffea33ed17d0ad",
+      "candidate_url": "https://www.infomoney.com.br/business/marco-sera-mes-chave-para-a-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_470e39c70283",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "93ad90d3ad3a7c361d18be8bf72f8221f5fdb1b8334f9d5af5efd628144cc7d7",
+      "candidate_body_sha256": "f1e7447a781172705307fda3944d9ff7c5cbea0daf825b500f5b38fa65405940",
+      "candidate_url": "https://www.infomoney.com.br/politica/alesp-encerra-discussao-de-projeto-da-privatizacao-da-sabesp-sbsp3-texto-deve-ser-votado-hoje/"
+    },
+    {
+      "historical_id": "infomoney_4721512a01fb",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "68230c18fc9e46e2ea25ea1e43f208c38b7759c855942f52465698471de7a254",
+      "candidate_body_sha256": "90f2b3ac26501c390c0112f9adf39db0bf633b4cf1f4510fdd3620181ca85f28",
+      "candidate_url": "https://www.infomoney.com.br/onde-investir/8-melhores-acoes-para-investir-em-2024-carteira-recomendada/"
+    },
+    {
+      "historical_id": "infomoney_498ebcfd9544",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d3ccfeef64b3f18f396e42dd6a4031f21af70f447fa152dd5407efc75df13009",
+      "candidate_body_sha256": "1aabea821b3230c7231019b6ed51a84620f4a47024fae812eb4b90260dd1d775",
+      "candidate_url": "https://www.infomoney.com.br/mercados/util-indice-de-utilidades-publicas-e-iee-de-eletricas-saltam-mais-de-100-em-5-anos-o-que-aconteceu-e-o-que-monitorar/"
+    },
+    {
+      "historical_id": "infomoney_4d4ddefef738",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "5395b4d48be462074695d1491de4bff149d12a18ffade8f945308becf293ceac",
+      "candidate_body_sha256": "b69818a110bc1771d7c87f72f1db47b963c181da366e5af7a5e16752fb4e67e2",
+      "candidate_url": "https://www.infomoney.com.br/politica/alesp-aprova-privatizacao-da-sabesp-sbsp3-em-sessao-esvaziada-apos-confronto/"
+    },
+    {
+      "historical_id": "infomoney_4e2ba3ee521f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4cf5d64a36782ee30238beca4c698bcd2bdc7b19ba0799798dab1d17f05302c1",
+      "candidate_body_sha256": "92e2ae0307404d5829e27e81126d04757b357fd4e1f774e22e1ff5f5056fcaa3",
+      "candidate_url": "https://www.infomoney.com.br/politica/tarcisio-afirma-que-busca-fios-soltos-para-concluir-proposta-de-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_53410e8b7067",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "680617dd279189ba46cc51f542a27dc96b4fa60564c635c5f70352a8bfe60651",
+      "candidate_body_sha256": "39de48c7af2a1a428109af9723fdee6ab2075e9ea36b7d36ff1a9b617e6217c4",
+      "candidate_url": "https://www.infomoney.com.br/negocios/sabesp-e-autorizada-a-contratar-credito-externo-com-garantia-da-uniao/"
+    },
+    {
+      "historical_id": "infomoney_570a2369c82f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "acd5213d4fed927a614516906cebdad8f32213ead879c3bf7f0fa782ba8739ec",
+      "candidate_body_sha256": "5f914802b3a75fb4e1dbc7f356f3df01ad6f8ec37d45027a784bced09b0936df",
+      "candidate_url": "https://www.infomoney.com.br/economia/contrato-para-estruturar-venda-da-sabesp-sera-assinado-na-semana-que-vem-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_583ceb7f0f9f",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4d8d0be4df6cda0d8b3daae2b66a45ab568b26d5774d48fdef93c32cba0ed681",
+      "candidate_body_sha256": "1568633c612c19a5608cbfb0f2307dd095665be633faff6aa2638dae8bea0309",
+      "candidate_url": "https://www.infomoney.com.br/mercados/tarcisio-sanciona-privatizacao-da-sabesp-e-diz-discutir-plano-de-investimentos-para-municipios/"
+    },
+    {
+      "historical_id": "infomoney_5a21eaafd8f1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "70c901bf334d1ea4cf15a913b116c32796e2c4fa43510ed1583f8c549488fbab",
+      "candidate_body_sha256": "7c10f2c3df257fb0c38fa4c55eecb84c86e3bf3d1fe003c227793b68da1e408b",
+      "candidate_url": "https://www.infomoney.com.br/mercados/auren-aure3-sabesp-sbsp3-copel-cple6-equatorial-eqtl3-e-mais-empresas-aprovam-dividendos-e-jcp/"
+    },
+    {
+      "historical_id": "infomoney_5eb93fcb707a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d4cc181a8e817c552fefab3d1dcf894c867d102a78fe9e49970e9c1e585ae2ca",
+      "candidate_body_sha256": "72a722cd9ad8e5d89b92c23225d3865bc00ef8318b7ed34840ea436417fe6f4f",
+      "candidate_url": "https://www.infomoney.com.br/mercados/copasa-csmg3-xp-ve-privatizacao-distante-mas-eleva-recomendacao-das-acoes-para-compra/"
+    },
+    {
+      "historical_id": "infomoney_5f2226727454",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "58a3384720ae2d1a6146e38db2a00a26054fe467abafb4d28d99a84d27d2aace",
+      "candidate_body_sha256": "9cb73465be227056f490ca5fafedb9dedf8f6a081f94c2eac480b18d53c779b0",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-lucro-primeiro-trimestre-2023/"
+    },
+    {
+      "historical_id": "infomoney_66102b2b83b1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "56dc2b95b183238ede4dcb18a4043b2b1bfc696e5fa27b8ebb2f55e7944433e2",
+      "candidate_body_sha256": "e77995fe155d558099df6514f1e385fb5e7fb67e341deca9b3462334e9e27339",
+      "candidate_url": "https://www.infomoney.com.br/mercados/enauta-enat3-divulga-producao-de-setembro-3r-rrrp3-e-cvc-cvcb3-anunciam-mudancas-acionarias-e-mais-noticias/"
+    },
+    {
+      "historical_id": "infomoney_671e6352f1e1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "9940041b7a68eb7e46b6f08e0f2498ef09c71037371353345e0f1239658664bc",
+      "candidate_body_sha256": "2663e24c4a6e2e7c66ad87c27f903fbf92735be749b3fee3650686a640a11ad9",
+      "candidate_url": "https://www.infomoney.com.br/mercados/carrefour-crfb3-negocia-venda-de-ativos-por-r-13-bi-e-leaseback-embraer-embr3-anuncia-venda-de-ate-250-jatos-para-netjets-e-mais/"
+    },
+    {
+      "historical_id": "infomoney_67902ccdcee8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "59dbe16b02df64876fea84731f66daf85183a735e31c1ed973e2f1509e8762f5",
+      "candidate_body_sha256": "3c0974ed9d70794d8f01acc4a6db54eb2285d76afcca3f5dce7f91a57b6fa44b",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-eleicao-de-tarcisio-faz-aumentar-aposta-em-privatizacao-da-companhia-mas-ha-desafios/"
+    },
+    {
+      "historical_id": "infomoney_68c9957e749b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "12dea0c8a2cb2dca3a9cb10c6a1266302a8149ee60a0d9383e1abfb3c086351c",
+      "candidate_body_sha256": "6ea02bf4168753a163acb79f654441d148e0f70aa22e138b061be1a8c8d4543f",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-tem-lucro-liquido-de-r-4224-milhoes-no-segundo-trimestre-queda-de-454-na-base-anual/"
+    },
+    {
+      "historical_id": "infomoney_6f7d66f842ec",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "140eb724071222117545650f00a62dd8571e783edc4608a5f976ec6a2457e73c",
+      "candidate_body_sha256": "a37fd8453f4ae1ddd3ce5f58f63c165c5bc9e330f73aaef631aa7bb3d8de08d1",
+      "candidate_url": "https://www.infomoney.com.br/politica/alesp-inicia-sessao-para-discutir-privatizacao-da-sabesp-sbsp3/"
+    },
+    {
+      "historical_id": "infomoney_709f934f4b29",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "039998ff9bb471cf45f67633157da500b2d6afad9b099be6bf8b9e396a3b6c7c",
+      "candidate_body_sha256": "c7d5cec9e0eae71861610fd6595cd82bd459c1b643f5ed581ccf8059ada5f331",
+      "candidate_url": "https://www.infomoney.com.br/minhas-financas/justica-condena-sabesp-a-pagar-pensao-a-beneficiarios-de-aposentados-divida-soma-r-12-bi/"
+    },
+    {
+      "historical_id": "infomoney_7386aa2863f1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "832a02fcf733fb6a38a40b5e63c4305744b78929892e3a19a17ba0afe62b00a1",
+      "candidate_body_sha256": "17be7b8dafc1118c26adf4ee56d05cfb440abda0c2f4379cfd6dd7c3fab0f7c1",
+      "candidate_url": "https://www.infomoney.com.br/mercados/bolsas-mundiais-caem-com-atencao-a-comentarios-de-yellen-e-com-queda-das-acoes-do-deutsche-bank-ipca-15-e-mais-assuntos-mercado-hoje/"
+    },
+    {
+      "historical_id": "infomoney_73da798b215c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f5e442f76000208da59a67a581a55e41cfe1883039d31109fa431477361c1a43",
+      "candidate_body_sha256": "cb7cdd0d83ef1f6c75f4f815e90b7686dd2b5624f30ef9d3cebc411aeda65023",
+      "candidate_url": "https://www.infomoney.com.br/mercados/bmg-bmgb4-e-inter-inbr32-passam-a-deter-100-da-granito-lojas-renner-lren3-e-auren-aure3-tem-mudanca-acionaria/"
+    },
+    {
+      "historical_id": "infomoney_7a6eedf6f8c0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3d224a0e37d9fa32a5468f75c822d4ba4f21c42d2ea1846ff385aa5551a1e9ff",
+      "candidate_body_sha256": "bfe3d4bd773fe95fd7ee6adbb94d7147c306b9ceef3a80877a1dcb8509b45cf6",
+      "candidate_url": "https://www.infomoney.com.br/consumo/trabalhadores-do-metro-cptm-e-sabesp-encerram-greve-em-sao-paulo/"
+    },
+    {
+      "historical_id": "infomoney_7bfb572a5592",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d48e6f020c5d019993ef74e894a37b2c1daf8ffcf2c9dc068509e3e2c947c682",
+      "candidate_body_sha256": "3576c1c1eb31cd109f6386d6dab880fb6ec7d7170db6b90c0fc6a31309840380",
+      "candidate_url": "https://www.infomoney.com.br/onde-investir/acoes-recomendadas-abril-2024/"
+    },
+    {
+      "historical_id": "infomoney_7c89bbe68dd8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "422866e3c21fd749d610e093431711bfa975598080dd9c993171e95c3c352cd9",
+      "candidate_body_sha256": "9bd937059744472b1b95c7068eaa5103d903204e93e50c0a2c820e97a9885585",
+      "candidate_url": "https://www.infomoney.com.br/mercados/analistas-estao-otimistas-com-ritmo-de-tramitacao-da-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_7cf7a75adb8a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "072ea48529df6773e69b6af34cc2cb2fee3443ead6a4fe35af7d26888a3bb37a",
+      "candidate_body_sha256": "53989bf264b43ce8a27a968b26cf60ef0a88bafe97650689421308f2a5fa0682",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-sbsp3-avanca-na-assembleia-de-sp-proximo-passo-e-votacao-em-plenario/"
+    },
+    {
+      "historical_id": "infomoney_83bca4478114",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "fe9baddd0a21977b62d9054338dbce3d0514ecccf35d54735a8f69a66fdedf07",
+      "candidate_body_sha256": "e5eafb75afbbad47b4d6f6efdaf26c33c18f68a5692a8319c74a67f3d8530dcc",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-resultados-segundo-trimestre-2023/"
+    },
+    {
+      "historical_id": "infomoney_88183e75546a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "99e4fa73359ba374acfe767e7f931395b918d3cf534391c981f5d52ee5fa7b5a",
+      "candidate_body_sha256": "c8de0bf92c5866e7a6dac11fc984b8fbd261902349d9de0c82e165a454bb299b",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sbsp-nunes-nega-resistencia-na-camara-municipal-mas-fala-em-colocar-na-mesa-garantias-sobre-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_8909a19af487",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "80245d67ce93929864d834f449bd76350bcafcc074d68a1f52cea41b145fdab9",
+      "candidate_body_sha256": "9e299dea6cba2039cbe5f1b69bb59019ed243620be5e4b979bb4419f13bc1b9f",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-governo-de-sp-autoriza-contratacao-de-estudos-sobre-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_8aee614229ea",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "bf1fce58cda62d9546ace7a8c2624404da0c7c13d49b56aec8d68f8951a21de0",
+      "candidate_body_sha256": "5b4b91e750ca4c6d4ab58f90e0c7a019ab0e6ea52437f06de716446f04ee9e92",
+      "candidate_url": "https://www.infomoney.com.br/consumo/tarcisio-diz-que-greve-na-sabesp-e-nos-transportes-em-sp-e-ilegal-sindicato-contesta/"
+    },
+    {
+      "historical_id": "infomoney_8e1ed9f3d3d0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4e34f3c5f397ae11997341206a728920402bde4184a88e8152ba933dc033c245",
+      "candidate_body_sha256": "2181f4bc6105fd358782aa04811c205cbfd22cfeff0d711b66abdbc729ed6ea3",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-copasa-csmg3-e-sanepar-sapr11-possiveis-mudancas-no-marco-do-saneamento-seriam-retrocesso-dizem-analistas/"
+    },
+    {
+      "historical_id": "infomoney_8e32aa737451",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4986ea77fb79e82ed69d286f3bf96a8e069a590822177050f7cbd9a550cdde2d",
+      "candidate_body_sha256": "78f50bc959541036615de1141dcdf0657b8ebd934cc587b8ff164714f136b120",
+      "candidate_url": "https://www.infomoney.com.br/mercados/tecnisa-tcsa3-salta-cogna-cogn3-vai-de-alta-para-queda-sabesp-sbsp3-e-locaweb-lwsa3-caem-forte-as-reacoes-aos-balancos/"
+    },
+    {
+      "historical_id": "infomoney_9426951ab18b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f38b5af2d417900eafebbf393fe9329e7b27e673c813ddc09ccd72d36fbe41a0",
+      "candidate_body_sha256": "2fbf3744e107cdf1e95815eb7d2b853070a68ce79a1de59c7fd0bf44b75068c7",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-bba-eleva-projecoes-e-ve-acao-a-r-12030-com-atencao-a-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_97390dc47a0a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c56b46a3bb9c0dcb07454d8d46bd2c29d2eadcd831729f92a96b2a88224eb13b",
+      "candidate_body_sha256": "ae491897ae87b82f0707fce31f97af218a11331c039abf50d1285e346d3f395f",
+      "candidate_url": "https://www.infomoney.com.br/politica/oposicao-ajuiza-acao-popular-para-anular-contrato-do-governo-tarcisio-com-a-ifc-sobre-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_98090a42f731",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "09724f14d1e0f7571391f36ee619dca941183493331e8bdb06a50b716875a048",
+      "candidate_body_sha256": "73d19470520a9fc09e0deb170e14e9ef7adc554080d257a3b5858717a2fb4b43",
+      "candidate_url": "https://www.infomoney.com.br/politica/procuradora-acata-parcialmente-adi-da-oposicao-contra-pl-da-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_9ae192874d66",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "5b266e843da205f4d19cb18a0fd67568cc72ea3c26d493feac5f3c5dc0fc65e7",
+      "candidate_body_sha256": "73ffa7596ab76a19bf1e60296cc7c1f89909901db451ed9a47e3705021c457ab",
+      "candidate_url": "https://www.infomoney.com.br/mercados/carrefour-crfb3-informa-data-de-pagamento-de-dividendos-sabesp-sbsp3-contrata-emprestimo-de-r-1-bi-e-sinqia-sqia3-emite-debentures/"
+    },
+    {
+      "historical_id": "infomoney_9e59601f2fe6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3ef3123af10614f238d4e20c68104d83092287585625eb24c01a194b58fb9f8e",
+      "candidate_body_sha256": "faf6fbc7933a879d8f394f96efb9ca34afbd42953af4bdbdaec8027e9527d781",
+      "candidate_url": "https://www.infomoney.com.br/economia/transicao-sugere-que-lula-retire-regulacao-do-saneamento-de-agencia-e-setor-ve-retrocesso/"
+    },
+    {
+      "historical_id": "infomoney_9eb9a0619aa1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "27b3087cbad8a241e1d1de883fd36f3cda73e49619c3547e3f21f41b6a7832f7",
+      "candidate_body_sha256": "ac60e2143692674c6e395201daebf22bd09bb9cab55a53e80d13af1ce29fc5d7",
+      "candidate_url": "https://www.infomoney.com.br/mercados/mudanca-no-marco-legal-do-saneamento-e-alvo-de-criticas-de-analistas-qual-o-impacto-para-as-empresas-da-bolsa/"
+    },
+    {
+      "historical_id": "infomoney_a21983938f50",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "9df67c3e49e5654c96f8225cfcbcb6ce01196a3f7975d1c757be1f3c03167a52",
+      "candidate_body_sha256": "edf069e2a143942e6061d4f9e0dbd50d38f4447c35076f80f5f12d44dd6bad4c",
+      "candidate_url": "https://www.infomoney.com.br/mercados/bolsonaro-pede-autorizacao-para-uniao-garantir-contratacao-de-credito-pela-sabesp-sbsp3/"
+    },
+    {
+      "historical_id": "infomoney_a5338a324d33",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ec75c238eee3e629d8f5666f16fd0d013fa4ddf44ffd4409bfb3c9286e424ed6",
+      "candidate_body_sha256": "fd985b0c87ff2814615405c63e7e9305e097a539e488df6ea712dfbc5f6b90df",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-oposicao-fala-em-impetrar-mandado-de-seguranca-para-anular-sessao-de-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_a6021732f0dc",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "022332aa9d2a80ff3899e877a4d319b159b1f47d35fffb93fafb945543f1d7b3",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_a8e4a07ad0db",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b24835c24a72b93bffdd9d77a801b1d898f3b4a6c3cb77254854e03cb389165b",
+      "candidate_body_sha256": "f54dd0427fc0e1a862bcd2b07ae5024d667243575acb728b44496ec1bd995852",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-resultado-quarto-trimestre-2022/"
+    },
+    {
+      "historical_id": "infomoney_a990b8dbae97",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0197e50b569057f5fd7e3b6554baf1adb558ca026760624f3f4c055aac1b1ece",
+      "candidate_body_sha256": "f2f3bf9b71c661effb86c33c813a7dd04679164a0b041c5434911637b36959ec",
+      "candidate_url": "https://www.infomoney.com.br/politica/tarcisio-diz-que-privatizacao-da-emae-sai-no-1o-semestre-mas-a-da-sabesp-vamos-ver/"
+    },
+    {
+      "historical_id": "infomoney_ab0563fe53d2",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "1f8614a9d132f166060974e006210e70e27e396b8be670a0365fba89dc6aa856",
+      "candidate_body_sha256": "01299c556fb285c1b23ab81a12ef5b24240b4f96884d511d901d135b92704aae",
+      "candidate_url": "https://www.infomoney.com.br/consumo/greve-em-sp-como-fica-o-funcionamento-dos-servicos-a-populacao-nesta-terca/"
+    },
+    {
+      "historical_id": "infomoney_ab520634cb03",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "0e9fe0febcbd6ee6aa46991b690e22457a9dde3304e6e25446dcedc551bf5342",
+      "candidate_body_sha256": "bc1d9aeaa0ebcac995fe7ab0466d18a1b38f39f85fd1d3691d294fa63bab13d8",
+      "candidate_url": "https://www.infomoney.com.br/politica/justica-nega-liminar-de-sindicato-contra-consulta-publica-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_abe3ae412851",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "1c9c6a589316870c3bcfd08974eb3b65a7cf941be8232aedc7080d87860773e2",
+      "candidate_body_sha256": "a39b2ab944762b5a57f68f3698a43000a0aff0e5f0406f5c003f4443cffd3331",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sbsp3-e-cmig4-com-privatizacao-no-radar-sabesp-e-cemig-sao-oportunidade-de-compra-em-swing-trade/"
+    },
+    {
+      "historical_id": "infomoney_ac888e3024ae",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7c1a0afb29393da465f4c0c3d33c276129b3c2b45cd8c9f94b17945e6cc9db0f",
+      "candidate_body_sha256": "4c35ec47310801d68b79c2cb0101deaee10f41825b515d71d4ccec4570d482c7",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-como-os-analistas-viram-o-projeto-de-privatizacao-enviado-pelo-governo-de-sp-e-o-que-esperar-agora/"
+    },
+    {
+      "historical_id": "infomoney_b150eb6bd5e4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "38af5a7be51245177b9fee168137deae4259afb6a06880a6d413e58f5ad75acf",
+      "candidate_body_sha256": "4526a8ace04ada1497326435ae0889a18d76aeacdf855eeec82937f01e290f48",
+      "candidate_url": "https://www.infomoney.com.br/mercados/como-o-mercado-deve-reagir-ao-resultado-mais-apertado-que-o-previsto-no-1o-turno-da-eleicao/"
+    },
+    {
+      "historical_id": "infomoney_b62be29ea20b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "47f14d475a8ad198e8ae47c975faec9b3623f56371b09b37f00ce3a86b17b776",
+      "candidate_body_sha256": "26e8e5d93394589b2ac6d488234828bcf3c549907c0617ec09fe2e2980b912b5",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-esta-caminhando-dentro-do-cronograma-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_b698418f7b38",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8d800a38babd63e46eda7cfcfaa91686b743dc52bcadafa160198a015fcdc7cb",
+      "candidate_body_sha256": "1b738f955759892dd476a4c0a017a05a965ad273688737f112d5355072921628",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-corta-custos-e-ve-janela-para-oferta-de-acoes-em-2024/"
+    },
+    {
+      "historical_id": "infomoney_b7b4b18798ec",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6889dedaf9948435dd6c41a060be7bcf2efcc6bd29cfc0223685fbdcad701604",
+      "candidate_body_sha256": "a411b37246e7c4757e2def672818f1e2951668f5257074507bb665c5a5ec2fab",
+      "candidate_url": "https://www.infomoney.com.br/mercados/bradesco-e-mater-dei-firmam-acordo-para-construcao-de-hospital-em-sp-sabesp-contrata-bancos-para-follow-on/"
+    },
+    {
+      "historical_id": "infomoney_be76c4354b3c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "fe146d1fca284406de5602209cf082ce39b3404f098994244e880d1c6ed895d2",
+      "candidate_body_sha256": "be623eaaeb7e725eadd29bf29912d6692003b52b3ee994bc4525785233745306",
+      "candidate_url": "https://www.infomoney.com.br/mercados/qual-o-saldo-dos-primeiros-100-dias-do-governo-lula-para-o-mercado-confira-as-sinalizacoes-que-afetaram-o-ibovespa-no-periodo/"
+    },
+    {
+      "historical_id": "infomoney_c06f61c82559",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b9a75b9e121bbf4d5a0eb0d29cad6a08551526f4cf9cf65bdcf3eb3f9ec85585",
+      "candidate_body_sha256": "2692ca03e538734dc588c176db90586e88a54818650ccb06b70cfa6fb9375627",
+      "candidate_url": "https://www.infomoney.com.br/mercados/acao-sabesp-sbsp3-dispara-surpresa-tarcisio-de-freitas-desempenhos-mais-estatais-estaduais-csmg3-cmig4-brsr6-sapr4/"
+    },
+    {
+      "historical_id": "infomoney_c40c97610f84",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "9dcf6fabf8864d40af54943f3ab2c01e877902ebf3c50dfc70162dd017726dcb",
+      "candidate_body_sha256": "2eeaf884cb838cb9bf543af7566a77389fda612f9de04ad2a207192bcc9fbfe6",
+      "candidate_url": "https://www.infomoney.com.br/politica/nao-tenha-duvidas-de-que-a-sabesp-sera-privatizada-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_c4a1bcf0c868",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "66a59dc95e8d8d5402a0ffccf836dbcdde36a21d5179e08b56ecf636d666d590",
+      "candidate_body_sha256": "d67b86cba54eff9815e507c382e9b5e4264767de64110da8623aa1db775495ea",
+      "candidate_url": "https://www.infomoney.com.br/mercados/itau-bba-faz-alerta-para-emenda-em-mp-que-pode-ser-uma-grande-ameaca-para-investimentos-no-setor-de-saneamento/"
+    },
+    {
+      "historical_id": "infomoney_c7b7f0ad1c5b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "82ea020ea3e99cb30e31762ba33145d7dc30fab12ce0966825bc61823c7ec2b2",
+      "candidate_body_sha256": "abff9a274d0a8f35c0f50f57cbf73d5bcf964f4055f520110f68d090e2f99bb5",
+      "candidate_url": "https://www.infomoney.com.br/mercados/aliansce-sonae-also3-vende-ativo-em-mg-sabesp-sbsp3-conclui-captacao-para-obras-no-rio-pinheiros-e-mais/"
+    },
+    {
+      "historical_id": "infomoney_cbaa934d6418",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "5c72216e3d20dbd0e56bcabd3a4d6d4ff516145c17e79b14e155a812931d8170",
+      "candidate_body_sha256": "bb2d1988a48f6c8a087404118e57f4042dbf9f4295f9277b4104281b6bf09831",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-pode-rever-para-cima-meta-de-demissoes-voluntarias-acoes-sobem-7-apos-balanco/"
+    },
+    {
+      "historical_id": "infomoney_ccdf84af9c6a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "cfa9e675b12bdbe5d414e7eb7ed3d3e543f0a2ac6a3dc657ef8c0a927bfa2550",
+      "candidate_body_sha256": "a048ed0b5730a16acd6441ab1dbe6553d8c530c222c8216748b42b5bcf34eaaf",
+      "candidate_url": "https://www.infomoney.com.br/mercados/tarcisio-de-freitas-volta-a-defender-privatizacao-da-sabesp-sbsp3-com-golden-share/"
+    },
+    {
+      "historical_id": "infomoney_cce6c289f2f6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "448cd1150f1d188ccfaaf887f31c232237245c6268d7d89f8d70579f95857649",
+      "candidate_body_sha256": "ed6861af8f2c2b007c578612995bacdc735f9c8e3467b769f63fc2d8b5754d83",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sbsp3-adesao-da-cidade-de-sao-paulo-a-privatizacao-da-sabesp-deve-ser-votada-hoje/"
+    },
+    {
+      "historical_id": "infomoney_cf180fea0601",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "652adaa2ccfbe630581d6c8e5b239147cebd8d0b2f6ebb9550794f6bb3930823",
+      "candidate_body_sha256": "fc2faaad608b205ad55ff2042f8bcb13bd80749608c840d68c7f7810fcde3ca5",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-sobe-na-bolsa-com-avanco-em-privatizacao-estado-detalha-processo/"
+    },
+    {
+      "historical_id": "infomoney_d12b6acccb42",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b58ee745f20511c8abddf030dc374fe657de281372d893fe9d3cc6a071a00633",
+      "candidate_body_sha256": "3b37214e2241366af2878fe96707b68aa24f451482aec69a6ff7f00688dddcae",
+      "candidate_url": "https://www.infomoney.com.br/mercados/futuros-de-ny-operam-sem-direcao-definida-apos-queda-na-vespera-com-comentarios-de-powell-ipca-no-brasil-e-mais-destaques/"
+    },
+    {
+      "historical_id": "infomoney_d146410dd3e9",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "97ed29274afd6c1ed0d6171d972755714192aa200e2080ff04379780e3e90dc8",
+      "candidate_body_sha256": "78cc8a87dbc836332f9b8c98d1c897a633634278c8593e48b7089340ec899140",
+      "candidate_url": "https://www.infomoney.com.br/politica/alesp-encerra-1a-sessao-de-discussao-sobre-privatizacao-da-sabesp-em-plenario/"
+    },
+    {
+      "historical_id": "infomoney_d2fe1e85d715",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7d89be261467f0e04b75f9521cb3d83b863b612cb8c6bb4d89c7076fe850a260",
+      "candidate_body_sha256": "890c2ddcf36a38c08884f6fca7bbbd31621d02238bfd5b1e904cdfa4c520c2c0",
+      "candidate_url": "https://www.infomoney.com.br/consumo/30-do-valor-da-capitalizacao-da-sabesp-serao-usados-para-reduzir-tarifa-diz-secretaria-de-sp/"
+    },
+    {
+      "historical_id": "infomoney_d6e1486dc15e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d56f6419d67a3fd9bad22714aa7ccea0fd0a6b3caf9212ee5e660c7588e79b17",
+      "candidate_body_sha256": "11086be3ea881d7add34a76ffd114e0595e3c6047e2799f425cedd10969cccfe",
+      "candidate_url": "https://www.infomoney.com.br/mercados/cyrela-cyre3-e-yduqs-yduq3-informam-sobre-dividendos-carrefour-crfb3-e-sabesp-sbsp3-anunciam-mudancas-e-magalu-mglu3-divulgara-balanco/"
+    },
+    {
+      "historical_id": "infomoney_d9ccde14e06e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "c991140d9c38fad37c01e9511df0122f81e642585c2252f6cdbc00472a583499",
+      "candidate_body_sha256": "4826f4158bc388e49fb37038e78df24632d2edeb1c8fc2577455bf0679ac4b19",
+      "candidate_url": "https://www.infomoney.com.br/mercados/gol-goll4-e-azul-azul4-divulgam-dados-operacionais-cosan-csan3-emitira-r-125-bi-em-debentures-e-banco-pan-bpan4-recomprara-acoes/"
+    },
+    {
+      "historical_id": "infomoney_da81dee713f4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "96686221cc5f1dbbae859372053f51f77b7f5417ffd7e4f7a29811fe81dd503c",
+      "candidate_body_sha256": "3712a29a4df2fc0d81a54a29e10d0957fbfcbb57a7360fb752919d40463349b3",
+      "candidate_url": "https://www.infomoney.com.br/mercados/resultado-sabesp-sbsp3-primeiro-trimestre-2022/"
+    },
+    {
+      "historical_id": "infomoney_dba9bc91e72a",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "7267751acbe4b44537025459cfb7ef4bb1515245f4dce21d957d0e1def5bb5d1",
+      "candidate_body_sha256": "7911607858582d8ae3e2277b01f8a9a632dd12cdda98035d612c57adc1b71ca7",
+      "candidate_url": "https://www.infomoney.com.br/mercados/cvc-anuncia-novo-diretor-financeiro-petroreconcavo-atualiza-reservas-e-mais/"
+    },
+    {
+      "historical_id": "infomoney_e2f3eae09368",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "c16a35e17a901f69570753447707762e6c5e70e88179e21c994676a760cf7946",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e690efb49298",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "a22b15e594790ff2f840a7bc6ca2ed34bc7c373ae27191f0af1df7254016e7bf",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_e7881fba9359",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "f84399929b9693dccbc430157b62c2b85fa353b89d20bb606ff923d01bc83d11",
+      "candidate_body_sha256": "d5f7fd124b966a1fb97af17ae050fad624f48c0eba7e0e0814c5e3a7ae83d4e7",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-sbsp3-comecara-a-ser-discutida-neste-mes-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_ebcf887206f3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4e2e0fbb96ec4f78865bd54ea310a5f37efcee104bef8bff9eaf8a24180450af",
+      "candidate_body_sha256": "dfd070318a8375198458aaaddf5172d261eabc9f1af12d9611605b90679c9580",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-jp-morgan-acao-100-reais-caso-privatizacao-potencial-77-alta/"
+    },
+    {
+      "historical_id": "infomoney_ec67d64d6798",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "274f6d47dda39536a067045d5abd3f518be825795b1b257352c64e74d195d644",
+      "candidate_body_sha256": "2688f5f582f933869c0e6dd02897c38b4791bb3bf7dc26ac86958a3212bbfe92",
+      "candidate_url": "https://www.infomoney.com.br/mercados/como-a-acao-do-governo-contra-a-privatizacao-da-eletrobras-afeta-sabesp-e-outras-estatais/"
+    },
+    {
+      "historical_id": "infomoney_eeda383247c1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e59bb559c59a038b0e3470a957e14eedee9e37924cb846a3a22ba7a45fc50bfe",
+      "candidate_body_sha256": "f0327c0f6fa65ff9966119d74a859b9ccb2443e7d7540ff13c548fcd283d9779",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-da-sabesp-tem-boas-chances-de-ser-aprovada-na-alesp-dizem-analistas-politicos/"
+    },
+    {
+      "historical_id": "infomoney_eeedd5baeca9",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "a750770071bcb9e0f4d2d62ec0469232f13b84bd931749a304c0e01555397bcd",
+      "candidate_body_sha256": "dac491831ad071978314fd4bc6a2ddc697c2904d124d854db43a5a12e59aa67f",
+      "candidate_url": "https://www.infomoney.com.br/mercados/enauta-enat3-capta-r-11-bi-via-debentures-conselho-da-marfrig-mrfg3-homologa-aumento-de-capital-de-r-216-bi-e-controlador-leva-fatia-maior/"
+    },
+    {
+      "historical_id": "infomoney_f07f19eacdb6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b98d1993183140752deabf789c1d5f4af5d07a41cfe5a1c7f33ef11c7f14a1bd",
+      "candidate_body_sha256": "7e199fb682519a5245937f685eaad0d42e5281e8c6129525a775fe4985eb78f4",
+      "candidate_url": "https://www.infomoney.com.br/business/sabesp-inicia-consulta-publica-sobre-privatizacao/"
+    },
+    {
+      "historical_id": "infomoney_f0f6744cbfd0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "457db8868c2e7b8d8b9d343729f48f41f4d87c047c64a883bbe409f0c0612d21",
+      "candidate_body_sha256": "d749421666ebd14c3b4a71924b8b1b6bc0c7eb6ff505305b448fd6a4c96288c9",
+      "candidate_url": "https://www.infomoney.com.br/mercados/ibovespa-cai-015-com-repercussao-de-dados-de-inflacao-brasileira-e-americana-mais-fortes-do-que-o-esperado/"
+    },
+    {
+      "historical_id": "infomoney_f0f7a62637a6",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "52e7507ee70464a9d53abe65e33e292dd616f1463220791f9f2263c013e68d8f",
+      "candidate_body_sha256": "f3eee0665f85c7e8dba21298ad315b7ffeb3df7171a5f33954a34c331868fdb6",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-governo-tem-expectativa-de-aprovacao-do-projeto-de-privatizacao-ate-fim-do-ano-mesmo-apos-apagao-em-sao-paulo/"
+    },
+    {
+      "historical_id": "infomoney_f4819d185a56",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d7eb4c656610937cc2767fcaf746da0a015a9549e0ad6d5dfbfb20ed16b902d6",
+      "candidate_body_sha256": "7b8274ad980bdddb62074d9f8fe129ee607db843c5c44472f697761758c23c62",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-acao-pode-valer-r-125-com-novo-regime-regulatorio-aponta-jpmorgan/"
+    },
+    {
+      "historical_id": "infomoney_f4e6dfe7c02e",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4d6152ffe0ec23621c8b9dfe9a18dbe3f5dfbc91b358bf462323196f17d91c0e",
+      "candidate_body_sha256": "730ba546a51b11c1c500e90fd13d61ecd95b6839f5f2dd06bc8f5afecbc8137e",
+      "candidate_url": "https://www.infomoney.com.br/politica/oposicao-reclama-de-manobra-de-tarcisio-que-tenta-privatizar-sabesp-via-pl-e-nao-pec/"
+    },
+    {
+      "historical_id": "infomoney_f5fb983e31c1",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "4c2b278080ae0482c0ec65e2f35ab1eacbbd2a75aaeb451b1c1fa857e79fba33",
+      "candidate_body_sha256": "222b361a315f455e41c14d3421c5b59761b06a5ebd3d7211b519b8f971e64fe6",
+      "candidate_url": "https://www.infomoney.com.br/politica/privatizacao-cemig-governo-zema-propoe-transformar-estatal-em-corporation/"
+    },
+    {
+      "historical_id": "infomoney_f6b1b5aa4090",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "705b09c4223663cc54871e96155c11ebe66cc6a891bfde15e6b230c93fd6db6e",
+      "candidate_body_sha256": "aaafe39f1f7ec05d37deda731911fde5951f4f3cb13b76501599ff333f3dff69",
+      "candidate_url": "https://www.infomoney.com.br/business/governo-de-sp-prepara-nova-fase-para-a-privatizacao-da-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_f71648a97a21",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "954763a0306e5246f5b0964e3177d1b1a7c02be53e273d3512fc5e1a29054ab6",
+      "candidate_body_sha256": "8cc908107695fa4ee95c32087cb22664a8cfc5fecc87ef551b8008b788f14ead",
+      "candidate_url": "https://www.infomoney.com.br/mercados/estatais-podem-perder-servicos-de-saneamento-em-mais-de-mil-cidades/"
+    },
+    {
+      "historical_id": "infomoney_fa57ec67d734",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "e182051f2bd380df8ad5265b50fee2715ef17f9f4dea7c769b3c4dc767290fd8",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "infomoney_facd9b85a697",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "6c316edc103337069050110b8090e7404dc541f7dbb15abe5ed224b0ec34196e",
+      "candidate_body_sha256": "f42ef9cd2cd786caa37b889bba6182eac20ff105015e0f7edb346ede7ee73b7e",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-acoes-sobem-mais-de-5-com-novo-decreto-podendo-abrir-caminhos-para-privatizacao-da-companhia/"
+    },
+    {
+      "historical_id": "infomoney_fc16ac4408cf",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "20c70751bd2ff9b669ee4d2ea513d0bf3e5594dc20fae7b945a777b3589b0c44",
+      "candidate_body_sha256": "59bca2058ff7aecd299174c4306a158b23016c75bc7741bb7d5d216dcd7893b0",
+      "candidate_url": "https://www.infomoney.com.br/onde-investir/jcp-bancos-acoes-afetadas-tributacao-de-dividendos-fernando-haddad/"
+    },
+    {
+      "historical_id": "infomoney_fc2fe7a90dd0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "95661f272b3730166d69f3cb93b8809df53e67e1661289634b5b8e915391c324",
+      "candidate_body_sha256": "cd39d96bff31755f3a3eb54dfeb40c7dbb6f20f7fb009ec6241ce8b24c6523c9",
+      "candidate_url": "https://www.infomoney.com.br/politica/comissao-do-senado-autoriza-emprestimo-de-us-300-milhoes-a-sabesp/"
+    },
+    {
+      "historical_id": "infomoney_fc861d984b2c",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ec02c767de0383daf27ac60c39f69621043ca582bd8f44cb400825a59abbea88",
+      "candidate_body_sha256": "f6df892b73c0183708333f2a7cd9f765b23ba77f8dade8f2f3a55f9374d539f6",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-vai-subir-as-tarifas-em-645/"
+    },
+    {
+      "historical_id": "infomoney_fdb9489981e3",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "be36fc7aebb791741255737cec1094db8c2bd335094d76aaa4fe2eea646fa1d3",
+      "candidate_body_sha256": "6f8ce33359a0af890e13a5461b224aba5eb5405ddc38681400ce668dd08433cf",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-vai-ser-maior-privatizacao-do-pais-nos-proximos-anos-diz-tarcisio/"
+    },
+    {
+      "historical_id": "infomoney_fe05f045dace",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "2f970e734bba75bfae34034e950f2548dc8bf93b0f9056bb416943868fd2a0b3",
+      "candidate_body_sha256": "b10110d530619b294899c6558745bb7af37af0d1cf32419b1403491e3feb4856",
+      "candidate_url": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-autorizada-a-fazer-reajuste-nas-contas-em-96-mas-valor-fica-abaixo-do-esperado-privatizacao-radar-desempenho-acoes/"
+    },
+    {
+      "historical_id": "infomoney_fe79a2eebf81",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "92df94613b9cbe55f3595e7b399010698229d2a8e70582bdc25aad661262d0c6",
+      "candidate_body_sha256": "16166218fa09a7a12e146acc513cb5b5d03089e6863dcd01c4d19197e84a62f0",
+      "candidate_url": "https://www.infomoney.com.br/mercados/bolsas-mundiais-petroleo-e-minerio-caem-apos-dados-da-china-e-a-espera-de-numeros-de-inflacao-os-assuntos-do-mercado-hoje/"
+    },
+    {
+      "historical_id": "money_times_01a4eada0d5d",
+      "universe": "corpus_official_v2",
+      "compatibility": "historical_only",
+      "in_candidate_inventory": false,
+      "historical_body_sha256": "68a305b8755861c36e1ef7f66c7783160e62129d51a03d8e11bb06a4857a8867",
+      "candidate_body_sha256": null,
+      "candidate_url": null
+    },
+    {
+      "historical_id": "money_times_01b8a15586df",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "d7712ce5d7d57ef9648358b0d2eca83f67bc9eef715c6ebee0c30bb85274af3c",
+      "candidate_body_sha256": "21a0e4ac24a37d875f17a9acb464a0e2fe73e748244eb7f2b206600f9955e6b3",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-pode-elevar-previsao-de-adesoes-a-pdv-inicia-conversas-sobre-modelagem-de-privatizacao/"
+    },
+    {
+      "historical_id": "money_times_03193b854350",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "3cd1a0cab3ce4d07eaf19605094cab91b6a495fd9e559ea9fc4e5042e9586b27",
+      "candidate_body_sha256": "3233404177b8e7700aa5e1849208b8932e569bb87e8180b93d777bb552cec150",
+      "candidate_url": "https://www.moneytimes.com.br/o-mercado-na-sala-de-espera-vale-vale3-e-empresas-americanas-divulgam-balancos-do-1t24-enquanto-investidores-aguardam-dados-de-inflacao/"
+    },
+    {
+      "historical_id": "money_times_06ac53831bd4",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "796dee31bbc24bb59d3dd7daace31414234472b46871689bb89fb26bf66cc633",
+      "candidate_body_sha256": "c7b7cab170bb9bd75ede3b47f4401ec8ccc8f703d79172725d1be46ac306bcdb",
+      "candidate_url": "https://www.moneytimes.com.br/bndes-libera-andre-gustavo-mendes-para-ser-diretor-presidente-da-sabesp-sbsp3/"
+    },
+    {
+      "historical_id": "money_times_0942273c6655",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "45b6558c6bd19dec03c2ee7a96043020e7fa9203dcd9129294e4858f26d70dfc",
+      "candidate_body_sha256": "7d29bfe06c185ecb3139348b1df3c125557578d95644386cf990e9efb86c01dd",
+      "candidate_url": "https://www.moneytimes.com.br/lucro-da-sabesp-sbsp3-cai-45-no-2o-tri-pressionado-por-maiores-despesas-financeiras/"
+    },
+    {
+      "historical_id": "money_times_0a2d92b1ea7b",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "494ab8f2a03c167b4f34f0746296ffcab788802938b9aebef8ece20c77021829",
+      "candidate_body_sha256": "f58132b19cd40066e5e11549867b088f6cc051b41d312e38e3257c8105ce06aa",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-pagara-quase-r-1-bi-em-juros-sobre-o-capital-proprio-r-144-por-acao/"
+    },
+    {
+      "historical_id": "money_times_0bf7c5396972",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b4aca0d7001ff927963170704db327c9a164f36e43df62633d2dfc0de39cc13b",
+      "candidate_body_sha256": "c4233e3ecc65ab6aae60e41d7ca6e97372f760b5289f66abd92216e22c5a4320",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-privatizacao-sao-paulo-19-09-2023/"
+    },
+    {
+      "historical_id": "money_times_0d4836ccdd90",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8a5efc8d9126cb45cf250b8c2fda9a2d65213d7eaa2cd2f3c169b750242c7dac",
+      "candidate_body_sha256": "6b147ae96799698fa858e4b57951bf9dd6f7022c3202b2ed511506f04298b146",
+      "candidate_url": "https://www.moneytimes.com.br/ibovespa-ibov-bolsa-esta-ainda-mais-atrativa-apos-queda-recente-veja-acoes-que-estao-no-radar-do-bofa/"
+    },
+    {
+      "historical_id": "money_times_0de8ae540025",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "ef711d1c54dd86537a5270a38a414f9e94a3b21a040aa457018110c8e83894c9",
+      "candidate_body_sha256": "bc2a3ec153951be66c058a325320d05cc336ec4f42342827b490d759a70766b1",
+      "candidate_url": "https://www.moneytimes.com.br/ibovespa-vale-vale3-avanca-e-sabesp-sbsp3-recua-nesta-segunda-10-entenda/"
+    },
+    {
+      "historical_id": "money_times_13b3883abca8",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "454f391db3e1c527bd7917d3c1539653298bff6532b91c88a824c3faebfde824",
+      "candidate_body_sha256": "bb21c5c8029d0df41f9d19606ff420e01690bd358d6d192226f97d51ce9b010b",
+      "candidate_url": "https://www.moneytimes.com.br/tarcisio-diz-que-preve-a-privatizacao-da-sabesp-para-2024/"
+    },
+    {
+      "historical_id": "money_times_1400c909acc0",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "326ebdbd1367f03c827840d0afa9a4cf99d4fc1aa0d6e9314b9504cb398f232d",
+      "candidate_body_sha256": "bd9e5ed8716bb85460f3316a8a838c46da8ba13a9732fdfb2f9245fe246cad5e",
+      "candidate_url": "https://www.moneytimes.com.br/inflacao-segue-para-segundo-mes-dentro-da-meta-veja-o-que-esperar-do-ipca-15-de-maio/"
+    },
+    {
+      "historical_id": "money_times_156f718f05aa",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "8f2b5d336148649cba64f6193035771ce7c12e59f527914323a2bdb26a925f5f",
+      "candidate_body_sha256": "9053af3c84ef3e45709a02ab5d7fa24a4934d52015c6be022ba8391e0af1bdd2",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-os-pontos-defendidos-pelo-governo-de-sp-para-a-privatizacao-veja-guia/"
+    },
+    {
+      "historical_id": "money_times_16f81a194434",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "e1fc75be03ef185767fc268a60ec5d3f1c91dbf3c0074721123199380ffb420f",
+      "candidate_body_sha256": "e4784ab58d3ec6ecfda68aa666bbbc697f9e9a238ede7ad0b000f8ee6f415185",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-pode-destravar-valorizacao-de-ate-200-apos-privatizacao-veja-o-que-dizem-3-analistas/"
+    },
+    {
+      "historical_id": "money_times_171cf11e7265",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "848e847b912d7ef62e2f95b8ab6991a2df359d1e120306393e71677e58111891",
+      "candidate_body_sha256": "11059ac3a379d281496ea049898930914ace46c629f6387550f1286bec0bc566",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-decepciona-no-4t22-mas-privatizacao-segue-no-radar-o-que-fazer-com-o-papel/"
+    },
+    {
+      "historical_id": "money_times_17cd10f1813d",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "eae4c583e927756eede09391b9151f1b2473132ecbb576f37c2a053038994d7e",
+      "candidate_body_sha256": "bed1580635ce95c7a87e36a1f02a39d9eb2189fe7e1dc2eadf1b896a7dba12e4",
+      "candidate_url": "https://www.moneytimes.com.br/sabesp-sbsp3-compra-20-de-unidade-da-orizon-por-r-40-mi/"
+    },
+    {
+      "historical_id": "money_times_1a0512e70056",
+      "universe": "corpus_official_v2",
+      "compatibility": "exact_identity_body_text_drift",
+      "in_candidate_inventory": true,
+      "historical_body_sha256": "b1239af9925e51a64153bd6803b468e6279e59050670e2b812e435922105bb23",
+      "candidate_body_sha256": "86a2795bcadcf88e69292be8f5a2cebf536fb648b62695da98f2f6c239e5755c",
+      "candidate_url": "https://www.moneytimes.com.br/ibovespa-hoje-agora-yduqs-yduq3-dispara-junto-com-via-viia3-locaweb-lwsa3-e-o-destaque-negativo-11-08-2023/"
+    }
+  ]
+}

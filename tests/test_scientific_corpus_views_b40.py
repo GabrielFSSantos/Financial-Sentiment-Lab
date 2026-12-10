@@ -67,7 +67,7 @@ def test_v0_identity_map_reversible() -> None:
     v0 = build_view_v0(docs)
     uid = v0.document_to_unit["only"]
     assert v0.document_to_representative["only"] == "only"
-    assert v0.membership_map[uid] == "only"
+    assert v0.membership_map[uid] == ["only"]
 
 
 def test_v1_determinism_order_independent() -> None:

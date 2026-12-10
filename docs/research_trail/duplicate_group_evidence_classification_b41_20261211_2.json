@@ -1,0 +1,1347 @@
+{
+  "schema_version": "duplicate_group_evidence_classification_v1",
+  "wave": "B41",
+  "group_count": 141,
+  "heuristic_classification_counts": {
+    "possible_metadata_error": 5,
+    "same_document_cross_channel": 129,
+    "document_version_relationship": 5,
+    "distinct_event_same_content": 1,
+    "same_document_same_channel": 1
+  },
+  "evidence_classification_counts": {
+    "possible_metadata_error": 5,
+    "same_document_cross_channel": 129,
+    "document_version_relationship": 5,
+    "distinct_event_same_content": 2
+  },
+  "debenture_triple_hash": "21f2e9d4e0473a36e531e30893cd9e178350d832b38592ff45b6824dd99cc95c",
+  "long_lag_groups_count": 6,
+  "long_lag_groups": [
+    {
+      "text_sha256": "56691b240d2168db7f8212338d5169ad00612e20a0064ad866dd0a0fca2ad162",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "22852a4a4c1a321aa8b27b7fab5b634f638215e4f9f44699abfd074694fd9e4d",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "173edc09b334ab0014b72a23915d52acf842d1ed9117fdc4767d8d0300edd150",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "7e8b359d600ae3acb5108f71cdceec1957fd8d0bc1b444fcf89c9d6dca8981fb",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "3c18e07212d0fc3ab473bbb7836662452545fd7ad14e844579c243aea4bca5ec",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "81361c1bcf4c117b6856921a1298e0c989baa8217213ba81441edd4a22a207ed",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 146,
+      "classification_heuristic": "distinct_event_same_content",
+      "classification_evidence": "distinct_event_same_content",
+      "debenture_triple": false
+    }
+  ],
+  "groups": [
+    {
+      "text_sha256": "21f2e9d4e0473a36e531e30893cd9e178350d832b38592ff45b6824dd99cc95c",
+      "source_combination": "cvm_ipe",
+      "group_size": 3,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "possible_metadata_error",
+      "classification_evidence": "possible_metadata_error",
+      "debenture_triple": true
+    },
+    {
+      "text_sha256": "b2ee91ad3eb299e7cad0d975786eff5859637f86d40c7d8f17fafbd5c889c401",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c93695d476cffb1f0fc053a89d45c62964eb1a79deef8cfe58125882320fe73b",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e76096d0b871d64e1d4611054cd43f1a4670fb353c945d565cafcee984c07815",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c9a9205873acd8c8a486d05bc732fa04899693ff9598292ee96763349792b609",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5c2688a360d03f99575cfee4f90e4b3437313a8a704e9f4f62ffb004a936a6b8",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "95607129441d33adccbf3ba601315d0a1f5f4d508c9b6d20c4c3d8fd373d45f3",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f5bb8f398d2e5840f6a4ebac2b083412d07c322b162eaeca4c8d40a0672c7abf",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "287487a07fc714e380d682b214b46392154f10385645ab0bacf3ab2c1c1c5d1c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9b932b4121970ef2bf15cac870bf76b4514dbb7abf4595ff11804466af07b396",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "3d49492ac16e55a3979a5f19031bff413ad74ca7c1c4aab11d0b6da0cde8d555",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9a5deaa67adc7a51c055ce59aaf666cd41ecddc516f7d637920f734608aec910",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "eb0e5c9f5a1e00ab0421fecc78e7913fc9c10d41dd30943c9e4611fd421ac86c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4963f72fd80ecf562f2ec55d08e7e219f23b7a2fc4057585127bd0a8036d6448",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "7d4c0eec0ae5b701752d02696129878e3066b65989528227b9a2058b14ac0696",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "bc859f22c99195fed6538e4642ec421a816171532879b47035308c8e0b9480fb",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "8f73053afb794508e552984122610c7a0178a20170b1bc357a7986299ca3c4f1",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9269be1bb6b9b67324505b6362c4fa109b74994bc45d678f8e0b279479acf409",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "6730e4c0b9dbdd085fc4d423edff7988939d52100fc005e1af28a50e0fb299ed",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f4e63b490a2c2084dcb35e31a7385c150d2adc47f36d24362b06e5fbd1a3ec7c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "62e4833bdd5f837d3a6ebaed1fcf1dbb46e610f78d826094f61ab0c9db56e47e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4b77ad4adf4e66fc6d79a026c04b934380076f2a1e673fdc0b46858b35922447",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "74a9b948b8e998a36fe36e580b6ee91cccc48a307920cf13f46b8f1a191bcc2f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "ddad9853c490fa3367418ee0d7706cb460d262e59b4d818ef4fe671df35f2ef7",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "6cb049caddc549e05817ece93efc06f484fb4b30af66922e326121b9d89ebc12",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4635ed9c6024890ce7ab09bf7935d4cdada284988371b9f97211f23dc8df0203",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "023098700e914b7d10a1557e54cc93229936bf8d9dfd37c1bad06a327ef36bd3",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c5b9ec3102e2ba77c3e975324e1311d64d074bc77b61d6389c64e5a3723743ac",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5b012d1bcdc92eacb311e27b065c4434e6ae75e60642a6f6a6c928d35b43eace",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "8220b3890895bc53ba547f84ae92a5c581dad7807fe75e286499d7861c431b3b",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "60df0fc9f954f21c3fd3c6cd44f1f355e388ec48e057d81cb8b1b03ad6569bb7",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "ecbf438303faad7f37bbee41c35b30df59fc9ddbbafc0fe37ef4776c37095039",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "144f06296e5971999adf7127149eb17480c9bbf01340d1afa259fccdef3994a9",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "8d124fb616f1ad293113befda218a0ed3543f074114cacfedbb7764a7dd3ae2a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "b6d1136c75dedd866f67889d2134b7bc0d8e33c47dfd075394f41ec73e4e7940",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "aa836459b023d1dabdfa1ae58fe248cc47a11e604867f57e5d9142f91f6a8a1b",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "6e21fe652a60160ca4ffb9c8f9bd26010e2f85ef3a42750182c9fbaea093d353",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "300d7a50fec2a30fff083e71f99938b7793e0c231f9ed31e319747b500ee9097",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e4e4615198840409d814dd84404aa22d1a45768b14cf148f79bd85c816de37c4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4eddfd289c5de6f952ce880521bbc366626c32c35e92bf35f0e9d31299f7aed6",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "possible_metadata_error",
+      "classification_evidence": "possible_metadata_error",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "0f810432669b5181ae349a6d88a20ca0b15895e6b11732cc72d7c2c8fbff81ec",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "29c06afa72c82578060c4a9fe8d1fcc50d8b3f4df7fb01754e7de9734e9d4a8a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "0496061937b7e40222d041c394aa27063e8bf4f8aadeb717c7bd56272cac579e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9605a61bfd198f4772d77a4f73659ff10ae80cc202d285e61c6bfdefee37f8a4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "19eba94f602f8d20a7fdd2dec887cb6320cd085f986d561c9be4bf4601506911",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e29fc8257e6aee8642ca9beb588a7249c1ee18025a86076f7ed915aca3b89f9f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "d90b358491b32f2024ec43d4f11a78b10867c4988d2fc98d303832302219542a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "ac424b74adcee56e6fde9fe766731d1cd300a360d4ae3136cd9f65269bbd1698",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "40fb7d55543942510e370b80170e6d092e3c4dfa2546c3327c706cd660cadbb0",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "6b793756d95c1891570a071f5d384a762ccffd781bfb901e8967a0cfc3928244",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "be4fb5a33581cb1f2b3d7058c9e93a12c7d0fef767f8988d9df6a9fcbb23109e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "72477018a15f581b425eac4722755daca3dfa6a5489d03458168cfcb777e3ca4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "688d2e03f596e3b686f2675b1d78a2fdaad0e6c7caadc8d7809a8ddddbcf2e26",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9b67a99a485b86345220c9750be8c8a86b722cc603762657ba0236d08a289163",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "cdbfe9de67b2e631b035dd490935e0225f0ad5716cb4b078cacf1280ec08f63e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "02c4f99a247d78cbf3e5c5d2378e0ce172a3e5aa69a18db7c7f845805538d32d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c83105396cc5410f8db11f1c9d1c15fa5d6b6d4790b6217ef3dd35390323efa5",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "cdf564788a184d819c46290e447ada4b4178ac853f206a2da27566736f7061be",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "03b09605c46838bcf9e3a2a5ea42bf0ec45aa37f6e0fd4cd69ddeb24357e913f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5a9a31d6afe43f0100b3bcb66f8eeb6b64236d08338796312c91102f69f06125",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "20b8eaf2825b3cd5c9a82a28570d0857db16867a3ba82a8ba9d543daf2a3f367",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "723a315eea3b1391bb9486de75cb80a72d290cd17106ef24feb5620d60f88d59",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "possible_metadata_error",
+      "classification_evidence": "possible_metadata_error",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f576390c22d73dc71b727e348ea860e93aba04bc63a643236b4143dd6ee76a2d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "097f85962cdec992cce8d5b1ba74a392d6a4b435d43de6e2926b095a6412e707",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5ecaac6a38e2a73ae726e3df1b1dcea0990b89b4dd66b0acaca5080d65a6a5f2",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "10f960bc6d0fc749254649b48c0aa2c9d96eaf6f7d5b902ae288739c0d1463ea",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "857dfda2db0d904a404994804d58f3c0aff95c55f9e6d4aec5b0682602f83a73",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c4b1d8c553a76ab8315affc47e4afa7d2192e0ceb77204023d266c36bda3d083",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "a58c0662d47a139befdf9ffc9bd056894efd48387108a0967f03247910955e1c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "2eeb9ec63442054b398be8f98d14fdb1a3409c5b6710a09fa98d4550ec0567f4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "559a6be0ed386fb184eb7ccfb141328655aa89de8c0d1ebff33caa24d8b69180",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "932ce070c5c7dcabc86cc0a6eb141986508d3e83d34d06c163240ee926b6678d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f727828f1e608b1b83217890b651aa428454d1ac830256d9d3b22d9761a8ccf2",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "0603d9ca36ca083c01c8e55e78fa8ccc16bf656bf16cdd8b63d76bf8d493cb6d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "b995893c2c61fc47b64e6d18e7c37e3aa00062a7e47998ca0e0a7ea97d63a2df",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "08b79077360ee0ea4f3472479d64a2cc4df9043b2d3a6d6fd4ee64f27faa8d55",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4adb9e47771b88d2bb8f094d80618e516184cee75bd4213ddfa442fe9387f281",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c4517152496b2695a6dc1d1e9b41c6d266b618e95e120312dbb9335bf9b6703e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "221fc924f3af7183eaa7e045c6400de100ff03d18704ccc17a8fa2cf6b2860e0",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f02f8b255bfffe03fbf6e61965fceed762cb98ca0473d53fe68392fb2523c30e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "90fb6e50f292e3188cbfa19de3ff655445a84a662b8adcbd2b4442b1f3d41d86",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "cee0bd0f3d7bf35ad7ddd3e6ea999fa64caa85194649dce2136ad1ad0c93c12e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "b41696f739ecfef0655e142b2ef4ea0b9dea8dda9373a63243475923af6de4af",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "9c6d751dcc8de3112e1e7465004391c0e54c116dc1cda50bb32daf5fc5c90159",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e285539065d22eebace942138a99cd08e07b6c06a052866a929d11c71858c195",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "0617ebf7c269c286e36168d641b9fd2ae1c721fc747e8b618fb02d49f9df4b93",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "d6aebc633c8dce533a530ee5ba0dff11424c08d104c50fa07e6dfdb721c4bfe1",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "67c1b3b77e4859565a1839ea2ef893232f1c286b9c0ad1d220ff4df4d8e60eef",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "543d0324ea688a9a0af18ffad793f7b084947d169f21f684ff6c58de4238f6b1",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "a4dedb75759680f88a5c86e7a798c4c8c4981d81fd2a2e5db0edf1ae9f0e4a25",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f8be44689dba6b54ddc38f7903e3ec1435915922e5a49d53750b221bcb2dc2b6",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "4caa169481a14f1336b09a81785d3883c39563814197c0f79bed29af1c2af0b0",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "476d120f3139fa152695364b3033d57c1d2c3239803933561d78dc48828e2b97",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "d8f2ebc3bcf079e1bd08af4f3c4c9ae7decf40cbca0ff0d6340035c2824d885c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "ac8e1da00aead77c081b2ea837ccec46129d0352ec28fb7619f15bfa2dd2b69a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "1115c810630fd54dddcb2572ee0d5967231ad91e2146b9605946eda4f70b26d5",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "28cec45df55d2f082633ff34954e221a1280f1602fb5063eab06a902dca9ee8a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "51ae19a7d328bf9e5856fa59a3353a1508126f7e3d5549a8948a02bd99810404",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5696f17353f4ca6326e51b3a658b1ae6744ff9ae243e2cb60a89fc29a74c731d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "0b96174d8b9694e08001f5cc322766d559c296e7338e870711257993cfb697e7",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "410ccf2dbd7bf4413aff430eb4d74e28d62aadf22459508237d835d304b21fc9",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "40df20caa69d5769dfe7e471df5d81f2d62e935d216ef423b43077e112480b0b",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "894c87510dca64a393460c7565a0544f48f5701afc0a5c06ec62981c9a7e7a02",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "daa671a3fe0f6e54f3c4933c1588538009fbe284af9ee84333e2cce1b71f33a2",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e5cbbb536d2fa853ea66c94afc6d05b2c72c284c318e1d9c18858a95baa74236",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e5e65ac6713b5991e9d5c8e4de6d104150f3ed138f1678afb613f387a8a8838f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "a1ad4ca392129f8015009b92a700dcafd788cdc8bb837ea334a958b15688539e",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e079d066841448e321610797fd3f2aac479092ec39ee5554b2540116fce8e02a",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "49d5481d6d4a6c29161318b8f26a56e6a74306bff14b45ea81e7ef043d19f50d",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "fb3d91031fe2dd5c464e008ffc5959adbdd6a750f0958b90ab07392170cb20b9",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "d074063b5a874488ddcef69e3d26dc99515b64e4f8b12dc4b19d4b33c1f1eec4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "7a2a7d3cbf0fcbf6d5e2b4678e098671f616c7a8c0f9ad321f5a0f9cea1b5fa0",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "86303a0a292b62eeec64214c07d4414bca771ac6fa413b1694ae5b3061d98f8f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "d791de2002b5d7bd958a79c1737cd9600382423ce38ccb41cce464aef2ca7075",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "b6d027f9297387c54d2cb4e270c0e45eba64cd96a3324d43258ceec101cdd3e6",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "8e7ee9efd2826d91b5d42cdb78074e5b4e0cf3921db31fd950db701e693c8e84",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "ac2d19b2e9492bee46632beef6bd40362a2c2b62cc7e554078177ac4af00af72",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "8f27be1254fdd2a624b009c684515b8a380912e2f0c0cd166b0898ac2b71827f",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "5451c06d299ed9b524d00a4be92c599da2862dfe8841d81dce1ea21d18704b3c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "c803e252fcf0d318c256bbb291fd5d6f75a7338f2330436181a01784c4d353b5",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "67772e4a8130a5d565efffc67148cf8cf978cbb0685a4a620d5cb07b80423a62",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "7d3eb321ef7b3bde6e0f8a9e6e7fa5bc0fb56c04b5d2c39a0f855f1ec871785c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "b517ad4faaeff09e17b996f1d3e0cbe741265cde678c305684bac4c9952f076c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "e9b0d6cc1f703d7f795eca4432e08fc03308a75562c4b9c9ceb64795159b681c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "470ed5f5fa76023bb26a55a01bc676be83a2d1ec8a6a758d58409ae4c5cc2bed",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "bceece8b64c31a36c0dd5bc284ef5ee37b5700e43d0c8c597df6c6306f409dc4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "1a61209c99fbeff3395a9bb42091aa1d5ecfe047eefab178c5f4a5bedf823cb4",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "014041dcaa94409b8c637c378d1f751845d4d2e1a6a6ce55716b895c1cb00cb9",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "3e8d61ad79a40f6fa2f475dc95b19377709e6547d17f8468af9328acad45d6f9",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "bbe90015840739ab68d9672a8d6708b9dbb17bcc12f3cd9e83536b6e486f091c",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "783408027c040bb19f85644053679889607ad87517ad3b44f83adfcd0c396771",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "possible_metadata_error",
+      "classification_evidence": "possible_metadata_error",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "56691b240d2168db7f8212338d5169ad00612e20a0064ad866dd0a0fca2ad162",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "22852a4a4c1a321aa8b27b7fab5b634f638215e4f9f44699abfd074694fd9e4d",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "173edc09b334ab0014b72a23915d52acf842d1ed9117fdc4767d8d0300edd150",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "7e8b359d600ae3acb5108f71cdceec1957fd8d0bc1b444fcf89c9d6dca8981fb",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "3c18e07212d0fc3ab473bbb7836662452545fd7ad14e844579c243aea4bca5ec",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 314,
+      "classification_heuristic": "document_version_relationship",
+      "classification_evidence": "document_version_relationship",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "6b6038c97882f11b645f6aeb4a4901840ec0b0e0080f5e3059b1c1bbc9386eb7",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 4,
+      "classification_heuristic": "possible_metadata_error",
+      "classification_evidence": "possible_metadata_error",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "81361c1bcf4c117b6856921a1298e0c989baa8217213ba81441edd4a22a207ed",
+      "source_combination": "cvm_ipe",
+      "group_size": 2,
+      "inventory_date_span_days": 146,
+      "classification_heuristic": "distinct_event_same_content",
+      "classification_evidence": "distinct_event_same_content",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "f3f5b369b159cb1eb9d89452604b38a28d1ce8adcd81b45830823603398151ae",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "87fbb1fdb638262ecc57f65bf315e61969efe005bfe32e46def3f5cbfe627d89",
+      "source_combination": "cvm_ipe+sabesp_ri",
+      "group_size": 2,
+      "inventory_date_span_days": 1,
+      "classification_heuristic": "same_document_cross_channel",
+      "classification_evidence": "same_document_cross_channel",
+      "debenture_triple": false
+    },
+    {
+      "text_sha256": "2df56d6aa59a4bf068e6f92c9d0fcc6b0c5384edadd676258e4b30a76932b68a",
+      "source_combination": "infomoney",
+      "group_size": 2,
+      "inventory_date_span_days": 0,
+      "classification_heuristic": "same_document_same_channel",
+      "classification_evidence": "distinct_event_same_content",
+      "debenture_triple": false
+    }
+  ]
+}

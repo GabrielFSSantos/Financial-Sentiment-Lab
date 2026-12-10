@@ -1,0 +1,2077 @@
+{
+  "schema_version": "institutional_temporal_provenance_audit_v1",
+  "wave": "B41",
+  "cvm_ri_group_count": 129,
+  "groups_with_ri_date_before_cvm_inventory": 121,
+  "groups_same_day": 8,
+  "groups_one_day_span": 121,
+  "timezone_attributed_after_normalization": 121,
+  "week_key_w_fri_same_week_one_day_inventory_span": 0,
+  "unresolved_temporal": 0,
+  "groups": [
+    {
+      "text_sha256_prefix": "b2ee91ad3eb299e7",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-05-08"
+      ],
+      "ri_publication_dates": [
+        "2022-05-07"
+      ],
+      "normalized_view_days": [
+        "2022-05-08",
+        "2022-05-08"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c93695d476cffb1f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-05-10"
+      ],
+      "ri_publication_dates": [
+        "2022-05-09"
+      ],
+      "normalized_view_days": [
+        "2022-05-10",
+        "2022-05-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e76096d0b871d64e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-05-20"
+      ],
+      "ri_publication_dates": [
+        "2022-05-19"
+      ],
+      "normalized_view_days": [
+        "2022-05-20",
+        "2022-05-20"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c9a9205873acd8c8",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-06-08"
+      ],
+      "ri_publication_dates": [
+        "2022-06-07"
+      ],
+      "normalized_view_days": [
+        "2022-06-08",
+        "2022-06-08"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5c2688a360d03f99",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-07-21"
+      ],
+      "ri_publication_dates": [
+        "2022-07-20"
+      ],
+      "normalized_view_days": [
+        "2022-07-21",
+        "2022-07-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "95607129441d33ad",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-09-19"
+      ],
+      "ri_publication_dates": [
+        "2022-09-18"
+      ],
+      "normalized_view_days": [
+        "2022-09-19",
+        "2022-09-19"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f5bb8f398d2e5840",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-09-27"
+      ],
+      "ri_publication_dates": [
+        "2022-09-26"
+      ],
+      "normalized_view_days": [
+        "2022-09-27",
+        "2022-09-27"
+      ]
+    },
+    {
+      "text_sha256_prefix": "287487a07fc714e3",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-10-04"
+      ],
+      "ri_publication_dates": [
+        "2022-10-03"
+      ],
+      "normalized_view_days": [
+        "2022-10-04",
+        "2022-10-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9b932b4121970ef2",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-10-28"
+      ],
+      "ri_publication_dates": [
+        "2022-10-27"
+      ],
+      "normalized_view_days": [
+        "2022-10-28",
+        "2022-10-28"
+      ]
+    },
+    {
+      "text_sha256_prefix": "3d49492ac16e55a3",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-10-31"
+      ],
+      "ri_publication_dates": [
+        "2022-10-30"
+      ],
+      "normalized_view_days": [
+        "2022-10-31",
+        "2022-10-31"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9a5deaa67adc7a51",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-11-22"
+      ],
+      "ri_publication_dates": [
+        "2022-11-21"
+      ],
+      "normalized_view_days": [
+        "2022-11-22",
+        "2022-11-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "eb0e5c9f5a1e00ab",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-11-08"
+      ],
+      "ri_publication_dates": [
+        "2022-11-07"
+      ],
+      "normalized_view_days": [
+        "2022-11-08",
+        "2022-11-08"
+      ]
+    },
+    {
+      "text_sha256_prefix": "4963f72fd80ecf56",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-07"
+      ],
+      "ri_publication_dates": [
+        "2022-12-06"
+      ],
+      "normalized_view_days": [
+        "2022-12-07",
+        "2022-12-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "7d4c0eec0ae5b701",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-29"
+      ],
+      "ri_publication_dates": [
+        "2022-12-28"
+      ],
+      "normalized_view_days": [
+        "2022-12-29",
+        "2022-12-29"
+      ]
+    },
+    {
+      "text_sha256_prefix": "bc859f22c99195fe",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-22"
+      ],
+      "ri_publication_dates": [
+        "2022-12-21"
+      ],
+      "normalized_view_days": [
+        "2022-12-22",
+        "2022-12-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "8f73053afb794508",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-15"
+      ],
+      "ri_publication_dates": [
+        "2022-12-14"
+      ],
+      "normalized_view_days": [
+        "2022-12-15",
+        "2022-12-15"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9269be1bb6b9b673",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-21"
+      ],
+      "ri_publication_dates": [
+        "2022-12-20"
+      ],
+      "normalized_view_days": [
+        "2022-12-21",
+        "2022-12-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "6730e4c0b9dbdd08",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2022-12-30"
+      ],
+      "ri_publication_dates": [
+        "2022-12-29"
+      ],
+      "normalized_view_days": [
+        "2022-12-30",
+        "2022-12-30"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f4e63b490a2c2084",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-01-05"
+      ],
+      "ri_publication_dates": [
+        "2023-01-04"
+      ],
+      "normalized_view_days": [
+        "2023-01-05",
+        "2023-01-05"
+      ]
+    },
+    {
+      "text_sha256_prefix": "62e4833bdd5f837d",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-01-04"
+      ],
+      "ri_publication_dates": [
+        "2023-01-03"
+      ],
+      "normalized_view_days": [
+        "2023-01-04",
+        "2023-01-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "4b77ad4adf4e66fc",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-01-06"
+      ],
+      "ri_publication_dates": [
+        "2023-01-05"
+      ],
+      "normalized_view_days": [
+        "2023-01-06",
+        "2023-01-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "74a9b948b8e998a3",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-01-12"
+      ],
+      "ri_publication_dates": [
+        "2023-01-11"
+      ],
+      "normalized_view_days": [
+        "2023-01-12",
+        "2023-01-12"
+      ]
+    },
+    {
+      "text_sha256_prefix": "ddad9853c490fa33",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-01-30"
+      ],
+      "ri_publication_dates": [
+        "2023-01-29"
+      ],
+      "normalized_view_days": [
+        "2023-01-30",
+        "2023-01-30"
+      ]
+    },
+    {
+      "text_sha256_prefix": "6cb049caddc549e0",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-02-09"
+      ],
+      "ri_publication_dates": [
+        "2023-02-08"
+      ],
+      "normalized_view_days": [
+        "2023-02-09",
+        "2023-02-09"
+      ]
+    },
+    {
+      "text_sha256_prefix": "4635ed9c6024890c",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-02-16"
+      ],
+      "ri_publication_dates": [
+        "2023-02-15"
+      ],
+      "normalized_view_days": [
+        "2023-02-16",
+        "2023-02-16"
+      ]
+    },
+    {
+      "text_sha256_prefix": "023098700e914b7d",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-02-28"
+      ],
+      "ri_publication_dates": [
+        "2023-02-27"
+      ],
+      "normalized_view_days": [
+        "2023-02-28",
+        "2023-02-28"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c5b9ec3102e2ba77",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-03-14"
+      ],
+      "ri_publication_dates": [
+        "2023-03-13"
+      ],
+      "normalized_view_days": [
+        "2023-03-14",
+        "2023-03-14"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5b012d1bcdc92eac",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-03-06"
+      ],
+      "ri_publication_dates": [
+        "2023-03-05"
+      ],
+      "normalized_view_days": [
+        "2023-03-06",
+        "2023-03-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "8220b3890895bc53",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-06"
+      ],
+      "ri_publication_dates": [
+        "2023-04-05"
+      ],
+      "normalized_view_days": [
+        "2023-04-06",
+        "2023-04-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "60df0fc9f954f21c",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-28"
+      ],
+      "ri_publication_dates": [
+        "2023-04-27"
+      ],
+      "normalized_view_days": [
+        "2023-04-28",
+        "2023-04-28"
+      ]
+    },
+    {
+      "text_sha256_prefix": "ecbf438303faad7f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-10"
+      ],
+      "ri_publication_dates": [
+        "2023-04-09"
+      ],
+      "normalized_view_days": [
+        "2023-04-10",
+        "2023-04-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "144f06296e597199",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-10"
+      ],
+      "ri_publication_dates": [
+        "2023-04-09"
+      ],
+      "normalized_view_days": [
+        "2023-04-10",
+        "2023-04-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "8d124fb616f1ad29",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-11"
+      ],
+      "ri_publication_dates": [
+        "2023-04-10"
+      ],
+      "normalized_view_days": [
+        "2023-04-11",
+        "2023-04-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "b6d1136c75dedd86",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-14"
+      ],
+      "ri_publication_dates": [
+        "2023-04-13"
+      ],
+      "normalized_view_days": [
+        "2023-04-14",
+        "2023-04-14"
+      ]
+    },
+    {
+      "text_sha256_prefix": "aa836459b023d1da",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-24"
+      ],
+      "ri_publication_dates": [
+        "2023-04-23"
+      ],
+      "normalized_view_days": [
+        "2023-04-24",
+        "2023-04-24"
+      ]
+    },
+    {
+      "text_sha256_prefix": "6e21fe652a60160c",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-25"
+      ],
+      "ri_publication_dates": [
+        "2023-04-24"
+      ],
+      "normalized_view_days": [
+        "2023-04-25",
+        "2023-04-25"
+      ]
+    },
+    {
+      "text_sha256_prefix": "300d7a50fec2a30f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-06"
+      ],
+      "ri_publication_dates": [
+        "2023-04-05"
+      ],
+      "normalized_view_days": [
+        "2023-04-06",
+        "2023-04-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e4e4615198840409",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-04-07"
+      ],
+      "ri_publication_dates": [
+        "2023-04-06"
+      ],
+      "normalized_view_days": [
+        "2023-04-07",
+        "2023-04-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "0f810432669b5181",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-05-10"
+      ],
+      "ri_publication_dates": [
+        "2023-05-09"
+      ],
+      "normalized_view_days": [
+        "2023-05-10",
+        "2023-05-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "29c06afa72c82578",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-05-11"
+      ],
+      "ri_publication_dates": [
+        "2023-05-10"
+      ],
+      "normalized_view_days": [
+        "2023-05-11",
+        "2023-05-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "0496061937b7e402",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-05-22"
+      ],
+      "ri_publication_dates": [
+        "2023-05-21"
+      ],
+      "normalized_view_days": [
+        "2023-05-22",
+        "2023-05-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9605a61bfd198f47",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-06-09"
+      ],
+      "ri_publication_dates": [
+        "2023-06-08"
+      ],
+      "normalized_view_days": [
+        "2023-06-09",
+        "2023-06-09"
+      ]
+    },
+    {
+      "text_sha256_prefix": "19eba94f602f8d20",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-06-14"
+      ],
+      "ri_publication_dates": [
+        "2023-06-13"
+      ],
+      "normalized_view_days": [
+        "2023-06-14",
+        "2023-06-14"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e29fc8257e6aee86",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-07-05"
+      ],
+      "ri_publication_dates": [
+        "2023-07-04"
+      ],
+      "normalized_view_days": [
+        "2023-07-05",
+        "2023-07-05"
+      ]
+    },
+    {
+      "text_sha256_prefix": "d90b358491b32f20",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-07-25"
+      ],
+      "ri_publication_dates": [
+        "2023-07-24"
+      ],
+      "normalized_view_days": [
+        "2023-07-25",
+        "2023-07-25"
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac424b74adcee56e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-07-31"
+      ],
+      "ri_publication_dates": [
+        "2023-07-30"
+      ],
+      "normalized_view_days": [
+        "2023-07-31",
+        "2023-07-31"
+      ]
+    },
+    {
+      "text_sha256_prefix": "40fb7d5554394251",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-08-30"
+      ],
+      "ri_publication_dates": [
+        "2023-08-29"
+      ],
+      "normalized_view_days": [
+        "2023-08-30",
+        "2023-08-30"
+      ]
+    },
+    {
+      "text_sha256_prefix": "6b793756d95c1891",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-08-04"
+      ],
+      "ri_publication_dates": [
+        "2023-08-03"
+      ],
+      "normalized_view_days": [
+        "2023-08-04",
+        "2023-08-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "be4fb5a33581cb1f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-08-04"
+      ],
+      "ri_publication_dates": [
+        "2023-08-03"
+      ],
+      "normalized_view_days": [
+        "2023-08-04",
+        "2023-08-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "72477018a15f581b",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2023-08-04"
+      ],
+      "ri_publication_dates": [
+        "2023-08-04"
+      ],
+      "normalized_view_days": [
+        "2023-08-04",
+        "2023-08-05"
+      ]
+    },
+    {
+      "text_sha256_prefix": "688d2e03f596e3b6",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-08-11"
+      ],
+      "ri_publication_dates": [
+        "2023-08-10"
+      ],
+      "normalized_view_days": [
+        "2023-08-11",
+        "2023-08-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9b67a99a485b8634",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-08-16"
+      ],
+      "ri_publication_dates": [
+        "2023-08-15"
+      ],
+      "normalized_view_days": [
+        "2023-08-16",
+        "2023-08-16"
+      ]
+    },
+    {
+      "text_sha256_prefix": "cdbfe9de67b2e631",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-09-27"
+      ],
+      "ri_publication_dates": [
+        "2023-09-26"
+      ],
+      "normalized_view_days": [
+        "2023-09-27",
+        "2023-09-27"
+      ]
+    },
+    {
+      "text_sha256_prefix": "02c4f99a247d78cb",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-09-06"
+      ],
+      "ri_publication_dates": [
+        "2023-09-05"
+      ],
+      "normalized_view_days": [
+        "2023-09-06",
+        "2023-09-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c83105396cc5410f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-09-27"
+      ],
+      "ri_publication_dates": [
+        "2023-09-26"
+      ],
+      "normalized_view_days": [
+        "2023-09-27",
+        "2023-09-27"
+      ]
+    },
+    {
+      "text_sha256_prefix": "cdf564788a184d81",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-09-18"
+      ],
+      "ri_publication_dates": [
+        "2023-09-17"
+      ],
+      "normalized_view_days": [
+        "2023-09-18",
+        "2023-09-18"
+      ]
+    },
+    {
+      "text_sha256_prefix": "03b09605c46838bc",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-09-30"
+      ],
+      "ri_publication_dates": [
+        "2023-09-29"
+      ],
+      "normalized_view_days": [
+        "2023-09-30",
+        "2023-09-30"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5a9a31d6afe43f01",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-10-11"
+      ],
+      "ri_publication_dates": [
+        "2023-10-10"
+      ],
+      "normalized_view_days": [
+        "2023-10-11",
+        "2023-10-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "20b8eaf2825b3cd5",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-10-17"
+      ],
+      "ri_publication_dates": [
+        "2023-10-16"
+      ],
+      "normalized_view_days": [
+        "2023-10-17",
+        "2023-10-17"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f576390c22d73dc7",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-11-09"
+      ],
+      "ri_publication_dates": [
+        "2023-11-08"
+      ],
+      "normalized_view_days": [
+        "2023-11-09",
+        "2023-11-09"
+      ]
+    },
+    {
+      "text_sha256_prefix": "097f85962cdec992",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-12-21"
+      ],
+      "ri_publication_dates": [
+        "2023-12-20"
+      ],
+      "normalized_view_days": [
+        "2023-12-21",
+        "2023-12-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5ecaac6a38e2a73a",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-12-07"
+      ],
+      "ri_publication_dates": [
+        "2023-12-06"
+      ],
+      "normalized_view_days": [
+        "2023-12-07",
+        "2023-12-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "10f960bc6d0fc749",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-12-11"
+      ],
+      "ri_publication_dates": [
+        "2023-12-10"
+      ],
+      "normalized_view_days": [
+        "2023-12-11",
+        "2023-12-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "857dfda2db0d904a",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-12-18"
+      ],
+      "ri_publication_dates": [
+        "2023-12-17"
+      ],
+      "normalized_view_days": [
+        "2023-12-18",
+        "2023-12-18"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c4b1d8c553a76ab8",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2023-12-21"
+      ],
+      "ri_publication_dates": [
+        "2023-12-20"
+      ],
+      "normalized_view_days": [
+        "2023-12-21",
+        "2023-12-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "a58c0662d47a139b",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-01-12"
+      ],
+      "ri_publication_dates": [
+        "2024-01-11"
+      ],
+      "normalized_view_days": [
+        "2024-01-12",
+        "2024-01-12"
+      ]
+    },
+    {
+      "text_sha256_prefix": "2eeb9ec63442054b",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-01-29"
+      ],
+      "ri_publication_dates": [
+        "2024-01-28"
+      ],
+      "normalized_view_days": [
+        "2024-01-29",
+        "2024-01-29"
+      ]
+    },
+    {
+      "text_sha256_prefix": "559a6be0ed386fb1",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-02-29"
+      ],
+      "ri_publication_dates": [
+        "2024-02-28"
+      ],
+      "normalized_view_days": [
+        "2024-02-29",
+        "2024-02-29"
+      ]
+    },
+    {
+      "text_sha256_prefix": "932ce070c5c7dcab",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-02-15"
+      ],
+      "ri_publication_dates": [
+        "2024-02-14"
+      ],
+      "normalized_view_days": [
+        "2024-02-15",
+        "2024-02-15"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f727828f1e608b1b",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-03-12"
+      ],
+      "ri_publication_dates": [
+        "2024-03-11"
+      ],
+      "normalized_view_days": [
+        "2024-03-12",
+        "2024-03-12"
+      ]
+    },
+    {
+      "text_sha256_prefix": "0603d9ca36ca083c",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-11"
+      ],
+      "ri_publication_dates": [
+        "2024-04-10"
+      ],
+      "normalized_view_days": [
+        "2024-04-11",
+        "2024-04-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "b995893c2c61fc47",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-25"
+      ],
+      "ri_publication_dates": [
+        "2024-04-24"
+      ],
+      "normalized_view_days": [
+        "2024-04-25",
+        "2024-04-25"
+      ]
+    },
+    {
+      "text_sha256_prefix": "08b79077360ee0ea",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-10"
+      ],
+      "ri_publication_dates": [
+        "2024-04-09"
+      ],
+      "normalized_view_days": [
+        "2024-04-10",
+        "2024-04-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "4adb9e47771b88d2",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-01"
+      ],
+      "ri_publication_dates": [
+        "2024-03-31"
+      ],
+      "normalized_view_days": [
+        "2024-04-01",
+        "2024-04-01"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c4517152496b2695",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-17"
+      ],
+      "ri_publication_dates": [
+        "2024-04-16"
+      ],
+      "normalized_view_days": [
+        "2024-04-17",
+        "2024-04-17"
+      ]
+    },
+    {
+      "text_sha256_prefix": "221fc924f3af7183",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-08"
+      ],
+      "ri_publication_dates": [
+        "2024-04-07"
+      ],
+      "normalized_view_days": [
+        "2024-04-08",
+        "2024-04-08"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f02f8b255bfffe03",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-18"
+      ],
+      "ri_publication_dates": [
+        "2024-04-17"
+      ],
+      "normalized_view_days": [
+        "2024-04-18",
+        "2024-04-18"
+      ]
+    },
+    {
+      "text_sha256_prefix": "90fb6e50f292e318",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-04-22"
+      ],
+      "ri_publication_dates": [
+        "2024-04-21"
+      ],
+      "normalized_view_days": [
+        "2024-04-22",
+        "2024-04-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "cee0bd0f3d7bf35a",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-01"
+      ],
+      "ri_publication_dates": [
+        "2024-04-30"
+      ],
+      "normalized_view_days": [
+        "2024-05-01",
+        "2024-05-01"
+      ]
+    },
+    {
+      "text_sha256_prefix": "b41696f739ecfef0",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-03"
+      ],
+      "ri_publication_dates": [
+        "2024-05-02"
+      ],
+      "normalized_view_days": [
+        "2024-05-03",
+        "2024-05-03"
+      ]
+    },
+    {
+      "text_sha256_prefix": "9c6d751dcc8de311",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-07"
+      ],
+      "ri_publication_dates": [
+        "2024-05-06"
+      ],
+      "normalized_view_days": [
+        "2024-05-07",
+        "2024-05-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e285539065d22eeb",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-28"
+      ],
+      "ri_publication_dates": [
+        "2024-05-27"
+      ],
+      "normalized_view_days": [
+        "2024-05-28",
+        "2024-05-28"
+      ]
+    },
+    {
+      "text_sha256_prefix": "0617ebf7c269c286",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-03"
+      ],
+      "ri_publication_dates": [
+        "2024-05-02"
+      ],
+      "normalized_view_days": [
+        "2024-05-03",
+        "2024-05-03"
+      ]
+    },
+    {
+      "text_sha256_prefix": "d6aebc633c8dce53",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-13"
+      ],
+      "ri_publication_dates": [
+        "2024-05-12"
+      ],
+      "normalized_view_days": [
+        "2024-05-13",
+        "2024-05-13"
+      ]
+    },
+    {
+      "text_sha256_prefix": "67c1b3b77e485956",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-05-20"
+      ],
+      "ri_publication_dates": [
+        "2024-05-20"
+      ],
+      "normalized_view_days": [
+        "2024-05-20",
+        "2024-05-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "543d0324ea688a9a",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-05-27"
+      ],
+      "ri_publication_dates": [
+        "2024-05-26"
+      ],
+      "normalized_view_days": [
+        "2024-05-27",
+        "2024-05-27"
+      ]
+    },
+    {
+      "text_sha256_prefix": "a4dedb75759680f8",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-06-03"
+      ],
+      "ri_publication_dates": [
+        "2024-06-03"
+      ],
+      "normalized_view_days": [
+        "2024-06-03",
+        "2024-06-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f8be44689dba6b54",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-07"
+      ],
+      "ri_publication_dates": [
+        "2024-06-06"
+      ],
+      "normalized_view_days": [
+        "2024-06-07",
+        "2024-06-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "4caa169481a14f13",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-11"
+      ],
+      "ri_publication_dates": [
+        "2024-06-10"
+      ],
+      "normalized_view_days": [
+        "2024-06-11",
+        "2024-06-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "476d120f3139fa15",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-19"
+      ],
+      "ri_publication_dates": [
+        "2024-06-18"
+      ],
+      "normalized_view_days": [
+        "2024-06-19",
+        "2024-06-19"
+      ]
+    },
+    {
+      "text_sha256_prefix": "d8f2ebc3bcf079e1",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-19"
+      ],
+      "ri_publication_dates": [
+        "2024-06-18"
+      ],
+      "normalized_view_days": [
+        "2024-06-19",
+        "2024-06-19"
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac8e1da00aead77c",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-25"
+      ],
+      "ri_publication_dates": [
+        "2024-06-24"
+      ],
+      "normalized_view_days": [
+        "2024-06-25",
+        "2024-06-25"
+      ]
+    },
+    {
+      "text_sha256_prefix": "1115c810630fd54d",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-04"
+      ],
+      "ri_publication_dates": [
+        "2024-06-03"
+      ],
+      "normalized_view_days": [
+        "2024-06-04",
+        "2024-06-04"
+      ]
+    },
+    {
+      "text_sha256_prefix": "28cec45df55d2f08",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-13"
+      ],
+      "ri_publication_dates": [
+        "2024-06-12"
+      ],
+      "normalized_view_days": [
+        "2024-06-13",
+        "2024-06-13"
+      ]
+    },
+    {
+      "text_sha256_prefix": "51ae19a7d328bf9e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-14"
+      ],
+      "ri_publication_dates": [
+        "2024-06-13"
+      ],
+      "normalized_view_days": [
+        "2024-06-14",
+        "2024-06-14"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5696f17353f4ca63",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-06-20"
+      ],
+      "ri_publication_dates": [
+        "2024-06-20"
+      ],
+      "normalized_view_days": [
+        "2024-06-20",
+        "2024-06-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "0b96174d8b9694e0",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-06-21"
+      ],
+      "ri_publication_dates": [
+        "2024-06-20"
+      ],
+      "normalized_view_days": [
+        "2024-06-21",
+        "2024-06-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "410ccf2dbd7bf441",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-07-26"
+      ],
+      "ri_publication_dates": [
+        "2024-07-25"
+      ],
+      "normalized_view_days": [
+        "2024-07-26",
+        "2024-07-26"
+      ]
+    },
+    {
+      "text_sha256_prefix": "40df20caa69d5769",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-07-16"
+      ],
+      "ri_publication_dates": [
+        "2024-07-15"
+      ],
+      "normalized_view_days": [
+        "2024-07-16",
+        "2024-07-16"
+      ]
+    },
+    {
+      "text_sha256_prefix": "894c87510dca64a3",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-07-18"
+      ],
+      "ri_publication_dates": [
+        "2024-07-17"
+      ],
+      "normalized_view_days": [
+        "2024-07-18",
+        "2024-07-18"
+      ]
+    },
+    {
+      "text_sha256_prefix": "daa671a3fe0f6e54",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-07-23"
+      ],
+      "ri_publication_dates": [
+        "2024-07-22"
+      ],
+      "normalized_view_days": [
+        "2024-07-23",
+        "2024-07-23"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e5cbbb536d2fa853",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-08-08"
+      ],
+      "ri_publication_dates": [
+        "2024-08-07"
+      ],
+      "normalized_view_days": [
+        "2024-08-08",
+        "2024-08-08"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e5e65ac6713b5991",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-08-23"
+      ],
+      "ri_publication_dates": [
+        "2024-08-22"
+      ],
+      "normalized_view_days": [
+        "2024-08-23",
+        "2024-08-23"
+      ]
+    },
+    {
+      "text_sha256_prefix": "a1ad4ca392129f80",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-09-19"
+      ],
+      "ri_publication_dates": [
+        "2024-09-19"
+      ],
+      "normalized_view_days": [
+        "2024-09-19",
+        "2024-09-20"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e079d066841448e3",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-09-23"
+      ],
+      "ri_publication_dates": [
+        "2024-09-23"
+      ],
+      "normalized_view_days": [
+        "2024-09-23",
+        "2024-09-24"
+      ]
+    },
+    {
+      "text_sha256_prefix": "49d5481d6d4a6c29",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-09-25"
+      ],
+      "ri_publication_dates": [
+        "2024-09-24"
+      ],
+      "normalized_view_days": [
+        "2024-09-25",
+        "2024-09-25"
+      ]
+    },
+    {
+      "text_sha256_prefix": "fb3d91031fe2dd5c",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2024-10-08"
+      ],
+      "ri_publication_dates": [
+        "2024-10-08"
+      ],
+      "normalized_view_days": [
+        "2024-10-08",
+        "2024-10-09"
+      ]
+    },
+    {
+      "text_sha256_prefix": "d074063b5a874488",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-10-02"
+      ],
+      "ri_publication_dates": [
+        "2024-10-01"
+      ],
+      "normalized_view_days": [
+        "2024-10-02",
+        "2024-10-02"
+      ]
+    },
+    {
+      "text_sha256_prefix": "7a2a7d3cbf0fcbf6",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-10-22"
+      ],
+      "ri_publication_dates": [
+        "2024-10-21"
+      ],
+      "normalized_view_days": [
+        "2024-10-22",
+        "2024-10-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "86303a0a292b62ee",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-10-01"
+      ],
+      "ri_publication_dates": [
+        "2024-09-30"
+      ],
+      "normalized_view_days": [
+        "2024-10-01",
+        "2024-10-01"
+      ]
+    },
+    {
+      "text_sha256_prefix": "d791de2002b5d7bd",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-10-21"
+      ],
+      "ri_publication_dates": [
+        "2024-10-20"
+      ],
+      "normalized_view_days": [
+        "2024-10-21",
+        "2024-10-21"
+      ]
+    },
+    {
+      "text_sha256_prefix": "b6d027f9297387c5",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-11-14"
+      ],
+      "ri_publication_dates": [
+        "2024-11-13"
+      ],
+      "normalized_view_days": [
+        "2024-11-14",
+        "2024-11-14"
+      ]
+    },
+    {
+      "text_sha256_prefix": "8e7ee9efd2826d91",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-11-11"
+      ],
+      "ri_publication_dates": [
+        "2024-11-10"
+      ],
+      "normalized_view_days": [
+        "2024-11-11",
+        "2024-11-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac2d19b2e9492bee",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-10"
+      ],
+      "ri_publication_dates": [
+        "2024-12-09"
+      ],
+      "normalized_view_days": [
+        "2024-12-10",
+        "2024-12-10"
+      ]
+    },
+    {
+      "text_sha256_prefix": "8f27be1254fdd2a6",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-11"
+      ],
+      "ri_publication_dates": [
+        "2024-12-10"
+      ],
+      "normalized_view_days": [
+        "2024-12-11",
+        "2024-12-11"
+      ]
+    },
+    {
+      "text_sha256_prefix": "5451c06d299ed9b5",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-12"
+      ],
+      "ri_publication_dates": [
+        "2024-12-11"
+      ],
+      "normalized_view_days": [
+        "2024-12-12",
+        "2024-12-12"
+      ]
+    },
+    {
+      "text_sha256_prefix": "c803e252fcf0d318",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-19"
+      ],
+      "ri_publication_dates": [
+        "2024-12-18"
+      ],
+      "normalized_view_days": [
+        "2024-12-19",
+        "2024-12-19"
+      ]
+    },
+    {
+      "text_sha256_prefix": "67772e4a8130a5d5",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-20"
+      ],
+      "ri_publication_dates": [
+        "2024-12-19"
+      ],
+      "normalized_view_days": [
+        "2024-12-20",
+        "2024-12-20"
+      ]
+    },
+    {
+      "text_sha256_prefix": "7d3eb321ef7b3bde",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2024-12-23"
+      ],
+      "ri_publication_dates": [
+        "2024-12-22"
+      ],
+      "normalized_view_days": [
+        "2024-12-23",
+        "2024-12-23"
+      ]
+    },
+    {
+      "text_sha256_prefix": "b517ad4faaeff09e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-01-09"
+      ],
+      "ri_publication_dates": [
+        "2025-01-08"
+      ],
+      "normalized_view_days": [
+        "2025-01-09",
+        "2025-01-09"
+      ]
+    },
+    {
+      "text_sha256_prefix": "e9b0d6cc1f703d7f",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-01-07"
+      ],
+      "ri_publication_dates": [
+        "2025-01-06"
+      ],
+      "normalized_view_days": [
+        "2025-01-07",
+        "2025-01-07"
+      ]
+    },
+    {
+      "text_sha256_prefix": "470ed5f5fa76023b",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-01-06"
+      ],
+      "ri_publication_dates": [
+        "2025-01-05"
+      ],
+      "normalized_view_days": [
+        "2025-01-06",
+        "2025-01-06"
+      ]
+    },
+    {
+      "text_sha256_prefix": "bceece8b64c31a36",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-02-03"
+      ],
+      "ri_publication_dates": [
+        "2025-02-02"
+      ],
+      "normalized_view_days": [
+        "2025-02-03",
+        "2025-02-03"
+      ]
+    },
+    {
+      "text_sha256_prefix": "1a61209c99fbeff3",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-04-29"
+      ],
+      "ri_publication_dates": [
+        "2025-04-28"
+      ],
+      "normalized_view_days": [
+        "2025-04-29",
+        "2025-04-29"
+      ]
+    },
+    {
+      "text_sha256_prefix": "014041dcaa94409b",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-04-30"
+      ],
+      "ri_publication_dates": [
+        "2025-04-29"
+      ],
+      "normalized_view_days": [
+        "2025-04-30",
+        "2025-04-30"
+      ]
+    },
+    {
+      "text_sha256_prefix": "3e8d61ad79a40f6f",
+      "inventory_date_span_days": 0,
+      "normalized_date_span_days": 1,
+      "likely_cause": "delivery_vs_publication_semantics",
+      "cvm_publication_dates": [
+        "2025-07-21"
+      ],
+      "ri_publication_dates": [
+        "2025-07-21"
+      ],
+      "normalized_view_days": [
+        "2025-07-21",
+        "2025-07-22"
+      ]
+    },
+    {
+      "text_sha256_prefix": "bbe90015840739ab",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2025-07-24"
+      ],
+      "ri_publication_dates": [
+        "2025-07-23"
+      ],
+      "normalized_view_days": [
+        "2025-07-24",
+        "2025-07-24"
+      ]
+    },
+    {
+      "text_sha256_prefix": "f3f5b369b159cb1e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2026-06-19"
+      ],
+      "ri_publication_dates": [
+        "2026-06-18"
+      ],
+      "normalized_view_days": [
+        "2026-06-19",
+        "2026-06-19"
+      ]
+    },
+    {
+      "text_sha256_prefix": "87fbb1fdb638262e",
+      "inventory_date_span_days": 1,
+      "normalized_date_span_days": 0,
+      "likely_cause": "timezone_normalization_evidence",
+      "cvm_publication_dates": [
+        "2026-11-17"
+      ],
+      "ri_publication_dates": [
+        "2026-11-16"
+      ],
+      "normalized_view_days": [
+        "2026-11-17",
+        "2026-11-17"
+      ]
+    }
+  ]
+}

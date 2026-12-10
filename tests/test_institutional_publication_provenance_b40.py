@@ -29,6 +29,7 @@ def test_date_only_without_time_not_midnight_utc_guess() -> None:
     pub = resolve_institutional_publication_provenance(source="cvm_ipe", meta=meta)
     assert pub["publication_date"] == "2022-05-24"
     assert pub["publication_timestamp_utc"] is None
+    assert pub["publication_status"] == "provisional"
 
 
 def test_unknown_not_invented() -> None:

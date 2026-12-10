@@ -42,11 +42,14 @@ def civil_dates_from_timestamp(
     dt: datetime,
     *,
     local_zone: ZoneInfo = _BR,
-) -> tuple[str, str, str]:
-    """Retorna (date_utc, date_local, timestamp_utc_iso)."""
+) -> tuple[str, str, str | None]:
+    """Retorna (date_utc, date_local, timestamp_utc_iso).
+
+    Timestamps ingênuos não recebem offset UTC inventado — ``timestamp_utc_iso`` fica ``None``.
+    """
     if dt.tzinfo is None:
         day = dt.date().isoformat()
-        return day, day, dt.replace(tzinfo=timezone.utc).isoformat()
+        return day, day, None
     utc = dt.astimezone(timezone.utc)
     local = dt.astimezone(local_zone)
     return utc.date().isoformat(), local.date().isoformat(), utc.isoformat()
@@ -84,6 +87,7 @@ def resolve_institutional_publication_provenance(
                 timestamp_raw=str(meta.get("publication_timestamp")),
                 parsed=parsed,
             )
+            naive = parsed.tzinfo is None
             return {
                 "publication_date": utc_day,
                 "publication_date_local": local_day,
@@ -93,9 +97,11 @@ def resolve_institutional_publication_provenance(
                 "publication_date_source": meta.get("publication_date_source")
                 or "sidecar_publication_timestamp",
                 "publication_evidence": meta.get("publication_evidence") or "publication_timestamp",
-                "publication_status": meta.get("publication_status") or "proven",
+                "publication_status": "provisional" if naive else (meta.get("publication_status") or "proven"),
                 "publication_precision": "instant",
-                "temporal_resolution_status": "timestamp_normalized",
+                "temporal_resolution_status": "timestamp_naive_no_tz"
+                if naive
+                else "timestamp_normalized",
             }
 
     if source == "cvm_ipe":
@@ -109,7 +115,7 @@ def resolve_institutional_publication_provenance(
                 "publication_timezone": None,
                 "publication_date_source": "cvm_sidecar_delivery_date",
                 "publication_evidence": "delivery_date",
-                "publication_status": "proven",
+                "publication_status": "provisional",
                 "publication_precision": "day",
                 "temporal_resolution_status": "delivery_date_not_public_proof",
             }
