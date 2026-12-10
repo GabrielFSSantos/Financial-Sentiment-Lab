@@ -1,0 +1,4265 @@
+{
+  "schema_version": "institutional_temporal_provenance_v2",
+  "wave": "B43",
+  "cvm_ri_group_count": 129,
+  "member_evidence_rows": 258,
+  "groups": [
+    {
+      "text_sha256_prefix": "b2ee91ad3eb299e7",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_16172c7c21f2",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-05-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-05-08",
+          "day_local": "2022-05-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_0525152e7be1",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-05-07",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-05-08T00:00:00+00:00",
+          "day_utc": "2022-05-08",
+          "day_local": "2022-05-07",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c93695d476cffb1f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_4c0b75d1d6da",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-05-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-05-10",
+          "day_local": "2022-05-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_163c6d5600ff",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-05-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-05-10T00:00:00+00:00",
+          "day_utc": "2022-05-10",
+          "day_local": "2022-05-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e76096d0b871d64e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_ed74d93759fa",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-05-20",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-05-20",
+          "day_local": "2022-05-20",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_e512c4fb7938",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-05-19",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-05-20T00:00:00+00:00",
+          "day_utc": "2022-05-20",
+          "day_local": "2022-05-19",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c9a9205873acd8c8",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_92d3e528b667",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-06-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-06-08",
+          "day_local": "2022-06-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_861c65b1401b",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-06-07",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-06-08T00:00:00+00:00",
+          "day_utc": "2022-06-08",
+          "day_local": "2022-06-07",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5c2688a360d03f99",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_27f1a047c122",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-07-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-07-21",
+          "day_local": "2022-07-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_5c65517c1547",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-07-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-07-21T00:00:00+00:00",
+          "day_utc": "2022-07-21",
+          "day_local": "2022-07-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "95607129441d33ad",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f5de6038c3a6",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-09-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-09-19",
+          "day_local": "2022-09-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_594ad9f62b98",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-09-18",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-09-19T00:00:00+00:00",
+          "day_utc": "2022-09-19",
+          "day_local": "2022-09-18",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f5bb8f398d2e5840",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_7b42c7307f34",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-09-27",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-09-27",
+          "day_local": "2022-09-27",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_a6b23a841b11",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-09-26",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-09-27T00:00:00+00:00",
+          "day_utc": "2022-09-27",
+          "day_local": "2022-09-26",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "287487a07fc714e3",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_42158865c1da",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-10-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-10-04",
+          "day_local": "2022-10-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3a8d180bc547",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-10-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-10-04T00:00:00+00:00",
+          "day_utc": "2022-10-04",
+          "day_local": "2022-10-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9b932b4121970ef2",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_5c1e00a91fab",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-10-28",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-10-28",
+          "day_local": "2022-10-28",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_dde825ec13b4",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-10-27",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-10-28T00:00:00+00:00",
+          "day_utc": "2022-10-28",
+          "day_local": "2022-10-27",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "3d49492ac16e55a3",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_282bd676c646",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-10-31",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-10-31",
+          "day_local": "2022-10-31",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_308a59128f1d",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-10-30",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-10-31T00:00:00+00:00",
+          "day_utc": "2022-10-31",
+          "day_local": "2022-10-30",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9a5deaa67adc7a51",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_8de6dc318655",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-11-22",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-11-22",
+          "day_local": "2022-11-22",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d7e276007be3",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-11-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-11-22T00:00:00+00:00",
+          "day_utc": "2022-11-22",
+          "day_local": "2022-11-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "eb0e5c9f5a1e00ab",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_70d4b836c1a3",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-11-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-11-08",
+          "day_local": "2022-11-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_62d31a614b8b",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-11-07",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-11-08T00:00:00+00:00",
+          "day_utc": "2022-11-08",
+          "day_local": "2022-11-07",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "4963f72fd80ecf56",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_1f67e5328efb",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-07",
+          "day_local": "2022-12-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6bc5826a0c43",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-07T00:00:00+00:00",
+          "day_utc": "2022-12-07",
+          "day_local": "2022-12-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "7d4c0eec0ae5b701",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_2299dd5984f4",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-29",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-29",
+          "day_local": "2022-12-29",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6feea8c598ee",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-28",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-29T00:00:00+00:00",
+          "day_utc": "2022-12-29",
+          "day_local": "2022-12-28",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "bc859f22c99195fe",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_82d55250c4b3",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-22",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-22",
+          "day_local": "2022-12-22",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_27a031f46e92",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-22T00:00:00+00:00",
+          "day_utc": "2022-12-22",
+          "day_local": "2022-12-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "8f73053afb794508",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_8f58a2bfad1c",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-15",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-15",
+          "day_local": "2022-12-15",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2d120a09391a",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-14",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-15T00:00:00+00:00",
+          "day_utc": "2022-12-15",
+          "day_local": "2022-12-14",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9269be1bb6b9b673",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_31eabe617b79",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-21",
+          "day_local": "2022-12-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_00f08c2c9024",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-21T00:00:00+00:00",
+          "day_utc": "2022-12-21",
+          "day_local": "2022-12-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "6730e4c0b9dbdd08",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_29ed09a4b82a",
+          "source": "cvm_ipe",
+          "inventory_date": "2022-12-30",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2022-12-30",
+          "day_local": "2022-12-30",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2194a82e87ce",
+          "source": "sabesp_ri",
+          "inventory_date": "2022-12-29",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2022-12-30T00:00:00+00:00",
+          "day_utc": "2022-12-30",
+          "day_local": "2022-12-29",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f4e63b490a2c2084",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_4a6fb8b99d3b",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-01-05",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-01-05",
+          "day_local": "2023-01-05",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_82e091a7083c",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-01-04",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-01-05T00:00:00+00:00",
+          "day_utc": "2023-01-05",
+          "day_local": "2023-01-04",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "62e4833bdd5f837d",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_718830e0cbde",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-01-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-01-04",
+          "day_local": "2023-01-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_0bd9634c399a",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-01-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-01-04T00:00:00+00:00",
+          "day_utc": "2023-01-04",
+          "day_local": "2023-01-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "4b77ad4adf4e66fc",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_bb13966d554f",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-01-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-01-06",
+          "day_local": "2023-01-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c1aef8a8f935",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-01-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-01-06T00:00:00+00:00",
+          "day_utc": "2023-01-06",
+          "day_local": "2023-01-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "74a9b948b8e998a3",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_583541d03681",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-01-12",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-01-12",
+          "day_local": "2023-01-12",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8bb60b439502",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-01-11",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-01-12T00:00:00+00:00",
+          "day_utc": "2023-01-12",
+          "day_local": "2023-01-11",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "ddad9853c490fa33",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_46e85e5ffcf8",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-01-30",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-01-30",
+          "day_local": "2023-01-30",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_86061fb379e4",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-01-29",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-01-30T00:00:00+00:00",
+          "day_utc": "2023-01-30",
+          "day_local": "2023-01-29",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "6cb049caddc549e0",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_afbd41f86bd9",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-02-09",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-02-09",
+          "day_local": "2023-02-09",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_bc7a84fd4d81",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-02-08",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-02-09T00:00:00+00:00",
+          "day_utc": "2023-02-09",
+          "day_local": "2023-02-08",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "4635ed9c6024890c",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_7778935ad100",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-02-16",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-02-16",
+          "day_local": "2023-02-16",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2ca2495df327",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-02-15",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-02-16T00:00:00+00:00",
+          "day_utc": "2023-02-16",
+          "day_local": "2023-02-15",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "023098700e914b7d",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_a37cf5118722",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-02-28",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-02-28",
+          "day_local": "2023-02-28",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_275a9b315977",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-02-27",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-02-28T00:00:00+00:00",
+          "day_utc": "2023-02-28",
+          "day_local": "2023-02-27",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c5b9ec3102e2ba77",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f0c6683390b6",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-03-14",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-03-14",
+          "day_local": "2023-03-14",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8a9934510562",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-03-13",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-03-14T00:00:00+00:00",
+          "day_utc": "2023-03-14",
+          "day_local": "2023-03-13",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5b012d1bcdc92eac",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_c7d73e126c00",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-03-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-03-06",
+          "day_local": "2023-03-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6b235d121c5c",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-03-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-03-06T00:00:00+00:00",
+          "day_utc": "2023-03-06",
+          "day_local": "2023-03-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "8220b3890895bc53",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_4fa10ddc6073",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-06",
+          "day_local": "2023-04-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3ab0e3c3d4fe",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-06T00:00:00+00:00",
+          "day_utc": "2023-04-06",
+          "day_local": "2023-04-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "60df0fc9f954f21c",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_5c742ea82a05",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-28",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-28",
+          "day_local": "2023-04-28",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3020848f1ea3",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-27",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-28T00:00:00+00:00",
+          "day_utc": "2023-04-28",
+          "day_local": "2023-04-27",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "ecbf438303faad7f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_547f50785a67",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-10",
+          "day_local": "2023-04-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_41a6d79276a2",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-10T00:00:00+00:00",
+          "day_utc": "2023-04-10",
+          "day_local": "2023-04-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "144f06296e597199",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_005926ff91ef",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-10",
+          "day_local": "2023-04-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d0d24710b669",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-10T00:00:00+00:00",
+          "day_utc": "2023-04-10",
+          "day_local": "2023-04-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "8d124fb616f1ad29",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b5b8c76490e3",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-11",
+          "day_local": "2023-04-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c274c954fc09",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-11T00:00:00+00:00",
+          "day_utc": "2023-04-11",
+          "day_local": "2023-04-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "b6d1136c75dedd86",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_ad454fe27b66",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-14",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-14",
+          "day_local": "2023-04-14",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b9bd6a52752d",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-13",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-14T00:00:00+00:00",
+          "day_utc": "2023-04-14",
+          "day_local": "2023-04-13",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "aa836459b023d1da",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b7b1319f1dd7",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-24",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-24",
+          "day_local": "2023-04-24",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c9bc84ed1fe1",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-23",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-24T00:00:00+00:00",
+          "day_utc": "2023-04-24",
+          "day_local": "2023-04-23",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "6e21fe652a60160c",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_62d3fbffa7db",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-25",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-25",
+          "day_local": "2023-04-25",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_340d191adaa4",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-24",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-25T00:00:00+00:00",
+          "day_utc": "2023-04-25",
+          "day_local": "2023-04-24",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "300d7a50fec2a30f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_71a2b1c3d4a7",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-06",
+          "day_local": "2023-04-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_11537e267995",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-06T00:00:00+00:00",
+          "day_utc": "2023-04-06",
+          "day_local": "2023-04-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e4e4615198840409",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_42ddcbc6af9e",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-04-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-04-07",
+          "day_local": "2023-04-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_ebd9ceef4938",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-04-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-04-07T00:00:00+00:00",
+          "day_utc": "2023-04-07",
+          "day_local": "2023-04-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "0f810432669b5181",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_79e22118f46e",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-05-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-05-10",
+          "day_local": "2023-05-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_21f5c9271600",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-05-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-05-10T00:00:00+00:00",
+          "day_utc": "2023-05-10",
+          "day_local": "2023-05-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "29c06afa72c82578",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_3eace4ac4658",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-05-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-05-11",
+          "day_local": "2023-05-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_0b16bbc39fed",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-05-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-05-11T00:00:00+00:00",
+          "day_utc": "2023-05-11",
+          "day_local": "2023-05-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "0496061937b7e402",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_640c716f237c",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-05-22",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-05-22",
+          "day_local": "2023-05-22",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c39cfd6fcfe5",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-05-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-05-22T00:00:00+00:00",
+          "day_utc": "2023-05-22",
+          "day_local": "2023-05-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9605a61bfd198f47",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_3ee1bd4013dd",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-06-09",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-06-09",
+          "day_local": "2023-06-09",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_75669a5dc790",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-06-08",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-06-09T00:00:00+00:00",
+          "day_utc": "2023-06-09",
+          "day_local": "2023-06-08",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "19eba94f602f8d20",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_d46f22c4fad9",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-06-14",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-06-14",
+          "day_local": "2023-06-14",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_fdd030b5155c",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-06-13",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-06-14T00:00:00+00:00",
+          "day_utc": "2023-06-14",
+          "day_local": "2023-06-13",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e29fc8257e6aee86",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_7282231e3aa4",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-07-05",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-07-05",
+          "day_local": "2023-07-05",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_651ea33cced5",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-07-04",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-07-05T00:00:00+00:00",
+          "day_utc": "2023-07-05",
+          "day_local": "2023-07-04",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "d90b358491b32f20",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_1e35d9788703",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-07-25",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-07-25",
+          "day_local": "2023-07-25",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_97e8ceb61b70",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-07-24",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-07-25T00:00:00+00:00",
+          "day_utc": "2023-07-25",
+          "day_local": "2023-07-24",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac424b74adcee56e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_9801bd304d05",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-07-31",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-07-31",
+          "day_local": "2023-07-31",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_eba0310547ee",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-07-30",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-07-31T00:00:00+00:00",
+          "day_utc": "2023-07-31",
+          "day_local": "2023-07-30",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "40fb7d5554394251",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_fe3ca3b3d3c6",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-30",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-30",
+          "day_local": "2023-08-30",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_554649bd754a",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-29",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-30T00:00:00+00:00",
+          "day_utc": "2023-08-30",
+          "day_local": "2023-08-29",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "6b793756d95c1891",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_92943ba7ec2f",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-04",
+          "day_local": "2023-08-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d01f2cefe89f",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-04T00:00:00+00:00",
+          "day_utc": "2023-08-04",
+          "day_local": "2023-08-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "be4fb5a33581cb1f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6f1d2000309c",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-04",
+          "day_local": "2023-08-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6e70450b4e28",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-04T00:00:00+00:00",
+          "day_utc": "2023-08-04",
+          "day_local": "2023-08-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "72477018a15f581b",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_d188aa9b4d6d",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-04",
+          "day_local": "2023-08-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_f4c6a8a18630",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-04",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-05T00:00:00+00:00",
+          "day_utc": "2023-08-05",
+          "day_local": "2023-08-04",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "688d2e03f596e3b6",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_cc664fb2ad22",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-11",
+          "day_local": "2023-08-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_25070acabbca",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-11T00:00:00+00:00",
+          "day_utc": "2023-08-11",
+          "day_local": "2023-08-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9b67a99a485b8634",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_3be841f06565",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-08-16",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-08-16",
+          "day_local": "2023-08-16",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3e55e7af501e",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-08-15",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-08-16T00:00:00+00:00",
+          "day_utc": "2023-08-16",
+          "day_local": "2023-08-15",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "cdbfe9de67b2e631",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_47e3d2d39062",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-09-27",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-09-27",
+          "day_local": "2023-09-27",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_ed2b82543209",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-09-26",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-09-27T00:00:00+00:00",
+          "day_utc": "2023-09-27",
+          "day_local": "2023-09-26",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "02c4f99a247d78cb",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_9444ff135f08",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-09-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-09-06",
+          "day_local": "2023-09-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_4349433e722e",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-09-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-09-06T00:00:00+00:00",
+          "day_utc": "2023-09-06",
+          "day_local": "2023-09-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c83105396cc5410f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f3811e9a8154",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-09-27",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-09-27",
+          "day_local": "2023-09-27",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6b21ccec0869",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-09-26",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-09-27T00:00:00+00:00",
+          "day_utc": "2023-09-27",
+          "day_local": "2023-09-26",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "cdf564788a184d81",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_76b1e9e51b50",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-09-18",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-09-18",
+          "day_local": "2023-09-18",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_58236451a340",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-09-17",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-09-18T00:00:00+00:00",
+          "day_utc": "2023-09-18",
+          "day_local": "2023-09-17",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "03b09605c46838bc",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_0215090391e2",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-09-30",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-09-30",
+          "day_local": "2023-09-30",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_64e770444803",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-09-29",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-09-30T00:00:00+00:00",
+          "day_utc": "2023-09-30",
+          "day_local": "2023-09-29",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5a9a31d6afe43f01",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6fff8f79f6c6",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-10-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-10-11",
+          "day_local": "2023-10-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_5c0fc6de5d74",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-10-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-10-11T00:00:00+00:00",
+          "day_utc": "2023-10-11",
+          "day_local": "2023-10-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "20b8eaf2825b3cd5",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_2738a9157d3a",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-10-17",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-10-17",
+          "day_local": "2023-10-17",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_5a1a5006f76b",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-10-16",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-10-17T00:00:00+00:00",
+          "day_utc": "2023-10-17",
+          "day_local": "2023-10-16",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f576390c22d73dc7",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f5c602a40f94",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-11-09",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-11-09",
+          "day_local": "2023-11-09",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_eae57a937598",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-11-08",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-11-09T00:00:00+00:00",
+          "day_utc": "2023-11-09",
+          "day_local": "2023-11-08",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "097f85962cdec992",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_0b01e1c67a80",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-12-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-12-21",
+          "day_local": "2023-12-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_29404c5b9bbf",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-12-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-12-21T00:00:00+00:00",
+          "day_utc": "2023-12-21",
+          "day_local": "2023-12-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5ecaac6a38e2a73a",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_3ce504ba8e5f",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-12-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-12-07",
+          "day_local": "2023-12-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_000bda074a47",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-12-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-12-07T00:00:00+00:00",
+          "day_utc": "2023-12-07",
+          "day_local": "2023-12-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "10f960bc6d0fc749",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_315cd9de9532",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-12-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-12-11",
+          "day_local": "2023-12-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_a794e696be7b",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-12-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-12-11T00:00:00+00:00",
+          "day_utc": "2023-12-11",
+          "day_local": "2023-12-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "857dfda2db0d904a",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_7cec96e48706",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-12-18",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-12-18",
+          "day_local": "2023-12-18",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_46946c6c98df",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-12-17",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-12-18T00:00:00+00:00",
+          "day_utc": "2023-12-18",
+          "day_local": "2023-12-17",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c4b1d8c553a76ab8",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_8d8740575591",
+          "source": "cvm_ipe",
+          "inventory_date": "2023-12-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2023-12-21",
+          "day_local": "2023-12-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8b9d67951f3e",
+          "source": "sabesp_ri",
+          "inventory_date": "2023-12-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2023-12-21T00:00:00+00:00",
+          "day_utc": "2023-12-21",
+          "day_local": "2023-12-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "a58c0662d47a139b",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b0d1c6eae1e7",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-01-12",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-01-12",
+          "day_local": "2024-01-12",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_15f99fde925e",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-01-11",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-01-12T00:00:00+00:00",
+          "day_utc": "2024-01-12",
+          "day_local": "2024-01-11",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "2eeb9ec63442054b",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_574c2e9c3cbf",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-01-29",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-01-29",
+          "day_local": "2024-01-29",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6fd8e3acc1f8",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-01-28",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-01-29T00:00:00+00:00",
+          "day_utc": "2024-01-29",
+          "day_local": "2024-01-28",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "559a6be0ed386fb1",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_486e512fcd8c",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-02-29",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-02-29",
+          "day_local": "2024-02-29",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2cfddb844583",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-02-28",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-02-29T00:00:00+00:00",
+          "day_utc": "2024-02-29",
+          "day_local": "2024-02-28",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "932ce070c5c7dcab",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_2c8beb5a7c70",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-02-15",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-02-15",
+          "day_local": "2024-02-15",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_16503f3ceb81",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-02-14",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-02-15T00:00:00+00:00",
+          "day_utc": "2024-02-15",
+          "day_local": "2024-02-14",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f727828f1e608b1b",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_96a004b5157e",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-03-12",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-03-12",
+          "day_local": "2024-03-12",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_07a900d213fb",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-03-11",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-03-12T00:00:00+00:00",
+          "day_utc": "2024-03-12",
+          "day_local": "2024-03-11",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "0603d9ca36ca083c",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_e9427fe7778a",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-11",
+          "day_local": "2024-04-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c49df00ce108",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-11T00:00:00+00:00",
+          "day_utc": "2024-04-11",
+          "day_local": "2024-04-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "b995893c2c61fc47",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_a9d8d2505f7d",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-25",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-25",
+          "day_local": "2024-04-25",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8355115361e5",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-24",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-25T00:00:00+00:00",
+          "day_utc": "2024-04-25",
+          "day_local": "2024-04-24",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "08b79077360ee0ea",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_c1a1d71cfdd2",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-10",
+          "day_local": "2024-04-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b9cbca618235",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-10T00:00:00+00:00",
+          "day_utc": "2024-04-10",
+          "day_local": "2024-04-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "4adb9e47771b88d2",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_aec3d7cf52e3",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-01",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-01",
+          "day_local": "2024-04-01",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_a0e5765cf91b",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-03-31",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-01T00:00:00+00:00",
+          "day_utc": "2024-04-01",
+          "day_local": "2024-03-31",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c4517152496b2695",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b53f60a06ed9",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-17",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-17",
+          "day_local": "2024-04-17",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_63851f7e8ac3",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-16",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-17T00:00:00+00:00",
+          "day_utc": "2024-04-17",
+          "day_local": "2024-04-16",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "221fc924f3af7183",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_85c27441ffd5",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-08",
+          "day_local": "2024-04-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6a97a18bbc20",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-07",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-08T00:00:00+00:00",
+          "day_utc": "2024-04-08",
+          "day_local": "2024-04-07",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f02f8b255bfffe03",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_a094f0c4cd28",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-18",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-18",
+          "day_local": "2024-04-18",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_cf80318a5a08",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-17",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-18T00:00:00+00:00",
+          "day_utc": "2024-04-18",
+          "day_local": "2024-04-17",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "90fb6e50f292e318",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_e48305c0bd30",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-04-22",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-04-22",
+          "day_local": "2024-04-22",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_975daded0428",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-04-22T00:00:00+00:00",
+          "day_utc": "2024-04-22",
+          "day_local": "2024-04-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "cee0bd0f3d7bf35a",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_a9694092bb40",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-01",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-01",
+          "day_local": "2024-05-01",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2bf623e15b62",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-04-30",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-01T00:00:00+00:00",
+          "day_utc": "2024-05-01",
+          "day_local": "2024-04-30",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "b41696f739ecfef0",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_d1f6f467ad6e",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-03",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-03",
+          "day_local": "2024-05-03",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3271a167898b",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-02",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-03T00:00:00+00:00",
+          "day_utc": "2024-05-03",
+          "day_local": "2024-05-02",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "9c6d751dcc8de311",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_e3ff61a6f800",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-07",
+          "day_local": "2024-05-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6f48bdae2cdf",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-07T00:00:00+00:00",
+          "day_utc": "2024-05-07",
+          "day_local": "2024-05-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e285539065d22eeb",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_77c04d47550d",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-28",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-28",
+          "day_local": "2024-05-28",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8958edb718cd",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-27",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-28T00:00:00+00:00",
+          "day_utc": "2024-05-28",
+          "day_local": "2024-05-27",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "0617ebf7c269c286",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_712935ff6e4b",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-03",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-03",
+          "day_local": "2024-05-03",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b807fc4d79f9",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-02",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-03T00:00:00+00:00",
+          "day_utc": "2024-05-03",
+          "day_local": "2024-05-02",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "d6aebc633c8dce53",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_54529d2f7eec",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-13",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-13",
+          "day_local": "2024-05-13",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d850bda237b7",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-12",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-13T00:00:00+00:00",
+          "day_utc": "2024-05-13",
+          "day_local": "2024-05-12",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "67c1b3b77e485956",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_55d6bbb1ce45",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-20",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-20",
+          "day_local": "2024-05-20",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_e6a4ba0ea720",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-21T00:00:00+00:00",
+          "day_utc": "2024-05-21",
+          "day_local": "2024-05-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "543d0324ea688a9a",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_87bcd41a91d7",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-05-27",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-05-27",
+          "day_local": "2024-05-27",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_93175866bda4",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-05-26",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-05-27T00:00:00+00:00",
+          "day_utc": "2024-05-27",
+          "day_local": "2024-05-26",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "a4dedb75759680f8",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_5f58ed581850",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-03",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-03",
+          "day_local": "2024-06-03",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b0135c322e65",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-04T00:00:00+00:00",
+          "day_utc": "2024-06-04",
+          "day_local": "2024-06-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f8be44689dba6b54",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_0ca61edbc26c",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-07",
+          "day_local": "2024-06-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b79ebcc01f96",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-07T00:00:00+00:00",
+          "day_utc": "2024-06-07",
+          "day_local": "2024-06-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "4caa169481a14f13",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b564c2b75fd2",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-11",
+          "day_local": "2024-06-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_28637dea7bda",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-11T00:00:00+00:00",
+          "day_utc": "2024-06-11",
+          "day_local": "2024-06-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "476d120f3139fa15",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_5055484d7c02",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-19",
+          "day_local": "2024-06-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_11ba47432150",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-18",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-19T00:00:00+00:00",
+          "day_utc": "2024-06-19",
+          "day_local": "2024-06-18",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "d8f2ebc3bcf079e1",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f17e1cd873b7",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-19",
+          "day_local": "2024-06-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_e3518e0288db",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-18",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-19T00:00:00+00:00",
+          "day_utc": "2024-06-19",
+          "day_local": "2024-06-18",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac8e1da00aead77c",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_3c074df3d073",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-25",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-25",
+          "day_local": "2024-06-25",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6a18173b7e84",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-24",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-25T00:00:00+00:00",
+          "day_utc": "2024-06-25",
+          "day_local": "2024-06-24",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "1115c810630fd54d",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_dfad2e710fa2",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-04",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-04",
+          "day_local": "2024-06-04",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_7ec35c6e4b35",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-03",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-04T00:00:00+00:00",
+          "day_utc": "2024-06-04",
+          "day_local": "2024-06-03",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "28cec45df55d2f08",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_ecae2bd98356",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-13",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-13",
+          "day_local": "2024-06-13",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_06328bf14a12",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-12",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-13T00:00:00+00:00",
+          "day_utc": "2024-06-13",
+          "day_local": "2024-06-12",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "51ae19a7d328bf9e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_88dc11a09ab6",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-14",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-14",
+          "day_local": "2024-06-14",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_b553e621226f",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-13",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-14T00:00:00+00:00",
+          "day_utc": "2024-06-14",
+          "day_local": "2024-06-13",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5696f17353f4ca63",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_df4e6365f4cb",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-20",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-20",
+          "day_local": "2024-06-20",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_929521faa9ed",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-21T00:00:00+00:00",
+          "day_utc": "2024-06-21",
+          "day_local": "2024-06-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "0b96174d8b9694e0",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_d079ac506cd7",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-06-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-06-21",
+          "day_local": "2024-06-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_1b53399a67ba",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-06-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-06-21T00:00:00+00:00",
+          "day_utc": "2024-06-21",
+          "day_local": "2024-06-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "410ccf2dbd7bf441",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_0b49f590af11",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-07-26",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-07-26",
+          "day_local": "2024-07-26",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_bdfcd6cb0a88",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-07-25",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-07-26T00:00:00+00:00",
+          "day_utc": "2024-07-26",
+          "day_local": "2024-07-25",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "40df20caa69d5769",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6dbb42ebb4b8",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-07-16",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-07-16",
+          "day_local": "2024-07-16",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_7305b6120610",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-07-15",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-07-16T00:00:00+00:00",
+          "day_utc": "2024-07-16",
+          "day_local": "2024-07-15",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "894c87510dca64a3",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_4d95ec77ff42",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-07-18",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-07-18",
+          "day_local": "2024-07-18",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_2a8014e74025",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-07-17",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-07-18T00:00:00+00:00",
+          "day_utc": "2024-07-18",
+          "day_local": "2024-07-17",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "daa671a3fe0f6e54",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_8ad27211828b",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-07-23",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-07-23",
+          "day_local": "2024-07-23",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_f17436494b3b",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-07-22",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-07-23T00:00:00+00:00",
+          "day_utc": "2024-07-23",
+          "day_local": "2024-07-22",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e5cbbb536d2fa853",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_e6ec9d50c86b",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-08-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-08-08",
+          "day_local": "2024-08-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_48bd04c17e42",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-08-07",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-08-08T00:00:00+00:00",
+          "day_utc": "2024-08-08",
+          "day_local": "2024-08-07",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e5e65ac6713b5991",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b44101897c7c",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-08-23",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-08-23",
+          "day_local": "2024-08-23",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_a48db160ce17",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-08-22",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-08-23T00:00:00+00:00",
+          "day_utc": "2024-08-23",
+          "day_local": "2024-08-22",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "a1ad4ca392129f80",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f0a8e07aa8fa",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-09-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-09-19",
+          "day_local": "2024-09-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_f4153b4328b1",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-09-19",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-09-20T00:00:00+00:00",
+          "day_utc": "2024-09-20",
+          "day_local": "2024-09-19",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e079d066841448e3",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_74b0a771cb2b",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-09-23",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-09-23",
+          "day_local": "2024-09-23",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c259c3f8f1b3",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-09-23",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-09-24T00:00:00+00:00",
+          "day_utc": "2024-09-24",
+          "day_local": "2024-09-23",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "49d5481d6d4a6c29",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_eaf0ad6dd65a",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-09-25",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-09-25",
+          "day_local": "2024-09-25",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c30cd7006b8b",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-09-24",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-09-25T00:00:00+00:00",
+          "day_utc": "2024-09-25",
+          "day_local": "2024-09-24",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "fb3d91031fe2dd5c",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_12f790e28561",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-10-08",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-10-08",
+          "day_local": "2024-10-08",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8d2b5733e600",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-10-08",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-10-09T00:00:00+00:00",
+          "day_utc": "2024-10-09",
+          "day_local": "2024-10-08",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "d074063b5a874488",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_360539cbe687",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-10-02",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-10-02",
+          "day_local": "2024-10-02",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d550ec0e070a",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-10-01",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-10-02T00:00:00+00:00",
+          "day_utc": "2024-10-02",
+          "day_local": "2024-10-01",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "7a2a7d3cbf0fcbf6",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_a7421f29ee78",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-10-22",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-10-22",
+          "day_local": "2024-10-22",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_661b514d85ae",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-10-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-10-22T00:00:00+00:00",
+          "day_utc": "2024-10-22",
+          "day_local": "2024-10-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "86303a0a292b62ee",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f034a3024b54",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-10-01",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-10-01",
+          "day_local": "2024-10-01",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_c0966f81a937",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-09-30",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-10-01T00:00:00+00:00",
+          "day_utc": "2024-10-01",
+          "day_local": "2024-09-30",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "d791de2002b5d7bd",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f1f3000efc5d",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-10-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-10-21",
+          "day_local": "2024-10-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_5765d4a118c9",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-10-20",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-10-21T00:00:00+00:00",
+          "day_utc": "2024-10-21",
+          "day_local": "2024-10-20",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "b6d027f9297387c5",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_01242e5f9bd4",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-11-14",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-11-14",
+          "day_local": "2024-11-14",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_fb8edf96d0f9",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-11-13",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-11-14T00:00:00+00:00",
+          "day_utc": "2024-11-14",
+          "day_local": "2024-11-13",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "8e7ee9efd2826d91",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6be507ab4d2e",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-11-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-11-11",
+          "day_local": "2024-11-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_261e2d6ede52",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-11-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-11-11T00:00:00+00:00",
+          "day_utc": "2024-11-11",
+          "day_local": "2024-11-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "ac2d19b2e9492bee",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b5ea7d1bb8e9",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-10",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-10",
+          "day_local": "2024-12-10",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_4810aa1c856d",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-09",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-10T00:00:00+00:00",
+          "day_utc": "2024-12-10",
+          "day_local": "2024-12-09",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "8f27be1254fdd2a6",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b54b283fab70",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-11",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-11",
+          "day_local": "2024-12-11",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_78c5e69580f0",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-10",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-11T00:00:00+00:00",
+          "day_utc": "2024-12-11",
+          "day_local": "2024-12-10",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "5451c06d299ed9b5",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_bd50fc726f0b",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-12",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-12",
+          "day_local": "2024-12-12",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_6fd2739d791d",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-11",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-12T00:00:00+00:00",
+          "day_utc": "2024-12-12",
+          "day_local": "2024-12-11",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "c803e252fcf0d318",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_f1e49cbc1df9",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-19",
+          "day_local": "2024-12-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_dade7115b9bb",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-18",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-19T00:00:00+00:00",
+          "day_utc": "2024-12-19",
+          "day_local": "2024-12-18",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "67772e4a8130a5d5",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6597473531b9",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-20",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-20",
+          "day_local": "2024-12-20",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_43dc7a821d7d",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-19",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-20T00:00:00+00:00",
+          "day_utc": "2024-12-20",
+          "day_local": "2024-12-19",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "7d3eb321ef7b3bde",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b6536c1e141f",
+          "source": "cvm_ipe",
+          "inventory_date": "2024-12-23",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2024-12-23",
+          "day_local": "2024-12-23",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_5705ac585e34",
+          "source": "sabesp_ri",
+          "inventory_date": "2024-12-22",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2024-12-23T00:00:00+00:00",
+          "day_utc": "2024-12-23",
+          "day_local": "2024-12-22",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "b517ad4faaeff09e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_121da56686ac",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-01-09",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-01-09",
+          "day_local": "2025-01-09",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_3b53376ee85a",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-01-08",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-01-09T00:00:00+00:00",
+          "day_utc": "2025-01-09",
+          "day_local": "2025-01-08",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "e9b0d6cc1f703d7f",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_07310a9da36c",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-01-07",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-01-07",
+          "day_local": "2025-01-07",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_d075da4dec9f",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-01-06",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-01-07T00:00:00+00:00",
+          "day_utc": "2025-01-07",
+          "day_local": "2025-01-06",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "470ed5f5fa76023b",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_4addb4b1dcc8",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-01-06",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-01-06",
+          "day_local": "2025-01-06",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_7b4ccabb5851",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-01-05",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-01-06T00:00:00+00:00",
+          "day_utc": "2025-01-06",
+          "day_local": "2025-01-05",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "bceece8b64c31a36",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_cdc8bed14edc",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-02-03",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-02-03",
+          "day_local": "2025-02-03",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_f2b4b5545ffd",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-02-02",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-02-03T00:00:00+00:00",
+          "day_utc": "2025-02-03",
+          "day_local": "2025-02-02",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "1a61209c99fbeff3",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_b19017c6afb0",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-04-29",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-04-29",
+          "day_local": "2025-04-29",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_79f424ca85a7",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-04-28",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-04-29T00:00:00+00:00",
+          "day_utc": "2025-04-29",
+          "day_local": "2025-04-28",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "014041dcaa94409b",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_9a83bb51283f",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-04-30",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-04-30",
+          "day_local": "2025-04-30",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_f403f83cfc5f",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-04-29",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-04-30T00:00:00+00:00",
+          "day_utc": "2025-04-30",
+          "day_local": "2025-04-29",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "3e8d61ad79a40f6f",
+      "member_count": 2,
+      "inventory_date_span_days": 0,
+      "normalized_utc_span_days": 1,
+      "likely_cause_category": "insufficient_information",
+      "members": [
+        {
+          "record_id": "cvm_ipe_48eac0a1c280",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-07-21",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-07-21",
+          "day_local": "2025-07-21",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_dbe64017c820",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-07-21",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-07-22T00:00:00+00:00",
+          "day_utc": "2025-07-22",
+          "day_local": "2025-07-21",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "bbe90015840739ab",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_d3c2f505fc1c",
+          "source": "cvm_ipe",
+          "inventory_date": "2025-07-24",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2025-07-24",
+          "day_local": "2025-07-24",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_8efd92850361",
+          "source": "sabesp_ri",
+          "inventory_date": "2025-07-23",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2025-07-24T00:00:00+00:00",
+          "day_utc": "2025-07-24",
+          "day_local": "2025-07-23",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "f3f5b369b159cb1e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_1bd73f9ff602",
+          "source": "cvm_ipe",
+          "inventory_date": "2026-06-19",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2026-06-19",
+          "day_local": "2026-06-19",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_620573ec4121",
+          "source": "sabesp_ri",
+          "inventory_date": "2026-06-18",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2026-06-19T00:00:00+00:00",
+          "day_utc": "2026-06-19",
+          "day_local": "2026-06-18",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    },
+    {
+      "text_sha256_prefix": "87fbb1fdb638262e",
+      "member_count": 2,
+      "inventory_date_span_days": 1,
+      "normalized_utc_span_days": 0,
+      "likely_cause_category": "timezone_hypothesis_requires_per_member_proof",
+      "members": [
+        {
+          "record_id": "cvm_ipe_6a7c5764cfa7",
+          "source": "cvm_ipe",
+          "inventory_date": "2026-11-17",
+          "original_field_semantics": "delivery_date",
+          "resolution_status": "provisional",
+          "publication_timestamp_utc": null,
+          "day_utc": "2026-11-17",
+          "day_local": "2026-11-17",
+          "fallback_used": null,
+          "provisional_date": null
+        },
+        {
+          "record_id": "sabesp_ri_a2a6aa9e2213",
+          "source": "sabesp_ri",
+          "inventory_date": "2026-11-16",
+          "original_field_semantics": "published_at_utc",
+          "resolution_status": "proven",
+          "publication_timestamp_utc": "2026-11-17T00:00:00+00:00",
+          "day_utc": "2026-11-17",
+          "day_local": "2026-11-16",
+          "fallback_used": null,
+          "provisional_date": null
+        }
+      ]
+    }
+  ]
+}

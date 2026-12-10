@@ -1,0 +1,53 @@
+{
+  "schema_version": "document_typology_audit_v1",
+  "wave": "B43",
+  "document_count": 5772,
+  "by_category": {
+    "complementary_or_unknown": 66,
+    "market_communication": 423,
+    "governance_assembly": 196,
+    "institutional_other": 347,
+    "regulatory_report": 59,
+    "journalistic": 4681
+  },
+  "by_source_category": {
+    "agencia_brasil": {
+      "complementary_or_unknown": 13
+    },
+    "agencia_publica": {
+      "complementary_or_unknown": 20
+    },
+    "arsesp": {
+      "complementary_or_unknown": 5
+    },
+    "cvm_ipe": {
+      "market_communication": 233,
+      "governance_assembly": 191,
+      "institutional_other": 327,
+      "regulatory_report": 59
+    },
+    "exame": {
+      "journalistic": 638
+    },
+    "g1_economia": {
+      "journalistic": 1348
+    },
+    "infomoney": {
+      "journalistic": 1014
+    },
+    "midia_ninja": {
+      "complementary_or_unknown": 28
+    },
+    "money_times": {
+      "journalistic": 942
+    },
+    "sabesp_ri": {
+      "market_communication": 190,
+      "governance_assembly": 5,
+      "institutional_other": 20
+    },
+    "valor": {
+      "journalistic": 739
+    }
+  }
+}

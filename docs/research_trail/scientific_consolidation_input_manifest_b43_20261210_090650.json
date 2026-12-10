@@ -1,0 +1,36 @@
+{
+  "schema_version": "scientific_consolidation_input_manifest_v2",
+  "wave": "B43",
+  "generated_at": "2026-12-10T09:06:50.269440-03:00",
+  "inventory_stamp": "20261210_001333",
+  "inventory_path": "docs/research_trail/full_recollection_inventory_b39_20261210_001333.json",
+  "inventory_sha256": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+  "summary_sha256": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+  "coverage_matrix_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+  "inventory_rules_version": "recollection_inventory_b37_20261210",
+  "collection_round": "full_recollection_b11",
+  "campaign_id": "sabesp_expansao_2026",
+  "temporal_cut": "2026-12-07",
+  "code_head": "e193b765efae236aa624c719df41244e10a916d9",
+  "candidate_distinct_ids": 5772,
+  "candidate_distinct_body_sha256": 5630,
+  "expected_candidate_ids": 5772,
+  "expected_body_hashes": 5630,
+  "ledger_hash_verification_counts": {
+    "first_time_hash": 5772
+  },
+  "verified_or_first_time_count": 5772,
+  "historical_hash_unavailable_count": 5772,
+  "validation": {
+    "ids_match_expected": true,
+    "body_hashes_match_expected": true
+  },
+  "snapshot_validation": [],
+  "snapshot_fail_closed": true,
+  "known_external_blockers": [
+    "ocr_runtime_optional"
+  ],
+  "content_sha256": "561b8c6613d7c9165e66e4da54b6ac6216e7f29e3666e4a08f5202a89f17d63f",
+  "predecessor_wave": "B42",
+  "predecessor_stamp": "20261210_082957"
+}

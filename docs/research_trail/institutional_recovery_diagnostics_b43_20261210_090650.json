@@ -1,0 +1,293 @@
+{
+  "schema_version": "institutional_recovery_diagnostics_v1",
+  "wave": "B43",
+  "diagnostics_count": 33,
+  "ocr_only_count": 0,
+  "ocr_runtime_functional": false,
+  "documents": [
+    {
+      "record_id": "cvm_ipe_984465 / quarantine_ipe_01444324052022020447050828_2",
+      "protocol": null,
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": true,
+      "recovery_result": "partial",
+      "remaining_action": "tesseract_not_in_path"
+    },
+    {
+      "record_id": "quarantine_ipe_01444324102025014013568292_1",
+      "protocol": "014443IPE241020250140135682-92",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444312112025014341611913_1",
+      "protocol": "014443IPE121120250143416119-13",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444319122025013640828382_1",
+      "protocol": "014443IPE191220250136408283-82",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444301092026015117979187_1",
+      "protocol": "014443IPE010920260151179791-87",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444301092026015287443434_1",
+      "protocol": "014443IPE010920260152874434-34",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444322082023010451271252_1",
+      "protocol": "014443IPE220820230104512712-52",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444310112023010452400669_1",
+      "protocol": "014443IPE101120230104524006-69",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444321112023010452511185_1",
+      "protocol": "014443IPE211120230104525111-85",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "quarantine_ipe_01444321122023010452811186_1",
+      "protocol": "014443IPE211220230104528111-86",
+      "failure_category": "recoverable_parsing",
+      "native_parsing_possible": true,
+      "ocr_required": false,
+      "recovery_attempted": false,
+      "recovery_result": "not_executed",
+      "remaining_action": "local_bytes_available=false; OCR runtime indisponível"
+    },
+    {
+      "record_id": "pending_fill_10",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_11",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_12",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_13",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_14",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_15",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_16",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_17",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_18",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_19",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_20",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_21",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_22",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_23",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_24",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_25",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_26",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_27",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_28",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_29",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_30",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_31",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    },
+    {
+      "record_id": "pending_fill_32",
+      "failure_category": "inventory_queue_reference",
+      "native_parsing_possible": null,
+      "ocr_required": null,
+      "recovery_attempted": false,
+      "remaining_action": "see expansion_execution_checkpoint_b39"
+    }
+  ]
+}

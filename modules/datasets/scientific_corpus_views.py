@@ -27,8 +27,18 @@ from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.cvm_sidecar_evidence import text_sha256_from_body
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
+from modules.datasets.scientific_unit_dates import (
+    POLICY_DOCUMENTAL_V0,
+    POLICY_INVENTORY,
+    POLICY_LOCAL_CIVIL,
+    POLICY_UTC_CIVIL,
+    POLICY_V4_HISTORICAL,
+    attach_unit_effective_date,
+    effective_day_for_v2_inventory,
+    enrich_units,
+)
 
-POLICY_VERSION = "scientific_corpus_views_b42_v1"
+POLICY_VERSION = "scientific_corpus_views_b43_v1"
 VIEW_TEMPORAL_POLICY = "utc_civil_from_timestamp_else_inventory_date"
 _VIEW_DAY_POLICY = "utc_civil_from_timestamp_else_inventory_date"
 _CSV_ROW_CACHE: dict[tuple[str, str, str], list[dict[str, str]]] = {}
@@ -317,7 +327,7 @@ def _count_temporal(units: Iterable[dict[str, Any]]) -> dict[str, int]:
     days: set[str] = set()
     weeks: set[str] = set()
     for u in units:
-        d = u.get("representative_publication_day_view") or u.get("representative_publication_date")
+        d = u.get("unit_effective_date")
         if not d:
             continue
         days.add(str(d)[:10])
@@ -325,6 +335,14 @@ def _count_temporal(units: Iterable[dict[str, Any]]) -> dict[str, int]:
         if pd.notna(wk):
             weeks.add(pd.Timestamp(wk).date().isoformat())
     return {"days_with_units": len(days), "weeks_with_units": len(weeks)}
+
+
+def _apply_effective_dates(result: ViewBuildResult, *, unit_date_policy: str, resolver) -> None:
+    result.units = enrich_units(
+        result.units,
+        unit_date_policy=unit_date_policy,
+        day_resolver=resolver,
+    )
 
 
 @dataclass
@@ -353,6 +371,8 @@ class ViewBuildResult:
                 "representative_id": u.get("representative_id"),
                 "representative_publication_date": u.get("representative_publication_date"),
                 "representative_publication_day_view": u.get("representative_publication_day_view"),
+                "unit_effective_date": u.get("unit_effective_date"),
+                "unit_date_policy": u.get("unit_date_policy"),
                 "member_ids": sorted(u.get("member_ids") or []),
                 "body_sha256": u.get("body_sha256"),
                 "compatibility": u.get("compatibility"),
@@ -811,7 +831,7 @@ def build_view_v3_evidence(
         documents,
         duplicate_groups,
         view_id="V3_E_informational_unit_evidence",
-        policy_description="Colapso só com evidência temporal explícita (timestamp ou dia normalizado ≤1).",
+        policy_description="Colapso só com evidência E3 (timestamp comprovado em todos os membros; dia ≤1).",
         classify_fn=_classify,
         unit_prefix="v3e",
     )
@@ -899,12 +919,43 @@ def build_all_views(
     documents = load_candidate_documents_from_inventory(inv, cvm_index=cvm_index, ri_index=ri_index)
     by_id = {d.record_id: d for d in documents}
     v0 = build_view_v0(documents)
+    _apply_effective_dates(
+        v0,
+        unit_date_policy=POLICY_DOCUMENTAL_V0,
+        resolver=lambda u: (u.get("representative_publication_date") or u.get("representative_publication_day_view")),
+    )
     v1 = build_view_v1(documents)
+    _apply_effective_dates(
+        v1,
+        unit_date_policy=POLICY_INVENTORY,
+        resolver=lambda u: u.get("representative_publication_date") or u.get("representative_publication_day_view"),
+    )
     v2 = build_view_v2(documents)
+    _apply_effective_dates(v2, unit_date_policy=POLICY_INVENTORY, resolver=effective_day_for_v2_inventory)
     v2n_utc = build_view_v2_normalized(documents, day_policy=_VIEW_DAY_POLICY)
+    _apply_effective_dates(
+        v2n_utc,
+        unit_date_policy=POLICY_UTC_CIVIL,
+        resolver=lambda u: u.get("representative_publication_day_view") or u.get("representative_publication_date"),
+    )
     v2n_local = build_view_v2_normalized(documents, day_policy="local_civil")
+    _apply_effective_dates(
+        v2n_local,
+        unit_date_policy=POLICY_LOCAL_CIVIL,
+        resolver=lambda u: u.get("representative_publication_day_view") or u.get("representative_publication_date"),
+    )
     v3h = build_view_v3_heuristic(documents, duplicate_groups)
+    _apply_effective_dates(
+        v3h,
+        unit_date_policy=POLICY_UTC_CIVIL,
+        resolver=lambda u: u.get("representative_publication_day_view") or u.get("representative_publication_date"),
+    )
     v3e = build_view_v3_evidence(documents, duplicate_groups)
+    _apply_effective_dates(
+        v3e,
+        unit_date_policy=POLICY_UTC_CIVIL,
+        resolver=lambda u: u.get("representative_publication_day_view") or u.get("representative_publication_date"),
+    )
     v4 = build_view_v4(
         documents,
         official_ids=official_ids,
@@ -912,6 +963,11 @@ def build_all_views(
         definitive_ids=definitive_ids,
         candidate_by_id=by_id,
         crosswalk_compat_by_id=crosswalk_compat_by_id,
+    )
+    _apply_effective_dates(
+        v4,
+        unit_date_policy=POLICY_V4_HISTORICAL,
+        resolver=lambda _u: None,
     )
     return {
         "documents_loaded": len(documents),

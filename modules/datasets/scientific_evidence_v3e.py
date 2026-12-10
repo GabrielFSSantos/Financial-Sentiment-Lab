@@ -18,6 +18,8 @@ def _view_day_span(records: list[dict[str, Any]], doc_by_id: dict[str, Candidate
         doc = doc_by_id.get(rid)
         if doc and doc.publication_day_view:
             days.append(doc.publication_day_view[:10])
+        elif doc and doc.data:
+            days.append(str(doc.data)[:10])
         elif rec.get("publication_date"):
             days.append(str(rec.get("publication_date"))[:10])
     if not days:
@@ -64,6 +66,13 @@ def _protocol_set(records: list[dict[str, Any]]) -> set[str]:
     return protos
 
 
+def _each_member_has_protocol(records: list[dict[str, Any]]) -> bool:
+    for rec in records:
+        if not _protocol_set([rec]):
+            return False
+    return True
+
+
 def evidence_level_for_group(
     group: dict[str, Any],
     *,
@@ -78,16 +87,19 @@ def evidence_level_for_group(
         return "E0"
     protos = _protocol_set(records)
     ts_hits = _timestamp_verified_hits(records, doc_by_id)
+    all_ts = ts_hits == len(records)
     span = _view_day_span(records, doc_by_id)
     titles = {str(r.get("title") or "").strip().lower() for r in records if r.get("title")}
     title_compatible = len(titles) <= 1 or (len(titles) == 2 and "" in titles)
 
-    if len(protos) == 1 and protos:
+    # E3: agrupamento informacional — todos os membros com timestamp comprovado e dia ≤1
+    if all_ts and span <= 1 and title_compatible:
         return "E3"
-    if ts_hits >= 1 and span <= 1 and combo == "cvm_ipe+sabesp_ri":
-        return "E3"
-    if ts_hits >= 1 and span <= 1 and combo != "cvm_ipe+sabesp_ri":
+
+    # E2: identidade documental — protocolo único presente em cada membro
+    if len(protos) == 1 and protos and _each_member_has_protocol(records) and span <= 4:
         return "E2"
+
     if title_compatible and span <= 1 and combo == "infomoney":
         return "E1"
     if combo == "cvm_ipe+sabesp_ri":
@@ -95,6 +107,45 @@ def evidence_level_for_group(
     if span > 4:
         return "E0"
     return "E1"
+
+
+def evaluate_group_evidence_matrix(
+    group: dict[str, Any],
+    *,
+    doc_by_id: dict[str, CandidateDocument],
+) -> dict[str, Any]:
+    records = list(group.get("records") or [])
+    heuristic = _classify_group_for_v3(group)
+    documentary = evidence_level_for_group(group, doc_by_id=doc_by_id)
+    member_ids = [str(r.get("record_id") or "") for r in records]
+    protos = _protocol_set(records)
+    ts_hits = _timestamp_verified_hits(records, doc_by_id)
+    span = _view_day_span(records, doc_by_id)
+    informational_eligible = documentary == "E3" and heuristic in _MERGE_HEURISTIC
+    decision = classify_group_v3_evidence(group, doc_by_id=doc_by_id)
+    return {
+        "group_id": f"dup_{str(group.get('text_sha256') or '')[:16]}",
+        "members": member_ids,
+        "identity_evidence": "same_body_hash" if group.get("text_sha256") else "missing",
+        "byte_hash_evidence": group.get("text_sha256"),
+        "body_hash_evidence": group.get("text_sha256"),
+        "version_evidence": sorted(protos),
+        "title_compatibility": len({str(r.get('title') or '') for r in records}) <= 1,
+        "document_type_compatibility": group.get("source_combination"),
+        "publication_evidence": {
+            "timestamp_verified_members": ts_hits,
+            "member_count": len(records),
+            "view_day_span": span,
+        },
+        "conflicting_metadata": span > 4,
+        "missing_evidence": ts_hits < len(records),
+        "documentary_evidence_level": documentary,
+        "informational_grouping_eligibility": informational_eligible,
+        "grouping_policy": "v3_e_b43_conservative",
+        "decision_reason": f"heuristic={heuristic}; documentary={documentary}; decision={decision}",
+        "v3_e_decision": decision,
+        "v3_h_decision": heuristic,
+    }
 
 
 def classify_group_v3_evidence(

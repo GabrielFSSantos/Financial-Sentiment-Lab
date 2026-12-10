@@ -1,0 +1,19 @@
+{
+  "schema_version": "source_artifact_hash_manifest_v1",
+  "wave": "B43",
+  "stamp": "20261210_090650",
+  "inventory_stamp": "20261210_001333",
+  "artifact_sha256": {
+    "inventory": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+    "inventory_summary": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+    "coverage_matrix": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+    "duplicate_groups": "37ec52bc15acb97440521393ff7d2e082d8b415517a606090ffaa2c36bba1fde"
+  },
+  "producer_code_hashes": {
+    "modules/datasets/scientific_corpus_views.py": "a3d5534b519b1fd03142f6b0a1d5f848258d86afd9b938827721d98d7df51afa",
+    "modules/datasets/scientific_evidence_v3e.py": "3b3980dfcf3e10736c9e3817cdd04d96c63361767052b73bdb087bb1c34fafb8",
+    "modules/datasets/scientific_acceptance.py": "4266b65e4a9884e9f90be75f4daaae64706075cde7c30f0da4e192faa98f2d97",
+    "modules/datasets/candidate_freeze_readiness.py": "416e73faf85664af7e49f45a8b3d4a0bd9970cf309fe5febd2615cfb8abe5808",
+    "modules/datasets/scripts/run_scientific_consolidation_b43.py": "b8b86dfd07f2495e8c13b9477a93884c3076317a98317642a3b055cc357b6209"
+  }
+}

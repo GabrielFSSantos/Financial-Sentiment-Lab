@@ -1,0 +1,39 @@
+{
+  "schema_version": "candidate_documental_baseline_v2",
+  "baseline_id": "b43_documental_20261210_090650",
+  "predecessor_baseline_id": "b42_documental_20261210_082957",
+  "wave": "B43",
+  "stamp": "20261210_090650",
+  "created_at": "2026-12-10T09:06:50.269440-03:00",
+  "inventory_sha256": "e86f67397e64ec050cb53f5ae368ad3259e4c11d7e7e0b1f1efd8794bc05a4e5",
+  "inventory_summary_sha256": "3d8e021ea0ab63a0b881c14108328e3d8c927a47d02f5993975fe6d39614a060",
+  "coverage_matrix_sha256": "06727053ac6bc421295fbf926f5eefdf960d6b3074e2889ef8dc5e4e5c194f4b",
+  "candidate_ledger_sha256": "a12a37fe3a223ff15410a7de2843f02dc8326c35839c5cca58b91441499809b2",
+  "views_manifest_sha256": "47d35ef6b206b629e4629c26a3b05d3a54328bc4ba023989083b5e49a284768d",
+  "source_artifact_manifest_sha256": "7b27e039c4ecb93ccd515107bc726ef0bddfc78bc4ed176ffc2516209897598d",
+  "validation_report_sha256": "fafefc9433b0a13166d4a50fd2c1dc15d0ff54c3f4257c70acfef272acc54124",
+  "candidate_count": 5772,
+  "distinct_body_hash_count": 5630,
+  "temporal_cut": "2026-12-07",
+  "producer_code_identity": {
+    "modules/datasets/scientific_corpus_views.py": "a3d5534b519b1fd03142f6b0a1d5f848258d86afd9b938827721d98d7df51afa",
+    "modules/datasets/scientific_evidence_v3e.py": "3b3980dfcf3e10736c9e3817cdd04d96c63361767052b73bdb087bb1c34fafb8",
+    "modules/datasets/scientific_acceptance.py": "4266b65e4a9884e9f90be75f4daaae64706075cde7c30f0da4e192faa98f2d97",
+    "modules/datasets/candidate_freeze_readiness.py": "416e73faf85664af7e49f45a8b3d4a0bd9970cf309fe5febd2615cfb8abe5808",
+    "modules/datasets/scripts/run_scientific_consolidation_b43.py": "b8b86dfd07f2495e8c13b9477a93884c3076317a98317642a3b055cc357b6209"
+  },
+  "policy_version": "scientific_corpus_views_b43_v1",
+  "reproduction_vs_b42": {
+    "matches_b42_baseline": 5772,
+    "body_drift_since_b42": 0,
+    "frozen_text_drift_since_b42": 0,
+    "metadata_drift_since_b42": 0,
+    "missing_candidate": 0,
+    "unexpected_candidate": 0
+  },
+  "protected_artifacts_reference": [
+    "scientific_candidate_ledger_b43_20261210_090650.jsonl",
+    "scientific_corpus_views_manifest_b43_20261210_090650.json",
+    "candidate_documental_baseline_b43_20261210_090650.json"
+  ]
+}

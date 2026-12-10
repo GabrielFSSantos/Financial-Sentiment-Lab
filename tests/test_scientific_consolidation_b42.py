@@ -102,7 +102,8 @@ def test_readiness_no_go_precedence_over_ocr() -> None:
         duplicate_evidence={},
         benchmark_unchanged=True,
         ocr_functional=False,
-        exposure_map_available=True,
+        exposure_registry_available=False,
+        exposure_duplicate_map_available=True,
     )
     assert r["gates"]["G1_documental_baseline"] == "NO_GO"
     assert r["documental_baseline_decision"] == "NO_GO"

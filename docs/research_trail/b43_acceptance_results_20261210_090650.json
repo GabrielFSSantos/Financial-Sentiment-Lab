@@ -1,0 +1,461 @@
+{
+  "schema_version": "scientific_acceptance_results_v1",
+  "wave": "B43",
+  "stamp": "20261210_090650",
+  "contracts": [
+    {
+      "contract_id": "AC01",
+      "assertion_count": 4,
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC01",
+          "assertion_id": "row_count_5772",
+          "expected": "5772",
+          "observed": "5772",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_candidate_ledger",
+          "validation_method": "independent_row_count",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC01",
+          "assertion_id": "producer_fail_closed_not_trusted",
+          "expected": "independent_validation_required",
+          "observed": "recomputed",
+          "status": "PASS",
+          "severity": "informational",
+          "evidence_reference": "scientific_candidate_ledger",
+          "validation_method": "ignore_producer_boolean",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC01",
+          "assertion_id": "no_body_hash_mismatch",
+          "expected": "0",
+          "observed": "0",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_candidate_ledger",
+          "validation_method": "scan_hash_verification_status",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC01",
+          "assertion_id": "snapshot_fail_closed_recomputed",
+          "expected": "match_recomputed",
+          "observed": "producer=True; recomputed=True",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_snapshot_validation",
+          "validation_method": "compare_producer_vs_recomputed",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC02",
+      "assertion_count": 3,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC02",
+          "assertion_id": "hash_inventory",
+          "expected": "e86f67397e64ec05...",
+          "observed": "e86f67397e64ec05...",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "full_recollection_inventory_b39_20261210_001333.json",
+          "validation_method": "sha256_file",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC02",
+          "assertion_id": "hash_ledger",
+          "expected": "a12a37fe3a223ff1...",
+          "observed": "a12a37fe3a223ff1...",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_candidate_ledger_b43_20261210_090650.jsonl",
+          "validation_method": "sha256_file",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC02",
+          "assertion_id": "hash_views",
+          "expected": "47d35ef6b206b629...",
+          "observed": "47d35ef6b206b629...",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_corpus_views_manifest_b43_20261210_090650.json",
+          "validation_method": "sha256_file",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC03",
+      "assertion_count": 7,
+      "counts": {
+        "PASS": 7,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V0",
+          "expected": "1380",
+          "observed": "1380",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V0",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V1",
+          "expected": "1372",
+          "observed": "1372",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V1",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V2",
+          "expected": "1380",
+          "observed": "1380",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V2",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V2norm_UTC",
+          "expected": "1351",
+          "observed": "1351",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V2norm_UTC",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V2norm_local",
+          "expected": "1350",
+          "observed": "1350",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V2norm_local",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V3_H",
+          "expected": "1350",
+          "observed": "1350",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V3_H",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC03",
+          "assertion_id": "days_match_effective_V3_E",
+          "expected": "1351",
+          "observed": "1351",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V3_E",
+          "validation_method": "recompute_temporal_from_digest",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC04",
+      "assertion_count": 1,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC04",
+          "assertion_id": "e3_group_count_recorded",
+          "expected": "auditable",
+          "observed": "0",
+          "status": "PASS",
+          "severity": "informational",
+          "evidence_reference": "duplicate_group_evidence",
+          "validation_method": "count_e3",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC05",
+      "assertion_count": 2,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC05",
+          "assertion_id": "per_universe_rows",
+          "expected": ">=4 universes",
+          "observed": "4",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "historical_candidate_crosswalk_private",
+          "validation_method": "count_universe_rows",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC05",
+          "assertion_id": "v4_compat_present",
+          "expected": "0 missing",
+          "observed": "0",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "V4",
+          "validation_method": "scan_v4_digest",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC06",
+      "assertion_count": 1,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC06",
+          "assertion_id": "benchmark_unchanged_recomputed",
+          "expected": "unchanged=true",
+          "observed": "unchanged=True",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "benchmark_integrity_hashes",
+          "validation_method": "benchmark_integrity_hashes",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC07",
+      "assertion_count": 2,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC07",
+          "assertion_id": "queue_nonempty",
+          "expected": ">0",
+          "observed": "202",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "pertinence_review",
+          "validation_method": "count_queue",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC07",
+          "assertion_id": "dates_not_equated_to_public_proof",
+          "expected": "provenance_preserved",
+          "observed": "with_publication_date=202",
+          "status": "PASS",
+          "severity": "informational",
+          "evidence_reference": "pertinence_review",
+          "validation_method": "metadata_only",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC08",
+      "assertion_count": 2,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC08",
+          "assertion_id": "g3_blocked_when_g1_no_go",
+          "expected": "G3 not GO when G1 NO_GO",
+          "observed": "G1=GO; G3=NO_GO",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "candidate_freeze_readiness",
+          "validation_method": "gate_dependency",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC08",
+          "assertion_id": "g3_dep_recorded",
+          "expected": "failed when G1 NO_GO",
+          "observed": "passed",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "G3.depends_on_g1",
+          "validation_method": "requirements_scan",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC09",
+      "assertion_count": 3,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC09",
+          "assertion_id": "individual_diagnostics",
+          "expected": "33",
+          "observed": "33",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "institutional_recovery_diagnostics",
+          "validation_method": "count_diagnostics",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC09",
+          "assertion_id": "ocr_only_not_all",
+          "expected": "ocr_only < total",
+          "observed": "ocr_only=0; total=33",
+          "status": "PASS",
+          "severity": "informational",
+          "evidence_reference": "institutional_recovery_diagnostics",
+          "validation_method": "disposition_breakdown",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC09",
+          "assertion_id": "protocol_984465_disposition",
+          "expected": "documented",
+          "observed": "unchanged_partial_b39",
+          "status": "PASS",
+          "severity": "limitation",
+          "evidence_reference": "institutional_recovery_execution",
+          "validation_method": "recovery_execution",
+          "failure_reason": null
+        }
+      ]
+    },
+    {
+      "contract_id": "AC10",
+      "assertion_count": 3,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED_EXTERNAL": 0,
+        "NOT_EVALUATED": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "result": "PASS",
+      "assertions": [
+        {
+          "contract_id": "AC10",
+          "assertion_id": "b42_preserved_scientific_candidate_ledger_b42_20261210_082957.jsonl",
+          "expected": "unchanged",
+          "observed": "present",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "scientific_candidate_ledger_b42_20261210_082957.jsonl",
+          "validation_method": "path_exists",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC10",
+          "assertion_id": "b42_preserved_candidate_documental_baseline_b42_20261210_082957.json",
+          "expected": "unchanged",
+          "observed": "present",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "candidate_documental_baseline_b42_20261210_082957.json",
+          "validation_method": "path_exists",
+          "failure_reason": null
+        },
+        {
+          "contract_id": "AC10",
+          "assertion_id": "benchmark_files_hashed",
+          "expected": "files section present",
+          "observed": "6",
+          "status": "PASS",
+          "severity": "blocking",
+          "evidence_reference": "benchmark_integrity_hashes",
+          "validation_method": "benchmark_integrity",
+          "failure_reason": null
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED_EXTERNAL": 0,
+    "NOT_EVALUATED": 0
+  }
+}

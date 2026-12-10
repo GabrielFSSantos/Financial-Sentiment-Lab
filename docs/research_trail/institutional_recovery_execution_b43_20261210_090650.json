@@ -1,0 +1,10 @@
+{
+  "schema_version": "institutional_recovery_execution_v3",
+  "wave": "B43",
+  "ocr_runtime_functional": false,
+  "protocol_984465_status": "unchanged_partial_b39",
+  "documents_recovered_this_wave": 0,
+  "diagnostics_count": 33,
+  "ocr_only_count": 0,
+  "queue_count": 33
+}

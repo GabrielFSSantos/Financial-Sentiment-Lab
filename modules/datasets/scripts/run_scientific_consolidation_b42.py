@@ -432,7 +432,9 @@ def main() -> int:
         duplicate_evidence=dup_evidence,
         benchmark_unchanged=unchanged,
         ocr_functional=ocr_functional,
-        exposure_map_available=bool(exposure_map.get("relations")),
+        exposure_registry_available=False,
+        exposure_duplicate_map_available=bool(exposure_map.get("relations")),
+        wave="B42",
     )
     baseline = build_documental_baseline(
         stamp=stamp,
