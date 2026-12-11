@@ -42,6 +42,22 @@ development_sources:
     run_id: wave_cand_full_recollection_b11_valor_2024q2_20261207
     csv: valor.csv
     sidecar_site_key: valor
+  - key: agencia_brasil
+    run_id: wave_b_backlog_agencia_brasil_2023q2_20261210
+    csv: agencia_brasil.csv
+    sidecar_site_key: agencia_brasil
+  - key: arsesp
+    run_id: wave_b_backlog_arsesp_2023q2_20261210
+    csv: arsesp.csv
+    sidecar_site_key: arsesp
+  - key: cetesb
+    run_id: wave_b_backlog_cetesb_2023q2_20261210
+    csv: cetesb.csv
+    sidecar_site_key: cetesb
+  - key: sabesp_noticias
+    run_id: wave_b_backlog_sabesp_noticias_2023q2_20261211
+    csv: sabesp_noticias.csv
+    sidecar_site_key: sabesp_noticias
 acceptance_candidate_sources:
   - key: exame
     run_id: pilot_spread_6m

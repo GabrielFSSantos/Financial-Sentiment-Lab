@@ -30,6 +30,9 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     assert_source_policy_readable,
     _recover_running_job_state,
     _backfill_backlog_identity,
+    count_actionable_jobs,
+    derive_running_job_status,
+    reconcile_stale_local_running,
 )
 
 
@@ -519,3 +522,117 @@ def test_resume_source_preserves_history(tmp_path: Path, monkeypatch) -> None:
     data = json.loads(policy.read_text(encoding="utf-8"))
     assert not data["suspended"]["infomoney"]["active"]
     assert data["resume_history"]
+
+
+def test_derive_stale_running_when_pid_dead(monkeypatch) -> None:
+    job = {
+        "execution_state": "running",
+        "pid": 999999,
+        "host": "localhost",
+        "run_id": "wave_test",
+        "job_id": "g1::2022-Q1",
+    }
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._hostname",
+        lambda: "localhost",
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._pid_alive",
+        lambda _pid: False,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._find_collect_matrix_pid_for_job",
+        lambda _job: None,
+    )
+    assert derive_running_job_status(job) == "stale_running"
+
+
+def test_reconcile_stale_running_unlocks_supervisor_wait(tmp_path: Path, monkeypatch) -> None:
+    backlog = tmp_path / "backlog.json"
+    job = {
+        "job_id": "test::2022-Q1",
+        "source": "g1_economia",
+        "execution_state": "running",
+        "pid": 424242,
+        "host": "localhost",
+        "run_id": "wave_orphan",
+        "attempts": 1,
+        "attempt_history": [
+            {
+                "attempt_id": "a1",
+                "phase": "running",
+                "finished_at": None,
+                "exit_code": None,
+            }
+        ],
+        "coverage_state": "pending",
+        "operational_disposition": "needs_retry",
+    }
+    atomic_save_backlog(
+        backlog,
+        {"schema_version": "historical_collection_backlog_v2", "jobs": [job]},
+        backup=False,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._hostname",
+        lambda: "localhost",
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._pid_alive",
+        lambda _pid: False,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._find_collect_matrix_pid_for_job",
+        lambda _job: None,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._finalize_running_job_from_evidence",
+        lambda _job: False,
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.backlog_supervisor_lock",
+        lambda **kwargs: nullcontext({"pid": 1}),
+    )
+    summary = reconcile_stale_local_running(backlog)
+    assert int(summary.get("reconciled") or 0) == 1
+    data = json.loads(backlog.read_text(encoding="utf-8"))
+    assert data["jobs"][0]["execution_state"] == "interrupted"
+
+
+def test_actionable_count_matches_selector() -> None:
+    jobs = [
+        {
+            "job_id": "g1::2022-Q2",
+            "source": "g1_economia",
+            "attempts": 0,
+            "execution_state": "queued",
+            "coverage_state": "pending",
+            "operational_disposition": "needs_retry",
+            "cell_states_before": ["not_executed"],
+            "sort_key": (20222, 50, "g1_economia"),
+        },
+        {
+            "job_id": "valor::2024-Q1",
+            "source": "valor",
+            "attempts": 1,
+            "execution_state": "exited",
+            "coverage_state": "discovery_incomplete",
+            "operational_disposition": "needs_retry",
+            "cell_states_before": ["not_executed"],
+            "sort_key": (20241, 50, "valor"),
+        },
+    ]
+    modes = ["not_executed", "recovery", "any"]
+    assert count_actionable_jobs(jobs, pass_modes=modes) == len(
+        {
+            j["job_id"]
+            for mode in modes
+            for j in select_runnable_jobs(
+                jobs,
+                sources=None,
+                job_ids=None,
+                interval_label=None,
+                pass_mode=mode,
+            )
+        }
+    )

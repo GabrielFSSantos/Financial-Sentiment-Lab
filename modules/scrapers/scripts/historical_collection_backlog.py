@@ -422,6 +422,29 @@ def _pid_alive(pid: int) -> bool:
         return False
 
 
+def _proc_cmdline(pid: int) -> str:
+    try:
+        raw = (Path("/proc") / str(pid) / "cmdline").read_bytes()
+    except OSError:
+        return ""
+    return raw.replace(b"\0", b" ").decode("utf-8", errors="ignore")
+
+
+def _cmdline_matches_job(cmdline: str, job: Mapping[str, Any]) -> bool:
+    if "collect_matrix" not in cmdline:
+        return False
+    run_id = str(job.get("run_id") or "")
+    if not run_id or run_id not in cmdline:
+        return False
+    attempt_id = str(job.get("current_attempt_id") or "")
+    if attempt_id and attempt_id in cmdline:
+        return True
+    job_id = str(job.get("job_id") or "")
+    if job_id and job_id in cmdline:
+        return True
+    return True
+
+
 def _find_collect_matrix_pid(run_id: str) -> int | None:
     """Localiza subprocesso collect_matrix sobrevivente (start_new_session)."""
     if not run_id.strip():
@@ -433,17 +456,147 @@ def _find_collect_matrix_pid(run_id: str) -> int | None:
         if not entry.name.isdigit():
             continue
         pid = int(entry.name)
-        cmdline_path = entry / "cmdline"
-        try:
-            raw = cmdline_path.read_bytes()
-        except OSError:
-            continue
-        cmdline = raw.replace(b"\0", b" ").decode("utf-8", errors="ignore")
+        cmdline = _proc_cmdline(pid)
         if "collect_matrix" not in cmdline or run_id not in cmdline:
             continue
         if _pid_alive(pid):
             return pid
     return None
+
+
+def _find_collect_matrix_pid_for_job(job: Mapping[str, Any]) -> int | None:
+    run_id = str(job.get("run_id") or "")
+    if not run_id.strip():
+        return None
+    proc_root = Path("/proc")
+    if not proc_root.is_dir():
+        return None
+    for entry in proc_root.iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        if not _pid_alive(pid):
+            continue
+        if _cmdline_matches_job(_proc_cmdline(pid), job):
+            return pid
+    return None
+
+
+def derive_running_job_status(job: Mapping[str, Any]) -> str:
+    """Estado derivado para jobs ``running`` no host atual."""
+    if str(job.get("execution_state") or "") != "running":
+        return str(job.get("execution_state") or "unknown")
+    j_host = str(job.get("host") or "")
+    if j_host and j_host != _hostname():
+        return "running_remote"
+    pid = job.get("pid")
+    if pid and _pid_alive(int(pid)):
+        if _cmdline_matches_job(_proc_cmdline(int(pid)), job):
+            return "verified_live_running"
+        return "stale_running"
+    if _find_collect_matrix_pid_for_job(job):
+        return "verified_live_running"
+    return "stale_running"
+
+
+def _reconcile_stale_local_running_unlocked(
+    backlog_path: Path,
+) -> dict[str, Any]:
+    data = _load_backlog(backlog_path)
+    jobs: list[dict[str, Any]] = data.get("jobs") or []
+    summary: dict[str, Any] = {"reconciled": 0, "live_running": 0, "reattached_pid": 0}
+    dirty = False
+    for job in jobs:
+        if job.get("execution_state") != "running":
+            continue
+        derived = derive_running_job_status(job)
+        if derived == "running_remote":
+            summary["live_running"] += 1
+            continue
+        if derived == "verified_live_running":
+            summary["live_running"] += 1
+            if not job.get("pid"):
+                recovered = _find_collect_matrix_pid_for_job(job)
+                if recovered:
+                    job["pid"] = recovered
+                    summary["reattached_pid"] += 1
+                    dirty = True
+            continue
+        if derived != "stale_running":
+            continue
+        before = (
+            job.get("execution_state"),
+            job.get("pid"),
+            job.get("operational_disposition"),
+        )
+        _recover_running_job_state(job)
+        after = (
+            job.get("execution_state"),
+            job.get("pid"),
+            job.get("operational_disposition"),
+        )
+        if before != after:
+            summary["reconciled"] += 1
+            dirty = True
+    if dirty:
+        atomic_save_backlog(backlog_path, data)
+    summary["states"] = _status_counts(jobs)
+    return summary
+
+
+def reconcile_stale_local_running(backlog_path: Path) -> dict[str, Any]:
+    """Reidrata órfãos locais antes do supervisor aguardar ``running``."""
+    try:
+        with backlog_supervisor_lock():
+            return _reconcile_stale_local_running_unlocked(backlog_path)
+    except RuntimeError as exc:
+        data = _load_backlog(backlog_path)
+        jobs = data.get("jobs") or []
+        live = sum(
+            1
+            for job in jobs
+            if job.get("execution_state") == "running"
+            and derive_running_job_status(job) == "verified_live_running"
+        )
+        return {
+            "skipped": True,
+            "reason": "lock_busy",
+            "message": str(exc),
+            "live_running": live,
+            "states": _status_counts(jobs),
+        }
+
+
+def live_running_count(backlog_path: Path | None = None) -> int:
+    path = backlog_path or _default_backlog_path()
+    data = _load_backlog(path)
+    return sum(
+        1
+        for job in (data.get("jobs") or [])
+        if job.get("execution_state") == "running"
+        and derive_running_job_status(job) == "verified_live_running"
+    )
+
+
+def count_actionable_jobs(
+    jobs: list[dict[str, Any]],
+    *,
+    pass_modes: list[str] | None = None,
+) -> int:
+    modes = pass_modes or ["any"]
+    seen: set[str] = set()
+    for mode in modes:
+        for job in select_runnable_jobs(
+            jobs,
+            sources=None,
+            job_ids=None,
+            interval_label=None,
+            pass_mode=mode,
+        ):
+            jid = str(job.get("job_id") or "")
+            if jid:
+                seen.add(jid)
+    return len(seen)
 
 
 def _alive_collect_matrix_any() -> list[int]:
@@ -619,11 +772,15 @@ def _recover_running_job_state(job: dict[str, Any]) -> None:
     """phase=starting sem PID — tenta reatar a subprocesso ou marca interrupção."""
     if job.get("execution_state") != "running":
         return
-    pid = job.get("pid")
-    run_id = str(job.get("run_id") or "")
-    if pid and _pid_alive(int(pid)):
+    j_host = str(job.get("host") or "")
+    if j_host and j_host != _hostname():
         return
-    recovered = _find_collect_matrix_pid(run_id)
+    pid = job.get("pid")
+    if pid and _pid_alive(int(pid)):
+        if _cmdline_matches_job(_proc_cmdline(int(pid)), job):
+            return
+        job["pid"] = None
+    recovered = _find_collect_matrix_pid_for_job(job)
     if recovered:
         job["pid"] = recovered
         if job.get("attempt_history"):
@@ -1769,22 +1926,42 @@ def migrate_from_snapshot(snapshot: Path, operational: Path) -> int:
     return 0
 
 
-def status_backlog(backlog_path: Path) -> int:
+def status_backlog(backlog_path: Path, *, reconcile_stale: bool = False) -> int:
+    reconcile_meta: dict[str, Any] | None = None
+    if reconcile_stale:
+        reconcile_meta = reconcile_stale_local_running(backlog_path)
     data = _load_backlog(backlog_path)
     jobs = data.get("jobs") or []
-    active = [
-        {
-            "job_id": j["job_id"],
-            "pid": j.get("pid"),
-            "log": j.get("log"),
-            "run_id": j.get("run_id"),
-            "execution_state": j.get("execution_state"),
-            "coverage_state": j.get("coverage_state"),
-        }
-        for j in jobs
-        if j.get("execution_state") == "running"
-    ]
-    print(json.dumps({"states": _status_counts(jobs), "running": active}, indent=2))
+    active = []
+    if reconcile_meta and not reconcile_meta.get("skipped"):
+        live_running = int(reconcile_meta.get("live_running") or 0)
+    else:
+        live_running = live_running_count(backlog_path)
+    for j in jobs:
+        if j.get("execution_state") != "running":
+            continue
+        derived = derive_running_job_status(j)
+        active.append(
+            {
+                "job_id": j["job_id"],
+                "pid": j.get("pid"),
+                "log": j.get("log"),
+                "run_id": j.get("run_id"),
+                "execution_state": j.get("execution_state"),
+                "coverage_state": j.get("coverage_state"),
+                "derived_status": derived,
+                "host": j.get("host"),
+            }
+        )
+    payload: dict[str, Any] = {
+        "states": _status_counts(jobs),
+        "running": active,
+        "live_running_count": live_running,
+        "actionable_count": count_actionable_jobs(jobs, pass_modes=["not_executed", "recovery", "any"]),
+    }
+    if reconcile_meta is not None:
+        payload["reconcile_stale"] = reconcile_meta
+    print(json.dumps(payload, indent=2))
     return 0
 
 
@@ -1871,6 +2048,11 @@ def main() -> int:
     )
     st = sub.add_parser("status")
     st.add_argument("--backlog", type=Path, default=None)
+    st.add_argument(
+        "--reconcile-stale",
+        action="store_true",
+        help="Reidrata running órfão local antes de reportar status",
+    )
     rec = sub.add_parser("reconcile")
     rec.add_argument("--backlog", type=Path, default=None)
     stop_req = sub.add_parser("request-stop", help="Parada coordenada após o lote atual")
@@ -2014,7 +2196,8 @@ def main() -> int:
         )
         print(json.dumps(_load_source_policy().get("suspended") or {}, indent=2))
         return 0
-    return status_backlog(backlog_path)
+    reconcile_stale = bool(getattr(args, "reconcile_stale", False))
+    return status_backlog(backlog_path, reconcile_stale=reconcile_stale)
 
 
 if __name__ == "__main__":

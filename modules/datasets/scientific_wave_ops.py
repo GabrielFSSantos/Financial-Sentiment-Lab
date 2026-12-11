@@ -342,6 +342,8 @@ def run_backlog_ops(
         return result
     modes = pass_modes or ["not_executed"]
     batches = max(1, int(max_batches))
+    actionable_before_run = _actionable_backlog_count(modes)
+    result["actionable_before_run"] = actionable_before_run
     total_started = 0
     interrupted = False
     try:
@@ -391,6 +393,8 @@ def run_backlog_ops(
                     return result
                 total_started += started
                 if started == 0:
+                    if actionable_before_run > 0 and total_started == 0:
+                        result["zero_progress_detected"] = True
                     break
     except KeyboardInterrupt:
         interrupted = True
@@ -403,8 +407,8 @@ def run_backlog_ops(
         result["error"] = None
     elif total_started > 0:
         result["partial_work_remaining"] = True
+    result.update(summarize_operational_backlog(pass_modes=pass_modes))
     _flush_checkpoint(result, ck_path)
-    result.update(summarize_operational_backlog())
     _emit_backlog_progress(
         f"run_backlog_ops:finish ok={result.get('ok')} jobs_started={result.get('jobs_started')}",
         log_path=progress_log,
@@ -412,10 +416,32 @@ def run_backlog_ops(
     return result
 
 
-def summarize_operational_backlog() -> dict[str, Any]:
+def _actionable_backlog_count(pass_modes: list[str] | None = None) -> int:
+    from modules.scrapers.scripts.historical_collection_backlog import count_actionable_jobs
+
+    if not _OPERATIONAL_BACKLOG.is_file():
+        return 0
+    try:
+        data = json.loads(_OPERATIONAL_BACKLOG.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return 0
+    jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
+    modes = pass_modes or ["not_executed", "recovery", "any"]
+    return count_actionable_jobs(jobs, pass_modes=modes)
+
+
+def summarize_operational_backlog(
+    *,
+    pass_modes: list[str] | None = None,
+) -> dict[str, Any]:
     """Contagens operacionais a partir do backlog persistente (P7 execução)."""
     if not _OPERATIONAL_BACKLOG.is_file():
-        return {"backlog_present": False, "jobs_total": 0, "jobs_remaining_actionable": 0}
+        return {
+            "backlog_present": False,
+            "jobs_total": 0,
+            "jobs_remaining_actionable": 0,
+            "backlog_missing_error": True,
+        }
     try:
         data = json.loads(_OPERATIONAL_BACKLOG.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
@@ -423,18 +449,13 @@ def summarize_operational_backlog() -> dict[str, Any]:
     jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
     by_exec: dict[str, int] = {}
     by_cov: dict[str, int] = {}
-    actionable = 0
+    modes = pass_modes or ["not_executed", "recovery", "any"]
+    actionable = _actionable_backlog_count(modes)
     for job in jobs:
         ex = str(job.get("execution_state") or "unknown")
         cov = str(job.get("coverage_state") or "unknown")
         by_exec[ex] = by_exec.get(ex, 0) + 1
         by_cov[cov] = by_cov.get(cov, 0) + 1
-        disp = str(job.get("operational_disposition") or "")
-        if ex in {"queued", "failed", "interrupted"} and disp not in {
-            "terminal_for_current_scope",
-            "blocked_external",
-        }:
-            actionable += 1
     unverified_identity = sum(
         1
         for job in jobs
@@ -455,6 +476,7 @@ def summarize_operational_backlog() -> dict[str, Any]:
         "jobs_by_execution_state": by_exec,
         "jobs_by_coverage_state": by_cov,
         "jobs_remaining_actionable": actionable,
+        "jobs_remaining_actionable_pass_modes": modes,
         "jobs_with_unverified_identity_backfill": unverified_identity,
         "collection_round": data.get("collection_round"),
     }
@@ -595,6 +617,17 @@ def validate_delivery_semantics(
                 "id": "predecessor_package_exists",
                 "ok": pred_path.is_file(),
                 "path": pred_artifact,
+            }
+        )
+    runbook_index = artifact_paths.get("post_2026_resume_runbook")
+    runbook_field = artifact_paths.get("resume_runbook_field")
+    if runbook_index and runbook_field:
+        checks.append(
+            {
+                "id": "resume_runbook_matches_artifact_index",
+                "ok": runbook_index == runbook_field,
+                "expected": runbook_index,
+                "actual": runbook_field,
             }
         )
     for key, relpath in artifact_paths.items():

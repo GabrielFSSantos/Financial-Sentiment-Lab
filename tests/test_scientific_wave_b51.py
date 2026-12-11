@@ -7,7 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from modules.datasets.expansion_wave_b51 import build_p6_benchmark_inventory_b51, build_p7_coverage_reconciliation_b51
+from modules.datasets.expansion_wave_b51 import (
+    build_candidate_delivery_package_b51,
+    build_p6_benchmark_inventory_b51,
+    build_p7_coverage_reconciliation_b51,
+)
+from modules.datasets.exec_plan_compliance import build_exec_plan_compliance_matrix
 from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
 from modules.datasets.scientific_wave_ops import (
     _run_backlog_subprocess,
@@ -260,6 +265,50 @@ def test_run_backlog_ops_invalid_json_stdout_fails(monkeypatch, tmp_path: Path) 
         manifest.unlink(missing_ok=True)
     assert result.get("ok") is False
     assert "backlog_run_invalid_json" in str(result.get("error"))
+
+
+def test_resume_runbook_matches_artifact_index(monkeypatch) -> None:
+    stamp = "pytest_runbook_alignment"
+    paths = {
+        "post_2026_resume_runbook": f"docs/research_trail/post_2026_resume_runbook_b56_{stamp}.json",
+        "coverage_matrix": "docs/research_trail/global_coverage_matrix_b39_recoleta_20261210_001333.json",
+        "p7_coverage_reconciliation": "docs/research_trail/p7_coverage_reconciliation_b56_{stamp}.json".format(
+            stamp=stamp
+        ),
+    }
+    cov = resolve_trail_relpath("global_coverage_matrix_b39_recoleta_20261210_001333.json")
+    if not cov.is_file():
+        pytest.skip("matriz B39 ausente")
+    compliance = build_exec_plan_compliance_matrix(
+        wave="B56",
+        stamp=stamp,
+        evidence=load_exec_plan_evidence(coverage_matrix_relpath=cov.relative_to(PROJECT_ROOT).as_posix().replace("docs/research_trail/", "")),
+        exec_plan_sha256="0" * 64,
+        sources_all_contract_pass=True,
+        p6_integrity_ok=True,
+    )
+    p6 = {
+        "schema_version": "p6_benchmark_inventory_v1",
+        "wave": "B56",
+        "integrity_gate": {"ok": True},
+        "scientific_gate": {"approved": False},
+    }
+    pkg = build_candidate_delivery_package_b51(
+        stamp=stamp,
+        compliance=compliance,
+        artifact_paths=paths,
+        p6=p6,
+        sources={"all_contract_registered": True},
+        wave="B56",
+        predecessor_stamp="20261211_031519",
+        wave_local_keys=frozenset(paths.keys()),
+    )
+    assert pkg["resume_runbook"] == paths["post_2026_resume_runbook"]
+    checks = {
+        c["id"]: c
+        for c in (pkg.get("package_semantic_validation") or {}).get("checks") or []
+    }
+    assert checks["resume_runbook_matches_artifact_index"]["ok"] is True
 
 
 def test_dry_run_backlog_ops_ok(tmp_path: Path, monkeypatch) -> None:

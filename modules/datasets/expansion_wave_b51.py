@@ -35,6 +35,7 @@ _B50_STAMP = "20261210_210500"
 _B51_STAMP_PARTIAL = "20261210_223000"
 
 _KNOWN_PREDECESSOR_WAVE_BY_STAMP = {
+    "20261211_031519": "b55",
     "20261211_012000": "b53",
     "20261210_233000": "b52",
     "20261210_223000": "b51",
@@ -167,6 +168,7 @@ def build_post_2026_resume_runbook_b51(
     temporal = manifest_temporal_summary(manifest)
     man_rel = man_path.relative_to(PROJECT_ROOT).as_posix()
     cr = manifest_collection_round(manifest)
+    wave_tag = wave.lower().replace(".", "")
     return {
         "schema_version": "temporal_resume_runbook_v2",
         "wave": wave,
@@ -183,14 +185,14 @@ def build_post_2026_resume_runbook_b51(
         "full_reopen_authorized": False,
         "cli_commands": [
             {
-                "purpose": "Onda B.51 dry-run (sem mutações)",
+                "purpose": f"Onda {wave} dry-run (sem mutações)",
                 "command": (
                     "PYTHONPATH=. ./venv/bin/python "
-                    "modules/datasets/scripts/run_scientific_wave_b51.py --dry-run"
+                    f"modules/datasets/scripts/run_scientific_wave_b51.py --wave {wave} --dry-run"
                 ),
             },
             {
-                "purpose": "Backlog reconcile + generate all-years + manifest B50",
+                "purpose": f"Backlog reconcile + generate all-years (manifest vigente)",
                 "command": (
                     "COLLECTION_EXECUTION_MANIFEST=configs/campaigns/sabesp_expansao_2026/"
                     "collection_execution_manifest_b50_20261210.json "
@@ -213,7 +215,7 @@ def build_post_2026_resume_runbook_b51(
                 "command": (
                     "PYTHONPATH=. ./venv/bin/python -c \"from modules.datasets.scientific_wave_ops "
                     "import materialize_coverage_matrix_successor; "
-                    "print(materialize_coverage_matrix_successor('STAMP', wave_tag='b51'))\""
+                    f"print(materialize_coverage_matrix_successor('STAMP', wave_tag='{wave_tag}'))\""
                 ),
             },
         ],
@@ -268,8 +270,12 @@ def build_candidate_delivery_package_b51(
         f"candidate_ledger_cut={temporal['candidate_temporal_cut']}"
     )
     pkg["execution_manifest"] = temporal["manifest_path"]
+    runbook_rel = artifact_paths.get("post_2026_resume_runbook")
+    if runbook_rel:
+        pkg["resume_runbook"] = runbook_rel
     artifact_paths_with_pred = dict(artifact_paths)
     artifact_paths_with_pred["predecessor_package"] = pkg["predecessor_package"]
+    artifact_paths_with_pred["resume_runbook_field"] = pkg.get("resume_runbook")
     semantics = validate_delivery_semantics(
         wave=wave,
         stamp=stamp,

@@ -1,0 +1,459 @@
+{
+  "schema_version": "p6_benchmark_inventory_v1",
+  "wave": "B56",
+  "generated_at": "2026-12-11T14:39:19.263363-03:00",
+  "exec_reference": "§9, §11, §16 P6",
+  "mandatory_source_count": 14,
+  "inventory_sources_listed": 14,
+  "all_fourteen_listed": true,
+  "integrity_gate": {
+    "gate": "integrity",
+    "ok": true,
+    "state": "integrity_ok",
+    "errors": [],
+    "recounted": {
+      "development_total": 462,
+      "acceptance_candidates": 53,
+      "development_by_source": {
+        "cvm_ipe": 37,
+        "sabesp_ri": 6,
+        "midia_ninja": 15,
+        "agencia_publica": 4,
+        "exame": 99,
+        "g1_economia": 70,
+        "infomoney": 76,
+        "money_times": 67,
+        "valor": 88
+      },
+      "acceptance_by_source": {
+        "exame": 53
+      },
+      "shared_family_ids_dev_acc": [],
+      "cvm_unlinked": 0
+    }
+  },
+  "scientific_gate": {
+    "gate": "scientific_acceptance",
+    "ok": true,
+    "approved": false,
+    "approved_sources": [],
+    "required_frozen_sources": [
+      "cvm_ipe"
+    ],
+    "global_state": "frozen_pending_evaluation",
+    "errors": [],
+    "warnings": [
+      "escopo global: conjuntos congelados sem independência comprovada (frozen≠independence; ex. CVM)"
+    ],
+    "per_source": [
+      {
+        "source": "cvm_ipe",
+        "state": "frozen_pending_evaluation",
+        "approved": false,
+        "reason": "extraction_metrics_missing"
+      },
+      {
+        "source": "exame",
+        "state": "reserved",
+        "approved": false
+      }
+    ],
+    "pending": true,
+    "global_scope": {
+      "frozen_acceptance_sets": [
+        "cvm_ipe"
+      ],
+      "independence_proven_sets": [],
+      "frozen_without_independence": [
+        "cvm_ipe"
+      ]
+    }
+  },
+  "integrity_ok_vs_scientific_approved_distinction": {
+    "integrity_gate_ok": true,
+    "scientific_gate_ok": true,
+    "scientific_gate_approved": false,
+    "note": "integrity ok não implica approved por fonte; ver ok_not_approved."
+  },
+  "per_source": [
+    {
+      "source_id": "agencia_brasil",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "agencia_publica",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 4,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "arsesp",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "cetesb",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "cvm_ipe",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": true,
+      "development_n_available": 37,
+      "acceptance_n_available": 30,
+      "acceptance_frozen": true,
+      "scientific_state": "frozen_pending_evaluation",
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "exame",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": true,
+      "development_n_available": 99,
+      "acceptance_n_available": 53,
+      "acceptance_frozen": false,
+      "scientific_state": "reserved",
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "g1_economia",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "infomoney",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "midia_ninja",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 15,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "money_times",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "mp_sp",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "sabesp_noticias",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "sabesp_ri",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 6,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "valor",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    }
+  ],
+  "regression_ok_ne_integrity_ne_approved": true,
+  "frozen_approval_gaps": [
+    {
+      "source_id": "agencia_brasil",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "agencia_publica",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 4,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "arsesp",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "cetesb",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "cvm_ipe",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": true,
+      "development_n_available": 37,
+      "acceptance_n_available": 30,
+      "acceptance_frozen": true,
+      "scientific_state": "frozen_pending_evaluation",
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "exame",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": true,
+      "development_n_available": 99,
+      "acceptance_n_available": 53,
+      "acceptance_frozen": false,
+      "scientific_state": "reserved",
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "g1_economia",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "infomoney",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "midia_ninja",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 15,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "money_times",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "mp_sp",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "sabesp_noticias",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "sabesp_ri",
+      "in_development_manifest": true,
+      "in_acceptance_manifest": false,
+      "development_n_available": 6,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    },
+    {
+      "source_id": "valor",
+      "in_development_manifest": false,
+      "in_acceptance_manifest": false,
+      "development_n_available": 0,
+      "acceptance_n_available": 0,
+      "acceptance_frozen": false,
+      "scientific_state": null,
+      "gate_approved": false,
+      "integrity_gate_ok": true,
+      "scientific_gate_ok": true,
+      "ok_not_approved": true
+    }
+  ],
+  "benchmark_reconciliation": {
+    "exame_manifest_dev": 99,
+    "exame_manifest_acceptance": 53,
+    "exame_inventory_acceptance_count": 53,
+    "cvm_manifest_dev": 37,
+    "cvm_manifest_acceptance_frozen": 30,
+    "cvm_inventory_acceptance_count": 0,
+    "note": "Exame: inventário pode exceder n_target (53/99) sem conflitar com painel congelado CVM (30) — ver acceptance_manifest e independent_freeze_cvm.",
+    "exame_inventory_development_count": 99,
+    "reconciliation_source": "integrity_gate.recounted"
+  },
+  "predecessor_stamp": "20261211_031519"
+}
