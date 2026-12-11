@@ -101,6 +101,8 @@ def _wave_tag(wave: str) -> str:
 
 def _default_predecessor(wave: str) -> str:
     w = wave.upper()
+    if w == "B55":
+        return "20261211_012000"
     if w == "B54":
         return "20261211_012000"
     if w == "B53":
@@ -175,6 +177,10 @@ def main() -> int:
     exec_sha, exec_path = _hash_exec_plan()
     pass_modes = [m.strip() for m in args.backlog_pass_modes.split(",") if m.strip()]
     ck_path = _TRAIL / f"p7_backlog_execution_{wave_tag}_{stamp}.json"
+    progress_log = (
+        PROJECT_ROOT
+        / f"outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_runner_{wave_tag}_{stamp}.log"
+    )
 
     backlog_summary: dict[str, Any] = {"ok": True, "skipped": True}
     if not args.only_consolidate:
@@ -188,6 +194,7 @@ def main() -> int:
             skip_generate=args.skip_backlog_generate,
             checkpoint_path=None if args.dry_run else ck_path,
             pass_modes=pass_modes,
+            progress_log_path=progress_log,
         )
     elif args.only_consolidate:
         backlog_summary = {

@@ -8,8 +8,10 @@ import re
 import subprocess
 import sys
 import threading
+from datetime import datetime
 from pathlib import Path
 from typing import Any, TextIO
+from zoneinfo import ZoneInfo
 
 import hashlib
 
@@ -29,6 +31,10 @@ _OPERATIONAL_BACKLOG = (
     PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json"
 )
 _TRAIL = PROJECT_ROOT / "docs/research_trail"
+_BACKLOG_PROGRESS_LOG_DIR = (
+    PROJECT_ROOT / "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs"
+)
+_TZ_SP = ZoneInfo("America/Sao_Paulo")
 _BENCHMARK_DEFAULT = "benchmark_inventory_individual_20261210.json"
 
 
@@ -175,8 +181,24 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 def _flush_checkpoint(result: dict[str, Any], checkpoint_path: Path | None) -> None:
     if checkpoint_path is None:
         return
-    ck = {**result, "checkpoint_written_at": __import__("datetime").datetime.now().isoformat()}
+    ck = {**result, "checkpoint_written_at": datetime.now(_TZ_SP).isoformat()}
     _atomic_write_json(checkpoint_path, ck)
+
+
+def _resolve_backlog_progress_log(progress_log_path: str | Path | None) -> Path:
+    if progress_log_path is not None:
+        return Path(progress_log_path)
+    stamp = datetime.now(_TZ_SP).strftime("%Y%m%d_%H%M%S")
+    return _BACKLOG_PROGRESS_LOG_DIR / f"wave_runner_backlog_ops_{stamp}.log"
+
+
+def _emit_backlog_progress(message: str, *, log_path: Path) -> None:
+    line = f"[backlog_ops] {datetime.now(_TZ_SP).isoformat()} {message}\n"
+    sys.stderr.write(line)
+    sys.stderr.flush()
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("a", encoding="utf-8") as handle:
+        handle.write(line)
 
 
 def _run_backlog_subprocess(
@@ -184,8 +206,12 @@ def _run_backlog_subprocess(
     *,
     env: dict[str, str],
     stderr_sink: TextIO | None = None,
+    progress_log: Path | None = None,
+    progress_label: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Captura stdout (JSON contrato); stderr é encaminhado incrementalmente ao sink."""
+    if progress_log is not None and progress_label:
+        _emit_backlog_progress(f"subprocess:start {progress_label}", log_path=progress_log)
     sink = stderr_sink or sys.stderr
     proc = subprocess.Popen(
         cmd,
@@ -211,6 +237,11 @@ def _run_backlog_subprocess(
     stdout = proc.stdout.read()
     proc.wait()
     forwarder.join(timeout=30)
+    if progress_log is not None and progress_label:
+        _emit_backlog_progress(
+            f"subprocess:done {progress_label} exit={proc.returncode}",
+            log_path=progress_log,
+        )
     return subprocess.CompletedProcess(cmd, proc.returncode, stdout, "".join(err_parts))
 
 
@@ -226,6 +257,7 @@ def run_backlog_ops(
     checkpoint_path: str | Path | None = None,
     pass_modes: list[str] | None = None,
     require_manifest: bool = True,
+    progress_log_path: str | Path | None = None,
 ) -> dict[str, Any]:
     py = sys.executable
     try:
@@ -246,12 +278,15 @@ def run_backlog_ops(
         "COLLECTION_EXECUTION_MANIFEST": str(man_path),
     }
     ck_path = Path(checkpoint_path) if checkpoint_path else None
+    progress_log = _resolve_backlog_progress_log(progress_log_path)
     result: dict[str, Any] = {
         "backlog_path": str(_OPERATIONAL_BACKLOG),
         "jobs_started": 0,
         "execution_manifest": man_rel,
         "partial_work_remaining": False,
+        "progress_log": str(progress_log.relative_to(PROJECT_ROOT)),
     }
+    _emit_backlog_progress("run_backlog_ops:start", log_path=progress_log)
     if not _OPERATIONAL_BACKLOG.is_file():
         result["error"] = "operational_backlog_missing"
         result["ok"] = False
@@ -282,7 +317,14 @@ def run_backlog_ops(
         )
     result["ok"] = True
     for cmd in prelude:
-        proc = _run_backlog_subprocess(cmd, env=env)
+        step_name = cmd[3] if len(cmd) > 3 else "unknown"
+        _emit_backlog_progress(f"prelude:{step_name}", log_path=progress_log)
+        proc = _run_backlog_subprocess(
+            cmd,
+            env=env,
+            progress_log=progress_log,
+            progress_label=step_name,
+        )
         step = {
             "cmd": " ".join(cmd),
             "exit_code": proc.returncode,
@@ -316,7 +358,14 @@ def run_backlog_ops(
                 "--balance-sources",
             ]
             for batch_idx in range(batches):
-                proc = _run_backlog_subprocess(run_cmd, env=env)
+                run_label = f"{mode}:batch{batch_idx + 1}"
+                _emit_backlog_progress(f"run:{run_label}", log_path=progress_log)
+                proc = _run_backlog_subprocess(
+                    run_cmd,
+                    env=env,
+                    progress_log=progress_log,
+                    progress_label=run_label,
+                )
                 result.setdefault("steps", []).append(
                     {
                         "cmd": " ".join(run_cmd),
@@ -356,6 +405,10 @@ def run_backlog_ops(
         result["partial_work_remaining"] = True
     _flush_checkpoint(result, ck_path)
     result.update(summarize_operational_backlog())
+    _emit_backlog_progress(
+        f"run_backlog_ops:finish ok={result.get('ok')} jobs_started={result.get('jobs_started')}",
+        log_path=progress_log,
+    )
     return result
 
 

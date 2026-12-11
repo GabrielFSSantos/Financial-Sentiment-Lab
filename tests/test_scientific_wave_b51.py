@@ -136,6 +136,45 @@ def test_classify_runner_exit_partial_work_not_exit_2() -> None:
     assert reason == "operational_partial_work_remaining"
 
 
+def test_run_backlog_subprocess_emits_start_before_completion(tmp_path: Path) -> None:
+    import io
+    from contextlib import redirect_stderr
+
+    script = tmp_path / "slow_stderr.py"
+    script.write_text(
+        "import sys, time\nprint('OUT')\nsys.stderr.write('MID\\n'); sys.stderr.flush()\n"
+        "time.sleep(0.05)\n",
+        encoding="utf-8",
+    )
+    log_path = tmp_path / "progress.log"
+    err_lines: list[str] = []
+
+    class _Sink:
+        def write(self, data: str) -> int:
+            err_lines.append(data)
+            return len(data)
+
+        def flush(self) -> None:
+            pass
+
+    progress_buf = io.StringIO()
+    with redirect_stderr(progress_buf):
+        proc = _run_backlog_subprocess(
+            [sys.executable, str(script)],
+            env={**__import__("os").environ},
+            stderr_sink=_Sink(),  # type: ignore[arg-type]
+            progress_log=log_path,
+            progress_label="slow",
+        )
+    assert proc.stdout == "OUT\n"
+    progress_text = progress_buf.getvalue()
+    assert "subprocess:start slow" in progress_text
+    assert "subprocess:done slow" in progress_text
+    assert any("MID" in chunk for chunk in err_lines)
+    log_text = log_path.read_text(encoding="utf-8")
+    assert log_text.index("subprocess:start") < log_text.index("subprocess:done")
+
+
 def test_run_backlog_subprocess_streams_stderr_to_sink(tmp_path: Path) -> None:
     script = tmp_path / "echo_stderr.py"
     script.write_text(
