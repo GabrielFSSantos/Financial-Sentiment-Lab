@@ -32,23 +32,42 @@ from modules.datasets.expansion_wave_b50 import build_p6_benchmark_inventory_b50
 _B50_STAMP = "20261210_210500"
 
 
-def _patch_wave(payload: dict[str, Any], *, wave: str = "B51", predecessor_stamp: str = _B50_STAMP) -> dict[str, Any]:
+_B51_STAMP_PARTIAL = "20261210_223000"
+
+
+def _patch_wave(
+    payload: dict[str, Any],
+    *,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
+) -> dict[str, Any]:
     out = dict(payload)
     out["wave"] = wave
     out["predecessor_stamp"] = predecessor_stamp
     return out
 
 
-def verify_source_contracts_b51(ev: ExecPlanEvidence | None = None) -> dict[str, Any]:
-    return _patch_wave(verify_source_contracts_b50(ev))
+def verify_source_contracts_b51(
+    ev: ExecPlanEvidence | None = None,
+    *,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
+) -> dict[str, Any]:
+    return _patch_wave(verify_source_contracts_b50(ev), wave=wave, predecessor_stamp=predecessor_stamp)
 
 
 def build_p6_benchmark_inventory_b51(
     ev: ExecPlanEvidence | None = None,
     *,
     inventory_relpath: str | None = None,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
 ) -> dict[str, Any]:
-    p6 = _patch_wave(_p6_b50(ev, inventory_relpath=inventory_relpath))
+    p6 = _patch_wave(
+        _p6_b50(ev, inventory_relpath=inventory_relpath),
+        wave=wave,
+        predecessor_stamp=predecessor_stamp,
+    )
     integrity = p6.get("integrity_gate") or {}
     recounted = integrity.get("recounted") or {}
     acc_by = recounted.get("acceptance_by_source") or {}
@@ -73,10 +92,12 @@ def build_p7_coverage_reconciliation_b51(
     ev: ExecPlanEvidence | None = None,
     *,
     coverage_matrix_relpath: str | None = None,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
 ) -> dict[str, Any]:
     ev = ev or load_exec_plan_evidence(coverage_matrix_relpath=coverage_matrix_relpath)
     p7 = build_p7_coverage_reconciliation_b49(ev)
-    p7 = _patch_wave(p7)
+    p7 = _patch_wave(p7, wave=wave, predecessor_stamp=predecessor_stamp)
     temporal = manifest_temporal_summary()
     p7["coverage_matrix_mode"] = "successor_collection_round_filtered"
     p7["planned_end"] = temporal["planned_end"]
@@ -97,15 +118,35 @@ def build_per_source_final_audit_b51(
     ev: ExecPlanEvidence | None = None,
     *,
     p7: dict[str, Any] | None = None,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
 ) -> dict[str, Any]:
-    return _patch_wave(build_per_source_final_audit_b50(ev, p7=p7))
+    return _patch_wave(
+        build_per_source_final_audit_b50(ev, p7=p7),
+        wave=wave,
+        predecessor_stamp=predecessor_stamp,
+    )
 
 
-def build_pertinence_202_split_b51(ev: ExecPlanEvidence | None = None) -> dict[str, Any]:
-    return _patch_wave(build_pertinence_202_split_b50(ev))
+def build_pertinence_202_split_b51(
+    ev: ExecPlanEvidence | None = None,
+    *,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
+) -> dict[str, Any]:
+    return _patch_wave(
+        build_pertinence_202_split_b50(ev),
+        wave=wave,
+        predecessor_stamp=predecessor_stamp,
+    )
 
 
-def build_post_2026_resume_runbook_b51(*, stamp: str) -> dict[str, Any]:
+def build_post_2026_resume_runbook_b51(
+    *,
+    stamp: str,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
+) -> dict[str, Any]:
     campaign_path = PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/campaign.yaml"
     campaign = yaml.safe_load(campaign_path.read_text(encoding="utf-8")) if campaign_path.is_file() else {}
     man_path = resolve_execution_manifest_path()
@@ -117,9 +158,9 @@ def build_post_2026_resume_runbook_b51(*, stamp: str) -> dict[str, Any]:
     cr = manifest_collection_round(manifest)
     return {
         "schema_version": "temporal_resume_runbook_v2",
-        "wave": "B51",
+        "wave": wave,
         "stamp": stamp,
-        "predecessor_stamp": _B50_STAMP,
+        "predecessor_stamp": predecessor_stamp,
         "planned_end": temporal["planned_end"],
         "effective_until": temporal["effective_until"],
         "observed_until": temporal["observed_until"],
@@ -177,6 +218,9 @@ def build_candidate_delivery_package_b51(
     p6: dict[str, Any] | None = None,
     sources: dict[str, Any] | None = None,
     wave_local_keys: frozenset[str] | None = None,
+    wave: str = "B51",
+    predecessor_stamp: str = _B50_STAMP,
+    predecessor_package_stamp: str | None = None,
 ) -> dict[str, Any]:
     pkg = build_candidate_delivery_package_b50(
         stamp=stamp,
@@ -188,15 +232,24 @@ def build_candidate_delivery_package_b51(
         wave_local_keys=wave_local_keys,
     )
     temporal = manifest_temporal_summary()
-    pkg["wave"] = "B51"
-    pkg["predecessor_package"] = f"docs/research_trail/candidate_delivery_package_b50_{_B50_STAMP}.json"
+    pkg["wave"] = wave
+    if wave.upper() == "B52":
+        pred = predecessor_package_stamp or _B51_STAMP_PARTIAL
+        pkg["predecessor_package"] = (
+            f"docs/research_trail/candidate_delivery_package_b51_{pred}.json"
+        )
+    else:
+        pkg["predecessor_package"] = (
+            f"docs/research_trail/candidate_delivery_package_b50_{_B50_STAMP}.json"
+        )
+    pkg["predecessor_stamp"] = predecessor_stamp
     pkg["temporal_cut"] = (
         f"observed_until={temporal['observed_until']}; "
         f"candidate_ledger_cut={temporal['candidate_temporal_cut']}"
     )
     pkg["execution_manifest"] = temporal["manifest_path"]
     semantics = validate_delivery_semantics(
-        wave="B51",
+        wave=wave,
         stamp=stamp,
         p6=p6 or {},
         sources=sources or {},

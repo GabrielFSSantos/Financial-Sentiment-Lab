@@ -31,15 +31,33 @@ def resolve_execution_manifest_path(explicit: str | Path | None = None) -> Path:
     return PROJECT_ROOT / _DEFAULT_REL
 
 
-def load_execution_manifest(explicit: str | Path | None = None) -> dict[str, Any]:
+class ExecutionManifestError(RuntimeError):
+    """Manifesto de execução ausente, ilegível ou vazio."""
+
+
+def load_execution_manifest(
+    explicit: str | Path | None = None,
+    *,
+    required: bool = False,
+) -> dict[str, Any]:
     path = resolve_execution_manifest_path(explicit)
     if not path.is_file():
+        if required:
+            raise ExecutionManifestError(f"execution_manifest_missing:{path}")
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as exc:
+        if required:
+            raise ExecutionManifestError(f"execution_manifest_invalid_json:{path}") from exc
         return {}
-    return data if isinstance(data, dict) else {}
+    if not isinstance(data, dict):
+        if required:
+            raise ExecutionManifestError(f"execution_manifest_not_object:{path}")
+        return {}
+    if required and not data.get("collection_round"):
+        raise ExecutionManifestError(f"execution_manifest_empty_or_incomplete:{path}")
+    return data
 
 
 def manifest_collection_round(manifest: dict[str, Any] | None = None) -> str:

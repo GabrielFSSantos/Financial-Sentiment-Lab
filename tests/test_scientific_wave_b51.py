@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -9,6 +10,8 @@ import pytest
 from modules.datasets.expansion_wave_b51 import build_p6_benchmark_inventory_b51, build_p7_coverage_reconciliation_b51
 from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
 from modules.datasets.scientific_wave_ops import (
+    _run_backlog_subprocess,
+    classify_runner_exit,
     materialize_coverage_matrix_successor,
     run_backlog_ops,
     summarize_matrix_diff,
@@ -104,6 +107,80 @@ def test_run_backlog_ops_missing_backlog_is_error(tmp_path: Path, monkeypatch) -
     result = run_backlog_ops(max_jobs=1, skip_run=True, dry_run=False)
     assert result.get("ok") is False
     assert result.get("error") == "operational_backlog_missing"
+
+
+def test_classify_runner_exit_backlog_technical_not_scientific_2() -> None:
+    code, reason = classify_runner_exit(
+        dry_run=False,
+        integrity_ok=True,
+        all_contract_registered=True,
+        package_integrity_ok=True,
+        scientific_approved=False,
+        backlog_ok=False,
+    )
+    assert code == 1
+    assert reason == "backlog_technical_failure"
+
+
+def test_classify_runner_exit_partial_work_not_exit_2() -> None:
+    code, reason = classify_runner_exit(
+        dry_run=False,
+        integrity_ok=True,
+        all_contract_registered=True,
+        package_integrity_ok=True,
+        scientific_approved=False,
+        backlog_ok=True,
+        backlog_partial=True,
+    )
+    assert code == 0
+    assert reason == "operational_partial_work_remaining"
+
+
+def test_run_backlog_subprocess_streams_stderr_to_sink(tmp_path: Path) -> None:
+    script = tmp_path / "echo_stderr.py"
+    script.write_text(
+        "import sys\nprint('OUT')\nprint('ERR', file=sys.stderr)\n",
+        encoding="utf-8",
+    )
+    err_lines: list[str] = []
+
+    class _Sink:
+        def write(self, data: str) -> int:
+            err_lines.append(data)
+            return len(data)
+
+        def flush(self) -> None:
+            pass
+
+    proc = _run_backlog_subprocess(
+        [sys.executable, str(script)],
+        env={**__import__("os").environ},
+        stderr_sink=_Sink(),  # type: ignore[arg-type]
+    )
+    assert proc.stdout == "OUT\n"
+    assert any("ERR" in chunk for chunk in err_lines)
+
+
+def test_run_backlog_ops_invalid_manifest_is_error(monkeypatch, tmp_path: Path) -> None:
+    backlog = tmp_path / "historical_collection_backlog.json"
+    backlog.write_text(
+        json.dumps({"schema_version": "historical_collection_backlog_v2", "jobs": []}) + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "modules.datasets.scientific_wave_ops._OPERATIONAL_BACKLOG",
+        backlog,
+    )
+    missing_manifest = tmp_path / "nope.json"
+    result = run_backlog_ops(
+        max_jobs=1,
+        skip_run=True,
+        dry_run=False,
+        manifest_path=str(missing_manifest),
+        require_manifest=True,
+    )
+    assert result.get("ok") is False
+    assert "execution_manifest_missing" in str(result.get("error"))
 
 
 def test_dry_run_backlog_ops_ok(tmp_path: Path, monkeypatch) -> None:

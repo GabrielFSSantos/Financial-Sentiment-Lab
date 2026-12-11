@@ -7,8 +7,9 @@ import os
 import re
 import subprocess
 import sys
+import threading
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 import hashlib
 
@@ -16,6 +17,7 @@ from modules.datasets.exec_plan_evidence import resolve_trail_relpath
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.inventory import build_inventory
 from modules.scrapers.campaign.collection_execution_manifest import (
+    ExecutionManifestError,
     load_execution_manifest,
     manifest_collection_round,
     manifest_temporal_summary,
@@ -163,6 +165,55 @@ def materialize_coverage_matrix_successor(
     return rel
 
 
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def _flush_checkpoint(result: dict[str, Any], checkpoint_path: Path | None) -> None:
+    if checkpoint_path is None:
+        return
+    ck = {**result, "checkpoint_written_at": __import__("datetime").datetime.now().isoformat()}
+    _atomic_write_json(checkpoint_path, ck)
+
+
+def _run_backlog_subprocess(
+    cmd: list[str],
+    *,
+    env: dict[str, str],
+    stderr_sink: TextIO | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Captura stdout (JSON contrato); stderr é encaminhado incrementalmente ao sink."""
+    sink = stderr_sink or sys.stderr
+    proc = subprocess.Popen(
+        cmd,
+        cwd=PROJECT_ROOT,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    err_parts: list[str] = []
+
+    def _forward_stderr() -> None:
+        assert proc.stderr is not None
+        for chunk in iter(lambda: proc.stderr.read(4096), ""):
+            err_parts.append(chunk)
+            sink.write(chunk)
+            if hasattr(sink, "flush"):
+                sink.flush()
+
+    forwarder = threading.Thread(target=_forward_stderr, daemon=True)
+    forwarder.start()
+    assert proc.stdout is not None
+    stdout = proc.stdout.read()
+    proc.wait()
+    forwarder.join(timeout=30)
+    return subprocess.CompletedProcess(cmd, proc.returncode, stdout, "".join(err_parts))
+
+
 def run_backlog_ops(
     *,
     max_jobs: int,
@@ -170,95 +221,136 @@ def run_backlog_ops(
     dry_run: bool,
     manifest_path: str | None = None,
     max_batches: int = 3,
+    skip_reconcile: bool = False,
+    skip_generate: bool = False,
+    checkpoint_path: str | Path | None = None,
+    pass_modes: list[str] | None = None,
+    require_manifest: bool = True,
 ) -> dict[str, Any]:
     py = sys.executable
-    man_rel = resolve_execution_manifest_path(manifest_path).relative_to(PROJECT_ROOT).as_posix()
+    try:
+        man_path = resolve_execution_manifest_path(manifest_path)
+        if require_manifest:
+            load_execution_manifest(manifest_path, required=True)
+    except ExecutionManifestError as exc:
+        return {
+            "backlog_path": str(_OPERATIONAL_BACKLOG),
+            "jobs_started": 0,
+            "ok": False,
+            "error": str(exc),
+        }
+    man_rel = man_path.relative_to(PROJECT_ROOT).as_posix()
     env = {
         **os.environ,
         "PYTHONPATH": str(PROJECT_ROOT),
-        "COLLECTION_EXECUTION_MANIFEST": str(resolve_execution_manifest_path(manifest_path)),
+        "COLLECTION_EXECUTION_MANIFEST": str(man_path),
     }
+    ck_path = Path(checkpoint_path) if checkpoint_path else None
     result: dict[str, Any] = {
         "backlog_path": str(_OPERATIONAL_BACKLOG),
         "jobs_started": 0,
         "execution_manifest": man_rel,
+        "partial_work_remaining": False,
     }
     if not _OPERATIONAL_BACKLOG.is_file():
         result["error"] = "operational_backlog_missing"
         result["ok"] = False
+        _flush_checkpoint(result, ck_path)
         return result
     if dry_run:
         result["dry_run"] = True
         result["mutating_steps_skipped"] = ["reconcile", "generate", "run"]
         result["ok"] = True
         return result
-    prelude = [
-        [py, "-m", "modules.scrapers.scripts.historical_collection_backlog", "reconcile"],
-        [
-            py,
-            "-m",
-            "modules.scrapers.scripts.historical_collection_backlog",
-            "generate",
-            "--merge",
-            "--all-years",
-            "--manifest",
-            man_rel,
-        ],
-    ]
+    prelude: list[list[str]] = []
+    if not skip_reconcile:
+        prelude.append(
+            [py, "-m", "modules.scrapers.scripts.historical_collection_backlog", "reconcile"]
+        )
+    if not skip_generate:
+        prelude.append(
+            [
+                py,
+                "-m",
+                "modules.scrapers.scripts.historical_collection_backlog",
+                "generate",
+                "--merge",
+                "--all-years",
+                "--manifest",
+                man_rel,
+            ]
+        )
     result["ok"] = True
     for cmd in prelude:
-        proc = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
+        proc = _run_backlog_subprocess(cmd, env=env)
         step = {
             "cmd": " ".join(cmd),
             "exit_code": proc.returncode,
             "stdout_tail": (proc.stdout or "")[-500:],
-            "stderr_tail": (proc.stderr or "")[-300:],
         }
         result.setdefault("steps", []).append(step)
+        _flush_checkpoint(result, ck_path)
         if proc.returncode != 0:
             result["ok"] = False
             result["error"] = f"backlog_step_failed:{cmd[3] if len(cmd) > 3 else 'unknown'}"
             return result
     if skip_run:
         result["run_skipped"] = True
+        _flush_checkpoint(result, ck_path)
         return result
-    run_cmd = [
-        py,
-        "-m",
-        "modules.scrapers.scripts.historical_collection_backlog",
-        "run",
-        "--max-jobs",
-        str(max_jobs),
-        "--pass-mode",
-        "not_executed",
-        "--balance-sources",
-    ]
+    modes = pass_modes or ["not_executed"]
     batches = max(1, int(max_batches))
     total_started = 0
-    for batch_idx in range(batches):
-        proc = subprocess.run(run_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
-        result.setdefault("steps", []).append(
-            {
-                "cmd": " ".join(run_cmd),
-                "batch": batch_idx + 1,
-                "exit_code": proc.returncode,
-                "stdout": proc.stdout,
-                "stderr": proc.stderr,
-            }
-        )
-        if proc.returncode != 0:
-            result["ok"] = False
-            result["error"] = "backlog_run_failed"
-            break
-        try:
-            payload = json.loads(proc.stdout or "{}")
-            started = int(payload.get("started") or 0)
-        except json.JSONDecodeError:
-            started = 0
-        total_started += started
-        if started == 0:
-            break
+    interrupted = False
+    try:
+        for mode in modes:
+            run_cmd = [
+                py,
+                "-m",
+                "modules.scrapers.scripts.historical_collection_backlog",
+                "run",
+                "--max-jobs",
+                str(max_jobs),
+                "--pass-mode",
+                mode,
+                "--balance-sources",
+            ]
+            for batch_idx in range(batches):
+                proc = _run_backlog_subprocess(run_cmd, env=env)
+                result.setdefault("steps", []).append(
+                    {
+                        "cmd": " ".join(run_cmd),
+                        "batch": batch_idx + 1,
+                        "pass_mode": mode,
+                        "exit_code": proc.returncode,
+                        "stdout": proc.stdout,
+                    }
+                )
+                _flush_checkpoint(result, ck_path)
+                if proc.returncode != 0:
+                    result["ok"] = False
+                    result["error"] = "backlog_run_failed"
+                    return result
+                try:
+                    payload = json.loads(proc.stdout or "{}")
+                    started = int(payload.get("started") or 0)
+                except json.JSONDecodeError:
+                    started = 0
+                total_started += started
+                if started == 0:
+                    break
+    except KeyboardInterrupt:
+        interrupted = True
+        result["interrupted"] = True
+        result["interrupted_signal"] = "KeyboardInterrupt"
     result["jobs_started"] = total_started
+    if interrupted:
+        result["ok"] = True
+        result["partial_work_remaining"] = True
+        result["error"] = None
+    elif total_started > 0:
+        result["partial_work_remaining"] = True
+    _flush_checkpoint(result, ck_path)
     return result
 
 
@@ -269,6 +361,8 @@ def classify_runner_exit(
     all_contract_registered: bool,
     package_integrity_ok: bool,
     scientific_approved: bool,
+    backlog_ok: bool = True,
+    backlog_partial: bool = False,
 ) -> tuple[int, str]:
     """1 = falha técnica; 2 = técnico ok, científico pendente; 0 = tudo ok."""
     if dry_run:
@@ -276,10 +370,15 @@ def classify_runner_exit(
             return 0, "dry_run_preview_ok"
         return 1, "dry_run_technical_preview_failed"
 
+    if not backlog_ok:
+        return 1, "backlog_technical_failure"
+
     technical_ok = integrity_ok and all_contract_registered and package_integrity_ok
     if not technical_ok:
         return 1, "technical_failure"
     if not scientific_approved:
+        if backlog_partial:
+            return 0, "operational_partial_work_remaining"
         return 2, "scientific_pending"
     return 0, "complete"
 
