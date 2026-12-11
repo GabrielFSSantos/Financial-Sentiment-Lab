@@ -19,6 +19,7 @@ from modules.datasets.exec_plan_compliance import (
 )
 from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
 from modules.datasets.expansion_wave_b51 import (
+    _predecessor_package_wave,
     build_candidate_delivery_package_b51,
     build_p6_benchmark_inventory_b51,
     build_p7_coverage_reconciliation_b51,
@@ -40,6 +41,7 @@ from modules.datasets.scientific_wave_ops import (
     materialize_benchmark_inventory,
     materialize_coverage_matrix_successor,
     run_backlog_ops,
+    summarize_operational_backlog,
 )
 from modules.scrapers import PROJECT_ROOT
 
@@ -99,6 +101,8 @@ def _wave_tag(wave: str) -> str:
 
 def _default_predecessor(wave: str) -> str:
     w = wave.upper()
+    if w == "B54":
+        return "20261211_012000"
     if w == "B53":
         return "20261210_233000"
     if w == "B52":
@@ -164,6 +168,9 @@ def main() -> int:
     wave_tag = _wave_tag(wave)
     stamp = args.date_stamp or _stamp_now()
     predecessor = args.predecessor_stamp or _default_predecessor(wave)
+    predecessor_pkg_rel = (
+        f"docs/research_trail/candidate_delivery_package_{_predecessor_package_wave(predecessor)}_{predecessor}.json"
+    )
     head_before = _l2_head_at_start()
     exec_sha, exec_path = _hash_exec_plan()
     pass_modes = [m.strip() for m in args.backlog_pass_modes.split(",") if m.strip()]
@@ -187,6 +194,7 @@ def main() -> int:
             "ok": True,
             "only_consolidate": True,
             "partial_work_remaining": True,
+            **summarize_operational_backlog(),
         }
 
     if args.only_backlog:
@@ -346,10 +354,11 @@ def main() -> int:
             wave_local_keys=wave_local,
             wave=wave,
             predecessor_stamp=predecessor,
-            predecessor_package_stamp=predecessor if wave.upper() == "B52" else None,
+            predecessor_package_relpath=predecessor_pkg_rel,
         )
         summary["package_integrity_ok"] = pkg_preview.get("package_integrity_ok")
         summary["package_semantics_ok"] = pkg_preview.get("package_semantics_ok")
+        sem_preview = pkg_preview.get("package_semantic_validation") or {}
         code, reason = classify_runner_exit(
             dry_run=True,
             integrity_ok=integrity_ok,
@@ -358,6 +367,7 @@ def main() -> int:
             scientific_approved=scientific_approved,
             backlog_ok=backlog_ok,
             backlog_partial=backlog_partial,
+            technical_semantics_ok=bool(sem_preview.get("technical_semantics_ok")),
         )
         summary["runner_exit_code"] = code
         summary["runner_exit_reason"] = reason
@@ -398,7 +408,7 @@ def main() -> int:
         wave_local_keys=wave_local,
         wave=wave,
         predecessor_stamp=predecessor,
-        predecessor_package_stamp=predecessor if wave.upper() == "B52" else None,
+        predecessor_package_relpath=predecessor_pkg_rel,
     )
     _atomic_write_json(_TRAIL / f"candidate_delivery_package_{prefix}_{stamp}.json", package)
 
@@ -435,6 +445,7 @@ def main() -> int:
 
     summary["package_integrity_ok"] = package.get("package_integrity_ok")
     summary["package_semantics_ok"] = package.get("package_semantics_ok")
+    sem_final = package.get("package_semantic_validation") or {}
     code, reason = classify_runner_exit(
         dry_run=False,
         integrity_ok=integrity_ok,
@@ -443,6 +454,7 @@ def main() -> int:
         scientific_approved=scientific_approved,
         backlog_ok=backlog_ok,
         backlog_partial=backlog_partial,
+        technical_semantics_ok=bool(sem_final.get("technical_semantics_ok")),
     )
     summary["runner_exit_code"] = code
     summary["runner_exit_reason"] = reason

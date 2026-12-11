@@ -34,6 +34,17 @@ _B50_STAMP = "20261210_210500"
 
 _B51_STAMP_PARTIAL = "20261210_223000"
 
+_KNOWN_PREDECESSOR_WAVE_BY_STAMP = {
+    "20261211_012000": "b53",
+    "20261210_233000": "b52",
+    "20261210_223000": "b51",
+    "20261210_210500": "b50",
+}
+
+
+def _predecessor_package_wave(stamp: str) -> str:
+    return _KNOWN_PREDECESSOR_WAVE_BY_STAMP.get(stamp, "b50")
+
 
 def _patch_wave(
     payload: dict[str, Any],
@@ -221,6 +232,7 @@ def build_candidate_delivery_package_b51(
     wave: str = "B51",
     predecessor_stamp: str = _B50_STAMP,
     predecessor_package_stamp: str | None = None,
+    predecessor_package_relpath: str | None = None,
 ) -> dict[str, Any]:
     pkg = build_candidate_delivery_package_b50(
         stamp=stamp,
@@ -233,28 +245,38 @@ def build_candidate_delivery_package_b51(
     )
     temporal = manifest_temporal_summary()
     pkg["wave"] = wave
-    if wave.upper() == "B52":
-        pred = predecessor_package_stamp or _B51_STAMP_PARTIAL
+    if predecessor_package_relpath:
+        pkg["predecessor_package"] = predecessor_package_relpath
+    elif predecessor_package_stamp:
+        pred_wave = _predecessor_package_wave(predecessor_package_stamp)
         pkg["predecessor_package"] = (
-            f"docs/research_trail/candidate_delivery_package_b51_{pred}.json"
+            f"docs/research_trail/candidate_delivery_package_{pred_wave}_{predecessor_package_stamp}.json"
         )
     else:
+        pred = _B51_STAMP_PARTIAL if wave.upper() == "B52" else _B50_STAMP
+        pred_wave = "b51" if wave.upper() == "B52" else "b50"
         pkg["predecessor_package"] = (
-            f"docs/research_trail/candidate_delivery_package_b50_{_B50_STAMP}.json"
+            f"docs/research_trail/candidate_delivery_package_{pred_wave}_{pred}.json"
         )
     pkg["predecessor_stamp"] = predecessor_stamp
+    pkg["planned_end"] = temporal.get("planned_end")
+    pkg["authorized_effective_until"] = temporal.get("effective_until")
+    pkg["coverage_observed_until"] = temporal.get("observed_until")
+    pkg["candidate_temporal_cut"] = temporal.get("candidate_temporal_cut")
     pkg["temporal_cut"] = (
         f"observed_until={temporal['observed_until']}; "
         f"candidate_ledger_cut={temporal['candidate_temporal_cut']}"
     )
     pkg["execution_manifest"] = temporal["manifest_path"]
+    artifact_paths_with_pred = dict(artifact_paths)
+    artifact_paths_with_pred["predecessor_package"] = pkg["predecessor_package"]
     semantics = validate_delivery_semantics(
         wave=wave,
         stamp=stamp,
         p6=p6 or {},
         sources=sources or {},
         compliance=compliance,
-        artifact_paths=artifact_paths,
+        artifact_paths=artifact_paths_with_pred,
     )
     pkg["package_semantic_validation"] = semantics
     pkg["package_semantics_ok"] = bool(semantics.get("technical_semantics_ok")) and pkg.get(

@@ -60,6 +60,7 @@ from modules.scrapers.campaign.loader import (
     load_campaign,
     patch_run_manifest_fields,
     probe_run_manifest,
+    read_run_manifest,
 )
 from modules.scrapers.recollection.inventory import job_has_stable_attempt_artifacts
 
@@ -100,6 +101,7 @@ _STATES_NEED_WORK = frozenset(
     {
         "not_executed",
         "discovery_incomplete",
+        "discovery_failed",
         "recovery_incomplete",
         "partial_window_coverage",
         "partial_limit_reached",
@@ -146,11 +148,38 @@ def _execution_identity(
     }
 
 
-def _apply_identity_to_job(job: dict[str, Any], identity: Mapping[str, Any]) -> None:
+def _apply_identity_to_job(
+    job: dict[str, Any],
+    identity: Mapping[str, Any],
+    *,
+    mark_unverified: bool = False,
+) -> None:
     for key in _JOB_IDENTITY_KEYS:
         val = identity.get(key)
         if val and not job.get(key):
             job[key] = val
+            if mark_unverified:
+                job.setdefault("identity_provenance", {})[key] = "backfill_unverified"
+
+
+def _job_has_prior_attempt(job: Mapping[str, Any]) -> bool:
+    return int(job.get("attempts") or 0) > 0
+
+
+def _manifest_identity_backfill_allowed(job: Mapping[str, Any]) -> bool:
+    """Não reescreve manifestos históricos com identidade inferida no reconcile."""
+    if str(job.get("execution_state") or "") == "running":
+        return False
+    if not _job_has_prior_attempt(job):
+        return True
+    provenance = job.get("identity_provenance") or {}
+    if any(provenance.get(k) == "backfill_unverified" for k in _JOB_IDENTITY_KEYS):
+        return False
+    run_root = _job_run_root(job)
+    existing = read_run_manifest(run_root)
+    if existing and any(existing.get(k) for k in ("collection_round", "campaign_revision")):
+        return False
+    return bool(job.get("identity_attested_at_run"))
 
 
 def _backfill_backlog_identity(data: dict[str, Any]) -> None:
@@ -168,7 +197,13 @@ def _backfill_backlog_identity(data: dict[str, Any]) -> None:
         if identity.get(key) and not data.get(key):
             data[key] = identity[key]
     for job in data.get("jobs") or []:
-        if isinstance(job, dict):
+        if not isinstance(job, dict):
+            continue
+        if str(job.get("execution_state") or "") == "running":
+            continue
+        if _job_has_prior_attempt(job):
+            _apply_identity_to_job(job, identity, mark_unverified=True)
+        else:
             _apply_identity_to_job(job, identity)
 
 
@@ -918,14 +953,32 @@ def merge_generate_jobs(
         jid = str(job["job_id"])
         if jid in by_id:
             old = by_id[jid]
+            if old.get("execution_state") == "running":
+                continue
+            prior_identity = {key: old.get(key) for key in _JOB_IDENTITY_KEYS}
+            cr_old = str(prior_identity.get("collection_round") or "")
             for key in _JOB_IDENTITY_KEYS:
+                if old.get(key):
+                    continue
                 src = job.get(key) or new_payload.get(key)
                 if src:
                     old[key] = src
-            if old.get("execution_state") == "running":
-                continue
+            new_until = str(job.get("until") or old.get("until") or "")
+            old_until = str(old.get("until") or "")
+            window_extended = False
+            try:
+                if new_until and old_until and date.fromisoformat(new_until[:10]) > date.fromisoformat(
+                    old_until[:10]
+                ):
+                    window_extended = True
+                    old["until"] = new_until[:10]
+            except ValueError:
+                window_extended = False
             if old.get("coverage_state") in {"complete_for_defined_routes"}:
-                cr_old = str(old.get("collection_round") or "")
+                if window_extended:
+                    old["operational_disposition"] = "needs_retry"
+                    old["coverage_state"] = "partial_window_coverage"
+                    continue
                 if round_now and cr_old == round_now:
                     old["operational_disposition"] = "terminal_for_current_scope"
                     continue
@@ -1187,6 +1240,8 @@ def prepare_job_run_identity(job: dict[str, Any]) -> str | None:
 
 
 def _backfill_run_manifest_from_job(job: dict[str, Any]) -> bool:
+    if not _manifest_identity_backfill_allowed(job):
+        return False
     run_root = _job_run_root(job)
     return patch_run_manifest_fields(
         run_root,
@@ -1649,8 +1704,7 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
     for job in data.get("jobs") or []:
         if not job.get("run_id"):
             continue
-        if job.get("run_id"):
-            _backfill_run_manifest_from_job(job)
+        _backfill_run_manifest_from_job(job)
         proven_cov = str(job.get("coverage_state") or "")
         proven_disp = str(job.get("operational_disposition") or "")
         if job.get("execution_state") not in {"exited", "failed", "interrupted"}:

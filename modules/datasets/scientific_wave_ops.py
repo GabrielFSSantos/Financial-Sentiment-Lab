@@ -355,7 +355,56 @@ def run_backlog_ops(
     elif total_started > 0:
         result["partial_work_remaining"] = True
     _flush_checkpoint(result, ck_path)
+    result.update(summarize_operational_backlog())
     return result
+
+
+def summarize_operational_backlog() -> dict[str, Any]:
+    """Contagens operacionais a partir do backlog persistente (P7 execução)."""
+    if not _OPERATIONAL_BACKLOG.is_file():
+        return {"backlog_present": False, "jobs_total": 0, "jobs_remaining_actionable": 0}
+    try:
+        data = json.loads(_OPERATIONAL_BACKLOG.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"backlog_present": True, "backlog_corrupt": True}
+    jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
+    by_exec: dict[str, int] = {}
+    by_cov: dict[str, int] = {}
+    actionable = 0
+    for job in jobs:
+        ex = str(job.get("execution_state") or "unknown")
+        cov = str(job.get("coverage_state") or "unknown")
+        by_exec[ex] = by_exec.get(ex, 0) + 1
+        by_cov[cov] = by_cov.get(cov, 0) + 1
+        disp = str(job.get("operational_disposition") or "")
+        if ex in {"queued", "failed", "interrupted"} and disp not in {
+            "terminal_for_current_scope",
+            "blocked_external",
+        }:
+            actionable += 1
+    unverified_identity = sum(
+        1
+        for job in jobs
+        if any(
+            (job.get("identity_provenance") or {}).get(k) == "backfill_unverified"
+            for k in (
+                "collection_round",
+                "campaign_revision",
+                "execution_manifest",
+                "execution_manifest_sha256",
+                "effective_until",
+            )
+        )
+    )
+    return {
+        "backlog_present": True,
+        "jobs_total": len(jobs),
+        "jobs_by_execution_state": by_exec,
+        "jobs_by_coverage_state": by_cov,
+        "jobs_remaining_actionable": actionable,
+        "jobs_with_unverified_identity_backfill": unverified_identity,
+        "collection_round": data.get("collection_round"),
+    }
 
 
 def classify_runner_exit(
@@ -367,6 +416,7 @@ def classify_runner_exit(
     scientific_approved: bool,
     backlog_ok: bool = True,
     backlog_partial: bool = False,
+    technical_semantics_ok: bool = True,
 ) -> tuple[int, str]:
     """1 = falha técnica; 2 = técnico ok, científico pendente; 0 = tudo ok."""
     if dry_run:
@@ -377,7 +427,12 @@ def classify_runner_exit(
     if not backlog_ok:
         return 1, "backlog_technical_failure"
 
-    technical_ok = integrity_ok and all_contract_registered and package_integrity_ok
+    technical_ok = (
+        integrity_ok
+        and all_contract_registered
+        and package_integrity_ok
+        and technical_semantics_ok
+    )
     if not technical_ok:
         return 1, "technical_failure"
     if not scientific_approved:
@@ -464,7 +519,49 @@ def validate_delivery_semantics(
             "ok": temporal.get("observed_until", "") <= temporal.get("planned_end", ""),
         }
     )
+    _HISTORICAL_REF_KEYS = frozenset(
+        {
+            "ledger",
+            "consolidation_input",
+            "views_manifest",
+            "duplicate_families",
+            "inventory_summary",
+            "freeze_readiness_b46",
+            "acceptance_b46",
+        }
+    )
+    pred_artifact = artifact_paths.get("predecessor_package")
+    if pred_artifact:
+        pred_path = (
+            resolve_trail_relpath(pred_artifact.replace("docs/research_trail/", ""))
+            if pred_artifact.startswith("docs/")
+            else PROJECT_ROOT / pred_artifact
+        )
+        checks.append(
+            {
+                "id": "predecessor_package_exists",
+                "ok": pred_path.is_file(),
+                "path": pred_artifact,
+            }
+        )
     for key, relpath in artifact_paths.items():
+        if key == "predecessor_package":
+            continue
+        path = (
+            resolve_trail_relpath(relpath.replace("docs/research_trail/", ""))
+            if relpath.startswith("docs/")
+            else PROJECT_ROOT / relpath
+        )
+        if key in _HISTORICAL_REF_KEYS:
+            checks.append(
+                {
+                    "id": f"artifact_historical_ref_{key}",
+                    "ok": path.is_file(),
+                    "role": "historical_reference",
+                    "path": relpath,
+                }
+            )
+            continue
         stale_wave = re.search(r"_b4[0-8]_", relpath.lower())
         if stale_wave and wave.upper() not in relpath.upper():
             checks.append(
@@ -488,9 +585,7 @@ def validate_delivery_semantics(
             checks.append(
                 {
                     "id": f"artifact_exists_{key}",
-                    "ok": resolve_trail_relpath(relpath).is_file()
-                    if relpath.startswith("docs/")
-                    else (PROJECT_ROOT / relpath).is_file(),
+                    "ok": path.is_file(),
                 }
             )
     technical_checks = [c for c in checks if not c.get("scientific_only")]

@@ -23,6 +23,7 @@ _TEMPORAL_CUT = "2026-12-07"
 _DIRECTED_COVERAGE_STATES = frozenset(
     {
         "discovery_incomplete",
+        "discovery_failed",
         "partial_limit_reached",
         "blocked_access",
         "failed_extraction",

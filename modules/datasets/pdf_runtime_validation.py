@@ -21,6 +21,7 @@ _REPO_FIXTURE_NAMES = {
     "native": "native_b53.pdf",
     "blank": "blank_b53.pdf",
     "raster": "raster_b53.pdf",
+    "mixed": "mixed_b53.pdf",
 }
 
 
@@ -94,18 +95,46 @@ def _reportlab_native_fixture() -> bytes | None:
     return payload if is_pdf_bytes(payload) else None
 
 
+def _repo_fixture_usable(kind: str) -> bytes | None:
+    payload = _repo_fixture_bytes(kind)
+    if not payload:
+        return None
+    if kind == "native":
+        probe = extract_pdf_text(payload, enable_ocr=False)
+        if len(probe.documental_text.strip()) < 3:
+            return None
+        return payload
+    if kind == "mixed":
+        probe = extract_pdf_text(payload, enable_ocr=False)
+        if probe.page_count < 2:
+            return None
+        return payload
+    return payload
+
+
 def _fixture_bytes(kind: str) -> bytes:
     if kind == "native":
-        return (
-            _repo_fixture_bytes("native")
-            or _reportlab_native_fixture()
-            or _minimal_pdf_bytes(text="fixture nativo B51")
-        )
+        repo = _repo_fixture_usable("native")
+        if repo:
+            return repo
+        generated = _reportlab_native_fixture()
+        if generated:
+            return generated
+        raise ValueError("fixture native indisponível (repo inválida e reportlab ausente)")
     if kind == "blank":
         return _repo_fixture_bytes("blank") or _minimal_pdf_bytes(text=None)
     if kind == "raster":
-        return _repo_fixture_bytes("raster") or _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
+        repo = _repo_fixture_bytes("raster")
+        if repo:
+            return repo
+        generated = _raster_pdf_fixture()
+        if generated:
+            return generated
+        raise ValueError("fixture raster indisponível")
     if kind == "mixed":
+        repo = _repo_fixture_usable("mixed")
+        if repo:
+            return repo
         return _mixed_pdf_fixture()
     raise ValueError(f"fixture desconhecido: {kind}")
 

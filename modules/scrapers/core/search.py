@@ -1253,6 +1253,15 @@ def _drupal_fulltext(
     hits: list[SearchHit] = []
     seen: set[str] = set()
     routes_exhausted = True
+    if scraping.get("drupal_views_ajax_search"):
+        _drupal_views_ajax_search_hits(
+            scraping=scraping,
+            queries=queries,
+            timeout=timeout,
+            report=report,
+            seen=seen,
+            hits=hits,
+        )
     for search_base in bases:
         route = str(search_base).strip()
         if not route:
@@ -1303,13 +1312,16 @@ def _drupal_fulltext(
 
                             wait_ms = int(scraping.get("playwright_wait_ms", 2500))
                             wait_sel = str(scraping.get("playwright_wait_selector") or "").strip() or None
-                            listing_html = fetch_page_html(
-                                listing_url,
-                                timeout=timeout,
-                                wait_ms=wait_ms,
-                                wait_selector=wait_sel,
-                            )
-                            http_status = "ok_playwright"
+                            try:
+                                listing_html = fetch_page_html(
+                                    listing_url,
+                                    timeout=timeout,
+                                    wait_ms=wait_ms,
+                                    wait_selector=wait_sel,
+                                )
+                                http_status = "ok_playwright"
+                            except Exception:
+                                http_status = "ok_static_only"
                 except Exception as exc:
                     err = str(exc)
                     report.record_page(

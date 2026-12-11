@@ -410,6 +410,8 @@ sites:
       route_listing_playwright: true
       route_listings:
         - https://www.mpsp.mp.br/busca?q=Sabesp
+        - https://www.mpsp.mp.br/Noticias
+      listing_match_url_only: true
       search_url: "https://www.mpsp.mp.br/busca?q={query}"
       link_selector: "a[href]"
       playwright_wait_ms: 8000
