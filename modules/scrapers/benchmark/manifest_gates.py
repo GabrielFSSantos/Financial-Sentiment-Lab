@@ -266,6 +266,11 @@ def run_scientific_gate(
         for k, b in (manifest.get("acceptance_sets") or {}).items()
         if isinstance(b, dict) and b.get("frozen")
     ]
+    independence_proven_keys = [
+        k
+        for k, b in (manifest.get("acceptance_sets") or {}).items()
+        if isinstance(b, dict) and b.get("frozen") and b.get("independence_proven") is True
+    ]
     approved_keys: list[str] = []
     for key, block in (manifest.get("acceptance_sets") or {}).items():
         if not isinstance(block, dict):
@@ -278,6 +283,12 @@ def run_scientific_gate(
             errors.append(f"acceptance_sets.{key}: frozen sem reference_artifact")
 
     all_frozen_approved = bool(frozen_keys) and all(k in approved_keys for k in frozen_keys)
+    if frozen_keys and not independence_proven_keys:
+        warnings.append(
+            "escopo global: conjuntos congelados sem independência comprovada "
+            "(frozen≠independence; ex. CVM)"
+        )
+        all_frozen_approved = False
     global_state = "frozen_pending_evaluation"
     if errors:
         global_state = "evaluated_failed"
@@ -298,4 +309,9 @@ def run_scientific_gate(
         "warnings": warnings,
         "per_source": per_source,
         "pending": global_state in {"frozen_pending_evaluation", "reserved", "independence_unverified"},
+        "global_scope": {
+            "frozen_acceptance_sets": frozen_keys,
+            "independence_proven_sets": independence_proven_keys,
+            "frozen_without_independence": sorted(set(frozen_keys) - set(independence_proven_keys)),
+        },
     }

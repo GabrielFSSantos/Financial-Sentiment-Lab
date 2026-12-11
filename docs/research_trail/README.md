@@ -24,4 +24,4 @@ Narrativa metodológica (Trilha A, Sabesp). Números oficiais na **Parte 4**; f�
 
 ## Corpus candidato Sabesp (expansão, sem promoção)
 
-Pacote de entrega atual (onda **B.49**, plano `exec.md` sha256 `6391bbfe9c84fb1c8e6dbbe4c5149962f8a0ab913b9c890300657d388c52c777`): `candidate_delivery_package_b49_20261210_194700.json` e matriz `exec_plan_compliance_matrix_b49_20261210_194700.json`. Predecessora B.48: `20261210_181518`. Baseline documental: ledger `scientific_candidate_ledger_b43_20261210_090650.jsonl` (corte `2026-12-07`; integridade via manifesto B.43, não promoção).
+Pacote de entrega operacional atual (onda **B.51**, plano `exec.md` sha256 `6391bbfe9c84fb1c8e6dbbe4c5149962f8a0ab913b9c890300657d388c52c777`): runner `modules/datasets/scripts/run_scientific_wave_b51.py`; manifesto de coleta `configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json` (`effective_until` 2026-12-31; corte candidato ledger B.43 permanece `2026-12-07`). Predecessora documental imediata: B.50 `20261210_210500`. Baseline ledger: `scientific_candidate_ledger_b43_20261210_090650.jsonl` — sem promoção automática.

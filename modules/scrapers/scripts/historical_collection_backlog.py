@@ -39,6 +39,13 @@ from modules.scrapers.campaign.time_windows import month_window_count
 from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
 from modules.scrapers.schema.csv import read_csv
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
+from modules.scrapers.campaign.collection_execution_manifest import (
+    campaign_effective_until,
+    load_execution_manifest,
+    manifest_collection_round,
+    manifest_temporal_summary,
+    resolve_execution_manifest_path,
+)
 from modules.scrapers.campaign.loader import (
     campaign_fingerprint,
     load_campaign,
@@ -108,9 +115,6 @@ _SOURCE_PRIORITY: dict[str, int] = {
 }
 _CAMPAIGN_SINCE = date(2022, 5, 2)
 _CAMPAIGN_PLANNED_END = date(2026, 12, 31)
-_EXEC_MANIFEST = (
-    PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b11_20261207.json"
-)
 
 
 def _today() -> date:
@@ -557,16 +561,7 @@ def _recover_running_job_state(job: dict[str, Any]) -> None:
 
 
 def _campaign_effective_until() -> date:
-    if _EXEC_MANIFEST.is_file():
-        try:
-            man = json.loads(_EXEC_MANIFEST.read_text(encoding="utf-8"))
-            frozen = str((man.get("temporal") or {}).get("effective_until") or "")[:10]
-            if frozen:
-                return date.fromisoformat(frozen)
-        except (json.JSONDecodeError, ValueError):
-            pass
-    today = _today()
-    return min(_CAMPAIGN_PLANNED_END, today)
+    return campaign_effective_until(today=_today())
 
 
 def clip_window_to_campaign(since: str, until: str) -> tuple[str, str] | None:
@@ -873,12 +868,16 @@ def merge_generate_jobs(
         else:
             by_id[jid] = _normalize_job(job)
     merged_jobs = sorted(by_id.values(), key=lambda j: j.get("sort_key", (999, 999, "")))
-    return {
+    merged: dict[str, Any] = {
         "schema_version": "historical_collection_backlog_v2",
         "updated_at": _now_iso(),
         "matrix_hash": new_payload.get("matrix_hash"),
         "jobs": merged_jobs,
     }
+    for key in ("execution_manifest", "collection_round", "effective_until"):
+        if new_payload.get(key) is not None:
+            merged[key] = new_payload[key]
+    return merged
 
 
 def generate_jobs(
@@ -887,8 +886,11 @@ def generate_jobs(
     quarters: list[int] | None,
     sources: set[str] | None,
     priority_quarters: list[str],
+    collection_round: str | None = None,
 ) -> dict[str, Any]:
-    matrix = build_matrix()
+    man = load_execution_manifest()
+    cr = collection_round or manifest_collection_round(man)
+    matrix = build_matrix(collection_round=cr)
     cells = matrix.get("cells") or []
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for cell in cells:
@@ -1659,7 +1661,29 @@ def main() -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
-    g.add_argument("--year", type=int, default=2023)
+    g.add_argument(
+        "--year",
+        type=int,
+        action="append",
+        default=None,
+        help="Ano civil (repetível). Omita com --all-years ou --merge sem --year.",
+    )
+    g.add_argument(
+        "--all-years",
+        action="store_true",
+        help="Gerar jobs para todos os anos na janela observada da campanha.",
+    )
+    g.add_argument(
+        "--manifest",
+        type=str,
+        default=None,
+        help="Manifesto de execução (relpath no repo ou absoluto). Env: COLLECTION_EXECUTION_MANIFEST.",
+    )
+    g.add_argument(
+        "--collection-round",
+        default=None,
+        help="Rodada de coleta (default: collection_round do manifesto).",
+    )
     g.add_argument("--quarters", type=int, nargs="*")
     g.add_argument("--out", type=Path, default=None)
     g.add_argument("--merge", action="store_true", help="Mesclar com backlog operacional sem apagar histórico")
@@ -1741,15 +1765,36 @@ def main() -> int:
         return migrate_from_snapshot(args.from_path, args.to_path)
 
     if args.cmd == "generate":
+        if args.manifest:
+            os.environ["COLLECTION_EXECUTION_MANIFEST"] = str(
+                resolve_execution_manifest_path(args.manifest)
+            )
+        man = load_execution_manifest(args.manifest)
+        temporal = manifest_temporal_summary(man)
+        cr = args.collection_round or manifest_collection_round(man)
         src_set = {s.strip() for s in args.sources.split(",") if s.strip()} or None
         pri = [x.strip() for x in args.priority.split(",") if x.strip()]
+        if args.all_years or (args.merge and not args.year):
+            year_values: list[int | None] = [None]
+        elif args.year:
+            year_values = list(args.year)
+        else:
+            year_values = [2023]
         with backlog_supervisor_lock():
-            payload = generate_jobs(
-                year=args.year,
-                quarters=args.quarters,
-                sources=src_set,
-                priority_quarters=pri,
-            )
+            payload: dict[str, Any] | None = None
+            for year_val in year_values:
+                part = generate_jobs(
+                    year=year_val,
+                    quarters=args.quarters,
+                    sources=src_set,
+                    priority_quarters=pri,
+                    collection_round=cr,
+                )
+                payload = part if payload is None else merge_generate_jobs(payload, part)
+            assert payload is not None
+            payload["execution_manifest"] = temporal.get("manifest_path")
+            payload["collection_round"] = cr
+            payload["effective_until"] = temporal.get("observed_until")
             out = args.out or backlog_path
             if args.merge or out == _OPERATIONAL:
                 existing = _load_backlog(out) if out.is_file() else {"jobs": []}

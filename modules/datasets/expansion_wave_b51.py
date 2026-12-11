@@ -1,0 +1,214 @@
+"""Entregáveis B.51 — manifesto explícito, matriz com collection_round, P6/P7 corrigidos."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from modules.datasets.exec_plan_evidence import ExecPlanEvidence, load_exec_plan_evidence
+from modules.datasets.expansion_wave_b50 import (
+    _TEMPORAL_MANIFEST_CURRENT,
+    _TEMPORAL_MANIFEST_PRIOR,
+    build_candidate_delivery_package_b50,
+    build_per_source_final_audit_b50,
+    build_pertinence_202_split_b50,
+    delivery_package_markdown_b50,
+    verify_source_contracts_b50,
+)
+from modules.datasets.expansion_wave_b49 import build_p7_coverage_reconciliation_b49
+from modules.datasets.scientific_wave_ops import validate_delivery_semantics
+from modules.scrapers import PROJECT_ROOT
+from modules.scrapers.campaign.collection_execution_manifest import (
+    manifest_collection_round,
+    manifest_temporal_summary,
+    resolve_execution_manifest_path,
+)
+from modules.datasets.expansion_wave_b50 import build_p6_benchmark_inventory_b50 as _p6_b50
+
+_B50_STAMP = "20261210_210500"
+
+
+def _patch_wave(payload: dict[str, Any], *, wave: str = "B51", predecessor_stamp: str = _B50_STAMP) -> dict[str, Any]:
+    out = dict(payload)
+    out["wave"] = wave
+    out["predecessor_stamp"] = predecessor_stamp
+    return out
+
+
+def verify_source_contracts_b51(ev: ExecPlanEvidence | None = None) -> dict[str, Any]:
+    return _patch_wave(verify_source_contracts_b50(ev))
+
+
+def build_p6_benchmark_inventory_b51(
+    ev: ExecPlanEvidence | None = None,
+    *,
+    inventory_relpath: str | None = None,
+) -> dict[str, Any]:
+    p6 = _patch_wave(_p6_b50(ev, inventory_relpath=inventory_relpath))
+    integrity = p6.get("integrity_gate") or {}
+    recounted = integrity.get("recounted") or {}
+    acc_by = recounted.get("acceptance_by_source") or {}
+    dev_by = recounted.get("development_by_source") or {}
+    manifest = (ev or load_exec_plan_evidence(benchmark_inventory_relpath=inventory_relpath)).acceptance_manifest or {}
+    br = dict(p6.get("benchmark_reconciliation") or {})
+    br.update(
+        {
+            "exame_inventory_acceptance_count": int(acc_by.get("exame") or 0),
+            "exame_inventory_development_count": int(dev_by.get("exame") or 0),
+            "cvm_inventory_acceptance_count": int(acc_by.get("cvm_ipe") or 0),
+            "exame_manifest_acceptance": int((manifest.get("acceptance_sets") or {}).get("exame", {}).get("n_available") or 0),
+            "reconciliation_source": "integrity_gate.recounted",
+        }
+    )
+    p6["benchmark_reconciliation"] = br
+    p6["integrity_gate"] = integrity
+    return p6
+
+
+def build_p7_coverage_reconciliation_b51(
+    ev: ExecPlanEvidence | None = None,
+    *,
+    coverage_matrix_relpath: str | None = None,
+) -> dict[str, Any]:
+    ev = ev or load_exec_plan_evidence(coverage_matrix_relpath=coverage_matrix_relpath)
+    p7 = build_p7_coverage_reconciliation_b49(ev)
+    p7 = _patch_wave(p7)
+    temporal = manifest_temporal_summary()
+    p7["coverage_matrix_mode"] = "successor_collection_round_filtered"
+    p7["planned_end"] = temporal["planned_end"]
+    p7["effective_until"] = temporal["effective_until"]
+    p7["observed_until"] = temporal["observed_until"]
+    p7["candidate_temporal_cut"] = temporal["candidate_temporal_cut"]
+    p7["temporal_cut"] = temporal["observed_until"]
+    p7["execution_manifest"] = temporal["manifest_path"]
+    if coverage_matrix_relpath:
+        rel = coverage_matrix_relpath.replace("\\", "/").lstrip("/")
+        p7["coverage_matrix_path"] = (
+            rel if rel.startswith("docs/research_trail/") else f"docs/research_trail/{rel}"
+        )
+    return p7
+
+
+def build_per_source_final_audit_b51(
+    ev: ExecPlanEvidence | None = None,
+    *,
+    p7: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    return _patch_wave(build_per_source_final_audit_b50(ev, p7=p7))
+
+
+def build_pertinence_202_split_b51(ev: ExecPlanEvidence | None = None) -> dict[str, Any]:
+    return _patch_wave(build_pertinence_202_split_b50(ev))
+
+
+def build_post_2026_resume_runbook_b51(*, stamp: str) -> dict[str, Any]:
+    campaign_path = PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/campaign.yaml"
+    campaign = yaml.safe_load(campaign_path.read_text(encoding="utf-8")) if campaign_path.is_file() else {}
+    man_path = resolve_execution_manifest_path()
+    manifest: dict[str, Any] = {}
+    if man_path.is_file():
+        manifest = json.loads(man_path.read_text(encoding="utf-8"))
+    temporal = manifest_temporal_summary(manifest)
+    man_rel = man_path.relative_to(PROJECT_ROOT).as_posix()
+    cr = manifest_collection_round(manifest)
+    return {
+        "schema_version": "temporal_resume_runbook_v2",
+        "wave": "B51",
+        "stamp": stamp,
+        "predecessor_stamp": _B50_STAMP,
+        "planned_end": temporal["planned_end"],
+        "effective_until": temporal["effective_until"],
+        "observed_until": temporal["observed_until"],
+        "candidate_temporal_cut": temporal["candidate_temporal_cut"],
+        "temporal_manifest_prior": _TEMPORAL_MANIFEST_PRIOR,
+        "temporal_manifest_current": _TEMPORAL_MANIFEST_CURRENT,
+        "collection_execution_manifest": man_rel,
+        "collection_round": cr,
+        "full_reopen_authorized": False,
+        "cli_commands": [
+            {
+                "purpose": "Onda B.51 dry-run (sem mutações)",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python "
+                    "modules/datasets/scripts/run_scientific_wave_b51.py --dry-run"
+                ),
+            },
+            {
+                "purpose": "Backlog reconcile + generate all-years + manifest B50",
+                "command": (
+                    "COLLECTION_EXECUTION_MANIFEST=configs/campaigns/sabesp_expansao_2026/"
+                    "collection_execution_manifest_b50_20261210.json "
+                    "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
+                    "historical_collection_backlog generate --merge --all-years "
+                    "--manifest configs/campaigns/sabesp_expansao_2026/"
+                    "collection_execution_manifest_b50_20261210.json"
+                ),
+            },
+            {
+                "purpose": "not_executed em lotes balanceados",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
+                    "historical_collection_backlog run --max-jobs 3 "
+                    "--pass-mode not_executed --balance-sources"
+                ),
+            },
+            {
+                "purpose": "Matriz sucessora (collection_round explícito)",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python -c \"from modules.datasets.scientific_wave_ops "
+                    "import materialize_coverage_matrix_successor; "
+                    "print(materialize_coverage_matrix_successor('STAMP', wave_tag='b51'))\""
+                ),
+            },
+        ],
+    }
+
+
+def build_candidate_delivery_package_b51(
+    *,
+    stamp: str,
+    compliance: dict[str, Any],
+    artifact_paths: dict[str, str],
+    ev: ExecPlanEvidence | None = None,
+    p6: dict[str, Any] | None = None,
+    sources: dict[str, Any] | None = None,
+    wave_local_keys: frozenset[str] | None = None,
+) -> dict[str, Any]:
+    pkg = build_candidate_delivery_package_b50(
+        stamp=stamp,
+        compliance=compliance,
+        artifact_paths=artifact_paths,
+        ev=ev,
+        p6=p6,
+        sources=sources,
+        wave_local_keys=wave_local_keys,
+    )
+    temporal = manifest_temporal_summary()
+    pkg["wave"] = "B51"
+    pkg["predecessor_package"] = f"docs/research_trail/candidate_delivery_package_b50_{_B50_STAMP}.json"
+    pkg["temporal_cut"] = (
+        f"observed_until={temporal['observed_until']}; "
+        f"candidate_ledger_cut={temporal['candidate_temporal_cut']}"
+    )
+    pkg["execution_manifest"] = temporal["manifest_path"]
+    semantics = validate_delivery_semantics(
+        wave="B51",
+        stamp=stamp,
+        p6=p6 or {},
+        sources=sources or {},
+        compliance=compliance,
+        artifact_paths=artifact_paths,
+    )
+    pkg["package_semantic_validation"] = semantics
+    pkg["package_semantics_ok"] = bool(semantics.get("technical_semantics_ok")) and pkg.get(
+        "package_integrity_ok"
+    )
+    return pkg
+
+
+def delivery_package_markdown_b51(pkg: dict[str, Any]) -> str:
+    return delivery_package_markdown_b50(pkg).replace("B.50", "B.51").replace("wave B50", "wave B51")

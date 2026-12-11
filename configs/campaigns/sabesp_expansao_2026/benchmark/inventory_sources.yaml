@@ -26,6 +26,22 @@ development_sources:
     editorial_audit_run_ids:
       - pilot_6m_2024h1
       - pilot_spread_6m
+  - key: g1_economia
+    run_id: wave_cand_full_recollection_b11_g1_economia_2024q2_20261207
+    csv: g1.csv
+    sidecar_site_key: g1_economia
+  - key: infomoney
+    run_id: wave_cand_full_recollection_b11_infomoney_2024q2_20261207
+    csv: infomoney.csv
+    sidecar_site_key: infomoney
+  - key: money_times
+    run_id: wave_cand_full_recollection_b11_money_times_2024q2_20261207
+    csv: money_times.csv
+    sidecar_site_key: money_times
+  - key: valor
+    run_id: wave_cand_full_recollection_b11_valor_2024q2_20261207
+    csv: valor.csv
+    sidecar_site_key: valor
 acceptance_candidate_sources:
   - key: exame
     run_id: pilot_spread_6m

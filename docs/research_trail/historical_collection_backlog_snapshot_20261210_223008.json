@@ -1,0 +1,5984 @@
+{
+  "schema_version": "historical_collection_backlog_v2",
+  "updated_at": "2026-12-10T22:30:08.936137-03:00",
+  "matrix_hash": "ebb31e0ad7786cc3a4da7160445a729924509f9d2219de06358f10c5307f4719",
+  "jobs": [
+    {
+      "job_id": "infomoney::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "infomoney",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.638653-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "infomoney::2023-Q2::1::28c979c6",
+          "run_id": "wave_b_backlog_infomoney_2023q2_20261206",
+          "started_at": "2026-12-06T23:33:44.933807-03:00",
+          "finished_at": "2026-12-06T23:42:34.064701-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q2_20261206_attempt_001.log",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        0,
+        10,
+        "infomoney"
+      ],
+      "started_at": "2026-12-06T23:33:44.933807-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "infomoney::2023-Q2::1::28c979c6",
+      "finished_at": "2026-12-06T23:42:34.064701-03:00"
+    },
+    {
+      "job_id": "money_times::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "money_times",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.648385-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "money_times::2023-Q2::1::683bec4c",
+          "run_id": "wave_b_backlog_money_times_2023q2_20261206",
+          "started_at": "2026-12-06T23:42:34.068326-03:00",
+          "finished_at": "2026-12-06T23:48:24.041250-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q2_20261206_attempt_001.log",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        0,
+        11,
+        "money_times"
+      ],
+      "started_at": "2026-12-06T23:42:34.068326-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "money_times::2023-Q2::1::683bec4c",
+      "finished_at": "2026-12-06T23:48:24.041250-03:00"
+    },
+    {
+      "job_id": "exame::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "exame",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_exame_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.653995-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "exame::2023-Q2::1::7ec3416e",
+          "run_id": "wave_b_backlog_exame_2023q2_20261206",
+          "started_at": "2026-12-06T23:48:24.043150-03:00",
+          "finished_at": "2026-12-07T00:11:35.472315-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q2_20261206_attempt_001.log",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        0,
+        12,
+        "exame"
+      ],
+      "started_at": "2026-12-06T23:48:24.043150-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "exame::2023-Q2::1::7ec3416e",
+      "finished_at": "2026-12-07T00:11:35.472315-03:00"
+    },
+    {
+      "job_id": "cvm_ipe::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cvm_ipe_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.769252-03:00",
+      "execution_state": "queued",
+      "coverage_state": "recovery_incomplete",
+      "operational_disposition": "needs_recovery",
+      "attempt_history": [
+        {
+          "attempt_id": "cvm_ipe::2023-Q2::1::d462ccb4",
+          "run_id": "wave_b_backlog_cvm_ipe_2023q2_20261206",
+          "started_at": "2026-12-10T19:48:10.428023-03:00",
+          "finished_at": "2026-12-10T19:51:36.704699-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cvm_ipe_2023q2_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "recovery_incomplete",
+          "operational_disposition": "needs_recovery"
+        }
+      ],
+      "sort_key": [
+        0,
+        20,
+        "cvm_ipe"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T19:48:10.428023-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "cvm_ipe::2023-Q2::1::d462ccb4",
+      "finished_at": "2026-12-10T19:51:36.704699-03:00",
+      "stable_queued_attempt": true
+    },
+    {
+      "job_id": "sabesp_ri::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_sabesp_ri_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.774099-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "sabesp_ri::2023-Q2::1::16db18cf",
+          "run_id": "wave_b_backlog_sabesp_ri_2023q2_20261206",
+          "started_at": "2026-12-10T19:51:36.873714-03:00",
+          "finished_at": "2026-12-10T19:51:58.926293-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_sabesp_ri_2023q2_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        0,
+        21,
+        "sabesp_ri"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T19:51:36.873714-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "sabesp_ri::2023-Q2::1::16db18cf",
+      "finished_at": "2026-12-10T19:51:58.926293-03:00"
+    },
+    {
+      "job_id": "sabesp_noticias::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987674-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "arsesp::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_arsesp_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987563-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "cetesb::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_cetesb_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cetesb_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.776989-03:00",
+      "execution_state": "queued",
+      "coverage_state": "discovery_incomplete",
+      "operational_disposition": "needs_retry",
+      "attempt_history": [
+        {
+          "attempt_id": "cetesb::2023-Q2::1::4c49af94",
+          "run_id": "wave_b_backlog_cetesb_2023q2_20261206",
+          "started_at": "2026-12-10T19:51:58.931147-03:00",
+          "finished_at": "2026-12-10T19:54:10.651664-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cetesb_2023q2_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        0,
+        31,
+        "cetesb"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T19:51:58.931147-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "cetesb::2023-Q2::1::4c49af94",
+      "finished_at": "2026-12-10T19:54:10.651664-03:00",
+      "stable_queued_attempt": true
+    },
+    {
+      "job_id": "mp_sp::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_mp_sp_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_mp_sp_2023q2_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.779841-03:00",
+      "execution_state": "queued",
+      "coverage_state": "discovery_incomplete",
+      "operational_disposition": "needs_retry",
+      "attempt_history": [
+        {
+          "attempt_id": "mp_sp::2023-Q2::1::114d53f9",
+          "run_id": "wave_b_backlog_mp_sp_2023q2_20261206",
+          "started_at": "2026-12-10T21:03:34.139631-03:00",
+          "finished_at": "2026-12-10T21:05:23.186916-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_mp_sp_2023q2_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        0,
+        32,
+        "mp_sp"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T21:03:34.139631-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "mp_sp::2023-Q2::1::114d53f9",
+      "finished_at": "2026-12-10T21:05:23.186916-03:00",
+      "stable_queued_attempt": true
+    },
+    {
+      "job_id": "g1_economia::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_g1_economia_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987616-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "valor::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_valor_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987697-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_midia_ninja_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987639-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "completed",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_backlog_agencia_brasil_2023q2_20261206.backlog.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.781261-03:00",
+      "started_at": "2026-12-06T22:45:28.799338-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "finished_at": "2026-12-06T22:45:46.049351-03:00",
+      "execution_state": "exited",
+      "coverage_state": "discovery_incomplete",
+      "operational_disposition": "needs_retry",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2023-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2023-Q2",
+      "since": "2023-04-01",
+      "until": "2023-06-30",
+      "run_id": "wave_b_backlog_agencia_publica_2023q2_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 0,
+      "state": "completed",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/wave_b_backlog_agencia_publica_2023q2_20261206.backlog.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.783987-03:00",
+      "started_at": "2026-12-06T22:45:46.051255-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "finished_at": "2026-12-06T22:46:16.867653-03:00",
+      "execution_state": "exited",
+      "coverage_state": "discovery_incomplete",
+      "operational_disposition": "needs_retry",
+      "attempt_history": [],
+      "sort_key": [
+        0,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "infomoney::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "infomoney",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_infomoney_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q4_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.803861-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "infomoney::2023-Q4::1::cebfe762",
+          "run_id": "wave_b_backlog_infomoney_2023q4_20261206",
+          "started_at": "2026-12-07T00:22:05.494561-03:00",
+          "finished_at": "2026-12-07T00:33:13.418499-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q4_20261206_attempt_001.log",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        1,
+        10,
+        "infomoney"
+      ],
+      "started_at": "2026-12-07T00:22:05.494561-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "infomoney::2023-Q4::1::cebfe762",
+      "finished_at": "2026-12-07T00:33:13.418499-03:00"
+    },
+    {
+      "job_id": "money_times::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "money_times",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_money_times_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q4_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.825108-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "money_times::2023-Q4::1::6d1e1eab",
+          "run_id": "wave_b_backlog_money_times_2023q4_20261206",
+          "started_at": "2026-12-07T00:33:13.425429-03:00",
+          "finished_at": "2026-12-07T00:45:01.142814-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q4_20261206_attempt_001.log",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        1,
+        11,
+        "money_times"
+      ],
+      "started_at": "2026-12-07T00:33:13.425429-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "money_times::2023-Q4::1::6d1e1eab",
+      "finished_at": "2026-12-07T00:45:01.142814-03:00"
+    },
+    {
+      "job_id": "exame::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "exame",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_exame_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q4_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.844435-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "exame::2023-Q4::1::94b8667b",
+          "run_id": "wave_b_backlog_exame_2023q4_20261206",
+          "started_at": "2026-12-07T00:45:01.148427-03:00",
+          "finished_at": "2026-12-07T01:19:16.533194-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q4_20261206_attempt_001.log",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        1,
+        12,
+        "exame"
+      ],
+      "started_at": "2026-12-07T00:45:01.148427-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "exame::2023-Q4::1::94b8667b",
+      "finished_at": "2026-12-07T01:19:16.533194-03:00"
+    },
+    {
+      "job_id": "cvm_ipe::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987754-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_sabesp_ri_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_sabesp_ri_2023q4_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.848286-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "sabesp_ri::2023-Q4::1::f09a5600",
+          "run_id": "wave_b_backlog_sabesp_ri_2023q4_20261206",
+          "started_at": "2026-12-10T21:05:23.190862-03:00",
+          "finished_at": "2026-12-10T21:05:38.593511-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_sabesp_ri_2023q4_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        1,
+        21,
+        "sabesp_ri"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T21:05:23.190862-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "sabesp_ri::2023-Q4::1::f09a5600",
+      "finished_at": "2026-12-10T21:05:38.593511-03:00"
+    },
+    {
+      "job_id": "sabesp_noticias::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987820-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "arsesp::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_arsesp_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987732-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "cetesb::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_cetesb_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cetesb_2023q4_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.850976-03:00",
+      "execution_state": "queued",
+      "coverage_state": "discovery_incomplete",
+      "operational_disposition": "needs_retry",
+      "attempt_history": [
+        {
+          "attempt_id": "cetesb::2023-Q4::1::011143ea",
+          "run_id": "wave_b_backlog_cetesb_2023q4_20261206",
+          "started_at": "2026-12-10T21:05:38.598781-03:00",
+          "finished_at": "2026-12-10T21:07:49.952062-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_cetesb_2023q4_20261206_attempt_001.log",
+          "phase": "finished",
+          "coverage_state": "discovery_incomplete",
+          "operational_disposition": "needs_retry"
+        }
+      ],
+      "sort_key": [
+        1,
+        31,
+        "cetesb"
+      ],
+      "campaign_revision": "b14_20261208",
+      "started_at": "2026-12-10T21:05:38.598781-03:00",
+      "pid": null,
+      "host": "Vostro15",
+      "current_attempt_id": "cetesb::2023-Q4::1::011143ea",
+      "finished_at": "2026-12-10T21:07:49.952062-03:00",
+      "stable_queued_attempt": true
+    },
+    {
+      "job_id": "mp_sp::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_mp_sp_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987808-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_g1_economia_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987776-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "valor::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_valor_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987843-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987709-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2023-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2023-Q4",
+      "since": "2023-10-01",
+      "until": "2023-12-31",
+      "run_id": "wave_b_backlog_agencia_publica_2023q4_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 1,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 1,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987721-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        1,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "infomoney::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "infomoney",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_infomoney_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q1_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.859707-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "infomoney::2023-Q1::1::6016aca1",
+          "run_id": "wave_b_backlog_infomoney_2023q1_20261206",
+          "started_at": "2026-12-07T09:08:08.345354-03:00",
+          "finished_at": "2026-12-07T09:14:12.708038-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_infomoney_2023q1_20261206_attempt_001.log",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        2,
+        10,
+        "infomoney"
+      ],
+      "started_at": "2026-12-07T09:08:08.345354-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "infomoney::2023-Q1::1::6016aca1",
+      "finished_at": "2026-12-07T09:14:12.708038-03:00"
+    },
+    {
+      "job_id": "money_times::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "money_times",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_money_times_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q1_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.867828-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "money_times::2023-Q1::1::752d1d75",
+          "run_id": "wave_b_backlog_money_times_2023q1_20261206",
+          "started_at": "2026-12-07T09:14:12.709916-03:00",
+          "finished_at": "2026-12-07T09:20:18.185077-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_money_times_2023q1_20261206_attempt_001.log",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        2,
+        11,
+        "money_times"
+      ],
+      "started_at": "2026-12-07T09:14:12.709916-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "money_times::2023-Q1::1::752d1d75",
+      "finished_at": "2026-12-07T09:20:18.185077-03:00"
+    },
+    {
+      "job_id": "exame::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "exame",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_exame_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 1,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q1_20261206_attempt_001.log",
+      "exit_code": 0,
+      "updated_at": "2026-12-10T22:30:07.874285-03:00",
+      "execution_state": "exited",
+      "coverage_state": "complete_for_defined_routes",
+      "operational_disposition": "terminal_for_current_scope",
+      "attempt_history": [
+        {
+          "attempt_id": "exame::2023-Q1::1::439cb925",
+          "run_id": "wave_b_backlog_exame_2023q1_20261206",
+          "started_at": "2026-12-07T09:20:18.186502-03:00",
+          "finished_at": "2026-12-07T09:35:17.227291-03:00",
+          "exit_code": 0,
+          "log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_b_backlog_exame_2023q1_20261206_attempt_001.log",
+          "coverage_state": "complete_for_defined_routes",
+          "operational_disposition": "terminal_for_current_scope"
+        }
+      ],
+      "sort_key": [
+        2,
+        12,
+        "exame"
+      ],
+      "started_at": "2026-12-07T09:20:18.186502-03:00",
+      "pid": null,
+      "host": "Afrodite",
+      "current_attempt_id": "exame::2023-Q1::1::439cb925",
+      "finished_at": "2026-12-07T09:35:17.227291-03:00"
+    },
+    {
+      "job_id": "cvm_ipe::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 1,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987897-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_sabesp_ri_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.988030-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.988018-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "arsesp::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_arsesp_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987876-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "cetesb::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_cetesb_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987887-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_mp_sp_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.988007-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_g1_economia_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987919-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "valor::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_valor_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.988041-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_midia_ninja_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987978-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987854-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2023-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2023-Q1",
+      "since": "2023-01-01",
+      "until": "2023-03-31",
+      "run_id": "wave_b_backlog_agencia_publica_2023q1_20261206",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 2,
+      "state": "queued",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "log": null,
+      "exit_code": null,
+      "updated_at": "2026-12-06T23:33:36.987865-03:00",
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "awaiting_validation",
+      "attempt_history": [],
+      "sort_key": [
+        2,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "infomoney::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "infomoney",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_infomoney_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "partial_window_coverage"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        10,
+        "infomoney"
+      ]
+    },
+    {
+      "job_id": "money_times::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "money_times",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_money_times_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "partial_window_coverage"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        11,
+        "money_times"
+      ]
+    },
+    {
+      "job_id": "exame::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "exame",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_exame_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "partial_window_coverage"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        12,
+        "exame"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 1,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_cvm_ipe_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_cvm_ipe_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "cvm_ipe::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cvm_ipe",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_cvm_ipe_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "partial_window_coverage",
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        20,
+        "cvm_ipe"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_sabesp_ri_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_sabesp_ri_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_sabesp_ri_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_ri::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_ri",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_sabesp_ri_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "partial_window_coverage"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        21,
+        "sabesp_ri"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_sabesp_noticias_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_sabesp_noticias_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "sabesp_noticias::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "sabesp_noticias",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_sabesp_noticias_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        25,
+        "sabesp_noticias"
+      ]
+    },
+    {
+      "job_id": "arsesp::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_arsesp_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_arsesp_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_arsesp_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_arsesp_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_arsesp_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_arsesp_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_arsesp_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_arsesp_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_arsesp_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_arsesp_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "recovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_arsesp_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_arsesp_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_arsesp_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_arsesp_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_arsesp_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "arsesp::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "arsesp",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_arsesp_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        30,
+        "arsesp"
+      ]
+    },
+    {
+      "job_id": "cetesb::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_cetesb_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_cetesb_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_cetesb_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_cetesb_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_cetesb_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_cetesb_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_cetesb_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_cetesb_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_cetesb_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_cetesb_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_cetesb_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_cetesb_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_cetesb_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_cetesb_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_cetesb_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "cetesb::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "cetesb",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_cetesb_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        31,
+        "cetesb"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_mp_sp_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_mp_sp_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_mp_sp_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_mp_sp_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_mp_sp_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_mp_sp_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_mp_sp_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_mp_sp_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_mp_sp_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_mp_sp_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_mp_sp_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_mp_sp_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_mp_sp_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_mp_sp_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_mp_sp_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "mp_sp::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "mp_sp",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_mp_sp_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "institutional_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        32,
+        "mp_sp"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_g1_economia_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_g1_economia_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_g1_economia_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_g1_economia_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_g1_economia_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_g1_economia_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_g1_economia_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_g1_economia_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_g1_economia_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_g1_economia_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_g1_economia_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_g1_economia_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_g1_economia_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_g1_economia_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_g1_economia_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "g1_economia::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "g1_economia",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_g1_economia_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        50,
+        "g1_economia"
+      ]
+    },
+    {
+      "job_id": "valor::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_valor_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_valor_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_valor_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_valor_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_valor_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_valor_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_valor_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_valor_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_valor_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "candidates_none_eligible",
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_valor_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_valor_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_valor_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_valor_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_valor_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_valor_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "valor::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "valor",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_valor_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        51,
+        "valor"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_midia_ninja_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 1,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_midia_ninja_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_midia_ninja_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_midia_ninja_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_midia_ninja_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_midia_ninja_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_midia_ninja_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_midia_ninja_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_midia_ninja_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_midia_ninja_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_midia_ninja_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_midia_ninja_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_midia_ninja_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_midia_ninja_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_midia_ninja_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "midia_ninja::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "midia_ninja",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_midia_ninja_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        60,
+        "midia_ninja"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_agencia_brasil_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "discovery_incomplete",
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_agencia_brasil_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_brasil::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_brasil",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_agencia_brasil_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "not_executed"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        90,
+        "agencia_brasil"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2023-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2023-Q3",
+      "since": "2023-07-01",
+      "until": "2023-09-30",
+      "run_id": "wave_b_backlog_agencia_publica_2023q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2022-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2022-Q2",
+      "since": "2022-05-02",
+      "until": "2022-06-30",
+      "run_id": "wave_b_backlog_agencia_publica_2022q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 2,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2022-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2022-Q3",
+      "since": "2022-07-01",
+      "until": "2022-09-30",
+      "run_id": "wave_b_backlog_agencia_publica_2022q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2022-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2022-Q4",
+      "since": "2022-10-01",
+      "until": "2022-12-31",
+      "run_id": "wave_b_backlog_agencia_publica_2022q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2024-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2024-Q1",
+      "since": "2024-01-01",
+      "until": "2024-03-31",
+      "run_id": "wave_b_backlog_agencia_publica_2024q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2024-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2024-Q2",
+      "since": "2024-04-01",
+      "until": "2024-06-30",
+      "run_id": "wave_b_backlog_agencia_publica_2024q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2024-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2024-Q3",
+      "since": "2024-07-01",
+      "until": "2024-09-30",
+      "run_id": "wave_b_backlog_agencia_publica_2024q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2024-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2024-Q4",
+      "since": "2024-10-01",
+      "until": "2024-12-31",
+      "run_id": "wave_b_backlog_agencia_publica_2024q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2025-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2025-Q1",
+      "since": "2025-01-01",
+      "until": "2025-03-31",
+      "run_id": "wave_b_backlog_agencia_publica_2025q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2025-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2025-Q2",
+      "since": "2025-04-01",
+      "until": "2025-06-30",
+      "run_id": "wave_b_backlog_agencia_publica_2025q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2025-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2025-Q3",
+      "since": "2025-07-01",
+      "until": "2025-09-30",
+      "run_id": "wave_b_backlog_agencia_publica_2025q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2025-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2025-Q4",
+      "since": "2025-10-01",
+      "until": "2025-12-31",
+      "run_id": "wave_b_backlog_agencia_publica_2025q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2026-Q1",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2026-Q1",
+      "since": "2026-01-01",
+      "until": "2026-03-31",
+      "run_id": "wave_b_backlog_agencia_publica_2026q1_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2026-Q2",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2026-Q2",
+      "since": "2026-04-01",
+      "until": "2026-06-30",
+      "run_id": "wave_b_backlog_agencia_publica_2026q2_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2026-Q3",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2026-Q3",
+      "since": "2026-07-01",
+      "until": "2026-09-30",
+      "run_id": "wave_b_backlog_agencia_publica_2026q3_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    },
+    {
+      "job_id": "agencia_publica::2026-Q4",
+      "campaign_id": "sabesp_expansao_2026",
+      "source": "agencia_publica",
+      "interval_label": "2026-Q4",
+      "since": "2026-10-01",
+      "until": "2026-12-10",
+      "run_id": "wave_b_backlog_agencia_publica_2026q4_20261210",
+      "config": "configs/campaigns/sabesp_expansao_2026/campaign.yaml",
+      "exit_mode": "lenient",
+      "purpose": "journalistic_provisional",
+      "priority": 100,
+      "execution_state": "queued",
+      "coverage_state": "pending",
+      "operational_disposition": "needs_retry",
+      "attempts": 0,
+      "cells_targeted": 3,
+      "cell_states_before": [
+        "no_candidates_found",
+        "partial_window_coverage"
+      ],
+      "attempt_history": [],
+      "sort_key": [
+        100,
+        91,
+        "agencia_publica"
+      ]
+    }
+  ]
+}

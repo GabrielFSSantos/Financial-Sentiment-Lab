@@ -60,7 +60,11 @@ def build_p7_coverage_reconciliation_b50(
     p7 = _patch_wave(p7)
     p7["coverage_matrix_mode"] = "successor_reload_after_backlog"
     if coverage_matrix_relpath:
-        p7["coverage_matrix_path"] = f"docs/research_trail/{coverage_matrix_relpath.lstrip('/')}"
+        rel = coverage_matrix_relpath.replace("\\", "/").lstrip("/")
+        if rel.startswith("docs/research_trail/"):
+            p7["coverage_matrix_path"] = rel
+        else:
+            p7["coverage_matrix_path"] = f"docs/research_trail/{rel}"
     return p7
 
 

@@ -4,14 +4,23 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+import hashlib
+
 from modules.datasets.exec_plan_evidence import resolve_trail_relpath
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.benchmark.inventory import build_inventory
+from modules.scrapers.campaign.collection_execution_manifest import (
+    load_execution_manifest,
+    manifest_collection_round,
+    manifest_temporal_summary,
+    resolve_execution_manifest_path,
+)
 from modules.scrapers.scripts.build_global_coverage_matrix import build_matrix
 
 _OPERATIONAL_BACKLOG = (
@@ -66,14 +75,90 @@ def materialize_benchmark_inventory(
     return rel
 
 
-def materialize_coverage_matrix_successor(stamp: str, *, wave_tag: str = "b50") -> str:
+_B39_MATRIX_REL = "global_coverage_matrix_b39_recoleta_20261210_001333.json"
+
+
+def _cell_state_key(cell: dict[str, Any]) -> tuple[str, int, int]:
+    return (
+        str(cell.get("source") or ""),
+        int(cell.get("year") or 0),
+        int(cell.get("month") or 0),
+    )
+
+
+def _load_json_path(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _read_p7_matrix_path(p7_relpath: str) -> str | None:
+    path = (
+        resolve_trail_relpath(p7_relpath)
+        if p7_relpath.startswith("docs/")
+        else PROJECT_ROOT / p7_relpath
+    )
+    return (_load_json_path(path).get("coverage_matrix_path") or None)
+
+
+def summarize_matrix_diff(
+    predecessor: dict[str, Any], successor: dict[str, Any]
+) -> dict[str, Any]:
+    """Diff célula a célula (estado consolidado) entre matrizes."""
+    prev = {_cell_state_key(c): str(c.get("consolidated_state") or "") for c in predecessor.get("cells") or []}
+    succ = {_cell_state_key(c): str(c.get("consolidated_state") or "") for c in successor.get("cells") or []}
+    keys = set(prev) | set(succ)
+    changed: list[dict[str, Any]] = []
+    for key in sorted(keys):
+        p_st, s_st = prev.get(key), succ.get(key)
+        if p_st != s_st:
+            changed.append(
+                {
+                    "source": key[0],
+                    "year": key[1],
+                    "month": key[2],
+                    "predecessor_state": p_st,
+                    "successor_state": s_st,
+                }
+            )
+    return {
+        "predecessor_cells": len(prev),
+        "successor_cells": len(succ),
+        "changed_cells": len(changed),
+        "changed_sample": changed[:40],
+    }
+
+
+def materialize_coverage_matrix_successor(
+    stamp: str,
+    *,
+    wave_tag: str = "b51",
+    collection_round: str | None = None,
+    manifest_path: str | None = None,
+) -> str:
+    man = load_execution_manifest(manifest_path)
+    cr = collection_round or manifest_collection_round(man)
     rel = f"global_coverage_matrix_{wave_tag}_recoleta_{stamp}.json"
     out = resolve_trail_relpath(rel)
     if out.is_file():
         return rel
-    payload = build_matrix()
+    payload = build_matrix(collection_round=cr)
     payload["wave_label"] = wave_tag.upper()
-    payload["matrix_successor_of"] = "global_coverage_matrix_b39_recoleta_20261210_001333.json"
+    payload["collection_round"] = cr
+    payload["execution_manifest"] = resolve_execution_manifest_path(manifest_path).relative_to(
+        PROJECT_ROOT
+    ).as_posix()
+    payload["temporal"] = manifest_temporal_summary(man)
+    payload["matrix_successor_of"] = _B39_MATRIX_REL
+    b39_path = resolve_trail_relpath(_B39_MATRIX_REL)
+    if b39_path.is_file():
+        predecessor = json.loads(b39_path.read_text(encoding="utf-8"))
+        payload["predecessor_matrix_diff"] = summarize_matrix_diff(predecessor, payload)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return rel
 
@@ -83,18 +168,31 @@ def run_backlog_ops(
     max_jobs: int,
     skip_run: bool,
     dry_run: bool,
+    manifest_path: str | None = None,
+    max_batches: int = 3,
 ) -> dict[str, Any]:
     py = sys.executable
-    env = {**os.environ, "PYTHONPATH": str(PROJECT_ROOT)}
-    result: dict[str, Any] = {"backlog_path": str(_OPERATIONAL_BACKLOG), "jobs_started": 0}
+    man_rel = resolve_execution_manifest_path(manifest_path).relative_to(PROJECT_ROOT).as_posix()
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(PROJECT_ROOT),
+        "COLLECTION_EXECUTION_MANIFEST": str(resolve_execution_manifest_path(manifest_path)),
+    }
+    result: dict[str, Any] = {
+        "backlog_path": str(_OPERATIONAL_BACKLOG),
+        "jobs_started": 0,
+        "execution_manifest": man_rel,
+    }
     if not _OPERATIONAL_BACKLOG.is_file():
-        result["skipped"] = "operational_backlog_missing"
+        result["error"] = "operational_backlog_missing"
+        result["ok"] = False
         return result
     if dry_run:
         result["dry_run"] = True
         result["mutating_steps_skipped"] = ["reconcile", "generate", "run"]
+        result["ok"] = True
         return result
-    for cmd in (
+    prelude = [
         [py, "-m", "modules.scrapers.scripts.historical_collection_backlog", "reconcile"],
         [
             py,
@@ -102,12 +200,25 @@ def run_backlog_ops(
             "modules.scrapers.scripts.historical_collection_backlog",
             "generate",
             "--merge",
+            "--all-years",
+            "--manifest",
+            man_rel,
         ],
-    ):
+    ]
+    result["ok"] = True
+    for cmd in prelude:
         proc = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
-        result.setdefault("steps", []).append(
-            {"cmd": " ".join(cmd), "exit_code": proc.returncode, "stdout_tail": (proc.stdout or "")[-500:]}
-        )
+        step = {
+            "cmd": " ".join(cmd),
+            "exit_code": proc.returncode,
+            "stdout_tail": (proc.stdout or "")[-500:],
+            "stderr_tail": (proc.stderr or "")[-300:],
+        }
+        result.setdefault("steps", []).append(step)
+        if proc.returncode != 0:
+            result["ok"] = False
+            result["error"] = f"backlog_step_failed:{cmd[3] if len(cmd) > 3 else 'unknown'}"
+            return result
     if skip_run:
         result["run_skipped"] = True
         return result
@@ -122,20 +233,32 @@ def run_backlog_ops(
         "not_executed",
         "--balance-sources",
     ]
-    proc = subprocess.run(run_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
-    result.setdefault("steps", []).append(
-        {
-            "cmd": " ".join(run_cmd),
-            "exit_code": proc.returncode,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-        }
-    )
-    try:
-        payload = json.loads(proc.stdout or "{}")
-        result["jobs_started"] = int(payload.get("started") or 0)
-    except json.JSONDecodeError:
-        result["jobs_started"] = 0
+    batches = max(1, int(max_batches))
+    total_started = 0
+    for batch_idx in range(batches):
+        proc = subprocess.run(run_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
+        result.setdefault("steps", []).append(
+            {
+                "cmd": " ".join(run_cmd),
+                "batch": batch_idx + 1,
+                "exit_code": proc.returncode,
+                "stdout": proc.stdout,
+                "stderr": proc.stderr,
+            }
+        )
+        if proc.returncode != 0:
+            result["ok"] = False
+            result["error"] = "backlog_run_failed"
+            break
+        try:
+            payload = json.loads(proc.stdout or "{}")
+            started = int(payload.get("started") or 0)
+        except json.JSONDecodeError:
+            started = 0
+        total_started += started
+        if started == 0:
+            break
+    result["jobs_started"] = total_started
     return result
 
 
@@ -199,13 +322,53 @@ def validate_delivery_semantics(
             "scientific_only": True,
         },
     ]
+    cov_artifact = artifact_paths.get("coverage_matrix")
+    p7_artifact = artifact_paths.get("p7_coverage_reconciliation")
+    if cov_artifact and p7_artifact:
+        cov_path = (
+            resolve_trail_relpath(cov_artifact.replace("docs/research_trail/", ""))
+            if cov_artifact.startswith("docs/")
+            else PROJECT_ROOT / cov_artifact
+        )
+        checks.append(
+            {
+                "id": "coverage_matrix_materialized",
+                "ok": cov_path.is_file()
+                and bool(_load_json_path(cov_path).get("matrix_cells_content_sha256")),
+            }
+        )
+        if cov_path.is_file():
+            checks.append(
+                {
+                    "id": "coverage_matrix_file_hash",
+                    "ok": True,
+                    "sha256": hashlib.sha256(cov_path.read_bytes()).hexdigest(),
+                }
+            )
+        p7_matrix = _read_p7_matrix_path(p7_artifact)
+        checks.append(
+            {
+                "id": "p7_points_at_successor_matrix",
+                "ok": p7_matrix == cov_artifact,
+                "expected": cov_artifact,
+                "actual": p7_matrix,
+            }
+        )
+    temporal = manifest_temporal_summary()
+    checks.append(
+        {
+            "id": "temporal_observed_until_not_future",
+            "ok": temporal.get("observed_until", "") <= temporal.get("planned_end", ""),
+        }
+    )
     for key, relpath in artifact_paths.items():
-        if "b48" in relpath.lower() and wave.upper() == "B50":
+        stale_wave = re.search(r"_b4[0-8]_", relpath.lower())
+        if stale_wave and wave.upper() not in relpath.upper():
             checks.append(
                 {
                     "id": f"artifact_wave_title_{key}",
                     "ok": False,
-                    "detail": "artefato referencia onda B48",
+                    "detail": f"artefato referencia onda anterior: {relpath}",
                 }
             )
         elif stamp not in relpath and key.endswith(("_b49", "benchmark_inventory_b49")):

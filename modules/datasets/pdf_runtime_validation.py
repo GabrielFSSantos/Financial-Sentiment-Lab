@@ -41,7 +41,7 @@ def _raster_pdf_fixture() -> bytes | None:
     buffer = io.BytesIO()
     img = Image.new("RGB", (320, 120), color=(255, 255, 255))
     draw = ImageDraw.Draw(img)
-    draw.text((12, 48), "fixture raster B49 OCR", fill=(0, 0, 0))
+    draw.text((12, 48), "fixture raster B51 OCR", fill=(0, 0, 0))
     img.save(buffer, format="PDF")
     payload = buffer.getvalue()
     return payload if is_pdf_bytes(payload) else None
@@ -52,7 +52,7 @@ def _mixed_pdf_fixture() -> bytes:
     from pypdf import PdfReader, PdfWriter
 
     writer = PdfWriter()
-    native = _reportlab_native_fixture() or _minimal_pdf_bytes(text="camada nativa B49")
+    native = _reportlab_native_fixture() or _minimal_pdf_bytes(text="camada nativa B51")
     raster = _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
     for part in (native, raster):
         reader = PdfReader(io.BytesIO(part))
@@ -78,7 +78,7 @@ def _reportlab_native_fixture() -> bytes | None:
 
 def _fixture_bytes(kind: str) -> bytes:
     if kind == "native":
-        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B49")
+        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B51")
     if kind == "blank":
         return _minimal_pdf_bytes(text=None)
     if kind == "raster":
@@ -145,6 +145,7 @@ def build_pdf_runtime_validation(*, wave: str = "B46", stamp: str) -> dict[str, 
     functional_ocr = bool(ocr_diag.get("ocr_can_run")) and _subprocess_ocr_probe(probe_pdf=native_payload)
     return {
         "schema_version": "pdf_runtime_validation_v2",
+        "fixture_text_profile": "b51_native_raster_mixed_blank",
         "wave": wave,
         "stamp": stamp,
         "diagnose_ocr_runtime": ocr_diag,
