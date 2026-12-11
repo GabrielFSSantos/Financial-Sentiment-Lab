@@ -6,9 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import subprocess
-import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -36,7 +34,11 @@ from modules.datasets.institutional_recovery_b44 import (
 )
 from modules.datasets.pdf_runtime_validation import build_pdf_runtime_validation
 from modules.scrapers import PROJECT_ROOT
-from modules.scrapers.benchmark.inventory import build_inventory
+from modules.datasets.scientific_wave_ops import (
+    classify_runner_exit,
+    materialize_benchmark_inventory,
+    run_backlog_ops,
+)
 
 _TRAIL = PROJECT_ROOT / "docs/research_trail"
 _TZ = ZoneInfo("America/Sao_Paulo")
@@ -45,11 +47,6 @@ _EXEC_CANDIDATES = (
     Path.home() / "GitHub/Workspaces/projects/financial-sentiment-lab/exec.md",
     PROJECT_ROOT.parent / "Workspaces/projects/financial-sentiment-lab/exec.md",
 )
-_OPERATIONAL_BACKLOG = (
-    PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json"
-)
-
-
 def _stamp_now() -> str:
     return datetime.now(_TZ).strftime("%Y%m%d_%H%M%S")
 
@@ -86,72 +83,6 @@ def _l2_head_at_start() -> str | None:
         return None
 
 
-def _materialize_benchmark_inventory(stamp: str) -> str:
-    rel = f"docs/research_trail/benchmark_inventory_individual_b49_{stamp}.json"
-    out = PROJECT_ROOT / rel
-    if out.is_file():
-        return rel
-    payload = build_inventory(
-        sources_path=PROJECT_ROOT
-        / "configs/campaigns/sabesp_expansao_2026/benchmark/inventory_sources.yaml",
-        exame_audit_path=PROJECT_ROOT / "docs/research_trail/exame_editorial_audit_20261209.json",
-        previous_inventory_path=PROJECT_ROOT
-        / "docs/research_trail/benchmark_inventory_individual_20261210.json",
-        family_registry_path=PROJECT_ROOT
-        / "docs/research_trail/cvm_ri_document_families_20261210.json",
-    )
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return rel
-
-
-def _run_backlog_ops(*, max_jobs: int, skip_run: bool) -> dict[str, Any]:
-    py = sys.executable
-    env = {**os.environ, "PYTHONPATH": str(PROJECT_ROOT)}  # type: ignore[name-defined]
-    result: dict[str, Any] = {"backlog_path": str(_OPERATIONAL_BACKLOG), "jobs_started": 0}
-    if not _OPERATIONAL_BACKLOG.is_file():
-        result["skipped"] = "operational_backlog_missing"
-        return result
-    for cmd in (
-        [py, "-m", "modules.scrapers.scripts.historical_collection_backlog", "reconcile"],
-        [
-            py,
-            "-m",
-            "modules.scrapers.scripts.historical_collection_backlog",
-            "generate",
-            "--merge",
-        ],
-    ):
-        proc = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
-        result.setdefault("steps", []).append(
-            {"cmd": " ".join(cmd), "exit_code": proc.returncode, "stdout_tail": (proc.stdout or "")[-500:]}
-        )
-    if skip_run:
-        result["run_skipped"] = True
-        return result
-    run_cmd = [
-        py,
-        "-m",
-        "modules.scrapers.scripts.historical_collection_backlog",
-        "run",
-        "--max-jobs",
-        str(max_jobs),
-        "--pass-mode",
-        "not_executed",
-        "--balance-sources",
-    ]
-    proc = subprocess.run(run_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, env=env)
-    result["steps"].append(
-        {"cmd": " ".join(run_cmd), "exit_code": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
-    )
-    try:
-        payload = json.loads(proc.stdout or "{}")
-        result["jobs_started"] = int(payload.get("started") or 0)
-    except json.JSONDecodeError:
-        result["jobs_started"] = 0
-    return result
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date-stamp", default=None)
@@ -163,16 +94,25 @@ def main() -> int:
     head_before = _l2_head_at_start()
     exec_sha, exec_path = _hash_exec_plan()
 
-    inv_rel = _materialize_benchmark_inventory(stamp)
+    inv_rel = materialize_benchmark_inventory(
+        stamp,
+        wave_tag="b49",
+        dry_run=args.dry_run,
+        fallback_relpath="benchmark_inventory_individual_b49_20261210_194700.json",
+    )
     ev = load_exec_plan_evidence(benchmark_inventory_relpath=inv_rel)
 
-    backlog_summary = _run_backlog_ops(max_jobs=args.backlog_max_jobs, skip_run=args.dry_run or args.skip_backlog_run)
+    backlog_summary = run_backlog_ops(
+        max_jobs=args.backlog_max_jobs,
+        skip_run=args.skip_backlog_run,
+        dry_run=args.dry_run,
+    )
 
     ocr_report = build_pdf_runtime_validation(wave="B49", stamp=stamp)
     recovery_diag = build_recovery_diagnostics(
         queue_path=QUEUE_B39,
         pdf_runtime_validation=ocr_report,
-        attempt_recovery=True,
+        attempt_recovery=not args.dry_run,
         wave="B49",
     )
     recovery_exec = build_recovery_execution(recovery_diag, wave="B49")
@@ -205,7 +145,7 @@ def main() -> int:
         "coverage_matrix": "docs/research_trail/global_coverage_matrix_b39_recoleta_20261210_001333.json",
         "freeze_readiness_b46": "docs/research_trail/candidate_freeze_readiness_b46_20261210_153000.json",
         "acceptance_b46": "docs/research_trail/b46_acceptance_results_20261210_153000.json",
-        "benchmark_inventory_b49": inv_rel,
+        "benchmark_inventory_b49": f"docs/research_trail/{inv_rel}",
         "institutional_recovery_diagnostics": (
             f"docs/research_trail/institutional_recovery_diagnostics_b49_{stamp}.json"
         ),
@@ -238,6 +178,8 @@ def main() -> int:
         "package_integrity_ok": None,
     }
 
+    scientific_approved = bool((p6.get("scientific_gate") or {}).get("approved"))
+
     if args.dry_run:
         pkg_preview = build_candidate_delivery_package_b49(
             stamp=stamp,
@@ -247,14 +189,25 @@ def main() -> int:
         )
         summary["package_integrity_ok"] = pkg_preview.get("package_integrity_ok")
         summary["missing_artifacts_preview"] = pkg_preview.get("missing_artifacts_at_build")
+        summary["p6_integrity_ok"] = integrity_ok
+        summary["p6_scientific_approved"] = scientific_approved
+        code, reason = classify_runner_exit(
+            dry_run=True,
+            integrity_ok=integrity_ok,
+            all_contract_registered=bool(sources.get("all_contract_registered")),
+            package_integrity_ok=bool(pkg_preview.get("package_integrity_ok")),
+            scientific_approved=scientific_approved,
+        )
+        summary["runner_exit_code"] = code
+        summary["runner_exit_reason"] = reason
         print(json.dumps(summary, indent=2))
-        return 0
+        return code
 
     outputs = {
         f"benchmark_inventory_individual_b49_{stamp}.json": json.loads(
-            (PROJECT_ROOT / inv_rel).read_text(encoding="utf-8")
+            (PROJECT_ROOT / "docs/research_trail" / inv_rel).read_text(encoding="utf-8")
         )
-        if (PROJECT_ROOT / inv_rel).is_file()
+        if (PROJECT_ROOT / "docs/research_trail" / inv_rel).is_file()
         else {},
         f"pdf_runtime_validation_b49_{stamp}.json": ocr_report,
         f"institutional_recovery_diagnostics_b49_{stamp}.json": recovery_diag,
@@ -318,9 +271,19 @@ def main() -> int:
     harness_report.write_text(harness_body + "\n", encoding="utf-8")
 
     summary["package_integrity_ok"] = package.get("package_integrity_ok")
+    summary["p6_integrity_ok"] = integrity_ok
+    summary["p6_scientific_approved"] = scientific_approved
+    code, reason = classify_runner_exit(
+        dry_run=False,
+        integrity_ok=integrity_ok,
+        all_contract_registered=bool(sources.get("all_contract_registered")),
+        package_integrity_ok=bool(package.get("package_integrity_ok")),
+        scientific_approved=scientific_approved,
+    )
+    summary["runner_exit_code"] = code
+    summary["runner_exit_reason"] = reason
     print(json.dumps(summary, indent=2))
-    ok = bool(sources.get("all_contract_registered")) and bool(package.get("package_integrity_ok"))
-    return 0 if ok else 1
+    return code
 
 
 if __name__ == "__main__":

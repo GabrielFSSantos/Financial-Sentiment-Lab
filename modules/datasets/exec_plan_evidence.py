@@ -18,6 +18,15 @@ _B46_STAMP = "20261210_153000"
 _TRAIL = PROJECT_ROOT / "docs/research_trail"
 
 
+def resolve_trail_relpath(relpath: str) -> Path:
+    """Aceita nome sob research_trail ou caminho já prefixado com docs/research_trail/."""
+    text = relpath.replace("\\", "/").lstrip("/")
+    prefix = "docs/research_trail/"
+    if text.startswith(prefix):
+        text = text[len(prefix) :]
+    return _TRAIL / text
+
+
 def _load_json(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
@@ -74,6 +83,7 @@ def load_exec_plan_evidence(
     b39_inv_stamp: str = _B39_INV_STAMP,
     b43_stamp: str = _B43_STAMP,
     benchmark_inventory_relpath: str | None = None,
+    coverage_matrix_relpath: str | None = None,
 ) -> ExecPlanEvidence:
     registry_path = PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/source_registry.yaml"
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) if registry_path.is_file() else None
@@ -86,12 +96,16 @@ def load_exec_plan_evidence(
     )
     acc_manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
 
-    inv_path = _TRAIL / (
+    inv_path = resolve_trail_relpath(
         benchmark_inventory_relpath or "benchmark_inventory_individual_20261210.json"
     )
     inv_individual = _load_json(inv_path)
 
-    cov = _load_json(_TRAIL / f"global_coverage_matrix_b39_recoleta_{b39_inv_stamp}.json")
+    cov = _load_json(
+        resolve_trail_relpath(
+            coverage_matrix_relpath or f"global_coverage_matrix_b39_recoleta_{b39_inv_stamp}.json"
+        )
+    )
     state_counts: dict[str, int] = {}
     if cov:
         for cell in cov.get("cells") or []:

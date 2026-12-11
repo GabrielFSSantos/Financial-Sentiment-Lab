@@ -1,0 +1,26 @@
+{
+  "schema_version": "temporal_resume_runbook_v2",
+  "wave": "B50",
+  "stamp": "20261210_210500",
+  "predecessor_stamp": "20261210_194700",
+  "planned_end": "2026-12-31",
+  "effective_until": "2026-12-31",
+  "effective_until_predecessor": "2026-12-07",
+  "temporal_manifest_prior": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b12_20261207.json",
+  "temporal_manifest_current": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json",
+  "full_reopen_authorized": false,
+  "cli_commands": [
+    {
+      "purpose": "Onda B.50 documental (sem efeitos colaterais)",
+      "command": "PYTHONPATH=. ./venv/bin/python modules/datasets/scripts/run_scientific_wave_b50.py --dry-run"
+    },
+    {
+      "purpose": "not_executed em lotes",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 3 --pass-mode not_executed --balance-sources"
+    },
+    {
+      "purpose": "recovery após tentativas",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 1 --pass-mode recovery"
+    }
+  ]
+}
