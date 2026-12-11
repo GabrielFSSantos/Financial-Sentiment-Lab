@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import re
+
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
@@ -19,6 +21,12 @@ from modules.scrapers.benchmark.cvm_identity import (
     link_csv_row_to_revalidation,
     load_revalidation_index,
     structural_status_from_revalidation,
+)
+from modules.scrapers.benchmark.cvm_sidecar_evidence import (
+    link_csv_row_to_sidecar,
+    load_site_sidecar_index,
+    structural_status_from_sidecar,
+    text_sha256_from_body,
 )
 from modules.scrapers.schema.csv import normalize_url
 
@@ -36,6 +44,7 @@ class SourceSpec:
     structural_evidence: Path | None
     editorial_run_ids: tuple[str, ...]
     independence_note: str | None
+    merge_all_campaign_runs: bool
 
 
 def load_sources_manifest(path: Path) -> list[SourceSpec]:
@@ -62,9 +71,67 @@ def load_sources_manifest(path: Path) -> list[SourceSpec]:
                     ),
                     editorial_run_ids=tuple(item.get("editorial_audit_run_ids") or ()),
                     independence_note=item.get("independence_note"),
+                    merge_all_campaign_runs=bool(item.get("merge_all_campaign_runs")),
                 )
             )
     return specs
+
+
+def _run_recency_key(run_id: str) -> tuple[int, str]:
+    m = re.search(r"_(\d{8})(?:_|$)", str(run_id))
+    if m:
+        return int(m.group(1)), str(run_id)
+    return 0, str(run_id)
+
+
+def _discover_run_ids_with_csv(csv_name: str) -> list[str]:
+    root = PROJECT_ROOT / f"data/campaigns/{_CAMPAIGN}/scrapers/runs"
+    if not root.is_dir():
+        return []
+    found: list[str] = []
+    for run_dir in root.iterdir():
+        if not run_dir.is_dir():
+            continue
+        if (run_dir / "raw" / csv_name).is_file():
+            found.append(run_dir.name)
+    return sorted(found, key=_run_recency_key, reverse=True)
+
+
+def _merge_csv_rows_for_spec(spec: SourceSpec) -> tuple[list[dict[str, str]], dict[str, str], dict[str, Any]]:
+    """Retorna linhas, mapa id→run_id de proveniência e metadados agregados do CSV."""
+    run_ids: list[str] = [spec.run_id]
+    if spec.merge_all_campaign_runs:
+        run_ids = _discover_run_ids_with_csv(spec.csv_name)
+        if spec.run_id not in run_ids:
+            run_ids.insert(0, spec.run_id)
+    merged: dict[str, dict[str, str]] = {}
+    provenance: dict[str, str] = {}
+    per_run_counts: dict[str, int] = {}
+    for run_id in sorted(run_ids, key=_run_recency_key):
+        csv_path = _csv_path(run_id, spec.csv_name)
+        rows, csv_meta = _load_csv(csv_path)
+        if csv_meta.get("error") == "missing":
+            continue
+        per_run_counts[run_id] = len(rows)
+        for row in rows:
+            rid = str(row.get("id", ""))
+            if not rid:
+                continue
+            if rid not in merged:
+                merged[rid] = dict(row)
+                provenance[rid] = run_id
+    csv_meta_agg: dict[str, Any] = {
+        "merge_all_campaign_runs": spec.merge_all_campaign_runs,
+        "run_ids_considered": run_ids,
+        "run_ids_with_csv": sorted(per_run_counts.keys(), key=_run_recency_key, reverse=True),
+        "row_count_per_run": per_run_counts,
+        "row_count_merged_unique": len(merged),
+        "primary_run_id": spec.run_id,
+    }
+    if not merged and spec.run_id:
+        _, primary_meta = _load_csv(_csv_path(spec.run_id, spec.csv_name))
+        csv_meta_agg.update({k: primary_meta.get(k) for k in ("path", "exists", "sha256", "error")})
+    return list(merged.values()), provenance, csv_meta_agg
 
 
 def _csv_path(run_id: str, filename: str) -> Path:
@@ -128,6 +195,7 @@ def _structural_state(
     row_id: str,
     url: str,
     sidecar: dict[str, Any] | None,
+    sidecar_link_method: str | None,
     cvm_by_stable: dict[str, dict[str, Any]],
     cvm_by_record_id: dict[str, dict[str, Any]],
 ) -> str:
@@ -139,6 +207,10 @@ def _structural_state(
             by_stable=cvm_by_stable,
         )
         return structural_status_from_revalidation(doc)
+    if sidecar and sidecar_link_method and not sidecar_link_method.startswith("unlinked"):
+        if sidecar_link_method.endswith("conflict") or "mismatch" in sidecar_link_method:
+            return f"sidecar_link_{sidecar_link_method}"
+        return structural_status_from_sidecar(sidecar)
     extraction = (sidecar or {}).get("extraction") or {}
     if isinstance(extraction, dict):
         st = str(extraction.get("status") or extraction.get("extraction_status") or "")
@@ -163,21 +235,28 @@ def _build_record(
     *,
     spec: SourceSpec,
     row: dict[str, str],
-    sidecar_index: dict[str, dict[str, Any]],
+    row_run_id: str,
+    sidecar_index: dict[str, list[dict[str, Any]]],
     cvm_by_stable: dict[str, dict[str, Any]],
     cvm_by_record_id: dict[str, dict[str, Any]],
     exame_audit: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     body = (row.get("noticia") or "").strip()
-    text_hash = hashlib.sha256(body.encode("utf-8")).hexdigest() if body else ""
+    text_hash = text_sha256_from_body(body) if body else ""
     rid = str(row.get("id", ""))
-    sidecar = sidecar_index.get(rid)
+    sidecar, sidecar_method = link_csv_row_to_sidecar(
+        record_id=rid,
+        run_id=row_run_id,
+        sidecar_index=sidecar_index,
+        body_text_sha256=text_hash or None,
+    )
     url = (row.get("url") or "").strip()
     structural = _structural_state(
         source=spec.key,
         row_id=rid,
         url=url,
         sidecar=sidecar,
+        sidecar_link_method=sidecar_method,
         cvm_by_stable=cvm_by_stable,
         cvm_by_record_id=cvm_by_record_id,
     )
@@ -187,7 +266,7 @@ def _build_record(
         "source": spec.key,
         "url": url,
         "canonical_url": normalize_url(url) if url else "",
-        "run_id": spec.run_id,
+        "run_id": row_run_id,
         "csv_data": (row.get("data") or "")[:10],
         "titulo": (row.get("titulo") or "")[:200],
         "text_sha256": text_hash,
@@ -208,6 +287,7 @@ def _build_record(
         "independence_note": spec.independence_note,
         "family_id": None,
         "sidecar_linked": sidecar is not None,
+        "sidecar_link_method": sidecar_method,
         "editorial_risks": editorial.get("risks") or {},
     }
 
@@ -257,29 +337,45 @@ def build_inventory(
     acceptance: list[dict[str, Any]] = []
 
     for spec in specs:
-        csv_path = _csv_path(spec.run_id, spec.csv_name)
-        rows, csv_meta = _load_csv(csv_path)
-        sidecar_path = _sidecar_path(spec.run_id, spec.sidecar_site_key)
-        sidecar_index = _load_sidecar_index(sidecar_path)
+        rows, row_provenance, csv_meta = _merge_csv_rows_for_spec(spec)
+        run_ids_for_sidecar: set[str] = set(row_provenance.values()) or {spec.run_id}
+        if spec.merge_all_campaign_runs:
+            run_ids_for_sidecar |= set(_discover_run_ids_with_csv(spec.csv_name))
+        sidecar_index = load_site_sidecar_index(
+            campaign_id=_CAMPAIGN,
+            site_key=spec.sidecar_site_key,
+            run_ids=run_ids_for_sidecar,
+        )
+        sidecar_paths = [
+            _sidecar_path(rid, spec.sidecar_site_key)
+            for rid in sorted(run_ids_for_sidecar, key=_run_recency_key, reverse=True)
+        ]
+        sidecar_exists = sum(1 for p in sidecar_paths if p.is_file())
+        sidecar_indexed = sum(len(v) for v in sidecar_index.values())
         input_reports.append(
             {
                 "source": spec.key,
                 "run_id": spec.run_id,
                 "csv": csv_meta,
                 "sidecar": {
-                    "path": sidecar_path.relative_to(PROJECT_ROOT).as_posix(),
-                    "exists": sidecar_path.is_file(),
-                    "records_indexed": len(sidecar_index),
+                    "paths_sample": [p.relative_to(PROJECT_ROOT).as_posix() for p in sidecar_paths[:5]],
+                    "files_present": sidecar_exists,
+                    "records_indexed": sidecar_indexed,
+                    "run_ids_indexed": sorted(run_ids_for_sidecar),
                 },
             }
         )
-        if csv_meta.get("error") == "missing":
+        if not rows and csv_meta.get("error") == "missing":
+            continue
+        if not rows:
             continue
         bucket = development if spec.benchmark_set == "development" else acceptance
         for row in rows:
+            rid = str(row.get("id", ""))
             rec = _build_record(
                 spec=spec,
                 row=row,
+                row_run_id=row_provenance.get(rid, spec.run_id),
                 sidecar_index=sidecar_index,
                 cvm_by_stable=cvm_by_stable,
                 cvm_by_record_id=cvm_by_record_id,

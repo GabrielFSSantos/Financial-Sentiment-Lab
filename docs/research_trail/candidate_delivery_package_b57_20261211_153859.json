@@ -1,0 +1,119 @@
+{
+  "schema_version": "candidate_delivery_package_v2",
+  "wave": "B57",
+  "stamp": "20261211_153859",
+  "generated_at": "2026-12-11T15:37:01.333022-03:00",
+  "predecessor_package": "docs/research_trail/candidate_delivery_package_b56_20261211_143859.json",
+  "campaign_id": "sabesp_expansao_2026",
+  "collection_round": "full_recollection_b11",
+  "temporal_cut": "observed_until=2026-12-11; candidate_ledger_cut=2026-12-07",
+  "planned_end": "2026-12-31",
+  "promote_automatically": false,
+  "official_promotion": false,
+  "candidate_distinct_ids": 5772,
+  "technical_readiness": "READY_WITH_EXPLICIT_LIMITATIONS",
+  "limitations": [
+    "Matriz sucessora pós-backlog — não substitui histórico B39",
+    "202 itens pertinence_review: adjudicação humana pendente",
+    "P6: integrity ok ≠ aceite científico approved por fonte",
+    "OCR host pode permanecer bloqueado sem poppler/tesseract no PATH"
+  ],
+  "artifact_index": {
+    "benchmark_inventory_b57": "docs/research_trail/benchmark_inventory_individual_b57_20261211_153859.json",
+    "p6_benchmark_inventory": "docs/research_trail/p6_benchmark_inventory_b57_20261211_153859.json",
+    "coverage_matrix": "docs/research_trail/global_coverage_matrix_b57_recoleta_20261211_153859.json",
+    "post_2026_resume_runbook": "docs/research_trail/post_2026_resume_runbook_b57_20261211_153859.json",
+    "predecessor_package": "docs/research_trail/candidate_delivery_package_b56_20261211_143859.json"
+  },
+  "missing_artifacts_at_build": [],
+  "package_integrity_ok": true,
+  "package_semantic_validation": {
+    "wave": "B57",
+    "stamp": "20261211_153859",
+    "technical_semantics_ok": true,
+    "scientific_semantics_ok": false,
+    "checks": [
+      {
+        "id": "wave_label",
+        "ok": true
+      },
+      {
+        "id": "p6_schema",
+        "ok": true
+      },
+      {
+        "id": "integrity_gate",
+        "ok": true
+      },
+      {
+        "id": "sources_contract_14",
+        "ok": true
+      },
+      {
+        "id": "compliance_schema",
+        "ok": true
+      },
+      {
+        "id": "scientific_approved",
+        "ok": false,
+        "scientific_only": true
+      },
+      {
+        "id": "temporal_observed_until_not_future",
+        "ok": true
+      },
+      {
+        "id": "predecessor_package_exists",
+        "ok": true,
+        "path": "docs/research_trail/candidate_delivery_package_b56_20261211_143859.json"
+      },
+      {
+        "id": "resume_runbook_matches_artifact_index",
+        "ok": true,
+        "expected": "docs/research_trail/post_2026_resume_runbook_b57_20261211_153859.json",
+        "actual": "docs/research_trail/post_2026_resume_runbook_b57_20261211_153859.json"
+      },
+      {
+        "id": "artifact_exists_benchmark_inventory_b57",
+        "ok": true
+      },
+      {
+        "id": "artifact_exists_p6_benchmark_inventory",
+        "ok": true
+      },
+      {
+        "id": "artifact_exists_coverage_matrix",
+        "ok": true
+      },
+      {
+        "id": "artifact_exists_post_2026_resume_runbook",
+        "ok": true
+      },
+      {
+        "id": "artifact_exists_resume_runbook_field",
+        "ok": true
+      }
+    ]
+  },
+  "package_semantics_ok": true,
+  "exec_plan_delivery": {
+    "checks": {
+      "corpus_integrity": true,
+      "technical_readiness_explicit_limitations": true,
+      "g4_official_promotion_no_go": true,
+      "promote_automatically_false": true,
+      "fourteen_source_contracts": true,
+      "benchmark_manifest_integrity": true
+    },
+    "original_plan_delivery_threshold_met": true,
+    "delivery_scope": "technical_infrastructure_and_partial_candidate_pre_2026_12_31",
+    "full_plan_implementation_met": false,
+    "rationale": "Limiar §19 para infraestrutura e pacote candidato auditável antes do fechamento civil de 2026; não implica P6 científico completo, pertinência humana, nem censo de cobertura."
+  },
+  "resume_runbook": "docs/research_trail/post_2026_resume_runbook_b57_20261211_153859.json",
+  "predecessor_stamp": "20261211_143859",
+  "authorized_effective_until": "2026-12-31",
+  "coverage_observed_until": "2026-12-11",
+  "candidate_temporal_cut": "2026-12-07",
+  "execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json"
+}

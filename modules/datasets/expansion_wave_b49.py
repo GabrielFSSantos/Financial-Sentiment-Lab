@@ -11,7 +11,11 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from modules.datasets.exec_plan_evidence import ExecPlanEvidence, load_exec_plan_evidence
+from modules.datasets.exec_plan_evidence import (
+    ExecPlanEvidence,
+    load_exec_plan_evidence,
+    resolve_trail_relpath,
+)
 from modules.datasets.expansion_wave_b48 import (
     _DECISION_LABELS,
     _DIRECTED_COVERAGE_STATES,
@@ -46,15 +50,28 @@ def verify_source_contracts_b49(ev: ExecPlanEvidence | None = None) -> dict[str,
     return payload
 
 
+def _reload_inventory_on_ev(
+    ev: ExecPlanEvidence,
+    inventory_relpath: str,
+) -> None:
+    path = resolve_trail_relpath(inventory_relpath)
+    if not path.is_file():
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict):
+        ev.benchmark_inventory = payload
+
+
 def build_p6_benchmark_inventory_b49(
     ev: ExecPlanEvidence | None = None,
     *,
     inventory_relpath: str | None = None,
 ) -> dict[str, Any]:
-    ev = ev or load_exec_plan_evidence(
-        benchmark_inventory_relpath=inventory_relpath
-        or "benchmark_inventory_individual_20261210.json"
-    )
+    inv_rel = inventory_relpath or "benchmark_inventory_individual_20261210.json"
+    if ev is None:
+        ev = load_exec_plan_evidence(benchmark_inventory_relpath=inv_rel)
+    elif inventory_relpath:
+        _reload_inventory_on_ev(ev, inventory_relpath)
     p6 = build_p6_benchmark_inventory_b48(ev)
     manifest = ev.acceptance_manifest or {}
     inv = ev.benchmark_inventory or {}

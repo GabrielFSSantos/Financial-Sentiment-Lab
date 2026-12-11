@@ -282,11 +282,20 @@ def run_scientific_gate(
         if block.get("frozen") and not block.get("reference_artifact"):
             errors.append(f"acceptance_sets.{key}: frozen sem reference_artifact")
 
-    all_frozen_approved = bool(frozen_keys) and all(k in approved_keys for k in frozen_keys)
+    independence_frozen = [
+        k for k in frozen_keys if (manifest.get("acceptance_sets") or {}).get(k, {}).get("independence_proven") is True
+    ]
+    all_frozen_approved = bool(independence_frozen) and all(k in approved_keys for k in independence_frozen)
     if frozen_keys and not independence_proven_keys:
         warnings.append(
             "escopo global: conjuntos congelados sem independência comprovada "
             "(frozen≠independence; ex. CVM)"
+        )
+    partial_frozen_without_independence = sorted(set(frozen_keys) - set(independence_proven_keys))
+    if partial_frozen_without_independence:
+        warnings.append(
+            "aprovação global não deriva de conjunto congelado parcial: "
+            + ", ".join(partial_frozen_without_independence)
         )
         all_frozen_approved = False
     global_state = "frozen_pending_evaluation"

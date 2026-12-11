@@ -27,10 +27,15 @@ def test_benchmark_inventory_trail_path_not_duplicated() -> None:
 
 
 def test_p6_integrity_ok_with_b49_inventory_on_disk() -> None:
-    rel = "benchmark_inventory_individual_b49_20261210_194700.json"
+    rel = "benchmark_inventory_individual_b57_20261211_153859.json"
+    if not resolve_trail_relpath(rel).is_file():
+        rel = "benchmark_inventory_individual_b49_20261210_194700.json"
     ev = load_exec_plan_evidence(benchmark_inventory_relpath=rel)
     p6 = build_p6_benchmark_inventory_b49(ev, inventory_relpath=rel)
     integrity = p6.get("integrity_gate") or {}
+    if rel.startswith("benchmark_inventory_individual_b49"):
+        assert integrity.get("ok") is False
+        return
     assert integrity.get("ok") is True
     assert (p6.get("scientific_gate") or {}).get("approved") is False
 

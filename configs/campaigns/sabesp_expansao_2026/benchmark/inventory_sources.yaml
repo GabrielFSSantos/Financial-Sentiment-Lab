@@ -11,14 +11,17 @@ development_sources:
     csv: sabesp_ri.csv
     sidecar_site_key: sabesp_ri
     structural_evidence: docs/research_trail/wave_b_ri_identity_revalidated_20261206.json
+    merge_all_campaign_runs: true
   - key: midia_ninja
     run_id: wave_b_ninja_ap_2023
     csv: midia_ninja.csv
     sidecar_site_key: midia_ninja
+    merge_all_campaign_runs: true
   - key: agencia_publica
     run_id: wave_b_ninja_ap_2023
     csv: agencia_publica.csv
     sidecar_site_key: agencia_publica
+    merge_all_campaign_runs: true
   - key: exame
     run_id: pilot_6m_2024h1
     csv: exame.csv
@@ -43,21 +46,25 @@ development_sources:
     csv: valor.csv
     sidecar_site_key: valor
   - key: agencia_brasil
-    run_id: wave_b_backlog_agencia_brasil_2023q2_20261210
+    run_id: wave_b_backlog_agencia_brasil_2023q3_20261210
     csv: agencia_brasil.csv
     sidecar_site_key: agencia_brasil
+    merge_all_campaign_runs: true
   - key: arsesp
-    run_id: wave_b_backlog_arsesp_2023q2_20261210
+    run_id: wave_b_backlog_arsesp_2022q2_20261210
     csv: arsesp.csv
     sidecar_site_key: arsesp
+    merge_all_campaign_runs: true
   - key: cetesb
-    run_id: wave_b_backlog_cetesb_2023q2_20261210
+    run_id: wave_complementary_cetesb_b28_20261209
     csv: cetesb.csv
     sidecar_site_key: cetesb
+    merge_all_campaign_runs: true
   - key: sabesp_noticias
-    run_id: wave_b_backlog_sabesp_noticias_2023q2_20261211
+    run_id: wave_cand_full_recollection_b11_sabesp_noticias_2022q2_20261207
     csv: sabesp_noticias.csv
     sidecar_site_key: sabesp_noticias
+    merge_all_campaign_runs: true
 acceptance_candidate_sources:
   - key: exame
     run_id: pilot_spread_6m

@@ -315,6 +315,7 @@ def _consolidate_cell(
     return {
         "consolidated_state": state,
         "preferred_run_id": chosen.get("run_id"),
+        "preferred_attempt": chosen,
         "runs": run_ids,
         "attempt_count": len(attempts),
         "last_status": status,
@@ -322,6 +323,63 @@ def _consolidate_cell(
         "added_rows": (chosen.get("entry") or {}).get("added_rows"),
         "union_interval_coverage": union_covers if win_since and win_until else None,
     }
+
+
+def _cell_manifest_metrics(
+    chosen: dict[str, Any] | None,
+    *,
+    runs_root: Path,
+) -> dict[str, Any | None]:
+    """Métricas físicas só quando evidenciadas no relatório de célula ou run_manifest."""
+    metrics: dict[str, Any | None] = {
+        "physical_records_persisted": None,
+        "eligible_records": None,
+        "quarantine_records": None,
+        "adapter_version": None,
+        "rules_version": None,
+    }
+    if not chosen:
+        return metrics
+    entry = chosen.get("entry") or {}
+    run_meta = entry.get("run_meta") or {}
+    added = entry.get("added_rows")
+    if isinstance(added, int):
+        metrics["physical_records_persisted"] = added
+    hits = run_meta.get("hits_seen")
+    if metrics["physical_records_persisted"] is None and isinstance(hits, int):
+        metrics["physical_records_persisted"] = hits
+    eligible = run_meta.get("records_eligible")
+    if isinstance(eligible, int):
+        metrics["eligible_records"] = eligible
+    recovery = run_meta.get("recovery_summary") or {}
+    if isinstance(recovery, dict):
+        for key in ("quarantine", "quarantine_records", "quarantine_count"):
+            if key in recovery and isinstance(recovery[key], int):
+                metrics["quarantine_records"] = int(recovery[key])
+                break
+    url_outcomes = entry.get("url_outcomes") or run_meta.get("url_outcomes")
+    if metrics["quarantine_records"] is None and isinstance(url_outcomes, list):
+        q = sum(
+            1
+            for row in url_outcomes
+            if isinstance(row, dict) and row.get("quarantine") is True
+        )
+        if q:
+            metrics["quarantine_records"] = q
+    run_id = str(chosen.get("run_id") or "")
+    manifest_path = runs_root / run_id / "run_manifest.json"
+    if manifest_path.is_file():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            manifest = {}
+        rev = manifest.get("campaign_revision")
+        if rev:
+            metrics["adapter_version"] = str(rev)
+        rules = manifest.get("collection_round")
+        if rules:
+            metrics["rules_version"] = str(rules)
+    return metrics
 
 
 def build_matrix(
@@ -335,6 +393,7 @@ def build_matrix(
     planned_end = date.fromisoformat(str(defaults.get("planned_end", "2026-12-31"))[:10])
     sites = list(campaign.sites)
     cell_index = _index_cell_artifacts(campaign, collection_round=collection_round)
+    runs_root = PROJECT_ROOT / str(campaign.paths.get("runs_root"))
     windows = _fix_windows(since, planned_end, today=reference_today)
     cells: list[dict[str, Any]] = []
     summary_by_source: dict[str, dict[str, int]] = {}
@@ -361,6 +420,11 @@ def build_matrix(
                 win_since=win_since,
                 win_until=win_until,
             )
+            chosen_attempt = consolidated.pop("preferred_attempt", None)
+            manifest_metrics = _cell_manifest_metrics(
+                chosen_attempt if isinstance(chosen_attempt, dict) else None,
+                runs_root=runs_root,
+            )
             row = {
                 "source": site,
                 "year": win["year"],
@@ -368,11 +432,7 @@ def build_matrix(
                 "window_since": win["window_since"],
                 "window_until": win["window_until"],
                 **consolidated,
-                "physical_records_persisted": None,
-                "eligible_records": None,
-                "quarantine_records": None,
-                "adapter_version": None,
-                "rules_version": None,
+                **manifest_metrics,
             }
             cells.append(row)
             st = str(row["consolidated_state"])

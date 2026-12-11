@@ -18,6 +18,7 @@ from modules.datasets.exec_plan_compliance import (
     compliance_matrix_markdown,
 )
 from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
+from modules.datasets.expansion_wave_b49 import _reload_inventory_on_ev
 from modules.datasets.expansion_wave_b51 import (
     _predecessor_package_wave,
     build_candidate_delivery_package_b51,
@@ -101,6 +102,8 @@ def _wave_tag(wave: str) -> str:
 
 def _default_predecessor(wave: str) -> str:
     w = wave.upper()
+    if w == "B57":
+        return "20261211_143859"
     if w == "B56":
         return "20261211_031519"
     if w == "B55":
@@ -242,6 +245,7 @@ def main() -> int:
         benchmark_inventory_relpath=inv_rel,
         coverage_matrix_relpath=cov_rel,
     )
+    _reload_inventory_on_ev(ev, inv_rel)
 
     ocr_report = build_pdf_runtime_validation(wave=wave, stamp=stamp)
     recovery_diag = build_recovery_diagnostics(

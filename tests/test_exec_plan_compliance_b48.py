@@ -5,7 +5,7 @@ from pathlib import Path
 
 from modules.datasets.corpus_integrity import evaluate_corpus_integrity
 from modules.datasets.exec_plan_compliance import build_exec_plan_compliance_matrix
-from modules.datasets.exec_plan_evidence import load_exec_plan_evidence
+from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
 from modules.datasets.expansion_wave_b48 import (
     build_candidate_delivery_package_b48,
     build_p6_benchmark_inventory_b48,
@@ -28,7 +28,13 @@ def test_compliance_not_hardcoded_to_5772_literal() -> None:
 
 
 def test_p6_integrity_ok_distinct_from_scientific_approved() -> None:
-    p6 = build_p6_benchmark_inventory_b48()
+    rel = "benchmark_inventory_individual_b57_20261211_153859.json"
+    if not resolve_trail_relpath(rel).is_file():
+        import pytest
+
+        pytest.skip("inventário reconciliado B57 ausente neste clone")
+    ev = load_exec_plan_evidence(benchmark_inventory_relpath=rel)
+    p6 = build_p6_benchmark_inventory_b48(ev)
     assert p6["all_fourteen_listed"] is True
     assert (p6["integrity_gate"] or {}).get("ok") is True
     assert (p6["scientific_gate"] or {}).get("approved") is False

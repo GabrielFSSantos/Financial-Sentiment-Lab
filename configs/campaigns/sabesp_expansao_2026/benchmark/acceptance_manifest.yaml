@@ -22,18 +22,18 @@ development_sets:
   sabesp_ri:
     status: frozen_dev_partial
     n_target: 30
-    n_available: 6
+    n_available: 215
     run_id: wave_b_ri_identity_revalidated_20261206
     evidence: docs/research_trail/wave_b_ri_identity_revalidated_20261206.json
   midia_ninja:
     status: frozen_dev_partial
     n_target: 30
-    n_available: 15
+    n_available: 29
     run_id: wave_b_ninja_ap_2023
   agencia_publica:
     status: frozen_dev_partial
     n_target: 30
-    n_available: 4
+    n_available: 20
     run_id: wave_b_ninja_ap_2023
   exame:
     status: frozen_dev_partial
@@ -44,8 +44,21 @@ development_sets:
   agencia_brasil:
     status: partial
     n_target: 30
+    n_available: 13
+    note: união auditável de runs wave_b/complementary sob sabesp_expansao_2026
+  arsesp:
+    status: partial
+    n_target: 30
+    n_available: 6
+  cetesb:
+    status: partial
+    n_target: 30
     n_available: 0
-    note: CSV piloto vazio — sentinela única no manifesto anterior
+    note: runs existentes sem linhas elegíveis persistidas até B.57
+  sabesp_noticias:
+    status: partial
+    n_target: 30
+    n_available: 13
 acceptance_sets:
   cvm_ipe:
     status: frozen_pending_evaluation

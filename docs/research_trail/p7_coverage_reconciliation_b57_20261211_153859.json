@@ -1,0 +1,3082 @@
+{
+  "schema_version": "p7_coverage_reconciliation_v1",
+  "wave": "B57",
+  "generated_at": "2026-12-11T15:36:18.636391-03:00",
+  "collection_round": "full_recollection_b11",
+  "temporal_cut": "2026-12-11",
+  "coverage_matrix_path": "docs/research_trail/global_coverage_matrix_b57_recoleta_20261211_153859.json",
+  "cells_materialized": 784,
+  "nominal_cells": 784,
+  "cells_match_nominal": true,
+  "consolidated_state_counts": {
+    "discovery_incomplete": 224,
+    "complete_for_defined_routes": 273,
+    "partial_window_coverage": 6,
+    "candidates_none_eligible": 3,
+    "no_candidates_found": 134,
+    "discovery_failed": 8,
+    "partial_limit_reached": 11,
+    "not_executed": 45,
+    "recovery_incomplete": 80
+  },
+  "by_source_state_counts": {
+    "g1_economia": {
+      "discovery_incomplete": 56
+    },
+    "infomoney": {
+      "complete_for_defined_routes": 55,
+      "partial_window_coverage": 1
+    },
+    "money_times": {
+      "complete_for_defined_routes": 55,
+      "partial_window_coverage": 1
+    },
+    "valor": {
+      "discovery_incomplete": 54,
+      "candidates_none_eligible": 2
+    },
+    "exame": {
+      "complete_for_defined_routes": 55,
+      "partial_window_coverage": 1
+    },
+    "agencia_brasil": {
+      "no_candidates_found": 46,
+      "discovery_failed": 8,
+      "discovery_incomplete": 1,
+      "candidates_none_eligible": 1
+    },
+    "midia_ninja": {
+      "no_candidates_found": 42,
+      "complete_for_defined_routes": 14
+    },
+    "agencia_publica": {
+      "complete_for_defined_routes": 12,
+      "no_candidates_found": 43,
+      "partial_window_coverage": 1
+    },
+    "sabesp_noticias": {
+      "partial_limit_reached": 11,
+      "not_executed": 45
+    },
+    "sabesp_ri": {
+      "recovery_incomplete": 4,
+      "complete_for_defined_routes": 48,
+      "no_candidates_found": 3,
+      "partial_window_coverage": 1
+    },
+    "arsesp": {
+      "recovery_incomplete": 55,
+      "discovery_incomplete": 1
+    },
+    "cetesb": {
+      "discovery_incomplete": 56
+    },
+    "mp_sp": {
+      "discovery_incomplete": 56
+    },
+    "cvm_ipe": {
+      "recovery_incomplete": 21,
+      "complete_for_defined_routes": 34,
+      "partial_window_coverage": 1
+    }
+  },
+  "not_executed_count": 45,
+  "not_executed_by_source": {
+    "sabesp_noticias": 45
+  },
+  "not_executed_investigation": "Células not_executed exigem pass-mode not_executed (first_pass em lotes com cell_states_before contendo not_executed). recovery não cobre células nunca tentadas.",
+  "directed_cell_count": 329,
+  "directed_states_included": [
+    "blocked_access",
+    "discovery_failed",
+    "discovery_incomplete",
+    "failed_extraction",
+    "partial_limit_reached",
+    "partial_window_coverage",
+    "recovery_incomplete"
+  ],
+  "directed_cells_sample": [
+    {
+      "source": "agencia_brasil",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2022q4_20261210"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q4_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q4_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_complementary_ab_2023q4_b34_20261209"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2024q1_20261210"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2026q3_20261210"
+    },
+    {
+      "source": "agencia_publica",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_cand_full_recollection_b11_agencia_publica_2026q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q3_20261210"
+    }
+  ],
+  "full_reopen_authorized": false,
+  "resume_policy": "Retomada direcionada pós-corte 2026-12-07; inclui recovery_incomplete e partial_window_coverage onde acionável.",
+  "predecessor_stamp": "20261211_012000",
+  "directed_cells_full": [
+    {
+      "source": "agencia_brasil",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2022q4_20261210"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q1_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q4_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2023q4_20261206"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_complementary_ab_2023q4_b34_20261209"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2024q1_20261210"
+    },
+    {
+      "source": "agencia_brasil",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_failed",
+      "preferred_run_id": "wave_b_backlog_agencia_brasil_2026q3_20261210"
+    },
+    {
+      "source": "agencia_publica",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_cand_full_recollection_b11_agencia_publica_2026q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2022,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2022q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q1_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q2_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2023q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2023,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_arsesp_2023q4_20261207"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2024,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2024q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2025,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2025q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 2,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q1_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q2_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q3_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q4_20261210"
+    },
+    {
+      "source": "arsesp",
+      "year": 2026,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_arsesp_2026q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2022,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2022q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q1_20261206"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q1_20261206"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q1_20261206"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2024,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2024q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2025,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2025q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q1_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q2_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q3_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q4_20261210"
+    },
+    {
+      "source": "cetesb",
+      "year": 2026,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cetesb_2026q4_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2022,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2022q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2022,
+      "month": 9,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2022q3_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q1_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 7,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2023q3_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2023,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2023q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 1,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q1_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q1_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2024,
+      "month": 8,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2024q3_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2025q1_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2025q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 6,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_cvm_ipe_2025q2_20261210"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2025,
+      "month": 12,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2025q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2026,
+      "month": 3,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q1_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2026,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q2_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2026,
+      "month": 10,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207"
+    },
+    {
+      "source": "cvm_ipe",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_cand_full_recollection_b11_cvm_ipe_2026q4_20261207"
+    },
+    {
+      "source": "exame",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_b_backlog_exame_2026q4_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_g1_economia_2022q2_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_g1_economia_2022q2_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2022,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2022q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_g1_economia_2023q3_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_g1_economia_2023q3_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_g1_economia_2023q3_20261210"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2023q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2024,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2024q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2025,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2025q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q1_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q2_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q3_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q4_20261207"
+    },
+    {
+      "source": "g1_economia",
+      "year": 2026,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_g1_economia_2026q4_20261207"
+    },
+    {
+      "source": "infomoney",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_b_backlog_infomoney_2026q4_20261210"
+    },
+    {
+      "source": "money_times",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_b_backlog_money_times_2026q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2022,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2022q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q1_20261206"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q1_20261206"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q1_20261206"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q2_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2023q4_20261206_succ_b14_20261211"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2024,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2024q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2025,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2025q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q1_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q2_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q3_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q4_20261210"
+    },
+    {
+      "source": "mp_sp",
+      "year": 2026,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_mp_sp_2026q4_20261210"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 5,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q2_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 6,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q2_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 7,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q3_20261207_succ_b14_20261208_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 8,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q3_20261207_succ_b14_20261208_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 9,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q3_20261207_succ_b14_20261208_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 10,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q4_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 11,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q4_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2022,
+      "month": 12,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2022q4_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 1,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2023q1_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 2,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2023q1_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 3,
+      "state": "partial_limit_reached",
+      "preferred_run_id": "wave_cand_full_recollection_b11_sabesp_noticias_2023q1_20261207_succ_b14_20261208"
+    },
+    {
+      "source": "sabesp_ri",
+      "year": 2022,
+      "month": 5,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_sabesp_ri_2022q2_20261210"
+    },
+    {
+      "source": "sabesp_ri",
+      "year": 2024,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_sabesp_ri_2024q2_20261210"
+    },
+    {
+      "source": "sabesp_ri",
+      "year": 2024,
+      "month": 11,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_sabesp_ri_2024q4_20261210"
+    },
+    {
+      "source": "sabesp_ri",
+      "year": 2026,
+      "month": 4,
+      "state": "recovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_sabesp_ri_2026q2_20261210"
+    },
+    {
+      "source": "sabesp_ri",
+      "year": 2026,
+      "month": 12,
+      "state": "partial_window_coverage",
+      "preferred_run_id": "wave_b_backlog_sabesp_ri_2026q4_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_valor_2022q2_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_valor_2022q2_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2022,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2022q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_valor_2023q3_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_valor_2023q3_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_b_backlog_valor_2023q3_20261210"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2023,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2023q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2024,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2024q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2025,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2025q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 1,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 2,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 3,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q1_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 4,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 5,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 6,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q2_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 7,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 8,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 9,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q3_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 10,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 11,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q4_20261207"
+    },
+    {
+      "source": "valor",
+      "year": 2026,
+      "month": 12,
+      "state": "discovery_incomplete",
+      "preferred_run_id": "wave_cand_full_recollection_b11_valor_2026q4_20261207"
+    }
+  ],
+  "not_executed_cells_full": [
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 4,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 5,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 6,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 7,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 8,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 9,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 10,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 11,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2023,
+      "month": 12,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 1,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 2,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 3,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 4,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 5,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 6,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 7,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 8,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 9,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 10,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 11,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2024,
+      "month": 12,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 1,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 2,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 3,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 4,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 5,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 6,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 7,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 8,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 9,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 10,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 11,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2025,
+      "month": 12,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 1,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 2,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 3,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 4,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 5,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 6,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 7,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 8,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 9,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 10,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 11,
+      "state": "not_executed",
+      "preferred_run_id": null
+    },
+    {
+      "source": "sabesp_noticias",
+      "year": 2026,
+      "month": 12,
+      "state": "not_executed",
+      "preferred_run_id": null
+    }
+  ],
+  "backlog_pass_mode_for_not_executed": "not_executed",
+  "coverage_matrix_mode": "successor_collection_round_filtered",
+  "planned_end": "2026-12-31",
+  "effective_until": "2026-12-31",
+  "observed_until": "2026-12-11",
+  "candidate_temporal_cut": "2026-12-07",
+  "execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json"
+}

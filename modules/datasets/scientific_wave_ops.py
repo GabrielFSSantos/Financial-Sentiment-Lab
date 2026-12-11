@@ -52,7 +52,12 @@ def materialize_benchmark_inventory(
     """Retorna relpath **somente** sob docs/research_trail (contrato load_exec_plan_evidence)."""
     rel = benchmark_inventory_trail_name(wave_tag=wave_tag, stamp=stamp)
     out = resolve_trail_relpath(rel)
-    if out.is_file():
+    force_rebuild = os.environ.get("BENCHMARK_INVENTORY_FORCE_REBUILD", "").strip() in {
+        "1",
+        "true",
+        "yes",
+    }
+    if out.is_file() and not force_rebuild:
         return rel
     if dry_run:
 
@@ -275,6 +280,7 @@ def run_backlog_ops(
     env = {
         **os.environ,
         "PYTHONPATH": str(PROJECT_ROOT),
+        "PYTHONDONTWRITEBYTECODE": "1",
         "COLLECTION_EXECUTION_MANIFEST": str(man_path),
     }
     ck_path = Path(checkpoint_path) if checkpoint_path else None
