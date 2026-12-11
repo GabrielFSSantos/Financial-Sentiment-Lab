@@ -334,8 +334,12 @@ def run_backlog_ops(
                 try:
                     payload = json.loads(proc.stdout or "{}")
                     started = int(payload.get("started") or 0)
-                except json.JSONDecodeError:
-                    started = 0
+                except json.JSONDecodeError as exc:
+                    result["ok"] = False
+                    result["error"] = f"backlog_run_invalid_json:{exc}"
+                    result["stdout_parse_failed"] = (proc.stdout or "")[:800]
+                    _flush_checkpoint(result, ck_path)
+                    return result
                 total_started += started
                 if started == 0:
                     break

@@ -98,7 +98,10 @@ def _wave_tag(wave: str) -> str:
 
 
 def _default_predecessor(wave: str) -> str:
-    if wave.upper() == "B52":
+    w = wave.upper()
+    if w == "B53":
+        return "20261210_233000"
+    if w == "B52":
         return _B51_PARTIAL_STAMP
     return _B50_STAMP
 
@@ -227,7 +230,7 @@ def main() -> int:
     recovery_diag = build_recovery_diagnostics(
         queue_path=QUEUE_B39,
         pdf_runtime_validation=ocr_report,
-        attempt_recovery=not args.dry_run,
+        attempt_recovery=not args.dry_run and not args.only_consolidate,
         wave=wave,
     )
     recovery_exec = build_recovery_execution(recovery_diag, wave=wave)

@@ -5,6 +5,10 @@
 set -uo pipefail
 IFS=$'\n\t'
 
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-/tmp/fsl-audit-pyc}"
+mkdir -p "${PYTHONPYCACHEPREFIX}" 2>/dev/null || true
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd -P)"
 
@@ -236,10 +240,10 @@ fi
 
 if [[ ! -d tests ]]; then
     fail "Diretório tests/ ausente"
-elif [[ -x "${VENV_DIR}/bin/pytest" ]]; then
-    run_check "pytest (sem rede)" "${VENV_DIR}/bin/pytest" tests -m "${PYTEST_MARKEXPR}"
 elif [[ -x "${VENV_DIR}/bin/python" ]]; then
-    run_check "pytest (sem rede)" "${VENV_DIR}/bin/python" -m pytest tests -m "${PYTEST_MARKEXPR}"
+    run_check "pytest (sem rede)" "${VENV_DIR}/bin/python" -B -m pytest tests -m "${PYTEST_MARKEXPR}"
+elif [[ -x "${VENV_DIR}/bin/pytest" ]]; then
+    run_check "pytest (sem rede)" env PYTHONDONTWRITEBYTECODE=1 "${VENV_DIR}/bin/python" -B -m pytest tests -m "${PYTEST_MARKEXPR}"
 elif command -v pytest >/dev/null 2>&1; then
     run_check "pytest (sem rede)" pytest tests -m "${PYTEST_MARKEXPR}"
 else

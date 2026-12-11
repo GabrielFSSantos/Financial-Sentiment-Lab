@@ -18,6 +18,7 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     atomic_save_backlog,
     balance_jobs_across_sources,
     clip_window_to_campaign,
+    generate_jobs,
     infer_systematic_zero_row_suspensions,
     job_pass_kind,
     merge_generate_jobs,
@@ -28,6 +29,7 @@ from modules.scrapers.scripts.historical_collection_backlog import (
     resume_source,
     assert_source_policy_readable,
     _recover_running_job_state,
+    _backfill_backlog_identity,
 )
 
 
@@ -69,6 +71,72 @@ def test_atomic_save_and_corrupt(tmp_path: Path) -> None:
         atomic_save_backlog(path, {"jobs": "bad"}, backup=False)
 
 
+def test_generate_jobs_propagate_collection_round(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.build_matrix",
+        lambda **kwargs: {
+            "cells": [
+                {
+                    "source": "mp_sp",
+                    "year": 2023,
+                    "month": 1,
+                    "consolidated_state": "discovery_incomplete",
+                    "future_period": False,
+                }
+            ],
+            "matrix_cells_content_sha256": "deadbeef",
+        },
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.load_execution_manifest",
+        lambda *a, **k: {
+            "collection_round": "full_recollection_b11",
+            "campaign_revision": "b50_test",
+        },
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog.resolve_execution_manifest_path",
+        lambda *a, **k: Path("/tmp/fake_manifest.json"),
+    )
+    monkeypatch.setattr(
+        "modules.scrapers.scripts.historical_collection_backlog._execution_identity",
+        lambda *a, **k: {
+            "collection_round": "full_recollection_b11",
+            "campaign_revision": "b50_test",
+            "execution_manifest": "configs/fake.json",
+            "execution_manifest_sha256": "abc123",
+            "effective_until": "2026-12-31",
+        },
+    )
+    payload = generate_jobs(
+        year=2023,
+        quarters=[1],
+        sources={"mp_sp"},
+        priority_quarters=["2023-Q1"],
+        collection_round="full_recollection_b11",
+    )
+    assert payload["collection_round"] == "full_recollection_b11"
+    job = payload["jobs"][0]
+    assert job["collection_round"] == "full_recollection_b11"
+    assert job["execution_manifest_sha256"] == "abc123"
+
+
+def test_backfill_legacy_jobs_without_collection_round() -> None:
+    data = {
+        "schema_version": "historical_collection_backlog_v2",
+        "collection_round": "full_recollection_b11",
+        "campaign_revision": "b50_test",
+        "execution_manifest": "configs/fake.json",
+        "execution_manifest_sha256": "sha",
+        "effective_until": "2026-12-31",
+        "jobs": [{"job_id": "mp_sp::2023-Q1", "source": "mp_sp"}],
+    }
+    _backfill_backlog_identity(data)
+    job = data["jobs"][0]
+    assert job["collection_round"] == "full_recollection_b11"
+    assert job["execution_manifest_sha256"] == "sha"
+
+
 def test_merge_preserves_completed_job() -> None:
     existing = {
         "jobs": [
@@ -85,6 +153,7 @@ def test_merge_preserves_completed_job() -> None:
         ]
     }
     new = {
+        "collection_round": "full_recollection_b11",
         "jobs": [
             {
                 "job_id": "infomoney::2023-Q2",
@@ -94,6 +163,7 @@ def test_merge_preserves_completed_job() -> None:
                 "until": "2023-06-30",
                 "run_id": "wave_new",
                 "priority": 0,
+                "collection_round": "full_recollection_b11",
             },
             {
                 "job_id": "exame::2023-Q2",
@@ -103,8 +173,9 @@ def test_merge_preserves_completed_job() -> None:
                 "until": "2023-06-30",
                 "run_id": "wave_exame",
                 "priority": 0,
+                "collection_round": "full_recollection_b11",
             },
-        ]
+        ],
     }
     merged = merge_generate_jobs(existing, new)
     by_id = {j["job_id"]: j for j in merged["jobs"]}

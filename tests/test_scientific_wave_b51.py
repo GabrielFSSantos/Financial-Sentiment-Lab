@@ -183,6 +183,46 @@ def test_run_backlog_ops_invalid_manifest_is_error(monkeypatch, tmp_path: Path) 
     assert "execution_manifest_missing" in str(result.get("error"))
 
 
+def test_run_backlog_ops_invalid_json_stdout_fails(monkeypatch, tmp_path: Path) -> None:
+    backlog = tmp_path / "historical_collection_backlog.json"
+    backlog.write_text(
+        json.dumps({"schema_version": "historical_collection_backlog_v2", "jobs": []}) + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "modules.datasets.scientific_wave_ops._OPERATIONAL_BACKLOG",
+        backlog,
+    )
+
+    def _bad_run(*args, **kwargs):
+        return __import__("subprocess").CompletedProcess(args[0], 0, "not-json", "")
+
+    monkeypatch.setattr(
+        "modules.datasets.scientific_wave_ops._run_backlog_subprocess",
+        _bad_run,
+    )
+    manifest = PROJECT_ROOT / "docs/research_trail/_pytest_manifest_b53_tmp.json"
+    manifest.write_text(
+        json.dumps({"collection_round": "full_recollection_b11"}) + "\n",
+        encoding="utf-8",
+    )
+    try:
+        result = run_backlog_ops(
+            max_jobs=1,
+            skip_run=False,
+            dry_run=False,
+            skip_reconcile=True,
+            skip_generate=True,
+            manifest_path=str(manifest.relative_to(PROJECT_ROOT)),
+            max_batches=1,
+            pass_modes=["not_executed"],
+        )
+    finally:
+        manifest.unlink(missing_ok=True)
+    assert result.get("ok") is False
+    assert "backlog_run_invalid_json" in str(result.get("error"))
+
+
 def test_dry_run_backlog_ops_ok(tmp_path: Path, monkeypatch) -> None:
     backlog = tmp_path / "historical_collection_backlog.json"
     backlog.write_text(

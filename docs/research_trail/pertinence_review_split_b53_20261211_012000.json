@@ -1,0 +1,29 @@
+{
+  "schema_version": "pertinence_review_split_v2",
+  "wave": "B53",
+  "generated_at": "2026-12-11T01:17:03.588760-03:00",
+  "expected_human_queue": 202,
+  "inventory_pertinence_review_total": 202,
+  "ledger_pertinence_review_id_count": 202,
+  "ledger_id_set_sha256": "61046d48b7084625424cb351c2710f2a631869a1f4db21c8c3f66ecde379dcf2",
+  "private_instrument_artifact": "pertinence_instrument_b46_20261210_153000.jsonl",
+  "private_instrument_store": "local_state/financial-sentiment-lab/pertinence",
+  "private_instrument_id_count": 202,
+  "private_id_set_sha256": "61046d48b7084625424cb351c2710f2a631869a1f4db21c8c3f66ecde379dcf2",
+  "ledger_private_id_sets_equal": true,
+  "technical_preparation": {
+    "instrument_waves": [
+      "B44",
+      "B45",
+      "B46"
+    ],
+    "finbert_as_arbiter": false,
+    "owner": "research"
+  },
+  "human_pending": {
+    "adjudication_required": true,
+    "remaining_action": "Adjudicar 202 IDs com instrumento humano (sem FinBERT)",
+    "gate_blocked_until": "orientador/pesquisador"
+  },
+  "predecessor_stamp": "20261210_233000"
+}

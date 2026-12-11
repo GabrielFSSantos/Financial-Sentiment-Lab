@@ -16,6 +16,24 @@ from modules.scrapers.core.pdf import (
     is_pdf_bytes,
 )
 
+_FIXTURE_DIR = Path(__file__).resolve().parents[2] / "tests/fixtures/pdf"
+_REPO_FIXTURE_NAMES = {
+    "native": "native_b53.pdf",
+    "blank": "blank_b53.pdf",
+    "raster": "raster_b53.pdf",
+}
+
+
+def _repo_fixture_bytes(kind: str) -> bytes | None:
+    name = _REPO_FIXTURE_NAMES.get(kind)
+    if not name:
+        return None
+    path = _FIXTURE_DIR / name
+    if path.is_file():
+        payload = path.read_bytes()
+        return payload if is_pdf_bytes(payload) else None
+    return None
+
 
 def _minimal_pdf_bytes(*, text: str | None = None) -> bytes:
     """Página PDF válida via pypdf — não depende de reportlab."""
@@ -78,11 +96,15 @@ def _reportlab_native_fixture() -> bytes | None:
 
 def _fixture_bytes(kind: str) -> bytes:
     if kind == "native":
-        return _reportlab_native_fixture() or _minimal_pdf_bytes(text="fixture nativo B51")
+        return (
+            _repo_fixture_bytes("native")
+            or _reportlab_native_fixture()
+            or _minimal_pdf_bytes(text="fixture nativo B51")
+        )
     if kind == "blank":
-        return _minimal_pdf_bytes(text=None)
+        return _repo_fixture_bytes("blank") or _minimal_pdf_bytes(text=None)
     if kind == "raster":
-        return _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
+        return _repo_fixture_bytes("raster") or _raster_pdf_fixture() or _minimal_pdf_bytes(text=None)
     if kind == "mixed":
         return _mixed_pdf_fixture()
     raise ValueError(f"fixture desconhecido: {kind}")

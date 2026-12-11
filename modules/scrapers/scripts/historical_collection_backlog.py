@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import errno
+import hashlib
 import json
 from collections import Counter
 import os
@@ -45,6 +46,14 @@ from modules.scrapers.campaign.collection_execution_manifest import (
     manifest_collection_round,
     manifest_temporal_summary,
     resolve_execution_manifest_path,
+)
+
+_JOB_IDENTITY_KEYS = (
+    "collection_round",
+    "campaign_revision",
+    "execution_manifest",
+    "execution_manifest_sha256",
+    "effective_until",
 )
 from modules.scrapers.campaign.loader import (
     campaign_fingerprint,
@@ -93,6 +102,7 @@ _STATES_NEED_WORK = frozenset(
         "discovery_incomplete",
         "recovery_incomplete",
         "partial_window_coverage",
+        "partial_limit_reached",
         "candidates_none_eligible",
         "no_candidates_found",
     }
@@ -115,6 +125,51 @@ _SOURCE_PRIORITY: dict[str, int] = {
 }
 _CAMPAIGN_SINCE = date(2022, 5, 2)
 _CAMPAIGN_PLANNED_END = date(2026, 12, 31)
+
+
+def _execution_identity(
+    manifest: dict[str, Any] | None = None,
+    *,
+    manifest_path: Path | None = None,
+) -> dict[str, Any]:
+    man = manifest if manifest is not None else load_execution_manifest()
+    path = manifest_path or resolve_execution_manifest_path()
+    rel = path.relative_to(PROJECT_ROOT).as_posix()
+    temporal = manifest_temporal_summary(man)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
+    return {
+        "collection_round": manifest_collection_round(man),
+        "campaign_revision": str(man.get("campaign_revision") or _B14_REVISION),
+        "execution_manifest": rel,
+        "execution_manifest_sha256": sha,
+        "effective_until": temporal["effective_until"],
+    }
+
+
+def _apply_identity_to_job(job: dict[str, Any], identity: Mapping[str, Any]) -> None:
+    for key in _JOB_IDENTITY_KEYS:
+        val = identity.get(key)
+        if val and not job.get(key):
+            job[key] = val
+
+
+def _backfill_backlog_identity(data: dict[str, Any]) -> None:
+    identity = {
+        key: data.get(key)
+        for key in _JOB_IDENTITY_KEYS
+        if data.get(key)
+    }
+    if not identity.get("collection_round"):
+        try:
+            identity = _execution_identity()
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
+            return
+    for key in _JOB_IDENTITY_KEYS:
+        if identity.get(key) and not data.get(key):
+            data[key] = identity[key]
+    for job in data.get("jobs") or []:
+        if isinstance(job, dict):
+            _apply_identity_to_job(job, identity)
 
 
 def _today() -> date:
@@ -768,6 +823,7 @@ def _load_backlog(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     jobs = [_normalize_job(j) for j in data.get("jobs") or []]
     data["jobs"] = jobs
+    _backfill_backlog_identity(data)
     return data
 
 
@@ -852,16 +908,29 @@ def merge_generate_jobs(
     existing: dict[str, Any],
     new_payload: dict[str, Any],
 ) -> dict[str, Any]:
+    round_now = str(new_payload.get("collection_round") or "")
+    for job in new_payload.get("jobs") or []:
+        for key in _JOB_IDENTITY_KEYS:
+            if new_payload.get(key) and not job.get(key):
+                job[key] = new_payload[key]
     by_id = {str(j["job_id"]): j for j in existing.get("jobs") or []}
     for job in new_payload.get("jobs") or []:
         jid = str(job["job_id"])
         if jid in by_id:
             old = by_id[jid]
+            for key in _JOB_IDENTITY_KEYS:
+                src = job.get(key) or new_payload.get(key)
+                if src:
+                    old[key] = src
             if old.get("execution_state") == "running":
                 continue
             if old.get("coverage_state") in {"complete_for_defined_routes"}:
-                old["operational_disposition"] = "terminal_for_current_scope"
-                continue
+                cr_old = str(old.get("collection_round") or "")
+                if round_now and cr_old == round_now:
+                    old["operational_disposition"] = "terminal_for_current_scope"
+                    continue
+                if round_now and cr_old != round_now:
+                    old["operational_disposition"] = "needs_retry"
             for k in ("priority", "cells_targeted", "cell_states_before", "matrix_hash"):
                 if k in job:
                     old[k] = job[k]
@@ -874,7 +943,7 @@ def merge_generate_jobs(
         "matrix_hash": new_payload.get("matrix_hash"),
         "jobs": merged_jobs,
     }
-    for key in ("execution_manifest", "collection_round", "effective_until"):
+    for key in _JOB_IDENTITY_KEYS:
         if new_payload.get(key) is not None:
             merged[key] = new_payload[key]
     return merged
@@ -890,6 +959,7 @@ def generate_jobs(
 ) -> dict[str, Any]:
     man = load_execution_manifest()
     cr = collection_round or manifest_collection_round(man)
+    identity = _execution_identity(man)
     matrix = build_matrix(collection_round=cr)
     cells = matrix.get("cells") or []
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -928,6 +998,11 @@ def generate_jobs(
             {
                 "job_id": f"{src}::{ql}",
                 "campaign_id": _CAMPAIGN_ID,
+                "collection_round": identity["collection_round"],
+                "campaign_revision": identity["campaign_revision"],
+                "execution_manifest": identity["execution_manifest"],
+                "execution_manifest_sha256": identity["execution_manifest_sha256"],
+                "effective_until": identity["effective_until"],
                 "source": src,
                 "interval_label": ql,
                 "since": since,
@@ -954,6 +1029,7 @@ def generate_jobs(
         "schema_version": "historical_collection_backlog_v2",
         "generated_at": _now_iso(),
         "matrix_hash": matrix.get("matrix_cells_content_sha256"),
+        **identity,
         "jobs": jobs,
     }
 
@@ -1573,7 +1649,7 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
     for job in data.get("jobs") or []:
         if not job.get("run_id"):
             continue
-        if job.get("collection_round"):
+        if job.get("run_id"):
             _backfill_run_manifest_from_job(job)
         proven_cov = str(job.get("coverage_state") or "")
         proven_disp = str(job.get("operational_disposition") or "")
@@ -1617,6 +1693,7 @@ def _reconcile_jobs_unlocked(backlog_path: Path) -> int:
         job.update(cov)
         apply_max_attempt_disposition(job)
         job["updated_at"] = _now_iso()
+    _backfill_backlog_identity(data)
     data["reconciled_at"] = _now_iso()
     atomic_save_backlog(backlog_path, data)
     print(json.dumps(_status_counts(data["jobs"]), indent=2))
@@ -1792,9 +1869,9 @@ def main() -> int:
                 )
                 payload = part if payload is None else merge_generate_jobs(payload, part)
             assert payload is not None
-            payload["execution_manifest"] = temporal.get("manifest_path")
+            identity = _execution_identity(man)
+            payload.update(identity)
             payload["collection_round"] = cr
-            payload["effective_until"] = temporal.get("observed_until")
             out = args.out or backlog_path
             if args.merge or out == _OPERATIONAL:
                 existing = _load_backlog(out) if out.is_file() else {"jobs": []}
