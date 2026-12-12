@@ -110,6 +110,16 @@ def discover_links_with_report(
             scraping=scraping_with_dates, queries=queries, timeout=timeout
         )
         return hits, listing_report
+    if normalized == "sabesp_cms_api":
+        hits, report = _sabesp_cms_api(
+            scraping=scraping_with_dates,
+            since=since,
+            until=until,
+            timeout=timeout,
+            report=report,
+        )
+        report.urls_found = len(hits)
+        return hits, report
     if normalized == "playwright_listing":
         hits = _playwright_listing(scraping=scraping_with_dates, queries=queries, timeout=timeout)
         report.routes.append("playwright_listing")
@@ -1846,6 +1856,148 @@ def _html_listing_collect_from_html(
         "skipped_query": skipped_query,
         "page_fingerprint": fingerprint,
     }
+
+
+_SABESP_CMS_DEFAULT_CHANNELS: tuple[dict[str, str], ...] = (
+    {"endpoint": "news", "page_path": "/a-sabesp/central-noticias/noticias"},
+    {"endpoint": "notices", "page_path": "/a-sabesp/central-noticias/utilidade-publica"},
+)
+
+
+def sabesp_cms_item_date(raw: str) -> tuple[str, str]:
+    """Data civil (São Paulo) e precisão a partir do campo ``date`` da API CMS.
+
+    ``T00:00:00Z`` é tratado como data sem horário (precisão diária, sem conversão
+    de fuso); demais horários UTC são convertidos para America/Sao_Paulo.
+    """
+    from zoneinfo import ZoneInfo
+
+    text = str(raw or "").strip()
+    if not text:
+        return "", "unknown"
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return "", "unknown"
+    if parsed.tzinfo is None:
+        return parsed.date().isoformat(), "day"
+    if (parsed.hour, parsed.minute, parsed.second) == (0, 0, 0):
+        return parsed.date().isoformat(), "day"
+    return parsed.astimezone(ZoneInfo("America/Sao_Paulo")).date().isoformat(), "datetime"
+
+
+def _sabesp_cms_api(
+    *,
+    scraping: Mapping[str, Any],
+    since: str,
+    until: str,
+    timeout: float,
+    report: DiscoveryReport,
+) -> tuple[list[SearchHit], DiscoveryReport]:
+    """API pública do CMS do portal (mesma usada pela listagem renderizada)."""
+    api_base = str(scraping.get("cms_api_base", "")).rstrip("/")
+    site_base = str(scraping.get("base_url", "")).rstrip("/")
+    channels = scraping.get("cms_api_channels") or _SABESP_CMS_DEFAULT_CHANNELS
+    per_page = max(1, int(scraping.get("cms_api_per_page", 50)))
+    max_pages = max(1, int(scraping.get("cms_api_max_pages", 40)))
+    since_d = _parse_iso_date(since[:10]) if since else None
+    until_d = _parse_iso_date(until[:10]) if until else None
+    if not api_base or since_d is None or until_d is None:
+        report.discovery_failed = True
+        report.stop_reason = "cms_api_config_or_window_missing"
+        return [], report
+    headers = {
+        "Accept": "application/json",
+        "Origin": site_base or "https://www.sabesp.com.br",
+        "Referer": f"{site_base or 'https://www.sabesp.com.br'}/",
+    }
+    start_param = since_d.strftime("%d-%m-%Y")
+    end_param = until_d.strftime("%d-%m-%Y")
+    hits: list[SearchHit] = []
+    seen: set[str] = set()
+    all_exhausted = True
+    for channel in channels:
+        endpoint = str(channel.get("endpoint") or "").strip("/")
+        page_path = str(channel.get("page_path") or "").rstrip("/")
+        if not endpoint or not page_path:
+            continue
+        route = f"{api_base}/{endpoint}"
+        report.routes.append(route)
+        total_items: int | None = None
+        total_pages: int | None = None
+        listed = 0
+        prev_fp = ""
+        channel_exhausted = False
+        for page in range(1, max_pages + 1):
+            url = (
+                f"{route}?page={page}&perPage={per_page}&order=DESC"
+                f"&startDate={start_param}&endDate={end_param}"
+            )
+            try:
+                payload = json.loads(fetch_text(url, timeout=timeout, headers=headers))
+            except Exception as exc:  # noqa: BLE001 — erro registrado no relatório
+                report.record_page(url=url, route=endpoint, status="error", error=str(exc))
+                break
+            if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+                report.record_page(
+                    url=url, route=endpoint, status="error", error="cms_api_payload_not_paginated"
+                )
+                break
+            items = [i for i in payload["items"] if isinstance(i, dict)]
+            total_items = int(payload.get("totalItems") or 0)
+            total_pages = max(1, int(payload.get("totalPages") or 1))
+            fp = hashlib.sha256(
+                "|".join(str(i.get("id") or "") for i in items).encode()
+            ).hexdigest()[:16]
+            if page > 1 and items and fp == prev_fp:
+                report.record_page(url=url, route=endpoint, status="repeated_page")
+                report.limits_hit.append(f"cms_api_repeated_page:{endpoint}")
+                break
+            prev_fp = fp
+            added = 0
+            for item in items:
+                slug = str(item.get("id") or "").strip()
+                if not slug:
+                    continue
+                published, _precision = sabesp_cms_item_date(str(item.get("date") or ""))
+                if published:
+                    pub_d = _parse_iso_date(published)
+                    if pub_d is not None and (pub_d < since_d or pub_d > until_d):
+                        report.urls_filtered_out += 1
+                        continue
+                link = f"{site_base}{page_path}/{slug}"
+                listed += 1
+                if link in seen:
+                    report.urls_duplicate_skipped += 1
+                    continue
+                seen.add(link)
+                added += 1
+                hits.append(
+                    SearchHit(url=link, title=str(item.get("title") or ""), published=published)
+                )
+            report.record_page(url=url, route=endpoint, urls_added=added)
+            if page >= total_pages or not items:
+                channel_exhausted = True
+                break
+        else:
+            report.limits_hit.append(f"cms_api_max_pages={max_pages}:{endpoint}")
+        report.query_pages.append(
+            {
+                "endpoint": endpoint,
+                "total_items": total_items,
+                "total_pages": total_pages,
+                "listed_in_window": listed,
+                "exhausted": channel_exhausted,
+            }
+        )
+        all_exhausted = all_exhausted and channel_exhausted
+    report.routes_exhausted = all_exhausted and not report.http_errors
+    report.stop_reason = (
+        "cms_api_pages_exhausted" if report.routes_exhausted else "cms_api_incomplete"
+    )
+    if report.http_errors and not hits:
+        report.discovery_failed = True
+    return hits, report
 
 
 def _playwright_listing(

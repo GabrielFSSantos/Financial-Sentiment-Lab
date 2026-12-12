@@ -291,10 +291,20 @@ sites:
     output_file: sabesp_noticias.csv
     scraping:
       fonte: Sabesp
-      search_strategy: playwright_listing
-      playwright_fetch: true
-      playwright_wait_ms: 2500
+      # Listagem renderizada consome a API pública do CMS; `?page=N` na página HTML
+      # é ignorado (mesmos bytes da página 1), por isso a rota de descoberta é a API.
+      search_strategy: sabesp_cms_api
+      adapter_version: sabesp_cms_api_v1
+      playwright_fetch: false
       base_url: https://www.sabesp.com.br
+      cms_api_base: https://agenciavirtual-api.sabesp.com.br/cms-site/api/v1
+      cms_api_channels:
+        - endpoint: news
+          page_path: /a-sabesp/central-noticias/noticias
+        - endpoint: notices
+          page_path: /a-sabesp/central-noticias/utilidade-publica
+      cms_api_per_page: 50
+      cms_api_max_pages: 40
       listing_urls:
         - https://www.sabesp.com.br/a-sabesp/central-noticias/noticias
         - https://www.sabesp.com.br/a-sabesp/central-noticias/utilidade-publica
@@ -309,7 +319,7 @@ sites:
         - contatos-assessoria-imprensa
       listing_ignore_queries: true
       listing_skip_url_date_filter: true
-      body_selector: "main .content p, main p"
+      body_selector: "main .content p, main .content li"
       min_article_chars: 20
       search_queries:
         - Sabesp

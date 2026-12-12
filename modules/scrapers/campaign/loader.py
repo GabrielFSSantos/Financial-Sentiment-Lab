@@ -164,6 +164,8 @@ def write_run_manifest(
     run_purpose: str | None = None,
     git_commit: str | None = None,
     git_dirty: bool | None = None,
+    adapter_versions: Mapping[str, Any] | None = None,
+    acceptance_rules_version: str | None = None,
 ) -> Path:
     import json
     from datetime import datetime, timezone
@@ -196,6 +198,10 @@ def write_run_manifest(
         "git_dirty": git_dirty,
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
+    if adapter_versions is not None:
+        manifest["adapter_versions"] = dict(adapter_versions)
+    if acceptance_rules_version is not None:
+        manifest["acceptance_rules_version"] = acceptance_rules_version
     path = run_root / "run_manifest.json"
     if path.is_file():
         try:

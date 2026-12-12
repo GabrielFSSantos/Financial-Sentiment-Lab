@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.campaign.loader import load_campaign, read_run_manifest
 from modules.scrapers.campaign.coverage_status import COVERAGE_COMPLETE_ROUTES
+from modules.scrapers.campaign.csv_run_audit import resolve_run_csv
+from modules.scrapers.schema.csv import read_csv
 
 _CAMPAIGN_ID = "sabesp_expansao_2026"
 _CAMPAIGN_YAML = PROJECT_ROOT / f"configs/campaigns/{_CAMPAIGN_ID}/campaign.yaml"
@@ -325,18 +327,64 @@ def _consolidate_cell(
     }
 
 
+CELL_METRICS_VERSION = "cell_manifest_metrics_v2"
+
+
+def _run_csv_window_count(
+    run_id: str,
+    source: str,
+    *,
+    win_since: str,
+    win_until: str,
+    cache: dict[tuple[str, str], list[str] | None],
+) -> int | None:
+    """Linhas do CSV bruto do run com ``data`` na janela da célula (None se o CSV não existe)."""
+    key = (run_id, source)
+    if key not in cache:
+        path = resolve_run_csv(campaign_id=_CAMPAIGN_ID, run_id=run_id, source=source)
+        if not path.is_file():
+            cache[key] = None
+        else:
+            try:
+                cache[key] = [str(row.get("data") or "")[:10] for row in read_csv(path)]
+            except Exception:  # noqa: BLE001 — CSV ilegível não vira contagem
+                cache[key] = None
+    dates = cache[key]
+    if dates is None:
+        return None
+    return sum(1 for d in dates if d and win_since <= d <= win_until)
+
+
 def _cell_manifest_metrics(
     chosen: dict[str, Any] | None,
     *,
     runs_root: Path,
+    source: str = "",
+    win_since: str = "",
+    win_until: str = "",
+    csv_cache: dict[tuple[str, str], list[str] | None] | None = None,
 ) -> dict[str, Any | None]:
-    """Métricas físicas só quando evidenciadas no relatório de célula ou run_manifest."""
+    """Métricas só quando evidenciadas; nenhuma é inferida de outra.
+
+    - ``physical_records_persisted``: linhas no CSV bruto do run dentro da janela da célula.
+    - ``physical_records_added_by_attempt``: ``added_rows`` do relatório (incremento da tentativa).
+    - ``urls_discovered``: ``hits_seen`` (descoberta; nunca registro persistido).
+    - ``adapter_version`` / ``rules_version``: só se gravados no ``run_manifest``.
+    """
     metrics: dict[str, Any | None] = {
+        "cell_metrics_version": CELL_METRICS_VERSION,
         "physical_records_persisted": None,
+        "physical_records_evidence": None,
+        "physical_records_added_by_attempt": None,
+        "urls_discovered": None,
         "eligible_records": None,
         "quarantine_records": None,
         "adapter_version": None,
         "rules_version": None,
+        "campaign_revision": None,
+        "collection_round": None,
+        "config_sha256": None,
+        "git_commit": None,
     }
     if not chosen:
         return metrics
@@ -344,10 +392,22 @@ def _cell_manifest_metrics(
     run_meta = entry.get("run_meta") or {}
     added = entry.get("added_rows")
     if isinstance(added, int):
-        metrics["physical_records_persisted"] = added
+        metrics["physical_records_added_by_attempt"] = added
     hits = run_meta.get("hits_seen")
-    if metrics["physical_records_persisted"] is None and isinstance(hits, int):
-        metrics["physical_records_persisted"] = hits
+    if isinstance(hits, int):
+        metrics["urls_discovered"] = hits
+    run_id_for_csv = str(chosen.get("run_id") or "")
+    if run_id_for_csv and source and win_since and win_until:
+        counted = _run_csv_window_count(
+            run_id_for_csv,
+            source,
+            win_since=win_since,
+            win_until=win_until,
+            cache=csv_cache if csv_cache is not None else {},
+        )
+        if counted is not None:
+            metrics["physical_records_persisted"] = counted
+            metrics["physical_records_evidence"] = "run_csv_window_count"
     eligible = run_meta.get("records_eligible")
     if isinstance(eligible, int):
         metrics["eligible_records"] = eligible
@@ -373,12 +433,16 @@ def _cell_manifest_metrics(
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             manifest = {}
-        rev = manifest.get("campaign_revision")
-        if rev:
-            metrics["adapter_version"] = str(rev)
-        rules = manifest.get("collection_round")
-        if rules:
-            metrics["rules_version"] = str(rules)
+        if not isinstance(manifest, dict):
+            manifest = {}
+        for key in ("campaign_revision", "collection_round", "config_sha256", "git_commit"):
+            if manifest.get(key):
+                metrics[key] = str(manifest[key])
+        adapter_entry = (manifest.get("adapter_versions") or {}).get(source) if source else None
+        if isinstance(adapter_entry, dict) and adapter_entry.get("adapter_version"):
+            metrics["adapter_version"] = str(adapter_entry["adapter_version"])
+        if manifest.get("acceptance_rules_version"):
+            metrics["rules_version"] = str(manifest["acceptance_rules_version"])
     return metrics
 
 
@@ -398,6 +462,7 @@ def build_matrix(
     cells: list[dict[str, Any]] = []
     summary_by_source: dict[str, dict[str, int]] = {}
     summary_by_year: dict[str, dict[str, int]] = {}
+    csv_cache: dict[tuple[str, str], list[str] | None] = {}
 
     for site in sites:
         summary_by_source.setdefault(site, {})
@@ -424,6 +489,10 @@ def build_matrix(
             manifest_metrics = _cell_manifest_metrics(
                 chosen_attempt if isinstance(chosen_attempt, dict) else None,
                 runs_root=runs_root,
+                source=site,
+                win_since=win_since,
+                win_until=win_until,
+                csv_cache=csv_cache,
             )
             row = {
                 "source": site,

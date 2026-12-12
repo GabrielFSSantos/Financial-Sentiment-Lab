@@ -212,6 +212,16 @@ def main(argv: list[str] | None = None) -> int:
                 playwright_blocked = True
                 print(f"PLAYWRIGHT BLOQUEADO: {exc}", flush=True)
         exec_id = git_execution_identity()
+        campaign_raw = yaml.safe_load(campaign.source_path.read_text(encoding="utf-8")) or {}
+        adapter_versions = {
+            site.key: {
+                "adapter": site.adapter,
+                "adapter_version": site.scraping.get("adapter_version"),
+                "search_strategy": site.scraping.get("search_strategy"),
+            }
+            for site in configuration.sites
+            if site.key in sites
+        }
         write_run_manifest(
             run_root,
             campaign=campaign,
@@ -231,6 +241,12 @@ def main(argv: list[str] | None = None) -> int:
             run_purpose=args.run_purpose,
             git_commit=str(exec_id.get("git_commit") or "unknown"),
             git_dirty=bool(exec_id.get("git_dirty")),
+            adapter_versions=adapter_versions,
+            acceptance_rules_version=(
+                str(campaign_raw.get("acceptance_rules_version"))
+                if campaign_raw.get("acceptance_rules_version")
+                else None
+            ),
         )
         for site_key in sites:
             for w_since, w_until in windows:

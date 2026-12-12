@@ -70,7 +70,7 @@ sources:
     adapter: modules.scrapers.sites.sabesp_portal.SabespPortalScraper
     scrapers_key: sabesp_noticias
     status: enabled_limited
-    discovery_routes: [playwright_listing]
+    discovery_routes: [sabesp_cms_api]
   - source_id: sabesp_ri
     display_name: Sabesp RI
     group: institutional_corporate

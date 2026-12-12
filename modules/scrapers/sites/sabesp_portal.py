@@ -2,11 +2,55 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
+import html as html_lib
+import json
 import re
+from urllib.parse import quote, urlparse
 
 from modules.scrapers.core.html import extract_title, parse_date, parse_html
+from modules.scrapers.core.http import fetch_text
 from modules.scrapers.core.playwright_html import fetch_page_html
 from modules.scrapers.sites.base import SiteScraper
+
+
+def decode_cms_content(raw: str) -> str:
+    """Campo ``content`` da API CMS: HTML em base64 (aceita HTML literal como fallback)."""
+    text = str(raw or "").strip()
+    if not text:
+        return ""
+    if "<" in text:
+        return text
+    try:
+        return base64.b64decode(text, validate=True).decode("utf-8")
+    except (binascii.Error, ValueError):
+        return ""
+
+
+def cms_detail_url(api_base: str, channels, article_url: str) -> str:
+    """Endpoint de detalhe derivado da URL pública (canal pelo caminho, id pelo slug)."""
+    path = urlparse(article_url).path.rstrip("/")
+    for channel in channels:
+        page_path = str(channel.get("page_path") or "").rstrip("/")
+        endpoint = str(channel.get("endpoint") or "").strip("/")
+        if page_path and endpoint and path.startswith(page_path + "/"):
+            slug = path[len(page_path) + 1 :]
+            if slug and "/" not in slug:
+                return f"{api_base.rstrip('/')}/{endpoint}/{quote(slug)}"
+    return ""
+
+
+def cms_article_html(detail: dict, *, published: str) -> str:
+    """Documento HTML mínimo para os gates comuns (título, data e corpo; linha fina fora do corpo)."""
+    title = html_lib.escape(str(detail.get("title") or ""))
+    body = decode_cms_content(str(detail.get("content") or ""))
+    time_tag = f'<time datetime="{html_lib.escape(published)}"></time>' if published else ""
+    return (
+        f"<html><head><title>{title}</title></head><body><main>"
+        f"<h1>{title}</h1>{time_tag}<div class=\"content\">{body}</div>"
+        "</main></body></html>"
+    )
 
 
 class SabespPortalScraper(SiteScraper):
@@ -15,6 +59,8 @@ class SabespPortalScraper(SiteScraper):
     _DATE_IN_PAGE = re.compile(r"(\d{2})/(\d{2})/(\d{4})")
 
     def _fetch_article(self, hit, **kwargs):
+        if str(self.scraping.get("search_strategy", "")).lower() == "sabesp_cms_api":
+            return self._fetch_cms_article(hit, **kwargs)
         if not self.scraping.get("playwright_fetch"):
             return super()._fetch_article(hit, **kwargs)
         timeout = float(kwargs.get("timeout", 30.0))
@@ -23,6 +69,50 @@ class SabespPortalScraper(SiteScraper):
             html = fetch_page_html(hit.url.strip(), timeout=timeout, wait_ms=wait_ms)
         except Exception:
             return super()._fetch_article(hit, **kwargs)
+        return super()._fetch_article(hit, prefetched_html=html, **kwargs)
+
+    def _fetch_cms_article(self, hit, **kwargs):
+        from modules.scrapers.core.search import _SABESP_CMS_DEFAULT_CHANNELS, sabesp_cms_item_date
+        from modules.scrapers.schema.outcomes import ScrapeAttempt, ScrapeOutcome
+
+        api_base = str(self.scraping.get("cms_api_base", ""))
+        channels = self.scraping.get("cms_api_channels") or _SABESP_CMS_DEFAULT_CHANNELS
+        detail_url = cms_detail_url(api_base, channels, hit.url)
+        attempts = kwargs.get("url_attempts")
+
+        def _fail(outcome, detail: str):
+            if attempts is not None:
+                attempts.append(
+                    ScrapeAttempt(
+                        url=hit.url.strip(),
+                        site_key=self.site.key,
+                        outcome=outcome,
+                        record_id=None,
+                        query=kwargs.get("search_query_label") or None,
+                        detail=detail[:240],
+                    )
+                )
+
+        if not detail_url:
+            _fail(ScrapeOutcome.LISTING_CARD, "cms_detail_url_unresolved")
+            return None, "reject"
+        try:
+            detail = json.loads(
+                fetch_text(
+                    detail_url,
+                    timeout=float(kwargs.get("timeout", 30.0)),
+                    headers={"Accept": "application/json", "Origin": str(self.scraping.get("base_url", ""))},
+                )
+            )
+        except Exception as exc:  # noqa: BLE001 — falha operacional registrada
+            _fail(ScrapeOutcome.FETCH_ERROR, f"cms_detail:{exc}")
+            return None, "operational"
+        if not isinstance(detail, dict):
+            _fail(ScrapeOutcome.SHELL_NO_CONTENT, "cms_detail_not_object")
+            return None, "reject"
+        published, _precision = sabesp_cms_item_date(str(detail.get("date") or ""))
+        published = published or hit.published
+        html = cms_article_html(detail, published=published)
         return super()._fetch_article(hit, prefetched_html=html, **kwargs)
 
     def _extract_date(self, soup, article_url: str, until_date) -> str:

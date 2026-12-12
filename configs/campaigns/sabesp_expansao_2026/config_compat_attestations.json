@@ -1,0 +1,19 @@
+{
+  "schema_version": "config_compat_attestations_v1",
+  "attestations": [
+    {
+      "attestation_id": "b58_sabesp_cms_api_20261211",
+      "from_config_sha256": "2c657b90177ae02a50ae27aa281f969aa8b37df7986d141b1b9dbc2b4b127d80",
+      "to_config_sha256": "751fe76e4d105beb954ad74243572f71d9dc393e255131f3a48b1c1414ba27d6",
+      "scrapers_config": "configs/scrapers_expansion.yaml",
+      "from_scrapers_yaml_sha256": "5ed9c18e5845c4c65d59032dcde9ab7da2dad0d13afb44bc98f45856797000a1",
+      "to_scrapers_yaml_sha256": "b3a54feca70be4e8baccae451aca5bd22c1465126e6735163cc11df4c784ee5f",
+      "changed_sites": [
+        "sabesp_noticias"
+      ],
+      "non_site_sections_changed": false,
+      "reason": "Sabesp Notícias: descoberta playwright_listing -> sabesp_cms_api (API pública do CMS); demais fontes inalteradas",
+      "created_at": "2026-12-11T16:48:35.914679-03:00"
+    }
+  ]
+}

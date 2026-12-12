@@ -1362,6 +1362,50 @@ def _fork_successor_run(
     job["execution_state"] = "queued"
 
 
+def _carry_config_sha_via_attestation(
+    job: dict[str, Any],
+    run_root: Path,
+    *,
+    prior_sha: str,
+    config_sha: str,
+) -> bool:
+    """Mudança de config atestada que não toca a fonte do job: mantém o run, registra no manifesto."""
+    from modules.scrapers.campaign.config_compat import attested_compatible
+
+    chain = attested_compatible(prior_sha, config_sha, str(job.get("source") or ""))
+    if not chain:
+        return False
+    path = run_root / "run_manifest.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(data, dict):
+        return False
+    prior_manifest_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    data["config_sha256"] = config_sha
+    history = data.get("manifest_patch_attestations")
+    if not isinstance(history, list):
+        history = []
+    history.append(
+        {
+            "patched_at": _now_iso(),
+            "prior_manifest_sha256": prior_manifest_sha,
+            "fields_changed": {"config_sha256": {"from": prior_sha, "to": config_sha}},
+            "config_compat_attestations": chain,
+            "source": "config_compat_attestation",
+        }
+    )
+    data["manifest_patch_attestations"] = history[-20:]
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    job.setdefault("config_compat_carry", []).append(
+        {"from": prior_sha, "to": config_sha, "attestations": chain, "at": _now_iso()}
+    )
+    return True
+
+
 def prepare_job_run_identity(job: dict[str, Any]) -> str | None:
     """Alinha run_id à config atual; retorna código de bloqueio terminal, se houver."""
     config_sha = _job_config_sha256(job)
@@ -1376,6 +1420,10 @@ def prepare_job_run_identity(job: dict[str, Any]) -> str | None:
         job["execution_state"] = "failed"
         return "manifest_missing_with_artifacts"
     if status == "valid" and manifest and str(manifest.get("config_sha256") or "") != config_sha:
+        if _carry_config_sha_via_attestation(
+            job, run_root, prior_sha=str(manifest.get("config_sha256") or ""), config_sha=config_sha
+        ):
+            return None
         _fork_successor_run(
             job,
             prior_config_sha256=str(manifest.get("config_sha256") or "") or None,
