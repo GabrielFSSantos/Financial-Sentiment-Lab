@@ -1,0 +1,24 @@
+{
+  "backlog_path": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+  "jobs_started": 0,
+  "execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json",
+  "partial_work_remaining": false,
+  "progress_log": "outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_runner_b58_20261212_184259.log",
+  "ok": true,
+  "steps": [
+    {
+      "cmd": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog reconcile",
+      "exit_code": 0,
+      "stdout_tail": "{\n  \"execution\": {\n    \"exited\": 125,\n    \"queued\": 83\n  },\n  \"coverage\": {\n    \"complete_for_defined_routes\": 33,\n    \"recovery_incomplete\": 38,\n    \"discovery_incomplete\": 132,\n    \"no_candidates_found\": 4,\n    \"discovery_failed\": 1\n  }\n}\n"
+    },
+    {
+      "cmd": "/home/gabrielfssantos/GitHub/Financial-Sentiment-Lab/venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 4 --pass-mode recovery --balance-sources",
+      "batch": 1,
+      "pass_mode": "recovery",
+      "exit_code": 0,
+      "stdout": "{\n  \"started\": 4,\n  \"states\": {\n    \"execution\": {\n      \"exited\": 126,\n      \"queued\": 82\n    },\n    \"coverage\": {\n      \"complete_for_defined_routes\": 33,\n      \"recovery_incomplete\": 38,\n      \"discovery_incomplete\": 132,\n      \"no_candidates_found\": 4,\n      \"discovery_failed\": 1\n    }\n  }\n}\n"
+    }
+  ],
+  "actionable_before_run": 79,
+  "checkpoint_written_at": "2026-12-12T19:03:47.723842-03:00"
+}

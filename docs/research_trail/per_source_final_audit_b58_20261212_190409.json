@@ -1,0 +1,495 @@
+{
+  "schema_version": "per_source_final_audit_v3",
+  "wave": "B58",
+  "generated_at": "2026-12-12T19:05:48.392715-03:00",
+  "exec_reference": "§15",
+  "collection_round": "full_recollection_b11",
+  "inventory_basis": {
+    "primary": "operational_staging_full_recollection_b11",
+    "reference_b39_stamp": "20261210_001333",
+    "reference_b39_summary": "docs/research_trail/full_recollection_inventory_summary_b39_20261210_001333.json",
+    "operational_backlog": "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json",
+    "ledger_b43_preserved": true
+  },
+  "sources_audited": 14,
+  "global_candidate_ids": 3549,
+  "audits": [
+    {
+      "source_id": "sabesp_noticias",
+      "group": "institutional_corporate",
+      "occurrences": 1436,
+      "distinct_ids": 1436,
+      "pertinent_sabesp": 1425,
+      "pertinence_review": 11,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_institutional",
+      "recommendation_label": "manter como institucional/contextual",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 0,
+          "distinct_ids": 0,
+          "pertinent_sabesp": 0,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 1436,
+          "distinct_ids": 1436,
+          "pertinent_sabesp": 1425,
+          "pertinence_review": 11,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "sabesp_ri",
+      "group": "institutional_corporate",
+      "occurrences": 117,
+      "distinct_ids": 117,
+      "pertinent_sabesp": 117,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_institutional",
+      "recommendation_label": "manter como institucional/contextual",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 222,
+          "distinct_ids": 215,
+          "pertinent_sabesp": 215,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 117,
+          "distinct_ids": 117,
+          "pertinent_sabesp": 117,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "arsesp",
+      "group": "institutional_public",
+      "occurrences": 5,
+      "distinct_ids": 5,
+      "pertinent_sabesp": 5,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 1,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_institutional",
+      "recommendation_label": "manter como institucional/contextual",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 5,
+          "distinct_ids": 5,
+          "pertinent_sabesp": 5,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 5,
+          "distinct_ids": 5,
+          "pertinent_sabesp": 5,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "cetesb",
+      "group": "institutional_public",
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 56,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "access_or_discovery_limitation",
+      "recommendation_label": "limitação de descoberta/acesso — não equivale a irrelevância",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 0,
+          "distinct_ids": 0,
+          "pertinent_sabesp": 0,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 0,
+          "distinct_ids": 0,
+          "pertinent_sabesp": 0,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "mp_sp",
+      "group": "institutional_public",
+      "occurrences": 0,
+      "distinct_ids": 0,
+      "pertinent_sabesp": 0,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 56,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "access_or_discovery_limitation",
+      "recommendation_label": "limitação de descoberta/acesso — não equivale a irrelevância",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 0,
+          "distinct_ids": 0,
+          "pertinent_sabesp": 0,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 0,
+          "distinct_ids": 0,
+          "pertinent_sabesp": 0,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "exame",
+      "group": "journalistic_existing",
+      "occurrences": 204,
+      "distinct_ids": 204,
+      "pertinent_sabesp": 189,
+      "pertinence_review": 5,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 685,
+          "distinct_ids": 685,
+          "pertinent_sabesp": 638,
+          "pertinence_review": 31,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 204,
+          "distinct_ids": 204,
+          "pertinent_sabesp": 189,
+          "pertinence_review": 5,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "g1_economia",
+      "group": "journalistic_existing",
+      "occurrences": 1530,
+      "distinct_ids": 1442,
+      "pertinent_sabesp": 1355,
+      "pertinence_review": 21,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 56,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 1433,
+          "distinct_ids": 1433,
+          "pertinent_sabesp": 1348,
+          "pertinence_review": 19,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 1530,
+          "distinct_ids": 1442,
+          "pertinent_sabesp": 1355,
+          "pertinence_review": 21,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "infomoney",
+      "group": "journalistic_existing",
+      "occurrences": 271,
+      "distinct_ids": 271,
+      "pertinent_sabesp": 226,
+      "pertinence_review": 1,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 1055,
+          "distinct_ids": 1055,
+          "pertinent_sabesp": 1014,
+          "pertinence_review": 21,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 271,
+          "distinct_ids": 271,
+          "pertinent_sabesp": 226,
+          "pertinence_review": 1,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "money_times",
+      "group": "journalistic_existing",
+      "occurrences": 296,
+      "distinct_ids": 296,
+      "pertinent_sabesp": 215,
+      "pertinence_review": 3,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 987,
+          "distinct_ids": 987,
+          "pertinent_sabesp": 942,
+          "pertinence_review": 13,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 296,
+          "distinct_ids": 296,
+          "pertinent_sabesp": 215,
+          "pertinence_review": 3,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "valor",
+      "group": "journalistic_existing",
+      "occurrences": 799,
+      "distinct_ids": 799,
+      "pertinent_sabesp": 736,
+      "pertinence_review": 31,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 54,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 800,
+          "distinct_ids": 800,
+          "pertinent_sabesp": 739,
+          "pertinence_review": 31,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 799,
+          "distinct_ids": 799,
+          "pertinent_sabesp": 736,
+          "pertinence_review": 31,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "agencia_brasil",
+      "group": "journalistic_new",
+      "occurrences": 17,
+      "distinct_ids": 13,
+      "pertinent_sabesp": 13,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_core",
+      "recommendation_label": "manter no núcleo",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 17,
+          "distinct_ids": 13,
+          "pertinent_sabesp": 13,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 17,
+          "distinct_ids": 13,
+          "pertinent_sabesp": 13,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "agencia_publica",
+      "group": "journalistic_new",
+      "occurrences": 20,
+      "distinct_ids": 20,
+      "pertinent_sabesp": 20,
+      "pertinence_review": 0,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_core",
+      "recommendation_label": "manter no núcleo",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 20,
+          "distinct_ids": 20,
+          "pertinent_sabesp": 20,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 20,
+          "distinct_ids": 20,
+          "pertinent_sabesp": 20,
+          "pertinence_review": 0,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "midia_ninja",
+      "group": "journalistic_new",
+      "occurrences": 18,
+      "distinct_ids": 18,
+      "pertinent_sabesp": 17,
+      "pertinence_review": 1,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 29,
+          "distinct_ids": 29,
+          "pertinent_sabesp": 28,
+          "pertinence_review": 1,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 18,
+          "distinct_ids": 18,
+          "pertinent_sabesp": 17,
+          "pertinence_review": 1,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    },
+    {
+      "source_id": "cvm_ipe",
+      "group": "regulated_distribution",
+      "occurrences": 772,
+      "distinct_ids": 727,
+      "pertinent_sabesp": 656,
+      "pertinence_review": 71,
+      "quarantine": 0,
+      "editorial_assisted_flags": 0,
+      "coverage_discovery_pressure_cells": 0,
+      "coverage_not_executed_cells": 0,
+      "recommendation": "maintain_limited",
+      "recommendation_label": "manter com limitação declarada",
+      "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+      "dual_baseline": {
+        "b39_inventory_stamp": "20261210_001333",
+        "b39": {
+          "occurrences": 897,
+          "distinct_ids": 897,
+          "pertinent_sabesp": 811,
+          "pertinence_review": 86,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        },
+        "operational_staging": {
+          "occurrences": 772,
+          "distinct_ids": 727,
+          "pertinent_sabesp": 656,
+          "pertinence_review": 71,
+          "quarantine": 0,
+          "editorial_assisted_flags": 0
+        }
+      }
+    }
+  ],
+  "predecessor_stamp": "20261212_121816"
+}
