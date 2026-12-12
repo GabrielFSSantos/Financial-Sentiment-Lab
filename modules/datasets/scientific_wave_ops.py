@@ -38,6 +38,33 @@ _TZ_SP = ZoneInfo("America/Sao_Paulo")
 _BENCHMARK_DEFAULT = "benchmark_inventory_individual_20261210.json"
 
 
+def parse_backlog_run_stdout(stdout: str) -> dict[str, Any]:
+    """Interpreta stdout do CLI backlog (um JSON ou NDJSON; stop_after_batch pode prefixar outro objeto)."""
+    text = (stdout or "").strip()
+    if not text:
+        return {}
+    try:
+        payload = json.loads(text)
+        return payload if isinstance(payload, dict) else {}
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    idx = 0
+    last: dict[str, Any] | None = None
+    while idx < len(text):
+        while idx < len(text) and text[idx].isspace():
+            idx += 1
+        if idx >= len(text):
+            break
+        obj, end = decoder.raw_decode(text, idx)
+        idx = end
+        if isinstance(obj, dict):
+            last = obj
+    if last is None:
+        raise json.JSONDecodeError("no json object in backlog stdout", text, 0)
+    return last
+
+
 def benchmark_inventory_trail_name(*, wave_tag: str, stamp: str) -> str:
     return f"benchmark_inventory_individual_{wave_tag.lower()}_{stamp}.json"
 
@@ -389,8 +416,10 @@ def run_backlog_ops(
                     result["error"] = "backlog_run_failed"
                     return result
                 try:
-                    payload = json.loads(proc.stdout or "{}")
+                    payload = parse_backlog_run_stdout(proc.stdout or "")
                     started = int(payload.get("started") or 0)
+                    if payload.get("honored") == "stop_after_batch":
+                        result["stop_after_batch_honored"] = True
                 except json.JSONDecodeError as exc:
                     result["ok"] = False
                     result["error"] = f"backlog_run_invalid_json:{exc}"

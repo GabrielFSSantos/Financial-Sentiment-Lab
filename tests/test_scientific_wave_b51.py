@@ -15,6 +15,7 @@ from modules.datasets.expansion_wave_b51 import (
 from modules.datasets.exec_plan_compliance import build_exec_plan_compliance_matrix
 from modules.datasets.exec_plan_evidence import load_exec_plan_evidence, resolve_trail_relpath
 from modules.datasets.scientific_wave_ops import (
+    parse_backlog_run_stdout,
     _run_backlog_subprocess,
     classify_runner_exit,
     materialize_coverage_matrix_successor,
@@ -225,6 +226,15 @@ def test_run_backlog_ops_invalid_manifest_is_error(monkeypatch, tmp_path: Path) 
     )
     assert result.get("ok") is False
     assert "execution_manifest_missing" in str(result.get("error"))
+
+
+def test_parse_backlog_run_stdout_stop_prefix_then_payload() -> None:
+    stdout = (
+        '{"honored": "stop_after_batch", "path": "/tmp/stop", "skipped_remaining": 4}\n'
+        '{"started": 2, "states": {"execution": {"exited": 1}}}\n'
+    )
+    payload = parse_backlog_run_stdout(stdout)
+    assert payload.get("started") == 2
 
 
 def test_run_backlog_ops_invalid_json_stdout_fails(monkeypatch, tmp_path: Path) -> None:
