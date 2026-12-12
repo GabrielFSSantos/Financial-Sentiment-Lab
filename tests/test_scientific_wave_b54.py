@@ -97,7 +97,13 @@ def test_validate_delivery_historical_ledger_not_stale_false_positive() -> None:
     assert stale == []
     hist = [c for c in semantics["checks"] if c.get("id") == "artifact_historical_ref_ledger"]
     assert hist and hist[0]["ok"] is True
-    assert semantics["technical_semantics_ok"] is True
+    failing = {
+        c["id"]
+        for c in semantics["checks"]
+        if c.get("ok") is False and c["id"] != "scientific_approved"
+    }
+    # Pacote com 2 refs: só a checagem de papéis obrigatórios (B.58) pode reprovar.
+    assert failing == {"required_artifact_roles"}
 
 
 def test_classify_runner_exit_technical_semantics_false_is_exit_1() -> None:

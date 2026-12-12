@@ -431,6 +431,8 @@ def _actionable_backlog_count(pass_modes: list[str] | None = None) -> int:
         data = json.loads(_OPERATIONAL_BACKLOG.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return 0
+    if not isinstance(data, dict):
+        return 0
     jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
     modes = pass_modes or ["not_executed", "recovery", "any"]
     return count_actionable_jobs(jobs, pass_modes=modes)
@@ -451,7 +453,20 @@ def summarize_operational_backlog(
     try:
         data = json.loads(_OPERATIONAL_BACKLOG.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
-        return {"backlog_present": True, "backlog_corrupt": True}
+        # Ilegível ≠ esgotada: contagem desconhecida, nunca 0.
+        return {
+            "backlog_present": True,
+            "backlog_corrupt": True,
+            "jobs_total": None,
+            "jobs_remaining_actionable": None,
+        }
+    if not isinstance(data, dict):
+        return {
+            "backlog_present": True,
+            "backlog_corrupt": True,
+            "jobs_total": None,
+            "jobs_remaining_actionable": None,
+        }
     jobs = [j for j in (data.get("jobs") or []) if isinstance(j, dict)]
     by_exec: dict[str, int] = {}
     by_cov: dict[str, int] = {}
@@ -523,6 +538,31 @@ def classify_runner_exit(
     return 0, "complete"
 
 
+REQUIRED_PACKAGE_ARTIFACT_ROLES: tuple[str, ...] = (
+    "coverage_matrix",
+    "p6_benchmark_inventory",
+    "p7_coverage_reconciliation",
+    "p7_backlog_execution",
+    "per_source_audit",
+    "pertinence_split",
+    "compliance_matrix",
+    "source_contract_verification",
+    "post_2026_resume_runbook",
+    "pdf_runtime_validation",
+    "institutional_recovery_diagnostics",
+    "institutional_recovery_execution",
+    "predecessor_package",
+)
+
+
+def missing_required_artifact_roles(artifact_paths: dict[str, Any]) -> list[str]:
+    """Papéis obrigatórios ausentes do índice (inclui ``benchmark_inventory_<onda>``)."""
+    missing = [role for role in REQUIRED_PACKAGE_ARTIFACT_ROLES if not artifact_paths.get(role)]
+    if not any(k.startswith("benchmark_inventory_") and v for k, v in artifact_paths.items()):
+        missing.append("benchmark_inventory_<wave>")
+    return missing
+
+
 def validate_delivery_semantics(
     *,
     wave: str,
@@ -534,7 +574,13 @@ def validate_delivery_semantics(
 ) -> dict[str, Any]:
     integrity = p6.get("integrity_gate") or {}
     scientific = p6.get("scientific_gate") or {}
+    missing_roles = missing_required_artifact_roles(artifact_paths)
     checks: list[dict[str, Any]] = [
+        {
+            "id": "required_artifact_roles",
+            "ok": not missing_roles,
+            "missing": missing_roles,
+        },
         {
             "id": "wave_label",
             "ok": str(p6.get("wave") or "").upper() == wave.upper(),

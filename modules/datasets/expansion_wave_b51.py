@@ -35,6 +35,7 @@ _B50_STAMP = "20261210_210500"
 _B51_STAMP_PARTIAL = "20261210_223000"
 
 _KNOWN_PREDECESSOR_WAVE_BY_STAMP = {
+    "20261211_153859": "b57",
     "20261211_143859": "b56",
     "20261211_031519": "b55",
     "20261211_012000": "b53",
@@ -45,7 +46,15 @@ _KNOWN_PREDECESSOR_WAVE_BY_STAMP = {
 
 
 def _predecessor_package_wave(stamp: str) -> str:
-    return _KNOWN_PREDECESSOR_WAVE_BY_STAMP.get(stamp, "b50")
+    known = _KNOWN_PREDECESSOR_WAVE_BY_STAMP.get(stamp)
+    if known:
+        return known
+    found = sorted(
+        (PROJECT_ROOT / "docs/research_trail").glob(f"candidate_delivery_package_b*_{stamp}.json")
+    )
+    if len(found) == 1:
+        return found[0].name.split("_")[3]
+    return "b50"
 
 
 def _patch_wave(
@@ -189,7 +198,8 @@ def build_post_2026_resume_runbook_b51(
                 "purpose": f"Onda {wave} dry-run (sem mutações)",
                 "command": (
                     "PYTHONPATH=. ./venv/bin/python "
-                    f"modules/datasets/scripts/run_scientific_wave_b51.py --wave {wave} --dry-run"
+                    f"modules/datasets/scripts/run_scientific_wave_b51.py --wave {wave} "
+                    f"--predecessor-stamp {predecessor_stamp} --dry-run"
                 ),
             },
             {
@@ -220,6 +230,31 @@ def build_post_2026_resume_runbook_b51(
                 ),
             },
         ],
+    }
+
+
+def _validate_predecessor_package(relpath: str) -> dict[str, Any]:
+    """Audita o pacote predecessor sem reescrevê-lo (histórico imutável)."""
+    from modules.datasets.scientific_wave_ops import missing_required_artifact_roles
+
+    path = PROJECT_ROOT / relpath
+    if not path.is_file():
+        return {"path": relpath, "exists": False, "regression_detected": True}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"path": relpath, "exists": True, "parse_ok": False, "regression_detected": True}
+    index = payload.get("artifact_index") or {}
+    missing = missing_required_artifact_roles(index if isinstance(index, dict) else {})
+    return {
+        "path": relpath,
+        "exists": True,
+        "wave": payload.get("wave"),
+        "stamp": payload.get("stamp"),
+        "artifact_index_size": len(index) if isinstance(index, dict) else 0,
+        "artifact_roles_missing": missing,
+        "declared_package_semantics_ok": payload.get("package_semantics_ok"),
+        "regression_detected": bool(missing),
     }
 
 
@@ -276,6 +311,8 @@ def build_candidate_delivery_package_b51(
         pkg["resume_runbook"] = runbook_rel
     artifact_paths_with_pred = dict(artifact_paths)
     artifact_paths_with_pred["predecessor_package"] = pkg["predecessor_package"]
+    pkg["artifact_index"] = dict(artifact_paths_with_pred)
+    pkg["predecessor_package_validation"] = _validate_predecessor_package(pkg["predecessor_package"])
     artifact_paths_with_pred["resume_runbook_field"] = pkg.get("resume_runbook")
     semantics = validate_delivery_semantics(
         wave=wave,

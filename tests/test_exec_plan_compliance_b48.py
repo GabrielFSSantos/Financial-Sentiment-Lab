@@ -28,11 +28,13 @@ def test_compliance_not_hardcoded_to_5772_literal() -> None:
 
 
 def test_p6_integrity_ok_distinct_from_scientific_approved() -> None:
-    rel = "benchmark_inventory_individual_b57_20261211_153859.json"
+    rel = "benchmark_inventory_individual_b58_20261212_121816.json"
+    if not resolve_trail_relpath(rel).is_file():
+        rel = "benchmark_inventory_individual_b57_20261211_153859.json"
     if not resolve_trail_relpath(rel).is_file():
         import pytest
 
-        pytest.skip("inventário reconciliado B57 ausente neste clone")
+        pytest.skip("inventário reconciliado B58/B57 ausente neste clone")
     ev = load_exec_plan_evidence(benchmark_inventory_relpath=rel)
     p6 = build_p6_benchmark_inventory_b48(ev)
     assert p6["all_fourteen_listed"] is True
