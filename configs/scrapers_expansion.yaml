@@ -386,8 +386,10 @@ sites:
       route_listing_playwright: true
       route_listings:
         - https://cetesb.sp.gov.br/?s=Sabesp
+        - https://cetesb.sp.gov.br/blog/
       documentary_route_listings:
         - https://repositorio.cetesb.sp.gov.br/pages/repositorio
+        - https://autenticidade.cetesb.sp.gov.br/
       playwright_allow_undated_candidates: true
       search_url: "https://cetesb.sp.gov.br/?s={query}"
       link_selector: "a[href*='cetesb.sp.gov.br']"

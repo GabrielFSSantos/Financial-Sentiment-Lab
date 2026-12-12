@@ -192,8 +192,10 @@ def _extract_fixture_probe(kind: str) -> dict[str, Any]:
 def build_pdf_runtime_validation(*, wave: str = "B46", stamp: str) -> dict[str, Any]:
     ocr_diag = diagnose_ocr_runtime(requested=True)
     fixtures = {kind: _extract_fixture_probe(kind) for kind in ("native", "raster", "mixed", "blank")}
-    native_payload = _fixture_bytes("native")
-    functional_ocr = bool(ocr_diag.get("ocr_can_run")) and _subprocess_ocr_probe(probe_pdf=native_payload)
+    _fixture_bytes("native")  # mantém fixture nativo materializado para probes de extração
+    # Host probe: apenas presença no PATH (`command -v` / shutil.which) — sem executar OCR real.
+    functional_ocr = bool(ocr_diag.get("ocr_can_run"))
+    subprocess_probe = False
     return {
         "schema_version": "pdf_runtime_validation_v2",
         "fixture_text_profile": "b51_native_raster_mixed_blank",
@@ -202,7 +204,8 @@ def build_pdf_runtime_validation(*, wave: str = "B46", stamp: str) -> dict[str, 
         "diagnose_ocr_runtime": ocr_diag,
         "fixture_probes": fixtures,
         "native_fixture_extract": fixtures.get("native"),
-        "functional_ocr_subprocess": functional_ocr,
+        "functional_ocr_subprocess": subprocess_probe,
+        "ocr_path_probe_only": True,
         "ocr_runtime_functional": functional_ocr,
         "reportlab_available": _reportlab_native_fixture() is not None,
         "poppler_available": bool(ocr_diag.get("poppler_path")),

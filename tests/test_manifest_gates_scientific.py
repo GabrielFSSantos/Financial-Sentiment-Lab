@@ -39,6 +39,40 @@ def test_extraction_without_pertinence_not_approved(tmp_path, monkeypatch):
     assert ev["reason"] == "pertinence_metrics_missing"
 
 
+def test_global_scope_lists_fourteen_sources_when_configured():
+    from modules.scrapers.benchmark.manifest_gates import run_scientific_gate
+
+    scope = [
+        "g1_economia",
+        "infomoney",
+        "money_times",
+        "valor",
+        "exame",
+        "agencia_brasil",
+        "midia_ninja",
+        "agencia_publica",
+        "sabesp_noticias",
+        "sabesp_ri",
+        "arsesp",
+        "cetesb",
+        "mp_sp",
+        "cvm_ipe",
+    ]
+    manifest = {
+        "global_approval_scope": {"sources": scope},
+        "development_sets": {k: {"n_available": 0} for k in scope},
+        "acceptance_sets": {"cvm_ipe": {"frozen": True, "reference_artifact": "missing.json"}},
+        "metrics": {
+            "extraction": {"precision_min": 0.95, "recall_min": 0.95, "f1_min": 0.95},
+            "pertinence": {"precision_min": 0.90, "recall_min": 0.90, "f1_min": 0.90},
+        },
+        "computed_acceptance_metrics": {},
+    }
+    out = run_scientific_gate(manifest=manifest, inventory={"development": [], "acceptance_candidates": []}, integrity_ok=True)
+    assert out["global_scope"]["scope_sources"] == sorted(scope)
+    assert len(out["global_scope"]["scope_sources"]) == 14
+
+
 def test_one_source_approved_does_not_imply_other():
     from modules.scrapers.benchmark.manifest_gates import run_scientific_gate
 
