@@ -66,6 +66,14 @@ development_sources:
     sidecar_site_key: sabesp_noticias
     merge_all_campaign_runs: true
 acceptance_candidate_sources:
+  - key: cvm_ipe
+    run_id: wave_b_provisional_cvm_q2_20261210
+    csv: cvm_ipe.csv
+    sidecar_site_key: cvm_ipe
+    benchmark_set: acceptance_frozen
+    exposure: acceptance_frozen_not_used_for_development
+    id_allowlist_artifact: docs/research_trail/benchmark_independent_freeze_cvm_20261210.json
+    independence_note: partição temporal (dev 2024-Q1 × aceite 2024-04); famílias RI↔CVM verificadas pelo gate de integridade; independência editorial não comprovada
   - key: exame
     run_id: pilot_spread_6m
     csv: exame.csv

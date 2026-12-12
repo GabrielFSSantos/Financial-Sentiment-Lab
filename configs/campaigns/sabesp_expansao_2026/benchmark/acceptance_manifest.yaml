@@ -58,7 +58,8 @@ development_sets:
   sabesp_noticias:
     status: partial
     n_target: 30
-    n_available: 13
+    n_available: 1436
+    note: união auditável de runs da campanha (incl. backlog wave_b com sabesp_cms_api); manifest reconciliado na B.58-R
 acceptance_sets:
   cvm_ipe:
     status: frozen_pending_evaluation

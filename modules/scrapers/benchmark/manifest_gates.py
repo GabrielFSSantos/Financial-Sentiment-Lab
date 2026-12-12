@@ -298,6 +298,17 @@ def run_scientific_gate(
             + ", ".join(partial_frozen_without_independence)
         )
         all_frozen_approved = False
+    scope_sources = sorted(
+        (manifest.get("global_approval_scope") or {}).get("sources")
+        or (manifest.get("development_sets") or {}).keys()
+    )
+    sources_without_approved_acceptance = [s for s in scope_sources if s not in approved_keys]
+    if sources_without_approved_acceptance:
+        warnings.append(
+            "escopo global incompleto: fontes sem aceite aprovado: "
+            + ", ".join(sources_without_approved_acceptance)
+        )
+        all_frozen_approved = False
     global_state = "frozen_pending_evaluation"
     if errors:
         global_state = "evaluated_failed"
@@ -322,5 +333,7 @@ def run_scientific_gate(
             "frozen_acceptance_sets": frozen_keys,
             "independence_proven_sets": independence_proven_keys,
             "frozen_without_independence": sorted(set(frozen_keys) - set(independence_proven_keys)),
+            "scope_sources": scope_sources,
+            "sources_without_approved_acceptance": sources_without_approved_acceptance,
         },
     }

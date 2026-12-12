@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import sys
 from dataclasses import dataclass
@@ -45,6 +46,18 @@ class SourceSpec:
     editorial_run_ids: tuple[str, ...]
     independence_note: str | None
     merge_all_campaign_runs: bool
+    id_allowlist_artifact: Path | None = None
+
+
+def _allowlist_ids(path: Path | None) -> set[str] | None:
+    """IDs de um artefato de congelamento (``documents[].id``); None = sem restrição."""
+    if path is None:
+        return None
+    if not path.is_file():
+        return set()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    docs = payload.get("documents") if isinstance(payload, dict) else None
+    return {str(d.get("id")) for d in (docs or []) if isinstance(d, dict) and d.get("id")}
 
 
 def load_sources_manifest(path: Path) -> list[SourceSpec]:
@@ -58,6 +71,7 @@ def load_sources_manifest(path: Path) -> list[SourceSpec]:
             if not isinstance(item, dict):
                 continue
             ev = item.get("structural_evidence")
+            allow = item.get("id_allowlist_artifact")
             specs.append(
                 SourceSpec(
                     key=str(item["key"]),
@@ -72,6 +86,7 @@ def load_sources_manifest(path: Path) -> list[SourceSpec]:
                     editorial_run_ids=tuple(item.get("editorial_audit_run_ids") or ()),
                     independence_note=item.get("independence_note"),
                     merge_all_campaign_runs=bool(item.get("merge_all_campaign_runs")),
+                    id_allowlist_artifact=(PROJECT_ROOT / allow) if allow else None,
                 )
             )
     return specs
@@ -107,27 +122,54 @@ def _merge_csv_rows_for_spec(spec: SourceSpec) -> tuple[list[dict[str, str]], di
     merged: dict[str, dict[str, str]] = {}
     provenance: dict[str, str] = {}
     per_run_counts: dict[str, int] = {}
+    per_run_sha256: dict[str, str | None] = {}
+    variants: dict[str, dict[str, str]] = {}
     for run_id in sorted(run_ids, key=_run_recency_key):
         csv_path = _csv_path(run_id, spec.csv_name)
         rows, csv_meta = _load_csv(csv_path)
         if csv_meta.get("error") == "missing":
             continue
         per_run_counts[run_id] = len(rows)
+        per_run_sha256[run_id] = csv_meta.get("sha256")
         for row in rows:
             rid = str(row.get("id", ""))
             if not rid:
                 continue
+            body = (row.get("noticia") or "").strip()
+            variants.setdefault(rid, {})[run_id] = text_sha256_from_body(body) if body else ""
             if rid not in merged:
                 merged[rid] = dict(row)
                 provenance[rid] = run_id
+    allow = _allowlist_ids(spec.id_allowlist_artifact)
+    allowlist_missing: list[str] = []
+    if allow is not None:
+        allowlist_missing = sorted(allow - set(merged))
+        merged = {rid: row for rid, row in merged.items() if rid in allow}
+        provenance = {rid: run for rid, run in provenance.items() if rid in allow}
+        variants = {rid: v for rid, v in variants.items() if rid in allow}
+    conflicts = [
+        {"id": rid, "kept_run_id": provenance.get(rid), "text_sha256_by_run": by_run}
+        for rid, by_run in sorted(variants.items())
+        if len(set(by_run.values())) > 1
+    ]
     csv_meta_agg: dict[str, Any] = {
         "merge_all_campaign_runs": spec.merge_all_campaign_runs,
+        "merge_rule": "first_seen_oldest_run_wins",
         "run_ids_considered": run_ids,
         "run_ids_with_csv": sorted(per_run_counts.keys(), key=_run_recency_key, reverse=True),
         "row_count_per_run": per_run_counts,
+        "csv_sha256_per_run": per_run_sha256,
         "row_count_merged_unique": len(merged),
+        "merge_text_conflicts_count": len(conflicts),
+        "merge_text_conflicts_sample": conflicts[:20],
         "primary_run_id": spec.run_id,
     }
+    if spec.id_allowlist_artifact is not None:
+        csv_meta_agg["id_allowlist_artifact"] = spec.id_allowlist_artifact.relative_to(
+            PROJECT_ROOT
+        ).as_posix()
+        csv_meta_agg["id_allowlist_size"] = len(allow or ())
+        csv_meta_agg["id_allowlist_missing_in_csv"] = allowlist_missing
     if not merged and spec.run_id:
         _, primary_meta = _load_csv(_csv_path(spec.run_id, spec.csv_name))
         csv_meta_agg.update({k: primary_meta.get(k) for k in ("path", "exists", "sha256", "error")})
@@ -165,8 +207,13 @@ def _load_csv(path: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
         csv.field_size_limit(min(sys.maxsize, 10_000_000))
     except OverflowError:
         csv.field_size_limit(10_000_000)
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    text = payload.decode("utf-8")
+    nul_count = text.count("\x00")
+    if nul_count:
+        # NUL de texto extraído de PDF; o arquivo bruto permanece intacto (sha256 acima).
+        meta["nul_bytes_stripped_on_read"] = nul_count
+        text = text.replace("\x00", "")
+    rows = list(csv.DictReader(io.StringIO(text, newline="")))
     meta["row_count"] = len(rows)
     return rows, meta
 
