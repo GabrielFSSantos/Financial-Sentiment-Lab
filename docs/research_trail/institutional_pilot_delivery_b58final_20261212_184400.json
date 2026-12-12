@@ -1,0 +1,64 @@
+{
+  "schema_version": "institutional_pilot_delivery_b58final_v1",
+  "generated_at": "2026-12-12T18:53:00-03:00",
+  "wave": "B58-FINAL",
+  "pilots": {
+    "cetesb": {
+      "source": "cetesb",
+      "window": "2023-01-01/2023-03-31",
+      "routes_tested": [
+        "https://cetesb.sp.gov.br/?s=Sabesp",
+        "https://cetesb.sp.gov.br/blog/",
+        "route_listing via scrapers_expansion.yaml"
+      ],
+      "valid_historical_discovery": false,
+      "document_urls_found": 0,
+      "documents_accessed": 0,
+      "documents_persisted": 0,
+      "eligible_documents": 0,
+      "development_records_materialized": 0,
+      "stop_reason": "route_listing_zero_in_window_q1_2023",
+      "remaining_limitation": "descoberta Q1/2023 sem URLs na janela; backlog supervisor executando cetesb::2026-Q2 em recovery",
+      "evidence_path": "docs/research_trail/institutional_pilot_cetesb_b58final_20261212_184400.json"
+    },
+    "mp_sp": {
+      "source": "mp_sp",
+      "window": "2023-01-01/2023-03-31",
+      "routes_tested": [
+        "https://www.mpsp.mp.br/busca?q=Sabesp",
+        "https://www.mpsp.mp.br/Noticias"
+      ],
+      "valid_historical_discovery": false,
+      "document_urls_found": 0,
+      "documents_accessed": 0,
+      "documents_persisted": 0,
+      "eligible_documents": 0,
+      "development_records_materialized": 0,
+      "stop_reason": "route_listing_zero_in_window_q1_2023",
+      "remaining_limitation": "listing_match_url_only + Playwright sem matches na janela; job backlog mp_sp::2023-Q1 pendente em recovery",
+      "evidence_path": "docs/research_trail/institutional_pilot_mp_sp_b58final_20261212_184400.json",
+      "direct_url_extraction_ok": null,
+      "historical_discovery_ok": false,
+      "valid_publication_date": null,
+      "document_body_complete": null,
+      "records_persisted": 0
+    },
+    "arsesp": {
+      "source": "arsesp",
+      "window": "2023-01-01/2023-03-31",
+      "routes_tested": [
+        "deliberacoes-eco-san.aspx",
+        "route_listing_playwright + busca Sabesp"
+      ],
+      "valid_historical_discovery": true,
+      "document_urls_found": 16,
+      "documents_accessed": 0,
+      "documents_persisted": 0,
+      "eligible_documents": 0,
+      "development_records_materialized": 0,
+      "stop_reason": "pilot_discovery_only_pre_backlog_drain",
+      "remaining_limitation": "PDFs/atos listados; persistência via jobs backlog recovery (supervisor B58 ativo)",
+      "evidence_path": "docs/research_trail/institutional_pilot_arsesp_b58final_20261212_184400.json"
+    }
+  }
+}

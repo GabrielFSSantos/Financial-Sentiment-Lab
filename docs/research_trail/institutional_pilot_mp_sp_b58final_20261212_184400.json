@@ -1,0 +1,15 @@
+{
+  "schema_version": "debug_search_pilot_capture_v1",
+  "generated_at": "2026-12-12T18:45:26.829466-03:00",
+  "site": "mp_sp",
+  "since": "2023-01-01",
+  "until": "2023-03-31",
+  "query": "Sabesp",
+  "config": "configs/scrapers_expansion.yaml",
+  "search_strategy": "route_listing",
+  "raw_count": 0,
+  "filtered_count": 0,
+  "in_window_count": 0,
+  "urls_in_window": [],
+  "legacy_log_sample_count": 0
+}
