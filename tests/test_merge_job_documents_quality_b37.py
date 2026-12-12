@@ -66,6 +66,7 @@ def test_partial_successor_does_not_replace_proven_predecessor(tmp_path: Path, m
         ri_index={},
         cvm_index={},
         regulator_index={},
+        cms_portal_index={},
     )
     assert merged["distinct_dedupe_keys"] == 1
     doc = next(iter(merged["reconciled_documents"]))
@@ -117,6 +118,7 @@ def test_proven_successor_replaces_basic_predecessor(tmp_path: Path, monkeypatch
         ri_index={},
         cvm_index={},
         regulator_index={},
+        cms_portal_index={},
     )
     doc = next(iter(merged["reconciled_documents"]))
     assert doc["run_id"] == run_new

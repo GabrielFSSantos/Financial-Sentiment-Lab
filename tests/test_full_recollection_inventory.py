@@ -136,6 +136,7 @@ def test_merge_job_documents_dedupes_across_runs(tmp_path: Path, monkeypatch) ->
         ri_index={},
         cvm_index={},
         regulator_index={},
+        cms_portal_index={},
     )
     assert merged["occurrences_all_runs"] == 2
     assert merged["distinct_dedupe_keys"] == 1
@@ -191,6 +192,7 @@ def test_merge_skips_out_of_window(tmp_path: Path, monkeypatch) -> None:
         ri_index={},
         cvm_index={},
         regulator_index={},
+        cms_portal_index={},
     )
     assert merged["occurrences_all_runs"] == 1
     assert merged["rows_skipped_out_of_window"] == 1
@@ -295,6 +297,7 @@ def test_arsesp_regulator_rejects_url_heuristic_without_sidecar() -> None:
         ri_index={},
         cvm_index={},
         regulator_index={},
+        cms_portal_index={},
     )
     assert structural == "institutional_regulator_unverified"
     assert link == "sidecar_missing"

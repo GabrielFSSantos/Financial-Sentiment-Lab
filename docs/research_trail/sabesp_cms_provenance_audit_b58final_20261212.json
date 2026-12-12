@@ -1,0 +1,11 @@
+{
+  "schema_version": "sabesp_cms_provenance_audit_v1",
+  "sabesp_noticias_development_rows": 1436,
+  "inventory_raw_sha256_populated": 0,
+  "sidecar_records_indexed": 0,
+  "sidecar_with_raw_sha256": 0,
+  "cache_files_under_sabesp_noticias": 4,
+  "pilot_run_id": "pilot_sabesp_cms_api_b58_202205",
+  "pilot_csv_rows": 31,
+  "documents_without_original_capture_estimate": 1436
+}

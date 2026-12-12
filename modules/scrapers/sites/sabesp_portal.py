@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import base64
 import binascii
+import hashlib
 import html as html_lib
 import json
 import re
+from pathlib import Path
 from urllib.parse import quote, urlparse
 
 from modules.scrapers.core.html import extract_title, parse_date, parse_html
@@ -97,23 +99,89 @@ class SabespPortalScraper(SiteScraper):
             _fail(ScrapeOutcome.LISTING_CARD, "cms_detail_url_unresolved")
             return None, "reject"
         try:
-            detail = json.loads(
-                fetch_text(
-                    detail_url,
-                    timeout=float(kwargs.get("timeout", 30.0)),
-                    headers={"Accept": "application/json", "Origin": str(self.scraping.get("base_url", ""))},
-                )
+            raw_text = fetch_text(
+                detail_url,
+                timeout=float(kwargs.get("timeout", 30.0)),
+                headers={"Accept": "application/json", "Origin": str(self.scraping.get("base_url", ""))},
             )
         except Exception as exc:  # noqa: BLE001 — falha operacional registrada
             _fail(ScrapeOutcome.FETCH_ERROR, f"cms_detail:{exc}")
             return None, "operational"
+        raw_bytes = raw_text.encode("utf-8")
+        try:
+            detail = json.loads(raw_text)
+        except json.JSONDecodeError as exc:
+            _fail(ScrapeOutcome.SHELL_NO_CONTENT, f"cms_detail_json:{exc}")
+            return None, "reject"
         if not isinstance(detail, dict):
             _fail(ScrapeOutcome.SHELL_NO_CONTENT, "cms_detail_not_object")
             return None, "reject"
-        published, _precision = sabesp_cms_item_date(str(detail.get("date") or ""))
+        published, date_precision = sabesp_cms_item_date(str(detail.get("date") or ""))
         published = published or hit.published
         html = cms_article_html(detail, published=published)
-        return super()._fetch_article(hit, prefetched_html=html, **kwargs)
+        html_bytes = html.encode("utf-8")
+        record, kind = super()._fetch_article(hit, prefetched_html=html, **kwargs)
+        if record is not None and kind == "ok":
+            from modules.scrapers import PROJECT_ROOT
+            from modules.scrapers.core.cvm_ipe_catalog import persist_raw_bytes
+            from modules.scrapers.schema.document_meta import append_document_meta, resolve_sidecar_path
+
+            campaign = str(self.scraping.get("campaign_id", "sabesp_expansao_2026"))
+            run_id = str(self.defaults.get("campaign_run_id", "") or "").strip()
+            cache_dir = Path(
+                str(
+                    self.scraping.get(
+                        "cache_dir",
+                        f"outputs/campaigns/{campaign}/cache/{self.site.key}",
+                    )
+                )
+            )
+            article_url = hit.url.strip()
+            stored_raw = persist_raw_bytes(
+                PROJECT_ROOT / cache_dir,
+                stable_id=f"cms_api_{hashlib.sha256(detail_url.encode()).hexdigest()[:20]}",
+                payload=raw_bytes,
+                source_url=detail_url,
+            )
+            stored_html = persist_raw_bytes(
+                PROJECT_ROOT / cache_dir,
+                stable_id=f"cms_html_{hashlib.sha256(article_url.encode()).hexdigest()[:20]}",
+                payload=html_bytes,
+                source_url=article_url,
+            )
+            body_sha = hashlib.sha256(str(record.get("noticia") or "").encode("utf-8")).hexdigest()
+            sidecar = resolve_sidecar_path(
+                campaign=campaign,
+                site_key=self.site.key,
+                scraping=self.scraping,
+                defaults=self.defaults,
+            )
+            append_document_meta(
+                sidecar,
+                str(record.get("id") or ""),
+                {
+                    "cms_detail_url": detail_url,
+                    "public_url": article_url,
+                    "raw_sha256": stored_raw.raw_sha256,
+                    "raw_media_type": "application/json; charset=utf-8",
+                    "raw_snapshot_reference": str(stored_raw.path),
+                    "derived_html_sha256": hashlib.sha256(html_bytes).hexdigest(),
+                    "derived_html_path": str(stored_html.path),
+                    "text_sha256": body_sha,
+                    "publication_date": published,
+                    "date_precision": date_precision,
+                    "adapter_version": "sabesp_cms_api",
+                    "cms_article_id": str(detail.get("id") or ""),
+                    "extraction": {
+                        "extraction_status": "complete",
+                        "content_type": "application/json+cms_derived_html",
+                        "raw_sha256": stored_raw.raw_sha256,
+                        "text_sha256": body_sha,
+                    },
+                },
+                run_id=run_id or None,
+            )
+        return record, kind
 
     def _extract_date(self, soup, article_url: str, until_date) -> str:
         """Prefer metadado editorial da página; sufixo DD-MM-YYYY no slug pode ser falso positivo."""

@@ -217,3 +217,13 @@ def test_fetch_cms_article_short_notice_kept_by_common_gates(monkeypatch):
     assert record["url"] == hit.url
     assert "restabelecimento" in record["noticia"]
     assert "Linha fina" not in record["noticia"]
+    sidecar = (
+        PROJECT_ROOT
+        / "outputs/campaigns/sabesp_expansao_2026/scrape/meta/sabesp_noticias_document_meta.jsonl"
+    )
+    assert sidecar.is_file()
+    last = json.loads(sidecar.read_text(encoding="utf-8").strip().splitlines()[-1])
+    meta = last.get("meta") or last
+    assert meta.get("raw_sha256")
+    assert meta.get("derived_html_sha256")
+    assert meta.get("cms_detail_url")

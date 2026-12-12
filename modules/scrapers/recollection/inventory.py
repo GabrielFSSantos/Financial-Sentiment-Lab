@@ -40,6 +40,7 @@ _INVENTORY_RULES_VERSION = "recollection_inventory_b37_20261210"
 _SUCCESSOR_RE = re.compile(r"_succ_(b\d+)_(\d{8})$")
 _INSTITUTIONAL_SOURCES = frozenset({"sabesp_ri", "cvm_ipe"})
 _REGULATORY_INSTITUTIONAL_SOURCES = frozenset({"arsesp", "cetesb", "mp_sp"})
+_CMS_PORTAL_SOURCES = frozenset({"sabesp_noticias"})
 _PROVEN_STRUCTURAL = frozenset(
     {
         "journalistic_window_evidence_ok",
@@ -413,12 +414,19 @@ def _row_integrity_proven(
     ri_index: dict[str, dict[str, Any]],
     cvm_index: dict[str, list[dict[str, Any]]],
     regulator_index: dict[str, list[dict[str, Any]]],
+    cms_portal_index: dict[str, list[dict[str, Any]]] | None = None,
 ) -> tuple[str, str | None]:
     if source in _REGULATORY_INSTITUTIONAL_SOURCES:
         return _row_integrity_proven_regulator(
             run_id=run_id,
             row=row,
             regulator_index=regulator_index,
+        )
+    if source in _CMS_PORTAL_SOURCES and cms_portal_index is not None:
+        return _row_integrity_proven_regulator(
+            run_id=run_id,
+            row=row,
+            regulator_index=cms_portal_index,
         )
     body = str(row.get("noticia") or "")
     rid = str(row.get("id") or "").strip()
@@ -517,6 +525,7 @@ def _merge_job_documents(
     ri_index: dict[str, dict[str, Any]],
     cvm_index: dict[str, list[dict[str, Any]]],
     regulator_index: dict[str, list[dict[str, Any]]],
+    cms_portal_index: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
     by_dedupe: dict[str, dict[str, Any]] = {}
     occurrences = 0
@@ -545,6 +554,7 @@ def _merge_job_documents(
                 ri_index=ri_index,
                 cvm_index=cvm_index,
                 regulator_index=regulator_index,
+                cms_portal_index=cms_portal_index,
             )
             pert = _classify_row(row)
             terminal = terminal_disposition(
@@ -672,6 +682,11 @@ def build_full_recollection_inventory(
         site_keys=_REGULATORY_INSTITUTIONAL_SOURCES,
         run_ids=manifest_run_ids,
     )
+    cms_portal_index = load_regulator_sidecar_index(
+        campaign_id=_CAMPAIGN,
+        site_keys=_CMS_PORTAL_SOURCES,
+        run_ids=manifest_run_ids,
+    )
 
     by_job: dict[str, list[RunLineage]] = defaultdict(list)
     for run in manifest_runs:
@@ -768,6 +783,7 @@ def build_full_recollection_inventory(
             ri_index=ri_index,
             cvm_index=cvm_index,
             regulator_index=regulator_index,
+            cms_portal_index=cms_portal_index,
         )
         job_reports.append(
             {
