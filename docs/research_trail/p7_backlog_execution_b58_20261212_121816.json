@@ -1,0 +1,31 @@
+{
+  "schema_version": "p7_backlog_execution_v1",
+  "wave": "B58",
+  "stamp": "20261212_121816",
+  "predecessor_stamp": "20261211_153859",
+  "ok": true,
+  "only_consolidate": true,
+  "partial_work_remaining": true,
+  "backlog_present": true,
+  "jobs_total": 208,
+  "jobs_by_execution_state": {
+    "exited": 121,
+    "queued": 86,
+    "running": 1
+  },
+  "jobs_by_coverage_state": {
+    "complete_for_defined_routes": 33,
+    "recovery_incomplete": 38,
+    "discovery_incomplete": 132,
+    "no_candidates_found": 4,
+    "discovery_failed": 1
+  },
+  "jobs_remaining_actionable": 82,
+  "jobs_remaining_actionable_pass_modes": [
+    "not_executed",
+    "recovery",
+    "any"
+  ],
+  "jobs_with_unverified_identity_backfill": 0,
+  "collection_round": "full_recollection_b11"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "institutional_recovery_execution_v5",
+  "wave": "B58",
+  "diagnostics_count": 33,
+  "queue_count": 33,
+  "pdf_resolved_current_bytes_count": 33,
+  "ocr_only_count": 1,
+  "ocr_runtime_functional": false,
+  "documents_recovered_this_wave": 0,
+  "documents_complete_extraction": 0,
+  "documents_partial_extraction": 0,
+  "documents_reintegrated_complete_via_ocr": 0,
+  "recovered_without_ocr": 0,
+  "protocol_984465_status": "identity_verified_extraction_partial",
+  "priority_quarantine_01444327122023010452871297_status": "diagnostics_only",
+  "unknown_cause_count": 0,
+  "synthetic_eliminated": true
+}

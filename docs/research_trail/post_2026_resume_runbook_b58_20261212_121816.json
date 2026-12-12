@@ -1,0 +1,33 @@
+{
+  "schema_version": "temporal_resume_runbook_v2",
+  "wave": "B58",
+  "stamp": "20261212_121816",
+  "predecessor_stamp": "20261211_153859",
+  "planned_end": "2026-12-31",
+  "effective_until": "2026-12-31",
+  "observed_until": "2026-12-12",
+  "candidate_temporal_cut": "2026-12-07",
+  "temporal_manifest_prior": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b12_20261207.json",
+  "temporal_manifest_current": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json",
+  "collection_execution_manifest": "configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json",
+  "collection_round": "full_recollection_b11",
+  "full_reopen_authorized": false,
+  "cli_commands": [
+    {
+      "purpose": "Onda B58 dry-run (sem mutações)",
+      "command": "PYTHONPATH=. ./venv/bin/python modules/datasets/scripts/run_scientific_wave_b51.py --wave B58 --predecessor-stamp 20261211_153859 --dry-run"
+    },
+    {
+      "purpose": "Backlog reconcile + generate all-years (manifest vigente)",
+      "command": "COLLECTION_EXECUTION_MANIFEST=configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog generate --merge --all-years --manifest configs/campaigns/sabesp_expansao_2026/collection_execution_manifest_b50_20261210.json"
+    },
+    {
+      "purpose": "not_executed em lotes balanceados",
+      "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 3 --pass-mode not_executed --balance-sources"
+    },
+    {
+      "purpose": "Matriz sucessora (collection_round explícito)",
+      "command": "PYTHONPATH=. ./venv/bin/python -c \"from modules.datasets.scientific_wave_ops import materialize_coverage_matrix_successor; print(materialize_coverage_matrix_successor('STAMP', wave_tag='b58'))\""
+    }
+  ]
+}
