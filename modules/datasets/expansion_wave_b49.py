@@ -6,7 +6,7 @@ import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -33,7 +33,15 @@ from modules.scrapers.benchmark.manifest_gates import run_integrity_gate
 
 _B39_STAMP = "20261210_001333"
 _B48_STAMP = "20261210_181518"
+_B43_STAMP = "20261210_090650"
 _STATE_PERTINENCE = Path.home() / ".local/state/financial-sentiment-lab/pertinence"
+_OPERATIONAL_BACKLOG = (
+    PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog.json"
+)
+_OPERATIONAL_BACKLOG_FULL = (
+    PROJECT_ROOT
+    / "data/campaigns/sabesp_expansao_2026/operational/historical_collection_backlog_full_b11.json"
+)
 
 
 def _load_b39_inventory() -> dict[str, Any]:
@@ -41,6 +49,52 @@ def _load_b39_inventory() -> dict[str, Any]:
     if not path.is_file():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _resolve_operational_backlog_path() -> Path:
+    for candidate in (_OPERATIONAL_BACKLOG, _OPERATIONAL_BACKLOG_FULL):
+        if candidate.is_file():
+            return candidate
+    return _OPERATIONAL_BACKLOG
+
+
+def _load_operational_staging_summary() -> dict[str, Any]:
+    """Inventário audited ao vivo (full_recollection_b11) — não substitui snapshot B.39."""
+    from modules.scrapers.recollection.inventory import (
+        build_full_recollection_inventory,
+        build_summary,
+        campaign_source_keys,
+    )
+
+    backlog = _resolve_operational_backlog_path()
+    if not backlog.is_file():
+        return {}
+    payload = build_full_recollection_inventory(
+        backlog_path=backlog,
+        collection_round="full_recollection_b11",
+        exclude_running=True,
+    )
+    summary = build_summary(payload)
+    summary["_operational_meta"] = {
+        "backlog_path": backlog.relative_to(PROJECT_ROOT).as_posix(),
+        "sources_expected": list(campaign_source_keys()),
+        "ledger_b43_preserved": True,
+        "ledger_path": f"docs/research_trail/scientific_candidate_ledger_b43_{_B43_STAMP}.jsonl",
+    }
+    return summary
+
+
+def _stats_snapshot(row: Mapping[str, Any] | None) -> dict[str, Any]:
+    if not row:
+        return {}
+    return {
+        "occurrences": row.get("occurrences"),
+        "distinct_ids": row.get("distinct_ids"),
+        "pertinent_sabesp": int(row.get("pertinent_sabesp") or 0),
+        "pertinence_review": int(row.get("pertinence_review") or 0),
+        "quarantine": int(row.get("quarantine") or 0),
+        "editorial_assisted_flags": int(row.get("editorial_assisted_flags") or 0),
+    }
 
 
 def verify_source_contracts_b49(ev: ExecPlanEvidence | None = None) -> dict[str, Any]:
@@ -153,13 +207,21 @@ def build_per_source_final_audit_b49(
 ) -> dict[str, Any]:
     ev = ev or load_exec_plan_evidence()
     p7 = p7 or build_p7_coverage_reconciliation_b49(ev)
-    summary = ev.full_recollection_summary or {}
-    by_src = summary.get("by_source_audited") or {}
+    b39_summary = ev.full_recollection_summary or {}
+    b39_by_src = b39_summary.get("by_source_audited") or {}
+    operational = _load_operational_staging_summary()
+    op_by_src = operational.get("by_source_audited") or {}
     registry_by_id = {r["source_id"]: r for r in (ev.source_registry or {}).get("sources") or []}
+    source_ids = sorted(
+        set(registry_by_id) | set(b39_by_src) | set(op_by_src),
+        key=lambda s: (registry_by_id.get(s, {}).get("group") or "", s),
+    )
     cov_by_src = p7.get("by_source_state_counts") or {}
     audits: list[dict[str, Any]] = []
-    for source_id, stats in sorted(by_src.items()):
+    for source_id in source_ids:
         reg = registry_by_id.get(source_id) or {}
+        stats = op_by_src.get(source_id) or {}
+        b39_stats = b39_by_src.get(source_id) or {}
         pertinent = int(stats.get("pertinent_sabesp") or 0)
         review = int(stats.get("pertinence_review") or 0)
         quarantine = int(stats.get("quarantine") or 0)
@@ -195,16 +257,34 @@ def build_per_source_final_audit_b49(
                 "recommendation": recommendation,
                 "recommendation_label": _DECISION_LABELS.get(recommendation, recommendation),
                 "section_15_note": "Sem limiar percentual arbitrário; fila humana>0 → maintain_limited.",
+                "dual_baseline": {
+                    "b39_inventory_stamp": _B39_STAMP,
+                    "b39": _stats_snapshot(b39_stats),
+                    "operational_staging": _stats_snapshot(stats),
+                },
             }
         )
+    summary_for_round = operational or b39_summary
+    global_uni = (operational.get("global_universes_candidate") or {}) if operational else {}
+    if not global_uni:
+        global_uni = b39_summary.get("global_universes_candidate") or {}
     return {
-        "schema_version": "per_source_final_audit_v2",
+        "schema_version": "per_source_final_audit_v3",
         "wave": "B49",
         "generated_at": datetime.now(ZoneInfo("America/Sao_Paulo")).isoformat(),
         "exec_reference": "§15",
-        "collection_round": summary.get("collection_round"),
+        "collection_round": summary_for_round.get("collection_round"),
+        "inventory_basis": {
+            "primary": "operational_staging_full_recollection_b11",
+            "reference_b39_stamp": _B39_STAMP,
+            "reference_b39_summary": (
+                f"docs/research_trail/full_recollection_inventory_summary_b39_{_B39_STAMP}.json"
+            ),
+            "operational_backlog": (operational.get("_operational_meta") or {}).get("backlog_path"),
+            "ledger_b43_preserved": True,
+        },
         "sources_audited": len(audits),
-        "global_candidate_ids": (summary.get("global_universes_candidate") or {}).get("distinct_record_ids"),
+        "global_candidate_ids": global_uni.get("distinct_record_ids"),
         "audits": audits,
     }
 

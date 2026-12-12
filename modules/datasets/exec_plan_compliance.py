@@ -6,10 +6,31 @@ from datetime import datetime
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
+import re
+from pathlib import Path
+
 from modules.datasets.corpus_integrity import evaluate_corpus_integrity, evaluate_delivery_threshold
 from modules.datasets.exec_plan_evidence import ExecPlanEvidence, load_exec_plan_evidence
+from modules.scrapers import PROJECT_ROOT
 
 Status = str  # valores do schema B.47
+
+def _latest_candidate_delivery_relpath() -> str | None:
+    trail = PROJECT_ROOT / "docs/research_trail"
+    best: Path | None = None
+    best_stamp = ""
+    for path in trail.glob("candidate_delivery_package_b*_*.json"):
+        match = re.search(r"_(\d{8}_\d{6})\.json$", path.name)
+        if not match:
+            continue
+        stamp = match.group(1)
+        if stamp > best_stamp:
+            best_stamp = stamp
+            best = path
+    if best is None:
+        return None
+    return best.relative_to(PROJECT_ROOT).as_posix()
+
 
 CATEGORIES = (
     "P0",
@@ -467,19 +488,26 @@ def _build_requirements(ev: ExecPlanEvidence) -> list[dict[str, Any]]:
             acceptance_condition="Matriz decisão|referência|aplicação local documentada.",
         )
     )
+    latest_pkg = _latest_candidate_delivery_relpath()
+    readme = (PROJECT_ROOT / "docs/research_trail/README.md").read_text(encoding="utf-8")
+    doc_index_ok = bool(latest_pkg and latest_pkg in readme)
     add(
         lambda: _row(
             requirement_id="DOC.single_canonical_index",
             original_plan_section="§17",
             category="docs",
             description="Índices canônicos sem fichas divergentes; distinção medido vs pendente.",
-            existing_implementation="docs/README.md, research_trail",
-            existing_evidence="docs/README.md + research_trail/README.md",
-            status="ACTIONABLE_REMAINING",
-            remaining_action="Manter índice único apontando para pacote B.48 vigente",
-            dependency="P10 package B.48",
+            existing_implementation="docs/research_trail/README.md + candidate_delivery_package",
+            existing_evidence=latest_pkg or "docs/research_trail/README.md",
+            status="COMPLETE_VERIFIED" if doc_index_ok else "ACTIONABLE_REMAINING",
+            remaining_action=(
+                None
+                if doc_index_ok
+                else f"Atualizar README com pacote atual ({latest_pkg or 'ausente'})"
+            ),
+            dependency="P10 package materializado",
             owner="engineering",
-            acceptance_condition="Um pacote candidato apontado como atual.",
+            acceptance_condition="Um pacote candidato apontado como atual no índice público.",
         )
     )
     add(
