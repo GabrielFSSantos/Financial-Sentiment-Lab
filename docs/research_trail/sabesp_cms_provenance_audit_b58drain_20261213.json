@@ -1,0 +1,13 @@
+{
+  "schema_version": "sabesp_cms_provenance_audit_v1",
+  "wave": "B58-DRAIN",
+  "pilot_run_id": "pilot_sabesp_cms_provenance_b58_202205_20261213",
+  "pilot_csv_rows": 31,
+  "pilot_csv_sha256": "4667c635d14a9cc3bc35542cfb0cbdb87c8f76569a0bad69254af9d2fa763cc5",
+  "sidecar_records_indexed": 31,
+  "sidecar_with_raw_sha256": 31,
+  "inventory_preview_development_rows": 1436,
+  "inventory_preview_with_raw_sha256": 31,
+  "sidecar_link_other_run_count": 31,
+  "predecessor_pilot_run_id": "pilot_sabesp_cms_api_b58_202205"
+}
