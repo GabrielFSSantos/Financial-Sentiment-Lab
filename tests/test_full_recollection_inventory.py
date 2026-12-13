@@ -303,6 +303,95 @@ def test_arsesp_regulator_rejects_url_heuristic_without_sidecar() -> None:
     assert link == "sidecar_missing"
 
 
+def test_running_job_with_lineage_not_whole_job_skip(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Job running na fila ainda entra no inventário se houver lineage audível."""
+    import modules.scrapers.recollection.inventory as inv
+
+    campaign = "sabesp_expansao_2026"
+    source = "valor"
+    run_id = "wave_test_running_overlay"
+    rows = [
+        {
+            "id": "val_running_1",
+            "data": "2024-04-10",
+            "empresa": "Sabesp",
+            "setor": "",
+            "ticker": "",
+            "titulo": "Sabesp na valor",
+            "noticia": "A Sabesp comunicou investimento em manutenção da rede metropolitana.",
+            "fonte": source,
+            "url": "https://example.test/running-valor",
+        }
+    ]
+
+    def fake_resolve(*, campaign_id: str, run_id: str, source: str) -> Path:
+        root = tmp_path / "data/campaigns" / campaign_id / "scrapers/runs" / run_id / "raw"
+        root.mkdir(parents=True, exist_ok=True)
+        path = root / f"{source}.csv"
+        write_csv(path, rows)
+        return path
+
+    def fake_iter_manifest_runs(*, collection_round: str = "full_recollection_b11"):
+        from modules.scrapers.recollection.inventory import RunLineage
+
+        return [
+            RunLineage(
+                run_id=run_id,
+                job_id="valor::2024-Q2",
+                source=source,
+                campaign_revision="test",
+                manifest_path="run_manifest.json",
+            )
+        ]
+
+    backlog_path = tmp_path / "backlog.json"
+    backlog_path.write_text(
+        json.dumps(
+            {
+                "collection_round": "full_recollection_b11",
+                "jobs": [
+                    {
+                        "job_id": "valor::2024-Q2",
+                        "source": source,
+                        "collection_round": "full_recollection_b11",
+                        "execution_state": "running",
+                        "coverage_state": "discovery_incomplete",
+                        "since": "2024-04-01",
+                        "until": "2024-06-30",
+                        "interval_label": "2024-Q2",
+                        "run_id": run_id,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    campaign_yaml = tmp_path / "configs/campaigns" / campaign / "campaign.yaml"
+    campaign_yaml.parent.mkdir(parents=True)
+    campaign_yaml.write_text(f"sources:\n  - {source}\n", encoding="utf-8")
+
+    monkeypatch.setattr(inv, "resolve_run_csv", fake_resolve)
+    monkeypatch.setattr(inv, "iter_manifest_runs", fake_iter_manifest_runs)
+    monkeypatch.setattr(inv, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(inv, "_CAMPAIGN", campaign)
+    monkeypatch.setattr(inv, "load_ri_sidecar_index", lambda **_: {})
+    monkeypatch.setattr(inv, "load_cvm_sidecar_index", lambda **_: {})
+    monkeypatch.setattr(inv, "load_regulator_sidecar_index", lambda **_: {})
+
+    payload = build_full_recollection_inventory(
+        backlog_path=backlog_path,
+        exclude_running=True,
+    )
+    reports = [r for r in payload.get("jobs") or [] if r.get("job_id") == "valor::2024-Q2"]
+    assert len(reports) == 1
+    assert reports[0].get("active_backlog_overlay") is True
+    assert reports[0].get("dedupe_merge")
+    assert not reports[0].get("skipped")
+
+
 def test_sabesp_list_incidental_pertinence() -> None:
     body = "Petrobras, Vale, Sabesp e Itaú aparecem na lista de destaques do dia."
     out = classify_campaign_row(empresa="Outro", body=body)
