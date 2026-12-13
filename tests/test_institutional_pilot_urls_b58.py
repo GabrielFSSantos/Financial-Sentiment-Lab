@@ -80,3 +80,13 @@ def test_sidecar_link_prefers_raw_capture_when_same_run_entry_lacks_bytes():
     assert meta.get("raw_sha256") == "b" * 64
     assert meta.get("_sidecar_run_id") == "run_pilot"
     assert method == "record_id_sidecar_other_run"
+
+
+def test_persist_raw_bytes_json_snapshot_extension(tmp_path: Path) -> None:
+    from modules.scrapers.core.cvm_ipe_catalog import persist_raw_bytes
+
+    payload = b'{"ok": true}'
+    stored = persist_raw_bytes(tmp_path, stable_id="cms_test", payload=payload, file_extension=".json")
+    assert stored.path.suffix == ".json"
+    assert stored.path.name.endswith(".json")
+    assert "snapshots.json" in stored.path.as_posix()

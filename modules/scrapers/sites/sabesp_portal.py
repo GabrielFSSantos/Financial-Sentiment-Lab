@@ -148,12 +148,14 @@ class SabespPortalScraper(SiteScraper):
                 stable_id=f"cms_api_{hashlib.sha256(detail_url.encode()).hexdigest()[:20]}",
                 payload=raw_bytes,
                 source_url=detail_url,
+                file_extension=".json",
             )
             stored_html = persist_raw_bytes(
                 PROJECT_ROOT / cache_dir,
                 stable_id=f"cms_html_{hashlib.sha256(article_url.encode()).hexdigest()[:20]}",
                 payload=html_bytes,
                 source_url=article_url,
+                file_extension=".html",
             )
             body_sha = hashlib.sha256(str(record.get("noticia") or "").encode("utf-8")).hexdigest()
             sidecar = resolve_sidecar_path(

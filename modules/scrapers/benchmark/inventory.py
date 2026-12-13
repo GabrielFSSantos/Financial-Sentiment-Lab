@@ -308,12 +308,17 @@ def _build_record(
         cvm_by_record_id=cvm_by_record_id,
     )
     editorial = exame_audit.get(rid) or {}
+    sidecar_capture_run = (
+        str((sidecar or {}).get("_sidecar_run_id") or "").strip() or None
+    )
     return {
         "id": rid,
         "source": spec.key,
         "url": url,
         "canonical_url": normalize_url(url) if url else "",
         "run_id": row_run_id,
+        "historical_run_id": row_run_id,
+        "sidecar_capture_run_id": sidecar_capture_run,
         "csv_data": (row.get("data") or "")[:10],
         "titulo": (row.get("titulo") or "")[:200],
         "text_sha256": text_hash,

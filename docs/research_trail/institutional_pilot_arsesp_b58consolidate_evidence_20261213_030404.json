@@ -1,0 +1,894 @@
+{
+  "schema_version": "institutional_pilot_consolidated_evidence_v1",
+  "generated_at": "2026-12-13T03:05:33.344160-03:00",
+  "site": "arsesp",
+  "since": "2023-01-01",
+  "until": "2023-03-31",
+  "source_classification": "docs/research_trail/institutional_pilot_arsesp_b58drain_classification_20261213_022552.json",
+  "source_recovery": "docs/research_trail/institutional_pilot_arsesp_b58drain_recovery_20261213_022554.json",
+  "legacy_in_window_count": 16,
+  "strict_in_window_count": 0,
+  "summary": {
+    "entries": 16,
+    "recovery_date_unresolved": 7,
+    "recovery_operational": 2,
+    "recovery_reject": 6,
+    "reject_validation_ok": 6,
+    "listing_page_not_document": 1
+  },
+  "entries": [
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes%20e%20Programadas%20SAFI%201%C2%BASem.21%20-%20vers%C3%A3o%20para%20publica%C3%A7%C3%A3o.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes%20e%20Programadas%20SAFI%201%C2%BASem.21%20-%20vers%C3%A3o%20para%20publica%C3%A7%C3%A3o.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes%20e%20Programadas%20SAFI%201%C2%BASem.21%20-%20vers%C3%A3o%20para%20publica%C3%A7%C3%A3o.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes%20e%20Programadas%20SAFI%201%C2%BASem.21%20-%20vers%C3%A3o%20para%20publica%C3%A7%C3%A3o.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes_e_Programadas_2022.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes_e_Programadas_2022.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes_e_Programadas_2022.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Incidentes_e_Programadas_2022.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "filename_year_only",
+          "refresh_evidence": "filename_year_only",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid-Progr%202025.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid-Progr%202025.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid-Progr%202025.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid-Progr%202025.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid_Progr%202024.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid_Progr%202024.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid_Progr%202024.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relat%C3%B3rio%20Incid_Progr%202024.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-19.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-19.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-19.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-19.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-20.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-20.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-20.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-1-Sem-20.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-19.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-19.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-19.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-19.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-20.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-20.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-20.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-20.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-21.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-21.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-21.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "reject",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio-de-Incidentes-e-Programadas-SAFI-2-Sem-21.pdf', site_key='arsesp', outcome=<ScrapeOutcome.BODY_MISSING: 'body_missing'>, record_id=None, query=None, detail='partial', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "reject",
+        "attempt_details": [
+          "partial"
+        ],
+        "reject_validation_ok": true,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "partial"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": true
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": true
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/Documentosgerais/Relatorio_de_Incidentes_2023-saneamento.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_year_filename_year_only', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_year_filename_year_only"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "filename_year_only",
+          "refresh_evidence": "filename_year_only",
+          "attempt_primary_detail": "temporal_year_filename_year_only"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "operational",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf', site_key='arsesp', outcome=<ScrapeOutcome.FETCH_ERROR: 'fetch_error'>, record_id=None, query=None, detail='404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "operational",
+        "attempt_details": [
+          "404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivo%20s/Delibera%C3%A7%C3%A3o%201193%20-%20EF.pdf"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/LegislacaoArquivos/dl12702022.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "year",
+          "date_type": "reference",
+          "confidence": "low",
+          "evidence": "filename_year_only",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "operational",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf', site_key='arsesp', outcome=<ScrapeOutcome.FETCH_ERROR: 'fetch_error'>, record_id=None, query=None, detail='404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "operational",
+        "attempt_details": [
+          "404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "filename_year_only",
+          "refresh_evidence": "filename_year_only",
+          "attempt_primary_detail": "404 Client Error: NOT FOUND for url: https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl126320%2021.pdf"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12722022-RETIFICACAO.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12722022-RETIFICACAO.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12722022-RETIFICACAO.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12722022-RETIFICACAO.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf",
+        "published_hint": "",
+        "surface_kind": "document_artifact",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "undated_not_in_window",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": true,
+        "outcome_kind": "date_unresolved",
+        "attempts": [
+          "ScrapeAttempt(url='https://www.arsesp.sp.gov.br/LegislacaoArquivos/ldl12782022-RETIFICACAO.pdf', site_key='arsesp', outcome=<ScrapeOutcome.DATE_UNRESOLVED: 'date_unresolved'>, record_id=None, query=None, detail='temporal_unknown_none', extra={})"
+        ],
+        "record_id": null
+      },
+      "recovery_deepened": {
+        "outcome_kind": "date_unresolved",
+        "attempt_details": [
+          "temporal_unknown_none"
+        ],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": "temporal_unknown_none"
+        }
+      }
+    },
+    {
+      "url": "https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx",
+      "classification": {
+        "url": "https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx",
+        "published_hint": "",
+        "surface_kind": "listing_page",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "listing_page_not_document",
+        "legacy_in_window_compat": true
+      },
+      "classification_refresh": {
+        "url": "https://www.arsesp.sp.gov.br/SitePages/informacoes-economico-financeiras/deliberacoes-eco-san.aspx",
+        "published_hint": "",
+        "surface_kind": "listing_page",
+        "temporal": {
+          "publication_iso": null,
+          "precision": "unknown",
+          "date_type": "unknown",
+          "confidence": "none",
+          "evidence": "none",
+          "in_analysis_window": false
+        },
+        "strict_in_window": false,
+        "disposition": "listing_page_not_document",
+        "legacy_in_window_compat": true
+      },
+      "recovery": {
+        "attempted": false
+      },
+      "recovery_deepened": {
+        "outcome_kind": "",
+        "attempt_details": [],
+        "reject_validation_ok": null,
+        "temporal_evidence_chain": {
+          "classification_evidence": "none",
+          "refresh_evidence": "none",
+          "attempt_primary_detail": null
+        }
+      }
+    }
+  ]
+}

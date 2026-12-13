@@ -1,0 +1,54 @@
+{
+  "schema_version": "sabesp_cms_provenance_audit_v1",
+  "wave": "B58-CONSOLIDATE",
+  "pilot_run_id": "pilot_sabesp_cms_provenance_b58_202205_20261213",
+  "pilot_csv_rows": 31,
+  "pilot_csv_sha256": "4667c635d14a9cc3bc35542cfb0cbdb87c8f76569a0bad69254af9d2fa763cc5",
+  "sabesp_noticias_development_rows": 1436,
+  "inventory_raw_sha256_populated": 31,
+  "inventory_sidecar_other_run_with_raw": 31,
+  "sidecar_records_indexed": 31,
+  "sidecar_with_raw_sha256": 31,
+  "pilot_hash_verification": {
+    "rows_checked": 31,
+    "hash_match_count": 31,
+    "sample": [
+      {
+        "record_id": "sabesp_noticias_765cdac59c2b",
+        "sidecar_link_method": "record_id_sidecar_same_run",
+        "declared_raw_sha256": "574375dc53eb598727838e198bc1dafc89cb8aa88f2a4b246ab4fcd2158f68bf",
+        "on_disk_sha256": "574375dc53eb598727838e198bc1dafc89cb8aa88f2a4b246ab4fcd2158f68bf",
+        "hash_match": true
+      },
+      {
+        "record_id": "sabesp_noticias_3aae1d0cc6a2",
+        "sidecar_link_method": "record_id_sidecar_same_run",
+        "declared_raw_sha256": "ad03e1a9658c6b6a7a55ff7f40366b2b6fb213a56c9dbd0ecead2563216c64bf",
+        "on_disk_sha256": "ad03e1a9658c6b6a7a55ff7f40366b2b6fb213a56c9dbd0ecead2563216c64bf",
+        "hash_match": true
+      },
+      {
+        "record_id": "sabesp_noticias_f4b0ba0ac76b",
+        "sidecar_link_method": "record_id_sidecar_same_run",
+        "declared_raw_sha256": "48fa3114c3fe5114ab86e93d3ef3db26891981407dacc9ce66dd06f0c3ba4e6b",
+        "on_disk_sha256": "48fa3114c3fe5114ab86e93d3ef3db26891981407dacc9ce66dd06f0c3ba4e6b",
+        "hash_match": true
+      },
+      {
+        "record_id": "sabesp_noticias_ffd9404e13af",
+        "sidecar_link_method": "record_id_sidecar_same_run",
+        "declared_raw_sha256": "9a42cb15c4ae724bea664a26f1179d43e7d0bf2e81e6c9e66ec373946c0df124",
+        "on_disk_sha256": "9a42cb15c4ae724bea664a26f1179d43e7d0bf2e81e6c9e66ec373946c0df124",
+        "hash_match": true
+      },
+      {
+        "record_id": "sabesp_noticias_ac74986e6f47",
+        "sidecar_link_method": "record_id_sidecar_same_run",
+        "declared_raw_sha256": "a83ab18b95d1e0bef10590575b0a1a751ee90b4df81f4fbadf047acc8bc7d292",
+        "on_disk_sha256": "a83ab18b95d1e0bef10590575b0a1a751ee90b4df81f4fbadf047acc8bc7d292",
+        "hash_match": true
+      }
+    ]
+  },
+  "may_01_row_count": 0
+}

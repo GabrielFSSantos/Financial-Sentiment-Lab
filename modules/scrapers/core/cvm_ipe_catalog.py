@@ -256,8 +256,11 @@ def persist_raw_bytes(
     stable_id: str,
     payload: bytes,
     source_url: str = "",
+    file_extension: str = ".pdf",
 ) -> PersistRawResult:
-    folder = cache_dir / "pdfs"
+    ext = file_extension if str(file_extension).startswith(".") else f".{file_extension}"
+    subdir = "pdfs" if ext == ".pdf" else f"snapshots{ext}"
+    folder = cache_dir / subdir
     folder.mkdir(parents=True, exist_ok=True)
     safe = re.sub(r"[^\w.-]+", "_", stable_id)[:96]
     digest = hashlib.sha256(payload).hexdigest()
@@ -287,7 +290,7 @@ def persist_raw_bytes(
                     version_suffix="",
                 )
     suffix = digest[:12]
-    filename = f"{suffix}.pdf"
+    filename = f"{suffix}{ext}"
     target = base / filename
     if not target.is_file():
         _atomic_write(target, payload)

@@ -102,6 +102,8 @@ def _wave_tag(wave: str) -> str:
 
 def _default_predecessor(wave: str) -> str:
     w = wave.upper()
+    if w == "B58":
+        return "20261212_190409"
     if w == "B57":
         return "20261211_143859"
     if w == "B56":
