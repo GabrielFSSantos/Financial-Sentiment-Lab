@@ -184,7 +184,12 @@ def test_fetch_cms_article_short_notice_kept_by_common_gates(monkeypatch):
         "content": base64.b64encode(body_html.encode()).decode(),
         "date": "2024-07-30T00:00:00Z",
     }
-    monkeypatch.setattr(sabesp_portal, "fetch_text", lambda *a, **k: json.dumps(payload))
+    class _Resp:
+        content = json.dumps(payload).encode("utf-8")
+        encoding = "utf-8"
+        headers = {"Content-Type": "application/json"}
+
+    monkeypatch.setattr(sabesp_portal, "fetch_get", lambda *a, **k: _Resp())
     from modules.scrapers import PROJECT_ROOT
 
     configuration = load_scrapers_configuration(
