@@ -2,14 +2,10 @@
   "schema_version": "temporal_resume_runbook_supplement_v1",
   "wave": "B58-DRAIN",
   "extends_stamp": "20261212_190409",
-  "notes": "Modos recovery,any são o default do supervisor B55 em B58; not_executed permanece comando manual explícito.",
+  "notes": "Modos recovery,any são o default operacional do backlog B58 após B.58-DRAIN; not_executed permanece comando manual explícito. Supervisão contínua (formation) fica fora deste repositório — use apenas os comandos CLI abaixo quando operar só o produto.",
   "cli_commands": [
     {
-      "purpose": "supervisor persistente B58 (recovery + any)",
-      "command": "BACKLOG_SUPERVISOR_WAVE=B58 ~/GitHub/Workspaces/projects/financial-sentiment-lab/harness/stages/formation/scripts/backlog_supervisor_b55.sh resume"
-    },
-    {
-      "purpose": "backlog recovery institucional + rediscovery",
+      "purpose": "backlog recovery + any em lote (equivalente operacional sem supervisor formation)",
       "command": "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts.historical_collection_backlog run --max-jobs 4 --pass-modes recovery,any"
     },
     {
