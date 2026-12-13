@@ -16,6 +16,7 @@ from modules.scrapers.core.search import (
     _playwright_collect_query,
     discover_links_with_report,
 )
+from modules.scrapers.recollection.institutional_pilot_urls import classify_institutional_pilot_url
 
 
 def _parse_log_samples(path: Path) -> list[tuple[str, str]]:
@@ -39,23 +40,21 @@ def _urls_in_window(
     timeout: float,
     since: str,
     until: str,
-) -> tuple[int, int, list[dict[str, str]]]:
+) -> tuple[int, int, list[dict[str, str]], list[dict[str, object]]]:
     strategy = str(scraping.get("search_strategy") or "playwright").strip().lower()
-    since_d = date.fromisoformat(since[:10]) if since else None
-    until_d = date.fromisoformat(until[:10]) if until else None
     urls: list[dict[str, str]] = []
+    classified: list[dict[str, object]] = []
 
     if strategy == "playwright":
         link_sets = _playwright_collect_query(scraping=scraping, query=query, timeout=timeout)
         for link in link_sets.in_window:
             item_date = _date_from_article_url(link)
-            urls.append(
-                {
-                    "url": link,
-                    "published": item_date.isoformat() if item_date else "",
-                }
-            )
-        return len(link_sets.raw), len(link_sets.filtered), urls
+            pub = item_date.isoformat() if item_date else ""
+            row = classify_institutional_pilot_url(url=link, since=since, until=until, published=pub)
+            classified.append(row)
+            if row.get("strict_in_window"):
+                urls.append({"url": link, "published": pub})
+        return len(link_sets.raw), len(link_sets.filtered), urls, classified
 
     hits, _report = discover_links_with_report(
         strategy=strategy,
@@ -70,20 +69,16 @@ def _urls_in_window(
         if not link:
             continue
         item_date = _date_from_article_url(link)
-        if item_date is None and hit.published:
-            try:
-                item_date = date.fromisoformat(str(hit.published)[:10])
-            except ValueError:
-                item_date = None
-        if since_d and until_d and item_date and not (since_d <= item_date <= until_d):
-            continue
-        urls.append(
-            {
-                "url": link,
-                "published": item_date.isoformat() if item_date else str(hit.published or ""),
-            }
-        )
-    return len(hits), len(hits), urls
+        pub = ""
+        if item_date is not None:
+            pub = item_date.isoformat()
+        elif hit.published:
+            pub = str(hit.published)[:10]
+        row = classify_institutional_pilot_url(url=link, since=since, until=until, published=pub)
+        classified.append(row)
+        if row.get("strict_in_window"):
+            urls.append({"url": link, "published": pub})
+    return len(hits), len(hits), urls, classified
 
 
 def main() -> int:
@@ -112,7 +107,7 @@ def main() -> int:
     if args.until:
         scraping["playwright_until"] = args.until
 
-    raw_count, filtered_count, urls = _urls_in_window(
+    raw_count, filtered_count, urls, classified = _urls_in_window(
         scraping=scraping,
         query=args.query,
         timeout=timeout,
@@ -134,6 +129,12 @@ def main() -> int:
         "filtered_count": filtered_count,
         "in_window_count": len(urls),
         "urls_in_window": urls,
+        "url_classifications": classified,
+        "undated_or_non_document_count": sum(
+            1
+            for row in classified
+            if row.get("disposition") in {"undated_not_in_window", "listing_page_not_document"}
+        ),
         "legacy_log_sample_count": len(legacy),
     }
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
