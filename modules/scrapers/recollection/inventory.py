@@ -190,6 +190,14 @@ def job_has_stable_attempt_artifacts(job: Mapping[str, Any]) -> bool:
     return True
 
 
+def _job_for_inventory_views(job: Mapping[str, Any], *, running_overlay: bool) -> dict[str, Any]:
+    if not running_overlay:
+        return dict(job)
+    patched = dict(job)
+    patched["execution_state"] = "exited"
+    return patched
+
+
 def job_in_inventory_view(
     job: dict[str, Any],
     view: str,
@@ -723,7 +731,14 @@ def build_full_recollection_inventory(
         if job.get("collection_round") != collection_round:
             continue
         source = str(job.get("source") or "")
-        if jid in running_jobs:
+        exec_state = str(job.get("execution_state") or "")
+        running_overlay = exclude_running and jid in running_jobs
+        stable_queued = exec_state == "queued" and job_has_stable_attempt_artifacts(job)
+        lineage = by_job.get(jid, [])
+        run_ids_probe = _lineage_runs_for_job(
+            job, manifest_runs, manifest_run_ids=manifest_run_ids
+        )
+        if running_overlay and not run_ids_probe:
             job_reports.append(
                 {
                     "job_id": jid,
@@ -734,25 +749,26 @@ def build_full_recollection_inventory(
                 }
             )
             continue
-        exec_state = str(job.get("execution_state") or "")
-        stable_queued = exec_state == "queued" and job_has_stable_attempt_artifacts(job)
-        lineage = by_job.get(jid, [])
-        run_ids_probe = _lineage_runs_for_job(
-            job, manifest_runs, manifest_run_ids=manifest_run_ids
-        )
         complementary_only = (
             bool(run_ids_probe)
             and exec_state == "queued"
             and not stable_queued
             and int(job.get("attempts") or 0) == 0
         )
+        allow_running_lineage = running_overlay and bool(run_ids_probe)
         if (
             exec_state not in {"exited", "interrupted", "failed"}
             and not stable_queued
             and not complementary_only
+            and not allow_running_lineage
         ):
             continue
-        if exec_state != "exited" and not stable_queued and not complementary_only:
+        if (
+            exec_state != "exited"
+            and not stable_queued
+            and not complementary_only
+            and not allow_running_lineage
+        ):
             job_reports.append(
                 {
                     "job_id": jid,
@@ -802,10 +818,12 @@ def build_full_recollection_inventory(
                 "dedupe_merge": merged,
                 "stable_queued_attempt": stable_queued,
                 "complementary_only": complementary_only,
+                "active_backlog_overlay": running_overlay,
             }
         )
+        view_job = _job_for_inventory_views(job, running_overlay=running_overlay)
         if job_in_inventory_view(
-            job,
+            view_job,
             "operational",
             stable_queued=stable_queued,
             complementary_only=complementary_only,
@@ -842,7 +860,7 @@ def build_full_recollection_inventory(
         )
         for view, uni_map, g_ids, g_dedupe, g_urls, g_texts, pertinent_key in view_specs:
             if not job_in_inventory_view(
-                job,
+                view_job,
                 view,
                 stable_queued=stable_queued,
                 complementary_only=complementary_only,
@@ -866,6 +884,8 @@ def build_full_recollection_inventory(
         since = str(report.get("since") or "")
         until = str(report.get("until") or "")
         backlog_job = backlog_jobs.get(str(report.get("job_id") or ""), {})
+        if report.get("active_backlog_overlay"):
+            backlog_job = _job_for_inventory_views(backlog_job or report, running_overlay=True)
         lineage_run_ids = list(report.get("lineage_run_ids") or [report.get("canonical_run_id")])
         view_specs2 = (
             ("audited", source_universes_audited, global_ids_audited, global_dedupe_audited, global_urls_audited, global_texts_audited),
