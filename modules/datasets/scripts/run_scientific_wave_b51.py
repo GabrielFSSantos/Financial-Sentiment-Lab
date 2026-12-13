@@ -38,6 +38,7 @@ from modules.datasets.institutional_recovery_b44 import (
 from modules.datasets.pdf_runtime_validation import build_pdf_runtime_validation
 from modules.datasets.scientific_wave_ops import (
     benchmark_inventory_trail_name,
+    build_backlog_summary_for_consolidate,
     classify_runner_exit,
     materialize_benchmark_inventory,
     materialize_coverage_matrix_successor,
@@ -204,12 +205,11 @@ def main() -> int:
             progress_log_path=progress_log,
         )
     elif args.only_consolidate:
-        backlog_summary = {
-            "ok": True,
-            "only_consolidate": True,
-            "partial_work_remaining": True,
-            **summarize_operational_backlog(),
-        }
+        backlog_summary = build_backlog_summary_for_consolidate(
+            wave_tag=wave_tag,
+            predecessor_stamp=predecessor,
+            pass_modes=pass_modes,
+        )
 
     if args.only_backlog:
         summary = {

@@ -532,6 +532,56 @@ def summarize_operational_backlog(
     }
 
 
+def load_p7_backlog_immutable_trail(
+    *,
+    wave_tag: str,
+    predecessor_stamp: str,
+) -> dict[str, Any] | None:
+    """Snapshot publicado do predecessor — não reflete fila ao vivo."""
+    path = _TRAIL / f"p7_backlog_execution_{wave_tag}_{predecessor_stamp}.json"
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def build_backlog_summary_for_consolidate(
+    *,
+    wave_tag: str,
+    predecessor_stamp: str,
+    pass_modes: list[str] | None = None,
+) -> dict[str, Any]:
+    """Consolidação: trilha imutável do predecessor + overlay operacional ao vivo."""
+    live = summarize_operational_backlog(pass_modes=pass_modes)
+    immutable = load_p7_backlog_immutable_trail(
+        wave_tag=wave_tag,
+        predecessor_stamp=predecessor_stamp,
+    )
+    base: dict[str, Any] = {
+        "ok": True,
+        "only_consolidate": True,
+        "partial_work_remaining": bool(live.get("jobs_remaining_actionable")),
+        "trail_mode": "immutable_predecessor_plus_live_overlay",
+        "operational_backlog_live": live,
+    }
+    if immutable:
+        skip = frozenset({"checkpoint_written_at"})
+        for key, value in immutable.items():
+            if key not in skip:
+                base[key] = value
+        base["immutable_trail_source"] = (
+            f"docs/research_trail/p7_backlog_execution_{wave_tag}_{predecessor_stamp}.json"
+        )
+        base["immutable_trail_copied_at"] = datetime.now(_TZ_SP).isoformat()
+    else:
+        base["immutable_trail_missing"] = True
+        base.update(live)
+    return base
+
+
 def classify_runner_exit(
     *,
     dry_run: bool,
