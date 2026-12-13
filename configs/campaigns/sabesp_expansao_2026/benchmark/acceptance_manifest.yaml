@@ -22,7 +22,7 @@ global_approval_scope:
 frozen_at: null
 sentinel_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml
 inventory_sources: configs/campaigns/sabesp_expansao_2026/benchmark/inventory_sources.yaml
-inventory_individual: docs/research_trail/benchmark_inventory_individual_20261210.json
+inventory_individual: docs/research_trail/benchmark_inventory_individual_b58_20261213_030404.json
 scientific_protection_manifest: configs/campaigns/sabesp_expansao_2026/benchmark/scientific_protection_manifest.json
 exame_editorial_audit: docs/research_trail/exame_editorial_audit_20261209.json
 cvm_revalidated_collection: docs/research_trail/cvm_revalidated_collection_20261210.json
@@ -79,6 +79,55 @@ development_sets:
     n_target: 30
     n_available: 1436
     note: união auditável de runs da campanha (incl. backlog wave_b com sabesp_cms_api); manifest reconciliado na B.58-R
+  g1_economia:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 70
+    run_id: wave_cand_full_recollection_b11_g1_economia_2024q2_20261207
+    development_status: frozen_dev_partial
+    reference_status: human_reference_pending
+    exposure_status: scraper_development
+    independence_status: not_applicable_dev
+    remaining_limitation: referência humana P6 pendente
+  infomoney:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 76
+    run_id: wave_cand_full_recollection_b11_infomoney_2024q2_20261207
+    development_status: frozen_dev_partial
+    reference_status: human_reference_pending
+    exposure_status: scraper_development
+    independence_status: not_applicable_dev
+    remaining_limitation: referência humana P6 pendente
+  money_times:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 67
+    run_id: wave_cand_full_recollection_b11_money_times_2024q2_20261207
+    development_status: frozen_dev_partial
+    reference_status: human_reference_pending
+    exposure_status: scraper_development
+    independence_status: not_applicable_dev
+    remaining_limitation: referência humana P6 pendente
+  valor:
+    status: frozen_dev_partial
+    n_target: 30
+    n_available: 88
+    run_id: wave_cand_full_recollection_b11_valor_2024q2_20261207
+    development_status: frozen_dev_partial
+    reference_status: human_reference_pending
+    exposure_status: scraper_development
+    independence_status: not_applicable_dev
+    remaining_limitation: referência humana P6 pendente
+  mp_sp:
+    status: documented_zero
+    n_target: 30
+    n_available: 0
+    development_status: documented_zero
+    reference_status: unavailable
+    exposure_status: complementary_discovery_only
+    independence_status: unknown
+    remaining_limitation: runs complementares auditados (b31–b33); zero linhas elegíveis persistidas — ver inventory_sources
 acceptance_sets:
   cvm_ipe:
     status: frozen_pending_evaluation

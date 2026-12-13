@@ -65,6 +65,15 @@ development_sources:
     csv: sabesp_noticias.csv
     sidecar_site_key: sabesp_noticias
     merge_all_campaign_runs: true
+  - key: mp_sp
+    run_id: wave_complementary_mp_sp_b31_20261209
+    csv: mp_sp.csv
+    sidecar_site_key: mp_sp
+    merge_all_campaign_runs: true
+    limitation_note: >
+      MP-SP — desenvolvimento com 0 documentos elegíveis no inventário B58 030404;
+      manifests complementary_discovery_mp_sp_b31…b33 documentam jobs auditados sem ocorrências Sabesp.
+      Não omitir do escopo §6; não reabrir campanha extensa nesta onda.
 acceptance_candidate_sources:
   - key: cvm_ipe
     run_id: wave_b_provisional_cvm_q2_20261210
