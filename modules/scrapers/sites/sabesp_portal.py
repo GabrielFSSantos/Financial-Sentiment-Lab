@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 from modules.scrapers.core.html import extract_title, parse_date, parse_html
-from modules.scrapers.core.http import fetch_text
+from modules.scrapers.core.http import fetch_get
 from modules.scrapers.core.playwright_html import fetch_page_html
 from modules.scrapers.sites.base import SiteScraper
 
@@ -99,7 +99,7 @@ class SabespPortalScraper(SiteScraper):
             _fail(ScrapeOutcome.LISTING_CARD, "cms_detail_url_unresolved")
             return None, "reject"
         try:
-            raw_text = fetch_text(
+            response = fetch_get(
                 detail_url,
                 timeout=float(kwargs.get("timeout", 30.0)),
                 headers={"Accept": "application/json", "Origin": str(self.scraping.get("base_url", ""))},
@@ -107,9 +107,15 @@ class SabespPortalScraper(SiteScraper):
         except Exception as exc:  # noqa: BLE001 — falha operacional registrada
             _fail(ScrapeOutcome.FETCH_ERROR, f"cms_detail:{exc}")
             return None, "operational"
-        raw_bytes = raw_text.encode("utf-8")
+        raw_bytes = response.content
+        raw_media_type = str(response.headers.get("Content-Type") or "application/json").split(";")[0].strip()
+        encoding = str(getattr(response, "encoding", None) or "utf-8")
+        if encoding and encoding.lower() != "utf-8" and "charset=" not in str(
+            response.headers.get("Content-Type") or ""
+        ).lower():
+            raw_media_type = f"{raw_media_type}; charset={encoding}"
         try:
-            detail = json.loads(raw_text)
+            detail = json.loads(raw_bytes.decode(encoding))
         except json.JSONDecodeError as exc:
             _fail(ScrapeOutcome.SHELL_NO_CONTENT, f"cms_detail_json:{exc}")
             return None, "reject"
@@ -163,7 +169,7 @@ class SabespPortalScraper(SiteScraper):
                     "cms_detail_url": detail_url,
                     "public_url": article_url,
                     "raw_sha256": stored_raw.raw_sha256,
-                    "raw_media_type": "application/json; charset=utf-8",
+                    "raw_media_type": raw_media_type or "application/json",
                     "raw_snapshot_reference": str(stored_raw.path),
                     "derived_html_sha256": hashlib.sha256(html_bytes).hexdigest(),
                     "derived_html_path": str(stored_html.path),
