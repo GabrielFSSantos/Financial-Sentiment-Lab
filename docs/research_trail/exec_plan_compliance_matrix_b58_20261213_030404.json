@@ -373,9 +373,9 @@
       "category": "docs",
       "description": "Índices canônicos sem fichas divergentes; distinção medido vs pendente.",
       "existing_implementation": "docs/research_trail/README.md + candidate_delivery_package",
-      "existing_evidence": "docs/research_trail/candidate_delivery_package_b58_20261212_190409.json",
-      "status": "ACTIONABLE_REMAINING",
-      "remaining_action": "Atualizar README com pacote atual (docs/research_trail/candidate_delivery_package_b58_20261212_190409.json)",
+      "existing_evidence": "docs/research_trail/candidate_delivery_package_b58_20261213_030404.json",
+      "status": "COMPLETE_VERIFIED",
+      "remaining_action": null,
       "dependency": "P10 package materializado",
       "owner": "engineering",
       "acceptance_condition": "Um pacote candidato apontado como atual no índice público."
