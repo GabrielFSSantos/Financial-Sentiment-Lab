@@ -210,13 +210,12 @@ def build_post_2026_resume_runbook_b51(
                 ),
             },
             {
-                "purpose": f"Backlog reconcile + generate all-years (janela desde 2022-05-02)",
+                "purpose": "Backlog reconcile + generate all-years (janela via manifesto)",
                 "command": (
                     "COLLECTION_EXECUTION_MANIFEST=configs/campaigns/sabesp_expansao_2026/"
                     "collection_execution_manifest_b50_20261210.json "
                     "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
                     "historical_collection_backlog generate --merge --all-years "
-                    "--since 2022-05-02 "
                     "--manifest configs/campaigns/sabesp_expansao_2026/"
                     "collection_execution_manifest_b50_20261210.json"
                 ),

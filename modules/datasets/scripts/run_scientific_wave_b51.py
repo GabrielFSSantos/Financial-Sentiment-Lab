@@ -48,6 +48,9 @@ from modules.datasets.scientific_wave_ops import (
 from modules.scrapers import PROJECT_ROOT
 
 _TRAIL = PROJECT_ROOT / "docs/research_trail"
+_OPERATIONAL_CK_DIR = (
+    PROJECT_ROOT / "data/campaigns/sabesp_expansao_2026/operational/p7_backlog_checkpoints"
+)
 _TZ = ZoneInfo("America/Sao_Paulo")
 _B50_STAMP = "20261210_210500"
 _B51_PARTIAL_STAMP = "20261210_223000"
@@ -184,7 +187,10 @@ def main() -> int:
     head_before = _l2_head_at_start()
     exec_sha, exec_path = _hash_exec_plan()
     pass_modes = [m.strip() for m in args.backlog_pass_modes.split(",") if m.strip()]
-    ck_path = _TRAIL / f"p7_backlog_execution_{wave_tag}_{stamp}.json"
+    ck_path = None
+    if not args.dry_run:
+        _OPERATIONAL_CK_DIR.mkdir(parents=True, exist_ok=True)
+        ck_path = _OPERATIONAL_CK_DIR / f"p7_backlog_execution_{wave_tag}_{stamp}.json"
     progress_log = (
         PROJECT_ROOT
         / f"outputs/campaigns/sabesp_expansao_2026/scrape/backlog_logs/wave_runner_{wave_tag}_{stamp}.log"

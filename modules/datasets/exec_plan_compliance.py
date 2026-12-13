@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
@@ -577,7 +578,14 @@ def build_exec_plan_compliance_matrix(
         p6_integrity_ok=p6_ok,
     )
 
-    return {
+    engineering_stage: dict[str, Any] = {}
+    readiness_path = (
+        PROJECT_ROOT / f"docs/research_trail/engineering_human_stage_readiness_b58_{stamp}.json"
+    )
+    if readiness_path.is_file():
+        engineering_stage = json.loads(readiness_path.read_text(encoding="utf-8"))
+
+    payload: dict[str, Any] = {
         "schema_version": "exec_plan_compliance_matrix_v2",
         "wave": wave,
         "stamp": stamp,
@@ -600,6 +608,9 @@ def build_exec_plan_compliance_matrix(
         "p0_p10_requirement_ids": {k: v for k, v in p_stages.items() if v},
         "requirements": requirements,
     }
+    if engineering_stage:
+        payload["engineering_stage"] = engineering_stage
+    return payload
 
 
 def compliance_matrix_markdown(payload: dict[str, Any]) -> str:
