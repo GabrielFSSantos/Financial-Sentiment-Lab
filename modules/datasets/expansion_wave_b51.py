@@ -203,14 +203,30 @@ def build_post_2026_resume_runbook_b51(
                 ),
             },
             {
-                "purpose": f"Backlog reconcile + generate all-years (manifest vigente)",
+                "purpose": "Status fila operacional (contagens ao vivo)",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
+                    "historical_collection_backlog status"
+                ),
+            },
+            {
+                "purpose": f"Backlog reconcile + generate all-years (janela desde 2022-05-02)",
                 "command": (
                     "COLLECTION_EXECUTION_MANIFEST=configs/campaigns/sabesp_expansao_2026/"
                     "collection_execution_manifest_b50_20261210.json "
                     "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
                     "historical_collection_backlog generate --merge --all-years "
+                    "--since 2022-05-02 "
                     "--manifest configs/campaigns/sabesp_expansao_2026/"
                     "collection_execution_manifest_b50_20261210.json"
+                ),
+            },
+            {
+                "purpose": "recovery em lotes (pass-mode singular)",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python -m modules.scrapers.scripts."
+                    "historical_collection_backlog run --max-jobs 3 "
+                    "--pass-mode recovery --balance-sources"
                 ),
             },
             {
@@ -222,6 +238,14 @@ def build_post_2026_resume_runbook_b51(
                 ),
             },
             {
+                "purpose": f"Consolidação documental sem mutar trilha P7 ({wave})",
+                "command": (
+                    "PYTHONPATH=. ./venv/bin/python modules/datasets/scripts/run_scientific_wave_b54.py "
+                    f"--wave {wave} --only-consolidate --predecessor-stamp {predecessor_stamp} "
+                    f"--date-stamp STAMP"
+                ),
+            },
+            {
                 "purpose": "Matriz sucessora (collection_round explícito)",
                 "command": (
                     "PYTHONPATH=. ./venv/bin/python -c \"from modules.datasets.scientific_wave_ops "
@@ -230,6 +254,21 @@ def build_post_2026_resume_runbook_b51(
                 ),
             },
         ],
+        "december_incremental_workflow": {
+            "observed_until": temporal["observed_until"],
+            "planned_end": temporal["planned_end"],
+            "policy": (
+                "Antes de 31/12/2026 civil: não marcar dias futuros como vazios; "
+                "após observed_until, retomar com not_executed/recovery nas células "
+                "direcionadas em p7_coverage_reconciliation (dezembro parcial explícito)."
+            ),
+            "steps": [
+                "historical_collection_backlog status",
+                "run --pass-mode not_executed --balance-sources (células nunca tentadas)",
+                "run --pass-mode recovery --balance-sources (recovery_incomplete)",
+                f"run_scientific_wave_b54.py --wave {wave} --only-consolidate (trilha P7 imutável + overlay live)",
+            ],
+        },
     }
 
 
