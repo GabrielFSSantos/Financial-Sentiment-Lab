@@ -49,6 +49,18 @@ def _iter_sidecar_lines(path: Path) -> Iterator[dict[str, Any]]:
                 yield payload
 
 
+def _sidecar_has_raw_capture(meta: Mapping[str, Any]) -> bool:
+    raw_sha = str(meta.get("raw_sha256") or "").strip()
+    if re.fullmatch(r"[a-f0-9]{64}", raw_sha):
+        return True
+    ext = meta.get("extraction") or {}
+    if isinstance(ext, dict):
+        ext_raw = str(ext.get("raw_sha256") or "").strip()
+        if re.fullmatch(r"[a-f0-9]{64}", ext_raw):
+            return True
+    return False
+
+
 def _rank_sidecar_candidate(
     meta: dict[str, Any],
     *,
@@ -61,6 +73,8 @@ def _rank_sidecar_candidate(
     st = str(ext.get("extraction_status") or ext.get("status") or "").lower()
     if st == "complete":
         rank -= 1
+    if _sidecar_has_raw_capture(meta):
+        rank -= 3
     side_hash = str(meta.get("text_sha256") or "").strip()
     if body_text_sha256:
         if side_hash and side_hash == body_text_sha256:
@@ -222,7 +236,12 @@ def link_csv_row_to_sidecar(
             str(m.get("_sidecar_run_id") or ""),
         ),
     )
-    pool = [e for e in ranked if str(e.get("_sidecar_run_id")) == run_id] or ranked
+    pool = [e for e in ranked if str(e.get("_sidecar_run_id")) == run_id]
+    if pool:
+        if not _sidecar_has_raw_capture(pool[0]) and any(_sidecar_has_raw_capture(e) for e in ranked):
+            pool = ranked
+    else:
+        pool = ranked
 
     # detect hash conflicts among pool
     if body_text_sha256:
