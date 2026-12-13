@@ -1,0 +1,19 @@
+title = "Financial Sentiment Lab — allowlist gitleaks local"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "csv_sha256_per_run piloto Sabesp CMS B58 em inventários B58"
+condition = "AND"
+regexTarget = "match"
+regexes = [
+  '''pilot_sabesp_cms_api_b58_202205": "[0-9a-f]{64}"''',
+]
+paths = [
+  '''docs/research_trail/benchmark_inventory_individual_b58_20261212_(121816|190409)\.json$''',
+]
+fingerprints = [
+  "19c164a9962129e586ac634ceb0510f87554a3f4:docs/research_trail/benchmark_inventory_individual_b58_20261212_190409.json:generic-api-key:1684",
+  "4d66aa593ecea2f603d274f3ea8237052c00189d:docs/research_trail/benchmark_inventory_individual_b58_20261212_121816.json:generic-api-key:1674",
+]
