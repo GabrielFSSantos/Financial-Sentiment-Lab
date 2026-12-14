@@ -163,16 +163,66 @@ def _evaluate_acceptance_set(key: str, block: dict[str, Any], manifest: dict[str
     ext_th = thresholds.get("extraction") if isinstance(thresholds.get("extraction"), dict) else {}
     pert_th = thresholds.get("pertinence") if isinstance(thresholds.get("pertinence"), dict) else {}
 
+    if block_metrics.get("import_integrity_ok") is False:
+        return {
+            "source": key,
+            "state": "not_evaluable",
+            "approved": False,
+            "reason": "import_integrity_failed",
+        }
+    if block_metrics.get("metrics_evaluable") is False:
+        return {
+            "source": key,
+            "state": "not_evaluable",
+            "approved": False,
+            "reason": "metrics_not_evaluable",
+        }
+    phase = str(block_metrics.get("review_phase") or "final").lower()
+    if phase != "final":
+        return {
+            "source": key,
+            "state": "not_evaluable",
+            "approved": False,
+            "reason": "provisional_review_phase",
+        }
+    benchmark_set = str(block_metrics.get("benchmark_set") or "").strip()
+    if benchmark_set in {"development", "retrospective_validation"}:
+        return {
+            "source": key,
+            "state": "not_evaluable",
+            "approved": False,
+            "reason": "wrong_benchmark_set_for_acceptance",
+        }
+    token_pr = block_metrics.get("editorial_token_pr_status") or block_metrics.get(
+        "editorial_token_pr"
+    )
+    if token_pr == "methodological_pending":
+        proxy_only = all(
+            _metric_num(block_metrics.get(f"editorial_{m}")) is None
+            for m in ("precision", "recall", "f1")
+        )
+        if proxy_only:
+            return {
+                "source": key,
+                "state": "frozen_pending_evaluation",
+                "approved": False,
+                "reason": "editorial_token_pr_pending",
+            }
     ext_p = _metric_num(block_metrics.get("editorial_precision"))
     ext_r = _metric_num(block_metrics.get("editorial_recall"))
     ext_f1 = _metric_num(block_metrics.get("editorial_f1"))
     pert_p = _metric_num(block_metrics.get("pertinence_precision"))
     pert_r = _metric_num(block_metrics.get("pertinence_recall"))
     pert_f1 = _metric_num(block_metrics.get("pertinence_f1"))
+    crit_req = block_metrics.get("critical_cases_requirement_met")
     crit = block_metrics.get("critical_cases_pass_rate")
-    crit_ok = isinstance(crit, (int, float)) and float(crit) >= float(
-        thresholds.get("critical_cases_pass_rate", 1.0)
-    )
+    crit_threshold = float(thresholds.get("critical_cases_pass_rate", 1.0))
+    if crit_req is False:
+        crit_ok = False
+    elif crit_req is True:
+        crit_ok = isinstance(crit, (int, float)) and float(crit) >= crit_threshold
+    else:
+        crit_ok = isinstance(crit, (int, float)) and float(crit) >= crit_threshold
 
     if not has_freeze:
         return {
