@@ -13,16 +13,19 @@ from modules.datasets.benchmark_human_stage import (
     _document_title_and_body,
     _materialize_source_instrument,
     _parse_abstention_flag,
+    _precision_recall_f1,
     _sha_ids,
     benchmark_import_report_path,
     build_frozen_automated_pertinence_predictions,
     build_per_source_development_selection,
     compute_benchmark_human_metrics,
+    evaluate_critical_sentinel_cases,
     import_benchmark_human_responses,
     import_pertinence_review_responses,
     materialize_benchmark_dev_instruments,
     merge_computed_acceptance_metrics,
     metrics_block_for_acceptance_gate,
+    validate_computed_metrics_overlay,
     validate_pertinence_fillable_instrument,
 )
 from modules.scrapers import PROJECT_ROOT
@@ -489,6 +492,182 @@ def test_development_selection_reproducible() -> None:
     b = build_per_source_development_selection(inv, stamp="20261213_030404")
     assert a["sources"] == b["sources"]
     assert a["mandatory_source_count"] == 14
+
+
+def test_pertinence_confusion_matrix_asymmetric_human_reference() -> None:
+    """Human=referência, auto=predição: TP=8, FP=1, FN=4, TN=7."""
+    tp, fp, fn, tn = 8, 1, 4, 7
+    manual = _precision_recall_f1(tp, fp, fn, tn)
+    assert manual["precision"] == pytest.approx(8 / 9)
+    assert manual["recall"] == pytest.approx(8 / 12)
+    assert manual["f1"] == pytest.approx(16 / 21)
+
+    try:
+        from sklearn.metrics import precision_recall_fscore_support
+
+        y_true = [1] * 8 + [0] * 1 + [1] * 4 + [0] * 7
+        y_pred = [1] * 8 + [1] * 1 + [0] * 4 + [0] * 7
+        p, r, f1, _ = precision_recall_fscore_support(
+            y_true, y_pred, average="binary", zero_division=0
+        )
+        assert p == pytest.approx(8 / 9)
+        assert r == pytest.approx(8 / 12)
+        assert f1 == pytest.approx(16 / 21)
+    except ImportError:
+        pass
+
+    records = []
+    labels: dict[str, bool] = {}
+    idx = 0
+    for human_pos, auto_pos in (
+        [(True, True)] * 8
+        + [(False, True)]
+        + [(True, False)] * 4
+        + [(False, False)] * 7
+    ):
+        doc_id = f"m{idx}"
+        idx += 1
+        labels[doc_id] = auto_pos
+        records.append(
+            {
+                "document_id": doc_id,
+                "state": "complete",
+                "responses": {
+                    "pertinence": "substantiva" if human_pos else "nao_substantiva",
+                    "identity_confirmed": "sim",
+                    "editorial_complete": "completo",
+                },
+            }
+        )
+    metrics = compute_benchmark_human_metrics(
+        records,
+        automated_labels=labels,
+        import_integrity_ok=True,
+        metrics_evaluable=True,
+    )
+    assert metrics["counts"] == {"tp": 8, "fp": 1, "fn": 4, "tn": 7}
+    assert metrics["pertinence_precision"] == pytest.approx(8 / 9)
+    assert metrics["pertinence_recall"] == pytest.approx(8 / 12)
+    assert metrics["pertinence_f1"] == pytest.approx(16 / 21)
+
+
+def test_editorial_token_pr_pending_blocks_scientific_approval_despite_proxy() -> None:
+    records = [
+        {
+            "document_id": "d0",
+            "state": "complete",
+            "source": "cvm_ipe",
+            "benchmark_set": "acceptance_frozen",
+            "responses": {
+                "pertinence": "substantiva",
+                "identity_confirmed": "sim",
+                "editorial_complete": "completo",
+            },
+        }
+    ]
+    metrics = compute_benchmark_human_metrics(
+        records,
+        automated_labels={"d0": True},
+        import_integrity_ok=True,
+        metrics_evaluable=True,
+    )
+    block = metrics_block_for_acceptance_gate(metrics)
+    block["critical_cases_pass_rate"] = 1.0
+    block["critical_cases_requirement_met"] = True
+    manifest = merge_computed_acceptance_metrics(
+        {
+            "acceptance_sets": {
+                "cvm_ipe": {
+                    "frozen": True,
+                    "reference_artifact": "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json",
+                    "independence_proven": True,
+                }
+            },
+            "metrics": {
+                "extraction": {"precision_min": 0.95, "recall_min": 0.95, "f1_min": 0.95},
+                "pertinence": {"precision_min": 0.90, "recall_min": 0.90, "f1_min": 0.90},
+                "critical_cases_pass_rate": 1.0,
+            },
+            "computed_acceptance_metrics": {},
+        },
+        {"cvm_ipe": block},
+    )
+    out = run_scientific_gate(
+        manifest=manifest,
+        inventory={"development": [], "acceptance_candidates": []},
+        integrity_ok=True,
+    )
+    assert out["approved"] is False
+    ev = next(e for e in out["per_source"] if e["source"] == "cvm_ipe")
+    assert ev["reason"] == "editorial_token_pr_pending"
+
+
+def test_critical_sentinel_partial_coverage_not_met(monkeypatch) -> None:
+    from modules.scrapers.schema.csv import normalize_url
+
+    urls = [f"https://agenciabrasil.ebc.com.br/sentinel-{i}" for i in range(10)]
+    fake_specs = [
+        {
+            "site": "agencia_brasil",
+            "url": url,
+            "canonical_url": normalize_url(url),
+            "min_chars": 40,
+        }
+        for url in urls
+    ]
+    monkeypatch.setattr(
+        "modules.datasets.benchmark_human_stage.load_sentinel_specs",
+        lambda *args, **kwargs: fake_specs,
+    )
+    inv = {
+        "development": [
+            {
+                "id": "sent0",
+                "source": "agencia_brasil",
+                "url": urls[0],
+                "text_present": True,
+                "body_len": 50,
+            }
+        ],
+        "acceptance_candidates": [],
+    }
+    crit = evaluate_critical_sentinel_cases(
+        inventory=inv,
+        records=[],
+        source="agencia_brasil",
+    )
+    assert crit["passed"] == 1
+    assert crit["not_evaluable"] == 9
+    assert crit["critical_cases_requirement_met"] is False
+    assert crit["critical_cases_pass_rate"] == 0.0
+
+
+def test_overlay_rejects_development_benchmark_set() -> None:
+    errs = validate_computed_metrics_overlay(
+        {
+            "g1_economia": {
+                "benchmark_set": "development",
+                "review_phase": "final",
+                "import_integrity_ok": True,
+                "metrics_evaluable": True,
+                "approved_for_gate": True,
+            }
+        },
+        {},
+    )
+    assert any("development" in e for e in errs)
+
+
+def test_dev_predictions_fingerprint_unchanged() -> None:
+    path = (
+        PROJECT_ROOT
+        / "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json"
+    )
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["document_count"] == 308
+    assert data["prediction_fingerprint_sha256"].startswith("684fdf14")
 
 
 def test_dev_materialize_308_when_inventory_present(tmp_path: Path) -> None:
