@@ -1,15 +1,57 @@
 {
-  "schema_version": "engineering_human_stage_readiness_v1",
-  "wave": "B58-READY",
+  "schema_version": "engineering_human_stage_readiness_v2",
+  "wave": "B58-EXECUTION-READY",
   "stamp": "20261213_030404",
   "engineering_ready_for_human_stage": true,
+  "engineering_ready_for_pertinence_review": true,
+  "engineering_ready_for_p6_development": true,
+  "engineering_ready_for_available_acceptance_panels": true,
   "human_validation_pending": true,
   "scientific_approval_pending": true,
   "future_temporal_completion_pending": true,
   "official_promotion": false,
+  "full_plan_implementation_met": false,
+  "pertinence": {
+    "instrument_exists": true,
+    "instrument_integrity_ok": true,
+    "response_contract_ready": true,
+    "import_ready": true,
+    "ready": true
+  },
+  "p6_development": {
+    "mandatory_sources_represented": 14,
+    "instruments_validated": true,
+    "selected_total": 308,
+    "materialized_total": 308,
+    "response_contract_ready": true,
+    "import_ready": true,
+    "metrics_pipeline_ready": true,
+    "ready": true
+  },
+  "p6_acceptance": {
+    "existing_panels_preserved": true,
+    "cvm_expected": 30,
+    "cvm_materialized": 30,
+    "exame_expected": 53,
+    "exame_materialized": 53,
+    "instruments_validated": true,
+    "independence_status": "not_proven",
+    "import_ready": true,
+    "metrics_pipeline_ready": true,
+    "ready_for_available_panels": true
+  },
+  "operational_collection": {
+    "supervisor_functional": null
+  },
+  "temporal_completion": {
+    "runbook_validated": true,
+    "future_period_pending": true
+  },
+  "ocr": {
+    "functional": false,
+    "external_blocker": true
+  },
   "pertinence_instrument_ok": true,
-  "development_selection_manifest_private": "benchmark_dev_selection_manifest_private_b58ready_20261213_030404.json",
-  "development_instruments_private_manifest": "benchmark_dev_instruments_manifest_b58ready.json",
-  "mandatory_sources_in_selection": 14,
-  "human_materials_location": "authorized_local_state_and_formation_reports_private_harness"
+  "development_instruments_private_manifest": "/home/gabrielfssantos/.local/state/financial-sentiment-lab/benchmark_human/benchmark_dev_instruments_manifest_b58ready.json",
+  "acceptance_instruments_private_manifest": "/home/gabrielfssantos/.local/state/financial-sentiment-lab/benchmark_human/benchmark_acceptance_instruments_manifest_b58ready.json"
 }
