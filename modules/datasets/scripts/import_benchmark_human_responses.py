@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from modules.datasets.benchmark_human_stage import (
+    _read_jsonl,
     benchmark_import_report_path,
     import_benchmark_human_responses,
 )
@@ -58,6 +59,42 @@ def main() -> int:
             benchmark_set=str(benchmark_set) if benchmark_set else None,
             reviewer=args.reviewer,
         )
+    if out_path.is_file():
+        try:
+            prior = json.loads(out_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = None
+        if (
+            prior
+            and prior.get("instrument_path") == report.get("instrument_path")
+            and prior.get("source") == report.get("source")
+            and prior.get("benchmark_set") == report.get("benchmark_set")
+        ):
+            merged = {str(r["document_id"]): r for r in prior.get("records") or []}
+            for row in report.get("records") or []:
+                merged[str(row["document_id"])] = row
+            report["records"] = list(merged.values())
+            inst_path = Path(str(report.get("instrument_path") or args.instrument_jsonl))
+            if inst_path.is_file():
+                expected_ids = {
+                    str(t.get("document_id")) for t in _read_jsonl(inst_path) if t.get("document_id")
+                }
+                seen = {str(r.get("document_id")) for r in report["records"]}
+                report["missing_documents"] = sorted(expected_ids - seen)
+                report["human_review_complete"] = (
+                    report.get("import_integrity_ok")
+                    and not report["missing_documents"]
+                    and all(
+                        r.get("state") in {"complete", "abstained"} for r in report["records"]
+                    )
+                )
+                phase = str(report.get("review_phase") or "final").lower()
+                report["metrics_evaluable"] = (
+                    report.get("import_integrity_ok")
+                    and report["human_review_complete"]
+                    and phase == "final"
+                )
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
