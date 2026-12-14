@@ -1,0 +1,513 @@
+{
+  "schema_version": "benchmark_automated_pertinence_predictions_v1",
+  "stamp": "20261213_030404",
+  "algorithm_id": "annotation_eligibility.assess_annotation_focus_v1",
+  "inventory_reference": "docs/research_trail/benchmark_inventory_individual_b58_20261213_030404.json",
+  "prediction_fingerprint_sha256": "f70b2e86da79f6dd64fe5e502943bdc50df4a33f392e231ab102e4138b2ce200",
+  "document_count": 83,
+  "evaluable_count": 83,
+  "inconclusive_count": 0,
+  "records": [
+    {
+      "document_id": "cvm_ipe_007eb54a6932",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_0298b54e415a",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_044ec6d95cbf",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "cvm_ipe_099dd32650d7",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_0b3e12dc2915",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_0e653bf70db0",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_144d05bc48ca",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_1a685d6e223f",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_1c189c751b1e",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_1cbc6ae11a78",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_22f43e0bfa26",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_27a0599d33ca",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_2ab4d00759ce",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_37a328177e9b",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_3952ff5cc802",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_3ece8eb15fa8",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_4752d4be19e3",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_503769f7d6a5",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_627a8f51ce7a",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_62ea3c847a27",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_76a380f996e6",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_83eadaff7d82",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_8d99b5d41cc7",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_8f1dc1f28609",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_8f455b3c4230",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_a025cb9485af",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_d22aad1911f2",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_dc98cd36ae3d",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_ed435942cf78",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_fba7ed0af9f8",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_052f9a55797b",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "exame_068929644921",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_069b41a18776",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "exame_080c8f455bd6",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_11988bcacbe3",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_13a8131f6254",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_1486ae862abc",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_19c5a25cd81f",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_1bee0aab20ba",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_1f8a47e809e8",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "exame_20b176cd4d5d",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_22c797091ddb",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_23802cb7f0d8",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_295f219718e4",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "exame_2a6c9033eb60",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_338b042525e7",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_34173822ceea",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_34abb540e77c",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_3c6a4a826fea",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_3c937f77c393",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_3cd155b76920",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_42324c4e4c2e",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_429d099d2292",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_45f792e0b2b2",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_4bb6fe3399af",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_56bfac79bf10",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_5ae7df7b2fa1",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_5d6d098696d0",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_63a66205e735",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_63cce0909d41",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_67dbe8fc2bbb",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_6f24c02c17a8",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_71d66aa895e4",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_728f543e05d6",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_82611e7c8f29",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "exame_88d3015d2a60",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_incidental_mention"
+    },
+    {
+      "document_id": "exame_8b53735a681f",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_8bf98609387e",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_9ecde33ce75b",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_incidental_mention"
+    },
+    {
+      "document_id": "exame_a29826bb174a",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_a5ac97b1fa52",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_a836b6a8bdfe",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "exame_b26743eca563",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_b7d8c67f9885",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_b97cd89e9fab",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_ba738b8e4a97",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_d0e15d45fe59",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_dd07438935ba",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_de9222e6ecaf",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_dedd03f3dcdd",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "exame_e9a52ae571bd",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_f39ba1cc5849",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_f65afd269955",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    }
+  ],
+  "scope": "acceptance_cvm_exame_complement",
+  "complements_dev_artifact": "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json",
+  "task_coverage_note": "308 dev + 30 CVM + 53 Exame = 391 tarefas"
+}
