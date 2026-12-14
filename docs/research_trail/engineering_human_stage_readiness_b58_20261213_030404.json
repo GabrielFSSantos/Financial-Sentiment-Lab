@@ -55,7 +55,10 @@
     "critical_sentinels": true,
     "automated_predictions_frozen": true,
     "aggregate_ready": true,
-    "predictions_artifact": "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json"
+    "predictions_artifact": "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json",
+    "predictions_complement_artifact": "docs/research_trail/benchmark_automated_pertinence_predictions_b58_acceptance_complement_20261213_030404.json",
+    "automated_predictions_task_coverage": "308+30+53=391",
+    "pertinence_review_unblocked": true
   },
   "operational_collection": {
     "supervisor_functional": false,
