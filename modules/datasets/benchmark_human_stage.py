@@ -9,10 +9,15 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from modules.datasets.annotation_eligibility import frozen_text_sha256
+from modules.datasets.annotation_eligibility import (
+    assess_annotation_focus,
+    campaign_status,
+    frozen_text_sha256,
+)
 from modules.datasets.scientific_corpus_views import _lookup_csv_row
 from modules.scrapers import PROJECT_ROOT
 from modules.scrapers.human_review.contracts import TASK_CONTRACTS, completion_state
+from modules.scrapers.schema.csv import normalize_url
 
 _DEFAULT_PERTINENCE_ROOT = (
     Path.home() / ".local/state/financial-sentiment-lab/pertinence"
@@ -79,6 +84,16 @@ MANDATORY_FOURTEEN = (
 CVM_FREEZE_PATH = (
     PROJECT_ROOT / "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json"
 )
+
+AUTOMATED_PERTINENCE_ALGORITHM_ID = "annotation_eligibility.assess_annotation_focus_v1"
+
+_DEFAULT_SENTINELS_PATH = (
+    PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml"
+)
+
+_HUMAN_EXTRACTION_POSITIVE = frozenset({"completo", "parcial"})
+_HUMAN_IDENTITY_POSITIVE = frozenset({"sim"})
+_STRUCTURAL_COMPLETE_PREFIXES = ("html_", "pdf_complete", "sidecar_complete")
 
 
 def _sha_ids(ids: list[str]) -> str:
@@ -742,11 +757,304 @@ def materialize_benchmark_acceptance_instruments(
     return manifest
 
 
+def benchmark_import_report_path(
+    *,
+    stamp: str,
+    source: str | None = None,
+    benchmark_set: str | None = None,
+    reviewer: str | None = None,
+    state_root: Path | None = None,
+) -> Path:
+    """Relatório privado por fonte/conjunto — evita sobrescrever G1 com InfoMoney."""
+    root = state_root or _DEFAULT_BENCHMARK_ROOT
+    parts = [f"import_report_b58_{stamp}"]
+    if source:
+        parts.append(source)
+    if benchmark_set:
+        parts.append(benchmark_set)
+    if reviewer:
+        parts.append(reviewer)
+    return root / ("_".join(parts) + ".json")
+
+
+def _inventory_index(inventory: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    rows = list(inventory.get("development") or []) + list(
+        inventory.get("acceptance_candidates") or []
+    )
+    return {str(r.get("id")): r for r in rows if r.get("id")}
+
+
+def automated_pertinence_label_for_row(row: dict[str, Any]) -> tuple[bool | None, str | None]:
+    """Rótulo automatizado de pertinência via `assess_annotation_focus` (pipeline P8/eligibilidade)."""
+    titulo, body = _document_title_and_body(row)
+    if not (titulo or body):
+        return None, "missing_text"
+    fonte = str(row.get("source") or "")
+    url = str(row.get("url") or row.get("original_url") or "")
+    verdict = assess_annotation_focus(titulo, body, fonte=fonte, url=url)
+    eligible = campaign_status(verdict) == "keep"
+    return eligible, str(verdict.reason_code or verdict.status)
+
+
+def build_frozen_automated_pertinence_predictions(
+    inventory: dict[str, Any],
+    *,
+    stamp: str,
+    document_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    """Artefato L2 reproduzível — não usa `pertinence_state` do inventário."""
+    index = _inventory_index(inventory)
+    ids = document_ids if document_ids is not None else sorted(index.keys())
+    records: list[dict[str, Any]] = []
+    evaluable = inconclusive = 0
+    for doc_id in ids:
+        row = index.get(str(doc_id))
+        if not row:
+            records.append(
+                {
+                    "document_id": str(doc_id),
+                    "automated_pertinence_eligible": None,
+                    "reason": "id_not_in_inventory",
+                }
+            )
+            inconclusive += 1
+            continue
+        label, reason = automated_pertinence_label_for_row(row)
+        if label is None:
+            inconclusive += 1
+        else:
+            evaluable += 1
+        records.append(
+            {
+                "document_id": str(doc_id),
+                "source": row.get("source"),
+                "automated_pertinence_eligible": label,
+                "focus_reason_code": reason,
+            }
+        )
+    id_blob = "|".join(sorted(str(i) for i in ids))
+    fingerprint = hashlib.sha256(
+        json.dumps(
+            {
+                "algorithm": AUTOMATED_PERTINENCE_ALGORITHM_ID,
+                "stamp": stamp,
+                "id_set_sha256": hashlib.sha256(id_blob.encode()).hexdigest(),
+                "records": records,
+            },
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()
+    return {
+        "schema_version": "benchmark_automated_pertinence_predictions_v1",
+        "stamp": stamp,
+        "algorithm_id": AUTOMATED_PERTINENCE_ALGORITHM_ID,
+        "inventory_reference": "docs/research_trail/benchmark_inventory_individual_b58_20261213_030404.json",
+        "prediction_fingerprint_sha256": fingerprint,
+        "document_count": len(records),
+        "evaluable_count": evaluable,
+        "inconclusive_count": inconclusive,
+        "records": records,
+    }
+
+
+def load_automated_pertinence_labels(
+    predictions: dict[str, Any],
+    document_ids: list[str],
+) -> dict[str, bool | None]:
+    by_id = {
+        str(r.get("document_id")): r.get("automated_pertinence_eligible")
+        for r in (predictions.get("records") or [])
+        if r.get("document_id")
+    }
+    return {doc_id: by_id.get(doc_id) for doc_id in document_ids}
+
+
+def _automated_extraction_complete(row: dict[str, Any]) -> bool | None:
+    if not row.get("text_present"):
+        return False
+    structural = str(row.get("structural_extraction") or "").lower()
+    if not structural:
+        return None
+    if "partial" in structural or "unlinked" in structural or "missing" in structural:
+        return False
+    if structural.startswith(_STRUCTURAL_COMPLETE_PREFIXES) or structural in {
+        "html_complete",
+        "pdf_complete_revalidation",
+    }:
+        return True
+    if structural.startswith("html") or structural.startswith("pdf"):
+        return True
+    return None
+
+
+def _human_editorial_complete_positive(responses: dict[str, Any]) -> bool | None:
+    val = str(responses.get("editorial_complete") or "").strip().lower()
+    if not val:
+        return None
+    if val == "completo":
+        return True
+    if val in {"incompleto", "bloqueado", "blocked"}:
+        return False
+    if val == "parcial":
+        return False
+    return None
+
+
+def _human_identity_confirmed_positive(responses: dict[str, Any]) -> bool | None:
+    val = str(responses.get("identity_confirmed") or "").strip().lower()
+    if not val:
+        return None
+    if val == "sim":
+        return True
+    if val in {"nao", "não", "incerto", "uncertain"}:
+        return False
+    return None
+
+
+def _precision_recall_f1(tp: int, fp: int, fn: int, tn: int) -> dict[str, Any]:
+    denom_p = tp + fp
+    denom_r = tp + fn
+    precision = (tp / denom_p) if denom_p else None
+    recall = (tp / denom_r) if denom_r else None
+    f1 = None
+    if precision is not None and recall is not None and (precision + recall):
+        f1 = 2 * precision * recall / (precision + recall)
+    if denom_p == 0 and denom_r == 0:
+        precision = recall = f1 = "not_evaluable"
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "counts": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+    }
+
+
+def load_sentinel_specs(path: Path | None = None) -> list[dict[str, Any]]:
+    import yaml
+
+    manifest_path = path or _DEFAULT_SENTINELS_PATH
+    data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    for site, entries in (data.get("sentinels") or {}).items():
+        for spec in entries or []:
+            url = str(spec.get("url") or "").strip()
+            if not url:
+                continue
+            out.append(
+                {
+                    "site": site,
+                    "url": url,
+                    "canonical_url": normalize_url(url),
+                    "min_chars": int(spec.get("min_chars", 40)),
+                }
+            )
+    return out
+
+
+def evaluate_critical_sentinel_cases(
+    *,
+    inventory: dict[str, Any],
+    records: list[dict[str, Any]] | None,
+    sentinels_path: Path | None = None,
+) -> dict[str, Any]:
+    """Casos críticos versionados em sentinels.yaml + revisão humana quando houver."""
+    specs = load_sentinel_specs(sentinels_path)
+    index = _inventory_index(inventory)
+    url_to_id: dict[str, str] = {}
+    for doc_id, row in index.items():
+        for key in ("canonical_url", "url"):
+            raw = str(row.get(key) or "").strip()
+            if raw:
+                url_to_id[normalize_url(raw)] = doc_id
+    human_by_id = {str(r.get("document_id")): r for r in (records or []) if r.get("document_id")}
+    cases: list[dict[str, Any]] = []
+    passed = failed = not_evaluable = 0
+    for spec in specs:
+        doc_id = url_to_id.get(spec["canonical_url"])
+        row = index.get(doc_id) if doc_id else None
+        structural_pass = None
+        if row:
+            body_len = int(row.get("body_len") or 0)
+            structural_pass = bool(row.get("text_present")) and body_len >= spec["min_chars"]
+        human_pass = None
+        rec = human_by_id.get(doc_id) if doc_id else None
+        if rec and rec.get("state") != "abstained":
+            responses = rec.get("responses") or {}
+            ext_ok = _human_editorial_complete_positive(responses)
+            id_ok = _human_identity_confirmed_positive(responses)
+            if ext_ok is not None and id_ok is not None:
+                human_pass = ext_ok and id_ok
+        if structural_pass is False or human_pass is False:
+            case_pass = False
+            failed += 1
+        elif structural_pass is True and (human_pass is None or human_pass is True):
+            case_pass = True
+            passed += 1
+        else:
+            case_pass = None
+            not_evaluable += 1
+        cases.append(
+            {
+                "site": spec["site"],
+                "url": spec["url"],
+                "document_id": doc_id,
+                "structural_pass": structural_pass,
+                "human_pass": human_pass,
+                "pass": case_pass,
+            }
+        )
+    denom = passed + failed
+    rate = (passed / denom) if denom else None
+    return {
+        "sentinel_manifest": str((sentinels_path or _DEFAULT_SENTINELS_PATH).relative_to(PROJECT_ROOT)),
+        "total_sentinels": len(specs),
+        "passed": passed,
+        "failed": failed,
+        "not_evaluable": not_evaluable,
+        "critical_cases_pass_rate": rate,
+        "cases": cases,
+    }
+
+
+def merge_computed_acceptance_metrics(
+    manifest: dict[str, Any],
+    metrics_by_source: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Overlay in-memory para validate_benchmark_manifest — não persiste no YAML oficial."""
+    merged = dict(manifest)
+    existing = dict(merged.get("computed_acceptance_metrics") or {})
+    for source_key, block in metrics_by_source.items():
+        existing[source_key] = {**(existing.get(source_key) or {}), **block}
+    merged["computed_acceptance_metrics"] = existing
+    return merged
+
+
+def metrics_block_for_acceptance_gate(metrics: dict[str, Any]) -> dict[str, Any]:
+    """Traduz relatório agregado → bloco `computed_acceptance_metrics.<fonte>`."""
+    pert = metrics.get("pertinence") or {}
+    editorial = metrics.get("editorial") or {}
+    crit = metrics.get("critical_sentinels") or {}
+    block: dict[str, Any] = {
+        "pertinence_precision": pert.get("precision"),
+        "pertinence_recall": pert.get("recall"),
+        "pertinence_f1": pert.get("f1"),
+        "editorial_precision": editorial.get("precision"),
+        "editorial_recall": editorial.get("recall"),
+        "editorial_f1": editorial.get("f1"),
+        "critical_cases_pass_rate": crit.get("critical_cases_pass_rate"),
+        "import_integrity_ok": metrics.get("import_integrity_ok"),
+        "metrics_evaluable": metrics.get("metrics_evaluable"),
+        "review_phase": metrics.get("review_phase"),
+    }
+    return block
+
+
 def import_benchmark_human_responses(
     rows: list[dict[str, Any]],
     *,
     instrument_jsonl: Path,
     expected_documents: int | None = None,
+    review_phase: str = "final",
 ) -> dict[str, Any]:
     """Importa respostas editoriais P6 contra instrumento jsonl."""
     tasks = _read_jsonl(instrument_jsonl)
@@ -807,9 +1115,24 @@ def import_benchmark_human_responses(
         and not missing
         and all(r["state"] in {"complete", "abstained"} for r in validated)
     )
+    phase = str(review_phase or "final").lower()
+    if phase not in {"final", "provisional"}:
+        phase = "provisional"
+        errors.append("review_phase fora do domínio — tratado como provisional")
+        import_integrity_ok = False
+    metrics_evaluable = (
+        import_integrity_ok and human_review_complete and phase == "final"
+    )
+    source = next((r.get("source") for r in validated if r.get("source")), None)
+    benchmark_set = next(
+        (r.get("benchmark_set") for r in validated if r.get("benchmark_set")), None
+    )
     return {
-        "schema_version": "benchmark_human_import_v1",
+        "schema_version": "benchmark_human_import_v2",
         "instrument_path": str(instrument_jsonl),
+        "source": source,
+        "benchmark_set": benchmark_set,
+        "review_phase": phase,
         "import_integrity_ok": import_integrity_ok,
         "ok": import_integrity_ok,
         "expected_documents": expected,
@@ -819,7 +1142,7 @@ def import_benchmark_human_responses(
         "abstained_documents": len(abstained),
         "missing_documents": missing,
         "human_review_complete": human_review_complete,
-        "metrics_evaluable": human_review_complete,
+        "metrics_evaluable": metrics_evaluable,
         "n_errors": len(errors),
         "errors": errors,
         "records": validated,
@@ -841,27 +1164,34 @@ def compute_benchmark_human_metrics(
     records: list[dict[str, Any]],
     *,
     automated_labels: dict[str, bool | None] | None = None,
+    inventory: dict[str, Any] | None = None,
+    import_integrity_ok: bool | None = None,
+    metrics_evaluable: bool | None = None,
+    review_phase: str | None = None,
+    sentinels_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Métricas de pertinência a partir de referências humanas importadas."""
+    """Métricas humanas P6: pertinência, proxy editorial e sentinelas críticas."""
+    blocked = import_integrity_ok is False or metrics_evaluable is False
     tp = fp = fn = tn = 0
+    etp = efp = efn = etn = 0
     abstained = 0
-    not_evaluable = 0
+    pert_not_evaluable = 0
+    editorial_not_evaluable = 0
+    inv_index = _inventory_index(inventory) if inventory else {}
     for row in records:
         state = row.get("state")
         if state == "abstained":
             abstained += 1
             continue
         responses = row.get("responses") or row
-        human = _pertinence_label_from_human(responses.get("pertinence") or row.get("review_decision"))
+        human = _pertinence_label_from_human(
+            responses.get("pertinence") or row.get("review_decision")
+        )
         doc_id = str(row.get("document_id") or "")
         auto = (automated_labels or {}).get(doc_id)
-        if human is None:
-            not_evaluable += 1
-            continue
-        if auto is None:
-            not_evaluable += 1
-            continue
-        if human and auto:
+        if human is None or auto is None:
+            pert_not_evaluable += 1
+        elif human and auto:
             tp += 1
         elif human and not auto:
             fp += 1
@@ -869,24 +1199,85 @@ def compute_benchmark_human_metrics(
             fn += 1
         else:
             tn += 1
-    denom_p = tp + fp
-    denom_r = tp + fn
-    precision = (tp / denom_p) if denom_p else None
-    recall = (tp / denom_r) if denom_r else None
-    f1 = None
-    if precision is not None and recall is not None and (precision + recall):
-        f1 = 2 * precision * recall / (precision + recall)
-    if denom_p == 0 and denom_r == 0:
-        precision = recall = f1 = "not_evaluable"
+
+        inv_row = inv_index.get(doc_id) or {}
+        human_ext = _human_editorial_complete_positive(responses)
+        auto_ext = _automated_extraction_complete(inv_row)
+        if human_ext is None or auto_ext is None:
+            editorial_not_evaluable += 1
+        elif human_ext and auto_ext:
+            etp += 1
+        elif human_ext and not auto_ext:
+            efp += 1
+        elif not human_ext and auto_ext:
+            efn += 1
+        else:
+            etn += 1
+
+    pert = _precision_recall_f1(tp, fp, fn, tn)
+    editorial = _precision_recall_f1(etp, efp, efn, etn)
+    crit = (
+        evaluate_critical_sentinel_cases(
+            inventory=inventory or {"development": [], "acceptance_candidates": []},
+            records=records,
+            sentinels_path=sentinels_path,
+        )
+        if inventory
+        else {"critical_cases_pass_rate": None, "not_evaluable": 0, "passed": 0, "failed": 0}
+    )
+    phase = review_phase or "final"
+    approved_for_gate = not blocked and bool(metrics_evaluable)
+    if blocked:
+        pert = {**pert, "precision": "not_evaluable", "recall": "not_evaluable", "f1": "not_evaluable"}
+        editorial = {
+            **editorial,
+            "precision": "not_evaluable",
+            "recall": "not_evaluable",
+            "f1": "not_evaluable",
+        }
+        crit = {**crit, "critical_cases_pass_rate": "not_evaluable"}
+
     return {
-        "schema_version": "benchmark_human_metrics_v1",
-        "pertinence_precision": precision,
-        "pertinence_recall": recall,
-        "pertinence_f1": f1,
-        "counts": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "schema_version": "benchmark_human_metrics_v2",
+        "review_phase": phase,
+        "import_integrity_ok": import_integrity_ok,
+        "metrics_evaluable": metrics_evaluable,
+        "approved_for_gate": approved_for_gate,
+        "pertinence": pert,
+        "pertinence_precision": pert["precision"],
+        "pertinence_recall": pert["recall"],
+        "pertinence_f1": pert["f1"],
+        "editorial": {
+            **editorial,
+            "method": "structural_proxy_vs_human_categorical",
+            "token_alignment_status": "methodological_pending",
+            "note": (
+                "exec.md §11.3 exige PR de tokens vs referência humana delimitada; "
+                "este bloco compara editorial_complete/identity_confirmed com proxy estrutural "
+                "do inventário — não substitui métricas de extração por token."
+            ),
+        },
+        "editorial_precision": editorial["precision"],
+        "editorial_recall": editorial["recall"],
+        "editorial_f1": editorial["f1"],
+        "critical_sentinels": crit,
+        "critical_cases_pass_rate": crit.get("critical_cases_pass_rate"),
+        "counts": pert["counts"],
+        "editorial_counts": editorial["counts"],
         "abstained": abstained,
-        "not_evaluable": not_evaluable,
+        "pertinence_not_evaluable": pert_not_evaluable,
+        "editorial_not_evaluable": editorial_not_evaluable,
         "evaluated": tp + fp + fn + tn,
+        "automated_label_coverage": {
+            "requested": len(records),
+            "labeled": sum(1 for r in records if automated_labels and automated_labels.get(str(r.get("document_id") or "")) is not None),
+            "inconclusive": sum(
+                1
+                for r in records
+                if automated_labels
+                and automated_labels.get(str(r.get("document_id") or "")) is None
+            ),
+        },
     }
 
 
@@ -900,6 +1291,10 @@ def build_engineering_human_stage_readiness(
     acceptance_validation_ok: bool,
     import_p6_ready: bool,
     metrics_pipeline_ready: bool,
+    pertinence_metrics_pipeline_ready: bool | None = None,
+    editorial_metrics_pipeline_ready: bool | None = None,
+    critical_cases_pipeline_ready: bool | None = None,
+    automated_predictions_artifact_ready: bool | None = None,
     supervisor_functional: bool | None = None,
     ocr_functional: bool = False,
 ) -> dict[str, Any]:
@@ -910,10 +1305,31 @@ def build_engineering_human_stage_readiness(
     acc_inst = (acceptance_manifest or {}).get("instruments") or []
     p6_dev_ready = dev_validation_ok and dev_materialized == dev_selected and dev_selected > 0
     p6_acc_ready = acceptance_validation_ok and bool(acc_inst)
-    global_ready = pert_ok and p6_dev_ready and import_p6_ready and metrics_pipeline_ready
+    pert_metrics = (
+        pertinence_metrics_pipeline_ready
+        if pertinence_metrics_pipeline_ready is not None
+        else metrics_pipeline_ready
+    )
+    edit_metrics = (
+        editorial_metrics_pipeline_ready
+        if editorial_metrics_pipeline_ready is not None
+        else metrics_pipeline_ready
+    )
+    crit_metrics = (
+        critical_cases_pipeline_ready
+        if critical_cases_pipeline_ready is not None
+        else metrics_pipeline_ready
+    )
+    predictions_ready = (
+        automated_predictions_artifact_ready
+        if automated_predictions_artifact_ready is not None
+        else metrics_pipeline_ready
+    )
+    metrics_full = pert_metrics and edit_metrics and crit_metrics and predictions_ready
+    global_ready = pert_ok and p6_dev_ready and import_p6_ready and metrics_full
     return {
-        "schema_version": "engineering_human_stage_readiness_v2",
-        "wave": "B58-EXECUTION-READY",
+        "schema_version": "engineering_human_stage_readiness_v3",
+        "wave": "B58-P6-FINAL",
         "stamp": stamp,
         "engineering_ready_for_human_stage": global_ready,
         "engineering_ready_for_pertinence_review": pert_ok and import_p6_ready,
@@ -938,7 +1354,11 @@ def build_engineering_human_stage_readiness(
             "materialized_total": dev_materialized,
             "response_contract_ready": True,
             "import_ready": import_p6_ready,
-            "metrics_pipeline_ready": metrics_pipeline_ready,
+            "metrics_pipeline_ready": metrics_full,
+            "pertinence_metrics_pipeline_ready": pert_metrics,
+            "editorial_metrics_pipeline_ready": edit_metrics,
+            "critical_cases_pipeline_ready": crit_metrics,
+            "automated_predictions_artifact_ready": predictions_ready,
             "ready": p6_dev_ready,
         },
         "p6_acceptance": {
@@ -950,8 +1370,20 @@ def build_engineering_human_stage_readiness(
             "instruments_validated": acceptance_validation_ok,
             "independence_status": "not_proven",
             "import_ready": import_p6_ready,
-            "metrics_pipeline_ready": metrics_pipeline_ready,
+            "metrics_pipeline_ready": metrics_full,
+            "pertinence_metrics_pipeline_ready": pert_metrics,
+            "editorial_metrics_pipeline_ready": edit_metrics,
+            "critical_cases_pipeline_ready": crit_metrics,
+            "automated_predictions_artifact_ready": predictions_ready,
             "ready_for_available_panels": p6_acc_ready,
+        },
+        "metrics_pipeline": {
+            "pertinence": pert_metrics,
+            "editorial_proxy": edit_metrics,
+            "editorial_token_pr": "methodological_pending",
+            "critical_sentinels": crit_metrics,
+            "automated_predictions_frozen": predictions_ready,
+            "aggregate_ready": metrics_full,
         },
         "operational_collection": {
             "supervisor_functional": supervisor_functional,

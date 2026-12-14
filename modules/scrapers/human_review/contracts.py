@@ -24,6 +24,16 @@ PARTIAL_CAPTURE_VALUES = frozenset(
     }
 )
 
+BENCHMARK_IDENTITY_CONFIRMED_VALUES = frozenset(
+    {"sim", "nao", "não", "incerto", "uncertain", "abstain"}
+)
+BENCHMARK_EDITORIAL_COMPLETE_VALUES = frozenset(
+    {"completo", "parcial", "incompleto", "bloqueado", "blocked"}
+)
+BENCHMARK_PERTINENCE_VALUES = frozenset(
+    {"substantiva", "nao_substantiva", "nao substantiva", "ambigua", "ambiguous"}
+)
+
 TASK_CONTRACTS: dict[str, dict[str, Any]] = {
     "editorial_standard": {
         "required_fields": ("identity_confirmed", "editorial_complete", "pertinence"),
@@ -85,11 +95,17 @@ def completion_state(*, task_kind: str, responses: dict[str, str], bind_state: s
     if not any(str(responses.get(k, "")).strip() for k in contract["allowed_fields"]):
         return "not_started"
     for req in contract["required_fields"]:
-        val = str(responses.get(req, "")).strip()
+        val = str(responses.get(req, "")).strip().lower()
         if not val:
             return "draft"
         if req == "family_judgment" and val not in FAMILY_JUDGMENT_VALUES:
             return "invalid"
         if req == "partial_capture_assessment" and val not in PARTIAL_CAPTURE_VALUES:
+            return "invalid"
+        if req == "identity_confirmed" and val not in BENCHMARK_IDENTITY_CONFIRMED_VALUES:
+            return "invalid"
+        if req == "editorial_complete" and val not in BENCHMARK_EDITORIAL_COMPLETE_VALUES:
+            return "invalid"
+        if req == "pertinence" and val not in BENCHMARK_PERTINENCE_VALUES:
             return "invalid"
     return "complete"

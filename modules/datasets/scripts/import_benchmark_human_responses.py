@@ -7,15 +7,11 @@ import argparse
 import json
 from pathlib import Path
 
-from modules.datasets.benchmark_human_stage import import_benchmark_human_responses
+from modules.datasets.benchmark_human_stage import (
+    benchmark_import_report_path,
+    import_benchmark_human_responses,
+)
 from modules.scrapers import PROJECT_ROOT
-
-
-def _default_private_out(stamp: str) -> Path:
-    return (
-        Path.home()
-        / f".local/state/financial-sentiment-lab/benchmark_human/import_report_b58_{stamp}.json"
-    )
 
 
 def main() -> int:
@@ -25,6 +21,14 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--expected-count", type=int, default=None)
     parser.add_argument("--stamp", default="20261213_030404")
+    parser.add_argument("--source", default=None, help="Chave da fonte (path do relatório privado)")
+    parser.add_argument("--benchmark-set", default=None, dest="benchmark_set")
+    parser.add_argument("--reviewer", default=None)
+    parser.add_argument(
+        "--review-phase",
+        default="final",
+        choices=("final", "provisional"),
+    )
     parser.add_argument(
         "--aggregate-trail",
         type=Path,
@@ -42,14 +46,27 @@ def main() -> int:
         rows,
         instrument_jsonl=args.instrument_jsonl,
         expected_documents=args.expected_count,
+        review_phase=args.review_phase,
     )
-    out_path = args.out or _default_private_out(args.stamp)
+    out_path = args.out
+    if out_path is None:
+        source = args.source or report.get("source")
+        benchmark_set = args.benchmark_set or report.get("benchmark_set")
+        out_path = benchmark_import_report_path(
+            stamp=args.stamp,
+            source=str(source) if source else None,
+            benchmark_set=str(benchmark_set) if benchmark_set else None,
+            reviewer=args.reviewer,
+        )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if args.aggregate_trail:
         aggregate = {
-            "schema_version": "benchmark_human_import_aggregate_v1",
+            "schema_version": "benchmark_human_import_aggregate_v2",
+            "source": report.get("source"),
+            "benchmark_set": report.get("benchmark_set"),
+            "review_phase": report.get("review_phase"),
             "instrument_path": report.get("instrument_path"),
             "import_integrity_ok": report.get("import_integrity_ok"),
             "expected_documents": report.get("expected_documents"),
@@ -73,11 +90,15 @@ def main() -> int:
                 "ok": report.get("ok"),
                 "private_report": str(out_path),
                 "human_review_complete": report.get("human_review_complete"),
+                "metrics_evaluable": report.get("metrics_evaluable"),
+                "import_integrity_ok": report.get("import_integrity_ok"),
             },
             indent=2,
         )
     )
-    return 0 if report.get("import_integrity_ok") else 2
+    if not report.get("import_integrity_ok"):
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

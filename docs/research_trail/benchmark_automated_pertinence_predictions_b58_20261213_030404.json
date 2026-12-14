@@ -1,0 +1,1860 @@
+{
+  "schema_version": "benchmark_automated_pertinence_predictions_v1",
+  "stamp": "20261213_030404",
+  "algorithm_id": "annotation_eligibility.assess_annotation_focus_v1",
+  "inventory_reference": "docs/research_trail/benchmark_inventory_individual_b58_20261213_030404.json",
+  "prediction_fingerprint_sha256": "684fdf140e0eb1c14395a49c8ac5319f1b7b13bc4e030fb0ff8be8a0706f8bf2",
+  "document_count": 308,
+  "evaluable_count": 308,
+  "inconclusive_count": 0,
+  "records": [
+    {
+      "document_id": "agencia_brasil_1bfcd9005bfc",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_39a6cd0ba5f5",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_author_bio"
+    },
+    {
+      "document_id": "agencia_brasil_514b8a6dbbd9",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_5f90ce93cca5",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_60da782941d5",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "agencia_brasil_7584bee58775",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "agencia_brasil_776ed841e07b",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_82bc65fcbf8e",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_8cd03f249e4f",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_acedee707bb6",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_af46c0b30250",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_d4128e737606",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_brasil_e156272a4041",
+      "source": "agencia_brasil",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_1a6aaa02eebe",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_20d061f26620",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_26f72783bb85",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_2fbc483b6a77",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_45d0a3ff764c",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_4e004c0fb451",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_641cde53c8c0",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "agencia_publica_66b85e762e35",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_6bd4f7ad4218",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_7ebed1e8188c",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "agencia_publica_8919825d4ad9",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "agencia_publica_a3cab06ff993",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "agencia_publica_b277b426214c",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "agencia_publica_c13d55eb542e",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_c2792592d7f8",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_d9e0854b78dc",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_e0d6bce9693a",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_ed608e7ae586",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "agencia_publica_fa024e898e45",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "agencia_publica_fd1fcfbfa12c",
+      "source": "agencia_publica",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_6b3234b3f029",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_997cbb35e1b2",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_a6a815936269",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_be4f904e62ef",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_e49aaa87c554",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "arsesp_ea644e7f583a",
+      "source": "arsesp",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_043ce3c0f1d3",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_151203243b79",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "cvm_ipe_259972325fcd",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "cvm_ipe_32dbf2a7e3cb",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_35bb4708212d",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_36149bea1fc0",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_36aed6a48a04",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_3d42324a5edd",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_49ecfeb4c5f7",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "cvm_ipe_4ce91f920ba0",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_537d87ff5df9",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_574c2e9c3cbf",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_697fa0e1f17d",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_785ca2b82d75",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_7a43a5e569d5",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_821910fd83d3",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_8a59bcd250a4",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "cvm_ipe_93a13fff09d8",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_96a004b5157e",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_9a8f067cc0c7",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_9ab4138443df",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_a5040e7af9e2",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_b0d1c6eae1e7",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_b689903aeb88",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_c84fb59f9499",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_da7659d58112",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_e3d2e16f7831",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "cvm_ipe_ea6026c2f097",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_f18b31fc749c",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "cvm_ipe_f84b023f385b",
+      "source": "cvm_ipe",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_044798c1a4b1",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_0b4bf632f64d",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_incidental_mention"
+    },
+    {
+      "document_id": "exame_210496431682",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_25fbd3d7f085",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_277b0c1ff0aa",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_2dbbb9b55fa5",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_32cc2fcae6e9",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_381c6a44d072",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_539896a38557",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_54e3d899b19d",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_5ab1bbb4a806",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "exame_5f2fec100b00",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_61fb048e268f",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_price_move"
+    },
+    {
+      "document_id": "exame_653805c1a1dc",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_654449283586",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_685a5906e2bb",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "exame_78bf589abb7d",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_7c7da843e07f",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "exame_849dce0937f2",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_9f2b7d59ee25",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_b5a1388ba1f3",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_price_move"
+    },
+    {
+      "document_id": "exame_b5ec3aaf2a23",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_b78a6d915eac",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_ba3f1b8c3b20",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_bcd427792e05",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_cb550ad7f4f6",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_d86a1df938c2",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "exame_f3f8fcdb9a1b",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_f71c3b9ca11f",
+      "source": "exame",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "exame_fda2ee325d40",
+      "source": "exame",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "g1_economia_081b85b6fda1",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_0f02c4bc3ce2",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_1a7b1ea3084c",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "g1_economia_2058146ed4c6",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_22ae91e4b983",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "g1_economia_258526f22884",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_2cc8c256369a",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_2f1d7a5ce49f",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "g1_economia_3249f0036614",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_326359ea1c52",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_32a28ba32feb",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_46ccededb4a6",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_63c089513e47",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_63e0683addf0",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_74e24af02a11",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_75a7706e8c8b",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_7b7c2d33cd35",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_7d52859aa230",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_7ebe86a3a942",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_9450bd085e32",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_97ec7dc77691",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_a5d2c598f33f",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_ae58ff67982c",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_b568b148cee3",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "g1_economia_c8c4d53be0d7",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_c8ee6e28b4be",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_e5284b6db222",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_ebb19be63f05",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_f4624845d1b4",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "g1_economia_fd503e78a4ce",
+      "source": "g1_economia",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_0750a2898cf2",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "infomoney_0b7c19ca73bb",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_1cad05acc990",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_1ffb34cfbcf0",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_price_move"
+    },
+    {
+      "document_id": "infomoney_20dfe759820c",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "infomoney_26a63706ccc8",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_26b0a4d02788",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_2aa6131eba05",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_412dbcfc1ab3",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_4aeaaf3517fe",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_53ff238d1868",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "infomoney_5a6509bef719",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_6210452e0d72",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "infomoney_664922c452e8",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_6c7a4c5e6da7",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "infomoney_6e9106155c5d",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "infomoney_75b8b0f5c416",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_762a586370ea",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "infomoney_7c011d753f32",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "infomoney_8247a879c6e8",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_8713c174c1be",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "infomoney_8c296899ac6c",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_8ed2be4e91ac",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_a05be17d74db",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "infomoney_b1d5e9752058",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_bd4165006e51",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "infomoney_c76bb39a5047",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "infomoney_cf180fea0601",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_dba9bc91e72a",
+      "source": "infomoney",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "infomoney_f1b24bce3a38",
+      "source": "infomoney",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "midia_ninja_06e2b6cbbe0c",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_0b89cccd397e",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_0c4afb80bbbf",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_17dc7d9ea706",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "midia_ninja_1c7ea8c60ae4",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_2034b46e3072",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_27cd7e33a0df",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "midia_ninja_27e049afcc4d",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_2c7513385f1c",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "midia_ninja_328f17f573cf",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_372b6c0f3d68",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_4099c8fab9ee",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_5281e4343068",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_incidental_mention"
+    },
+    {
+      "document_id": "midia_ninja_5737d524f41f",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_5e853a234b81",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_5fec43afafe9",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_6c22d2328710",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_8e601fe53045",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "midia_ninja_941bd063863f",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_9a4ea81d44e6",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_incidental_mention"
+    },
+    {
+      "document_id": "midia_ninja_9c2ff1b78b9e",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_9ebbc8a62fa2",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "midia_ninja_a0191d554204",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_b3d2acaa2d52",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_c9b0206b4784",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_cd00136cc332",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "midia_ninja_e9d92e5fdde8",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_ef3cb811e3b6",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "midia_ninja_f1e0111e6f87",
+      "source": "midia_ninja",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_01b4d0ecf1de",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "money_times_0a2d92b1ea7b",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_1c65035a817e",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_1f1187352bed",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "money_times_24d68a5f1e34",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_30f98c6f121a",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_37071324caa2",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "money_times_48efca5272c8",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_49f5fa590063",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_4f0322d91754",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_5d890201b7ce",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_6350be944ad0",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "money_times_64cd684fb93c",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "money_times_6cde84cb1d09",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_6fedb04db2a9",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_739a19fad2ab",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_b7b6570a9846",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_bd4c5a36f3ac",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_d3bead5b61b8",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_d69b90f7dfff",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_news_digest"
+    },
+    {
+      "document_id": "money_times_d9a5ee95e3f1",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_da6c5464001a",
+      "source": "money_times",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "money_times_deb4cb0b4f33",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "money_times_dfe1d0771548",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_technical_trade"
+    },
+    {
+      "document_id": "money_times_e0adcb7b66ad",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_e2a92500e8e2",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_e2b54bc383b0",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_e2fb2cf97a75",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_news_digest"
+    },
+    {
+      "document_id": "money_times_e46123baac44",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "money_times_f9b83b6731a9",
+      "source": "money_times",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "sabesp_noticias_047be9966f72",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_082b44bca3df",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_0dab3ee0de49",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_1c0d295352a1",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_21dc6e294012",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_287f5a3dad73",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_318f9a217a92",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_4206fe6a56aa",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_5240b1f6da66",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_5b65263ebf21",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_5b6fda5c313b",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_5c64c75458dc",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_60eb8b9bf932",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_62fd23b01f94",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_63a5208ee7a2",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_69f407bde0d0",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_798388d63eb2",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_956aff721e78",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_9a627b39dd4b",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_a0e77a111ab6",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_a86025bbd775",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_a951d99f0b49",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_abd911838302",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "sabesp_noticias_b0c8dffda4d5",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_b1fc9c9d3b0e",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_b6a88c663499",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_bf697f633465",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_c8fd412afcd7",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_d40c6c904bfa",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_noticias_fd97ce9cd45f",
+      "source": "sabesp_noticias",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_04190fa78be3",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_0525152e7be1",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_163c6d5600ff",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_275a9b315977",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_27a031f46e92",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_2a8014e74025",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_2bf623e15b62",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_340d191adaa4",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_44bf7f7a44f3",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_48bd04c17e42",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_4afb14b5a454",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_554649bd754a",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_5573aa8f634b",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_5b402ea78ce5",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_6b99bb83c562",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_6e70450b4e28",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_6ea9cee405d6",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_75669a5dc790",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "sabesp_ri_8efd92850361",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_96d020140198",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_a147cdb4d4b2",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_a6b23a841b11",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "sabesp_ri_aa609dfb0dd7",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "sabesp_ri_b9c631070e4c",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_b9cbca618235",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "sabesp_ri_bdfcd6cb0a88",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "sabesp_ri_c30cd7006b8b",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "sabesp_ri_d1c0e8291df1",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "sabesp_ri_e13b8a9b591f",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "sabesp_ri_e6a4ba0ea720",
+      "source": "sabesp_ri",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_054ab187fd39",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "valor_08e8d0713c49",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_185419682621",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_1acc641b5d51",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "valor_2491d47ecfec",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "valor_30feb0359b42",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_3a69006070dc",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_3e1186e2eb46",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "valor_43e19a5a4635",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_559a212d8048",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "valor_55c227e4b545",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_723499899a3a",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_841b033ef48b",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "valor_85ca945052ab",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_8a80ae8079bf",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_8f89d7837752",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_90b4c4d8a8c9",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_a1ab4f1ae0e2",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_a6d29c461525",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_b3dc06db1039",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_ba12cb7a13ba",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_watchlist"
+    },
+    {
+      "document_id": "valor_c7c7280acba4",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_c8dabe82c445",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_d0caa48a7393",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_d6314b1c7bdf",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_dc2af52e1282",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_insufficient_evidence"
+    },
+    {
+      "document_id": "valor_dcedecff5edb",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    },
+    {
+      "document_id": "valor_deb587563678",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_comparator"
+    },
+    {
+      "document_id": "valor_e71cb508964f",
+      "source": "valor",
+      "automated_pertinence_eligible": false,
+      "focus_reason_code": "target_only_related_link"
+    },
+    {
+      "document_id": "valor_fc0a8ebb49ca",
+      "source": "valor",
+      "automated_pertinence_eligible": true,
+      "focus_reason_code": "keep"
+    }
+  ]
+}

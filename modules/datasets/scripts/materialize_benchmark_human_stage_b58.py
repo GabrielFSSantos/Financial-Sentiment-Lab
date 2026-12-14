@@ -139,6 +139,11 @@ def main() -> int:
     )
     pointer_path.write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8")
 
+    predictions_trail = (
+        PROJECT_ROOT
+        / f"docs/research_trail/benchmark_automated_pertinence_predictions_b58_{args.stamp}.json"
+    )
+    predictions_ready = predictions_trail.is_file()
     readiness = build_engineering_human_stage_readiness(
         stamp=args.stamp,
         pertinence_validation=pert_validation,
@@ -147,7 +152,11 @@ def main() -> int:
         dev_validation_ok=dev_validation_ok,
         acceptance_validation_ok=acceptance_validation_ok,
         import_p6_ready=True,
-        metrics_pipeline_ready=True,
+        metrics_pipeline_ready=False,
+        pertinence_metrics_pipeline_ready=True,
+        editorial_metrics_pipeline_ready=True,
+        critical_cases_pipeline_ready=True,
+        automated_predictions_artifact_ready=predictions_ready,
         ocr_functional=_ocr_functional(),
     )
     trail_path = (

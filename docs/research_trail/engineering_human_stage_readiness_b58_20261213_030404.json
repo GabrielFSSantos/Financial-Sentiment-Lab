@@ -1,6 +1,6 @@
 {
-  "schema_version": "engineering_human_stage_readiness_v2",
-  "wave": "B58-EXECUTION-READY",
+  "schema_version": "engineering_human_stage_readiness_v3",
+  "wave": "B58-P6-FINAL",
   "stamp": "20261213_030404",
   "engineering_ready_for_human_stage": true,
   "engineering_ready_for_pertinence_review": true,
@@ -26,6 +26,10 @@
     "response_contract_ready": true,
     "import_ready": true,
     "metrics_pipeline_ready": true,
+    "pertinence_metrics_pipeline_ready": true,
+    "editorial_metrics_pipeline_ready": true,
+    "critical_cases_pipeline_ready": true,
+    "automated_predictions_artifact_ready": true,
     "ready": true
   },
   "p6_acceptance": {
@@ -38,10 +42,25 @@
     "independence_status": "not_proven",
     "import_ready": true,
     "metrics_pipeline_ready": true,
+    "pertinence_metrics_pipeline_ready": true,
+    "editorial_metrics_pipeline_ready": true,
+    "critical_cases_pipeline_ready": true,
+    "automated_predictions_artifact_ready": true,
     "ready_for_available_panels": true
   },
+  "metrics_pipeline": {
+    "pertinence": true,
+    "editorial_proxy": true,
+    "editorial_token_pr": "methodological_pending",
+    "critical_sentinels": true,
+    "automated_predictions_frozen": true,
+    "aggregate_ready": true,
+    "predictions_artifact": "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json"
+  },
   "operational_collection": {
-    "supervisor_functional": null
+    "supervisor_functional": false,
+    "supervisor_stopped": true,
+    "stop_reason": "queue_exhausted_verified"
   },
   "temporal_completion": {
     "runbook_validated": true,
@@ -52,6 +71,6 @@
     "external_blocker": true
   },
   "pertinence_instrument_ok": true,
-  "development_instruments_private_manifest": "/home/gabrielfssantos/.local/state/financial-sentiment-lab/benchmark_human/benchmark_dev_instruments_manifest_b58ready.json",
-  "acceptance_instruments_private_manifest": "/home/gabrielfssantos/.local/state/financial-sentiment-lab/benchmark_human/benchmark_acceptance_instruments_manifest_b58ready.json"
+  "development_instruments_private_manifest": "~/.local/state/financial-sentiment-lab/benchmark_human/benchmark_dev_instruments_manifest_b58ready.json",
+  "acceptance_instruments_private_manifest": "~/.local/state/financial-sentiment-lab/benchmark_human/benchmark_acceptance_instruments_manifest_b58ready.json"
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 
 from modules.datasets.annotation_eligibility import frozen_text_sha256
@@ -13,11 +14,15 @@ from modules.datasets.benchmark_human_stage import (
     _materialize_source_instrument,
     _parse_abstention_flag,
     _sha_ids,
+    benchmark_import_report_path,
+    build_frozen_automated_pertinence_predictions,
     build_per_source_development_selection,
     compute_benchmark_human_metrics,
     import_benchmark_human_responses,
     import_pertinence_review_responses,
     materialize_benchmark_dev_instruments,
+    merge_computed_acceptance_metrics,
+    metrics_block_for_acceptance_gate,
     validate_pertinence_fillable_instrument,
 )
 from modules.scrapers import PROJECT_ROOT
@@ -143,6 +148,22 @@ def test_materialize_preserves_embedded_responses(tmp_path: Path) -> None:
     assert "substantiva" in path.read_text(encoding="utf-8")
 
 
+def _synthetic_p6_inventory(*doc_ids: str) -> dict:
+    development = [
+        {
+            "id": doc_id,
+            "source": "arsesp",
+            "titulo": "Sabesp tarifa",
+            "noticia": "A Sabesp anunciou reajuste tarifário após revisão da Arsesp.",
+            "text_present": True,
+            "body_len": 80,
+            "structural_extraction": "html_complete",
+        }
+        for doc_id in doc_ids
+    ]
+    return {"development": development, "acceptance_candidates": []}
+
+
 def test_p6_import_and_metrics_e2e(tmp_path: Path) -> None:
     instrument = tmp_path / "p6.jsonl"
     item = {
@@ -169,12 +190,243 @@ def test_p6_import_and_metrics_e2e(tmp_path: Path) -> None:
         expected_documents=1,
     )
     assert imp["human_review_complete"] is True
+    inv = _synthetic_p6_inventory("doc1")
+    predictions = build_frozen_automated_pertinence_predictions(
+        inv, stamp="test", document_ids=["doc1"]
+    )
+    auto = {
+        str(r["document_id"]): r["automated_pertinence_eligible"]
+        for r in predictions["records"]
+    }
     metrics = compute_benchmark_human_metrics(
         imp["records"],
-        automated_labels={"doc1": True},
+        automated_labels=auto,
+        inventory=inv,
+        import_integrity_ok=imp["import_integrity_ok"],
+        metrics_evaluable=imp["metrics_evaluable"],
     )
     assert metrics["pertinence_precision"] == 1.0
     assert metrics["pertinence_recall"] == 1.0
+    assert metrics["approved_for_gate"] is True
+    assert metrics["editorial"]["token_alignment_status"] == "methodological_pending"
+
+
+def test_pertinence_f1_below_threshold_blocks_scientific_approval() -> None:
+    """Matriz fixa TP=4, FP=1, FN=1 → F1=0,80 (< limiar 0,90 do manifesto)."""
+    records = [
+        {
+            "document_id": f"d{i}",
+            "state": "complete",
+            "responses": {
+                "pertinence": "substantiva",
+                "identity_confirmed": "sim",
+                "editorial_complete": "completo",
+            },
+        }
+        for i in range(4)
+    ] + [
+        {
+            "document_id": "d4",
+            "state": "complete",
+            "responses": {
+                "pertinence": "substantiva",
+                "identity_confirmed": "sim",
+                "editorial_complete": "completo",
+            },
+        },
+        {
+            "document_id": "d5",
+            "state": "complete",
+            "responses": {
+                "pertinence": "nao_substantiva",
+                "identity_confirmed": "sim",
+                "editorial_complete": "completo",
+            },
+        },
+    ]
+    auto = {f"d{i}": True for i in range(4)}
+    auto["d4"] = False
+    auto["d5"] = True
+    metrics = compute_benchmark_human_metrics(
+        records,
+        automated_labels=auto,
+        import_integrity_ok=True,
+        metrics_evaluable=True,
+    )
+    assert metrics["pertinence_f1"] == pytest.approx(0.8)
+    block = metrics_block_for_acceptance_gate(metrics)
+    block.update(
+        {
+            "editorial_precision": 0.99,
+            "editorial_recall": 0.99,
+            "editorial_f1": 0.99,
+            "critical_cases_pass_rate": 1.0,
+        }
+    )
+    manifest = merge_computed_acceptance_metrics(
+        {
+            "acceptance_sets": {
+                "arsesp": {
+                    "frozen": True,
+                    "reference_artifact": "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json",
+                    "independence_proven": True,
+                }
+            },
+            "metrics": {
+                "extraction": {"precision_min": 0.95, "recall_min": 0.95, "f1_min": 0.95},
+                "pertinence": {"precision_min": 0.90, "recall_min": 0.90, "f1_min": 0.90},
+                "critical_cases_pass_rate": 1.0,
+            },
+            "computed_acceptance_metrics": {},
+        },
+        {"arsesp": block},
+    )
+    out = run_scientific_gate(
+        manifest=manifest,
+        inventory={"development": [], "acceptance_candidates": []},
+        integrity_ok=True,
+    )
+    assert out["approved"] is False
+    pert_eval = next(e for e in out["per_source"] if e["source"] == "arsesp")
+    assert pert_eval["reason"] in ("pertinence_pr_below", "pertinence_f1_below")
+
+
+def test_invalid_import_blocks_approved_metrics(tmp_path: Path) -> None:
+    instrument = tmp_path / "p6.jsonl"
+    instrument.write_text(
+        json.dumps(
+            {"document_id": "doc1", "source": "g1_economia", "benchmark_set": "development"},
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    imp = import_benchmark_human_responses(
+        [{"document_id": "doc_missing", "pertinence": "substantiva"}],
+        instrument_jsonl=instrument,
+    )
+    assert imp["import_integrity_ok"] is False
+    metrics = compute_benchmark_human_metrics(
+        imp["records"],
+        automated_labels={},
+        import_integrity_ok=False,
+        metrics_evaluable=False,
+    )
+    assert metrics["approved_for_gate"] is False
+    assert metrics["pertinence_f1"] == "not_evaluable"
+
+
+def test_import_report_paths_differ_by_source() -> None:
+    g1 = benchmark_import_report_path(
+        stamp="20261213_030404", source="g1_economia", benchmark_set="development"
+    )
+    info = benchmark_import_report_path(
+        stamp="20261213_030404", source="infomoney", benchmark_set="development"
+    )
+    assert g1 != info
+    assert "g1_economia" in g1.name
+    assert "infomoney" in info.name
+
+
+def test_critical_sentinel_fail_blocks_gate() -> None:
+    sentinel_url = (
+        "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-08/"
+        "sabesp-alivia-restricao-sobre-consumo-de-agua"
+    )
+    inv = {
+        "development": [
+            {
+                "id": "sent_doc",
+                "source": "agencia_brasil",
+                "url": sentinel_url,
+                "canonical_url": sentinel_url,
+                "text_present": False,
+                "body_len": 0,
+                "structural_extraction": "html_partial",
+            }
+        ],
+        "acceptance_candidates": [],
+    }
+    records = [
+        {
+            "document_id": "sent_doc",
+            "state": "complete",
+            "responses": {
+                "identity_confirmed": "sim",
+                "editorial_complete": "completo",
+                "pertinence": "substantiva",
+            },
+        }
+    ]
+    metrics = compute_benchmark_human_metrics(
+        records,
+        automated_labels={"sent_doc": True},
+        inventory=inv,
+        import_integrity_ok=True,
+        metrics_evaluable=True,
+    )
+    assert metrics["critical_cases_pass_rate"] == 0.0
+    block = metrics_block_for_acceptance_gate(metrics)
+    block.update(
+        {
+            "editorial_precision": 0.99,
+            "editorial_recall": 0.99,
+            "editorial_f1": 0.99,
+            "pertinence_precision": 0.99,
+            "pertinence_recall": 0.99,
+            "pertinence_f1": 0.99,
+        }
+    )
+    manifest = merge_computed_acceptance_metrics(
+        {
+            "acceptance_sets": {
+                "agencia_brasil": {
+                    "frozen": True,
+                    "reference_artifact": "docs/research_trail/benchmark_independent_freeze_cvm_20261210.json",
+                    "independence_proven": True,
+                }
+            },
+            "metrics": {
+                "extraction": {"precision_min": 0.95, "recall_min": 0.95, "f1_min": 0.95},
+                "pertinence": {"precision_min": 0.90, "recall_min": 0.90, "f1_min": 0.90},
+                "critical_cases_pass_rate": 1.0,
+            },
+            "computed_acceptance_metrics": {},
+        },
+        {"agencia_brasil": block},
+    )
+    out = run_scientific_gate(
+        manifest=manifest,
+        inventory=inv,
+        integrity_ok=True,
+    )
+    ev = next(e for e in out["per_source"] if e["source"] == "agencia_brasil")
+    assert ev["approved"] is False
+    assert ev["reason"] == "critical_cases"
+
+
+def test_frozen_predictions_ignore_inventory_pertinence_state() -> None:
+    inv = {
+        "development": [
+            {
+                "id": "x1",
+                "source": "valor",
+                "titulo": "Sabesp lucro",
+                "noticia": "A Sabesp reportou lucro e receita no trimestre.",
+                "pertinence_state": "pending",
+                "text_present": True,
+                "body_len": 50,
+                "structural_extraction": "html_complete",
+            }
+        ],
+        "acceptance_candidates": [],
+    }
+    predictions = build_frozen_automated_pertinence_predictions(
+        inv, stamp="t", document_ids=["x1"]
+    )
+    record = predictions["records"][0]
+    assert record["automated_pertinence_eligible"] is True
+    assert predictions["evaluable_count"] == 1
 
 
 def test_scientific_gate_fixture_not_approved_without_metrics() -> None:

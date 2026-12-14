@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from modules.scrapers import PROJECT_ROOT
+from modules.datasets.benchmark_human_stage import merge_computed_acceptance_metrics
 from modules.scrapers.benchmark.manifest_gates import run_integrity_gate, run_scientific_gate
 
 
@@ -22,11 +23,26 @@ def main() -> int:
     parser.add_argument("--inventory", required=True, type=Path)
     parser.add_argument("--scientific-only", action="store_true")
     parser.add_argument("--integrity-only", action="store_true")
+    parser.add_argument(
+        "--computed-metrics-overlay",
+        type=Path,
+        default=None,
+        help="JSON {source_key: metrics_block} — overlay in-memory, não altera o YAML",
+    )
     args = parser.parse_args()
 
     manifest_path = args.manifest
-    inv = json.loads((PROJECT_ROOT / args.inventory).read_text(encoding="utf-8"))
+    inv_path = args.inventory
+    if not inv_path.is_absolute():
+        inv_path = PROJECT_ROOT / inv_path
+    inv = json.loads(inv_path.read_text(encoding="utf-8"))
     manifest = yaml.safe_load((PROJECT_ROOT / manifest_path).read_text(encoding="utf-8"))
+    if args.computed_metrics_overlay:
+        overlay_path = args.computed_metrics_overlay
+        if not overlay_path.is_absolute():
+            overlay_path = PROJECT_ROOT / overlay_path
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+        manifest = merge_computed_acceptance_metrics(manifest, overlay)
 
     integrity = run_integrity_gate(
         manifest_path=manifest_path.as_posix(),
