@@ -8,11 +8,12 @@ import json
 from pathlib import Path
 
 from modules.datasets.benchmark_human_stage import (
-    build_frozen_automated_pertinence_predictions,
+    DEFAULT_ACCEPTANCE_PREDICTIONS_COMPLEMENT,
+    DEFAULT_DEV_PREDICTIONS_ARTIFACT,
     compute_benchmark_human_metrics,
-    load_automated_pertinence_labels,
     load_inventory,
     metrics_block_for_acceptance_gate,
+    resolve_automated_pertinence_predictions,
 )
 from modules.scrapers import PROJECT_ROOT
 
@@ -28,11 +29,21 @@ def main() -> int:
     parser.add_argument(
         "--predictions",
         type=Path,
-        default=PROJECT_ROOT
-        / "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json",
-        help="Artefato L2 de predições congeladas (assess_annotation_focus)",
+        default=DEFAULT_DEV_PREDICTIONS_ARTIFACT,
+        help="Artefato L2 dev (308) — assess_annotation_focus congelado",
+    )
+    parser.add_argument(
+        "--predictions-complement",
+        type=Path,
+        default=DEFAULT_ACCEPTANCE_PREDICTIONS_COMPLEMENT,
+        help="Complemento CVM+Exame (83) — não sobrescreve o artefato dev",
     )
     parser.add_argument("--stamp", default="20261213_030404")
+    parser.add_argument(
+        "--allow-on-the-fly-predictions",
+        action="store_true",
+        help="Permite regenerar predições ausentes (não usar no caminho científico final)",
+    )
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument(
         "--acceptance-gate-block",
@@ -46,14 +57,45 @@ def main() -> int:
     records = report.get("records") or []
     doc_ids = [str(r.get("document_id")) for r in records if r.get("document_id")]
     inv = load_inventory(args.inventory)
-    predictions_path = _resolve(args.predictions)
-    if predictions_path.is_file():
-        predictions = json.loads(predictions_path.read_text(encoding="utf-8"))
-    else:
-        predictions = build_frozen_automated_pertinence_predictions(
-            inv, stamp=args.stamp, document_ids=sorted(set(doc_ids))
-        )
-    auto = load_automated_pertinence_labels(predictions, doc_ids)
+    predictions, resolution = resolve_automated_pertinence_predictions(
+        doc_ids,
+        dev_artifact_path=_resolve(args.predictions),
+        complement_artifact_path=_resolve(args.predictions_complement),
+        inventory=inv,
+        stamp=args.stamp,
+        allow_on_the_fly=args.allow_on_the_fly_predictions,
+    )
+    if not resolution.get("frozen_complete") and not args.allow_on_the_fly_predictions:
+        limitations = resolution.get("limitations") or []
+        metrics = {
+            "schema_version": "benchmark_human_metrics_v2",
+            "source": report.get("source"),
+            "benchmark_set": report.get("benchmark_set"),
+            "review_phase": report.get("review_phase"),
+            "import_integrity_ok": report.get("import_integrity_ok"),
+            "metrics_evaluable": False,
+            "approved_for_gate": False,
+            "automated_predictions_resolution": resolution,
+            "limitations": limitations,
+            "pertinence_precision": "not_evaluable",
+            "pertinence_recall": "not_evaluable",
+            "pertinence_f1": "not_evaluable",
+            "editorial_precision": "not_evaluable",
+            "editorial_recall": "not_evaluable",
+            "editorial_f1": "not_evaluable",
+            "editorial_token_pr_status": "methodological_pending",
+        }
+        out_path = _resolve(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(metrics, indent=2))
+        return 3
+
+    auto = {
+        str(r["document_id"]): r.get("automated_pertinence_eligible")
+        for r in predictions.get("records") or []
+        if r.get("document_id")
+    }
     metrics = compute_benchmark_human_metrics(
         records,
         automated_labels=auto,
@@ -62,18 +104,16 @@ def main() -> int:
         metrics_evaluable=report.get("metrics_evaluable"),
         review_phase=report.get("review_phase"),
     )
-    metrics["source"] = report.get("source") or (
-        records[0].get("source") if records else None
-    )
-    metrics["benchmark_set"] = report.get("benchmark_set") or (
-        records[0].get("benchmark_set") if records else None
-    )
+    metrics["source"] = report.get("source") or metrics.get("source")
+    metrics["benchmark_set"] = report.get("benchmark_set") or metrics.get("benchmark_set")
     metrics["import_integrity_ok"] = report.get("import_integrity_ok")
     metrics["human_review_complete"] = report.get("human_review_complete")
-    metrics["predictions_artifact"] = str(predictions_path.relative_to(PROJECT_ROOT))
-    metrics["predictions_fingerprint_sha256"] = predictions.get(
-        "prediction_fingerprint_sha256"
+    metrics["predictions_artifact"] = str(_resolve(args.predictions).relative_to(PROJECT_ROOT))
+    metrics["predictions_complement_artifact"] = str(
+        _resolve(args.predictions_complement).relative_to(PROJECT_ROOT)
     )
+    metrics["predictions_fingerprint_sha256"] = predictions.get("prediction_fingerprint_sha256")
+    metrics["automated_predictions_resolution"] = resolution
     metrics["automated_evaluability"] = {
         "evaluable": predictions.get("evaluable_count"),
         "inconclusive": predictions.get("inconclusive_count"),

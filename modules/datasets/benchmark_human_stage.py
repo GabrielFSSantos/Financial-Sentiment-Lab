@@ -87,6 +87,19 @@ CVM_FREEZE_PATH = (
 
 AUTOMATED_PERTINENCE_ALGORITHM_ID = "annotation_eligibility.assess_annotation_focus_v1"
 
+DEFAULT_DEV_PREDICTIONS_ARTIFACT = (
+    PROJECT_ROOT
+    / "docs/research_trail/benchmark_automated_pertinence_predictions_b58_20261213_030404.json"
+)
+DEFAULT_ACCEPTANCE_PREDICTIONS_COMPLEMENT = (
+    PROJECT_ROOT
+    / "docs/research_trail/benchmark_automated_pertinence_predictions_b58_acceptance_complement_20261213_030404.json"
+)
+
+OVERLAY_REJECTED_BENCHMARK_SETS = frozenset(
+    {"development", "retrospective_validation", "provisional"}
+)
+
 _DEFAULT_SENTINELS_PATH = (
     PROJECT_ROOT / "configs/campaigns/sabesp_expansao_2026/benchmark/sentinels.yaml"
 )
@@ -869,6 +882,112 @@ def load_automated_pertinence_labels(
     return {doc_id: by_id.get(doc_id) for doc_id in document_ids}
 
 
+def acceptance_automated_prediction_document_ids(
+    inventory: dict[str, Any],
+) -> list[str]:
+    """IDs CVM congelados (30) + Exame retrospectivo (53) — fora da seleção dev 308."""
+    cvm_ids = load_cvm_freeze_document_ids()
+    exame_ids = sorted(
+        {
+            str(r.get("id"))
+            for r in (inventory.get("acceptance_candidates") or [])
+            if r.get("source") == "exame"
+            and r.get("exposure") == "retrospective_validation"
+            and r.get("id")
+        }
+    )
+    return sorted(set(cvm_ids) | set(exame_ids))
+
+
+def _prediction_records_index(
+    *artifacts: dict[str, Any] | None,
+) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for artifact in artifacts:
+        if not artifact:
+            continue
+        for row in artifact.get("records") or []:
+            doc_id = str(row.get("document_id") or "").strip()
+            if doc_id:
+                out[doc_id] = row
+    return out
+
+
+def resolve_automated_pertinence_predictions(
+    document_ids: list[str],
+    *,
+    dev_artifact_path: Path | None = None,
+    complement_artifact_path: Path | None = None,
+    inventory: dict[str, Any] | None = None,
+    stamp: str = "20261213_030404",
+    allow_on_the_fly: bool = False,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Combina artefato dev (308) + complemento aceitação sem regenerar silenciosamente."""
+    dev_path = dev_artifact_path or DEFAULT_DEV_PREDICTIONS_ARTIFACT
+    complement_path = complement_artifact_path or DEFAULT_ACCEPTANCE_PREDICTIONS_COMPLEMENT
+    dev_art: dict[str, Any] | None = None
+    complement_art: dict[str, Any] | None = None
+    limitations: list[str] = []
+    if dev_path.is_file():
+        dev_art = json.loads(dev_path.read_text(encoding="utf-8"))
+    else:
+        limitations.append(f"dev_artifact_missing:{dev_path.name}")
+    need_complement = [d for d in document_ids if d not in _prediction_records_index(dev_art)]
+    if need_complement:
+        if complement_path.is_file():
+            complement_art = json.loads(complement_path.read_text(encoding="utf-8"))
+        else:
+            limitations.append(f"complement_artifact_missing:{complement_path.name}")
+    index = _prediction_records_index(dev_art, complement_art)
+    missing = [d for d in document_ids if d not in index]
+    on_the_fly: dict[str, Any] | None = None
+    if missing and allow_on_the_fly and inventory:
+        on_the_fly = build_frozen_automated_pertinence_predictions(
+            inventory, stamp=stamp, document_ids=sorted(set(missing))
+        )
+        index = {**index, **_prediction_records_index(on_the_fly)}
+        missing = [d for d in document_ids if d not in index]
+        limitations.append("on_the_fly_predictions_used")
+    elif missing:
+        limitations.append(f"frozen_predictions_missing:{len(missing)}")
+    records = [index[d] for d in document_ids if d in index]
+    evaluable = sum(1 for r in records if r.get("automated_pertinence_eligible") is not None)
+    inconclusive = len(records) - evaluable
+    merged: dict[str, Any] = {
+        "schema_version": "benchmark_automated_pertinence_predictions_merged_v1",
+        "stamp": stamp,
+        "algorithm_id": AUTOMATED_PERTINENCE_ALGORITHM_ID,
+        "document_count": len(records),
+        "evaluable_count": evaluable,
+        "inconclusive_count": inconclusive,
+        "records": records,
+        "artifacts": {
+            "development": str(dev_path.relative_to(PROJECT_ROOT)) if dev_path.is_file() else None,
+            "acceptance_complement": (
+                str(complement_path.relative_to(PROJECT_ROOT))
+                if complement_path.is_file()
+                else None
+            ),
+        },
+    }
+    if dev_art:
+        merged["prediction_fingerprint_sha256"] = dev_art.get(
+            "prediction_fingerprint_sha256"
+        )
+    if complement_art:
+        merged["acceptance_complement_fingerprint_sha256"] = complement_art.get(
+            "prediction_fingerprint_sha256"
+        )
+    meta = {
+        "limitations": limitations,
+        "missing_document_ids": missing,
+        "frozen_complete": not missing and "on_the_fly_predictions_used" not in limitations,
+        "requested": len(document_ids),
+        "resolved": len(records),
+    }
+    return merged, meta
+
+
 def _automated_extraction_complete(row: dict[str, Any]) -> bool | None:
     if not row.get("text_present"):
         return False
@@ -956,10 +1075,23 @@ def evaluate_critical_sentinel_cases(
     inventory: dict[str, Any],
     records: list[dict[str, Any]] | None,
     sentinels_path: Path | None = None,
+    source: str | None = None,
+    benchmark_set: str | None = None,
 ) -> dict[str, Any]:
-    """Casos críticos versionados em sentinels.yaml + revisão humana quando houver."""
+    """Casos críticos versionados — escopo por fonte/conjunto, sem crédito cruzado."""
     specs = load_sentinel_specs(sentinels_path)
+    if source:
+        specs = [s for s in specs if s.get("site") == source]
     index = _inventory_index(inventory)
+    if source or benchmark_set:
+        scoped: dict[str, dict[str, Any]] = {}
+        for doc_id, row in index.items():
+            if source and row.get("source") != source:
+                continue
+            if benchmark_set and row.get("benchmark_set") != benchmark_set:
+                continue
+            scoped[doc_id] = row
+        index = scoped
     url_to_id: dict[str, str] = {}
     for doc_id, row in index.items():
         for key in ("canonical_url", "url"):
@@ -1003,28 +1135,108 @@ def evaluate_critical_sentinel_cases(
                 "pass": case_pass,
             }
         )
-    denom = passed + failed
-    rate = (passed / denom) if denom else None
+    expected = len(specs)
+    evaluated = passed + failed
+    denom = evaluated
+    pass_rate_among_evaluated = (passed / denom) if denom else None
+    coverage_rate = (evaluated / expected) if expected else None
+    requirement_met = expected == 0 or (
+        not_evaluable == 0 and failed == 0 and passed == expected
+    )
+    gate_rate: float | None
+    if expected == 0:
+        gate_rate = 1.0
+    elif requirement_met:
+        gate_rate = 1.0
+    else:
+        gate_rate = 0.0
     return {
-        "sentinel_manifest": str((sentinels_path or _DEFAULT_SENTINELS_PATH).relative_to(PROJECT_ROOT)),
-        "total_sentinels": len(specs),
+        "sentinel_manifest": str(
+            (sentinels_path or _DEFAULT_SENTINELS_PATH).relative_to(PROJECT_ROOT)
+        ),
+        "scope_source": source,
+        "scope_benchmark_set": benchmark_set,
+        "expected_in_scope": expected,
+        "evaluated_in_scope": evaluated,
+        "coverage_rate": coverage_rate,
+        "total_sentinels": expected,
         "passed": passed,
         "failed": failed,
         "not_evaluable": not_evaluable,
-        "critical_cases_pass_rate": rate,
+        "pass_rate_among_evaluated": pass_rate_among_evaluated,
+        "critical_cases_requirement_met": requirement_met,
+        "critical_cases_pass_rate": gate_rate,
         "cases": cases,
     }
+
+
+def validate_computed_metrics_overlay(
+    metrics_by_source: dict[str, dict[str, Any]],
+    manifest: dict[str, Any] | None = None,
+) -> list[str]:
+    """Rejeita overlay dev/retrospectivo/provisório ou proxy fingindo extração por token."""
+    errors: list[str] = []
+    acceptance_sets = (manifest or {}).get("acceptance_sets") or {}
+    for source_key, block in metrics_by_source.items():
+        if not isinstance(block, dict):
+            errors.append(f"{source_key}: bloco de métricas inválido")
+            continue
+        benchmark_set = str(block.get("benchmark_set") or "").strip()
+        if benchmark_set in OVERLAY_REJECTED_BENCHMARK_SETS:
+            errors.append(
+                f"{source_key}: benchmark_set={benchmark_set} não autorizado no overlay científico"
+            )
+        phase = str(block.get("review_phase") or "final").lower()
+        if phase != "final":
+            errors.append(f"{source_key}: review_phase={phase} bloqueia métricas finais")
+        if block.get("import_integrity_ok") is False:
+            errors.append(f"{source_key}: import_integrity_ok=false")
+        if block.get("metrics_evaluable") is False:
+            errors.append(f"{source_key}: metrics_evaluable=false")
+        if block.get("approved_for_gate") is False:
+            errors.append(f"{source_key}: approved_for_gate=false")
+        token_status = block.get("editorial_token_pr_status") or block.get(
+            "editorial_token_pr"
+        )
+        if token_status == "methodological_pending":
+            for field in ("editorial_precision", "editorial_recall", "editorial_f1"):
+                val = block.get(field)
+                if isinstance(val, (int, float)):
+                    errors.append(
+                        f"{source_key}: {field} numérico com token PR pendente (use editorial_proxy_*)"
+                    )
+        if source_key in acceptance_sets:
+            prior = (manifest or {}).get("computed_acceptance_metrics") or {}
+            prior_block = prior.get(source_key) or {}
+            fp_new = block.get("predictions_fingerprint_sha256")
+            fp_old = prior_block.get("predictions_fingerprint_sha256")
+            if fp_new and fp_old and fp_new != fp_old:
+                errors.append(f"{source_key}: predictions_fingerprint_sha256 divergente no overlay")
+    return errors
 
 
 def merge_computed_acceptance_metrics(
     manifest: dict[str, Any],
     metrics_by_source: dict[str, dict[str, Any]],
+    *,
+    strict: bool = False,
 ) -> dict[str, Any]:
     """Overlay in-memory para validate_benchmark_manifest — não persiste no YAML oficial."""
+    if strict:
+        overlay_errors = validate_computed_metrics_overlay(metrics_by_source, manifest)
+        if overlay_errors:
+            raise ValueError("; ".join(overlay_errors))
     merged = dict(manifest)
     existing = dict(merged.get("computed_acceptance_metrics") or {})
     for source_key, block in metrics_by_source.items():
-        existing[source_key] = {**(existing.get(source_key) or {}), **block}
+        prior = dict(existing.get(source_key) or {})
+        fp_new = block.get("predictions_fingerprint_sha256")
+        fp_old = prior.get("predictions_fingerprint_sha256")
+        if fp_new and fp_old and fp_new != fp_old:
+            if strict:
+                raise ValueError(f"{source_key}: predictions_fingerprint_sha256 incompatible")
+            continue
+        existing[source_key] = {**prior, **block}
     merged["computed_acceptance_metrics"] = existing
     return merged
 
@@ -1033,18 +1245,38 @@ def metrics_block_for_acceptance_gate(metrics: dict[str, Any]) -> dict[str, Any]
     """Traduz relatório agregado → bloco `computed_acceptance_metrics.<fonte>`."""
     pert = metrics.get("pertinence") or {}
     editorial = metrics.get("editorial") or {}
+    editorial_proxy = metrics.get("editorial_proxy") or {}
     crit = metrics.get("critical_sentinels") or {}
+    token_status = (
+        metrics.get("editorial_token_pr_status")
+        or editorial.get("token_alignment_status")
+        or "methodological_pending"
+    )
+    extraction_precision = editorial.get("precision")
+    extraction_recall = editorial.get("recall")
+    extraction_f1 = editorial.get("f1")
+    if token_status == "methodological_pending":
+        extraction_precision = extraction_recall = extraction_f1 = "not_evaluable"
     block: dict[str, Any] = {
+        "source": metrics.get("source"),
+        "benchmark_set": metrics.get("benchmark_set"),
         "pertinence_precision": pert.get("precision"),
         "pertinence_recall": pert.get("recall"),
         "pertinence_f1": pert.get("f1"),
-        "editorial_precision": editorial.get("precision"),
-        "editorial_recall": editorial.get("recall"),
-        "editorial_f1": editorial.get("f1"),
+        "editorial_proxy_precision": editorial_proxy.get("precision"),
+        "editorial_proxy_recall": editorial_proxy.get("recall"),
+        "editorial_proxy_f1": editorial_proxy.get("f1"),
+        "editorial_precision": extraction_precision,
+        "editorial_recall": extraction_recall,
+        "editorial_f1": extraction_f1,
+        "editorial_token_pr_status": token_status,
         "critical_cases_pass_rate": crit.get("critical_cases_pass_rate"),
+        "critical_cases_requirement_met": crit.get("critical_cases_requirement_met"),
         "import_integrity_ok": metrics.get("import_integrity_ok"),
         "metrics_evaluable": metrics.get("metrics_evaluable"),
         "review_phase": metrics.get("review_phase"),
+        "approved_for_gate": metrics.get("approved_for_gate"),
+        "predictions_fingerprint_sha256": metrics.get("predictions_fingerprint_sha256"),
     }
     return block
 
@@ -1193,9 +1425,9 @@ def compute_benchmark_human_metrics(
             pert_not_evaluable += 1
         elif human and auto:
             tp += 1
-        elif human and not auto:
-            fp += 1
         elif not human and auto:
+            fp += 1
+        elif human and not auto:
             fn += 1
         else:
             tn += 1
@@ -1207,38 +1439,73 @@ def compute_benchmark_human_metrics(
             editorial_not_evaluable += 1
         elif human_ext and auto_ext:
             etp += 1
-        elif human_ext and not auto_ext:
-            efp += 1
         elif not human_ext and auto_ext:
+            efp += 1
+        elif human_ext and not auto_ext:
             efn += 1
         else:
             etn += 1
 
     pert = _precision_recall_f1(tp, fp, fn, tn)
-    editorial = _precision_recall_f1(etp, efp, efn, etn)
+    editorial_proxy = _precision_recall_f1(etp, efp, efn, etn)
+    token_status = "methodological_pending"
+    scope_source = next(
+        (str(r.get("source")) for r in records if r.get("source")), None
+    )
+    scope_benchmark_set = next(
+        (str(r.get("benchmark_set")) for r in records if r.get("benchmark_set")), None
+    )
     crit = (
         evaluate_critical_sentinel_cases(
             inventory=inventory or {"development": [], "acceptance_candidates": []},
             records=records,
             sentinels_path=sentinels_path,
+            source=scope_source,
+            benchmark_set=scope_benchmark_set,
         )
         if inventory
-        else {"critical_cases_pass_rate": None, "not_evaluable": 0, "passed": 0, "failed": 0}
+        else {
+            "critical_cases_pass_rate": None,
+            "critical_cases_requirement_met": None,
+            "not_evaluable": 0,
+            "passed": 0,
+            "failed": 0,
+        }
     )
     phase = review_phase or "final"
-    approved_for_gate = not blocked and bool(metrics_evaluable)
+    phase_ok = str(phase).lower() == "final"
+    approved_for_gate = not blocked and bool(metrics_evaluable) and phase_ok
+    extraction_blocked = {
+        "precision": "not_evaluable",
+        "recall": "not_evaluable",
+        "f1": "not_evaluable",
+        "token_alignment_status": token_status,
+        "note": (
+            "exec.md §11.3 exige PR de tokens vs referência humana delimitada; "
+            "métricas de extração permanecem not_evaluable até referência delimitada."
+        ),
+    }
+    editorial_extraction: dict[str, Any] = {
+        **extraction_blocked,
+    }
     if blocked:
         pert = {**pert, "precision": "not_evaluable", "recall": "not_evaluable", "f1": "not_evaluable"}
-        editorial = {
-            **editorial,
+        editorial_proxy = {
+            **editorial_proxy,
             "precision": "not_evaluable",
             "recall": "not_evaluable",
             "f1": "not_evaluable",
         }
-        crit = {**crit, "critical_cases_pass_rate": "not_evaluable"}
+        crit = {
+            **crit,
+            "critical_cases_pass_rate": "not_evaluable",
+            "critical_cases_requirement_met": False,
+        }
 
     return {
         "schema_version": "benchmark_human_metrics_v2",
+        "source": scope_source,
+        "benchmark_set": scope_benchmark_set,
         "review_phase": phase,
         "import_integrity_ok": import_integrity_ok,
         "metrics_evaluable": metrics_evaluable,
@@ -1247,23 +1514,23 @@ def compute_benchmark_human_metrics(
         "pertinence_precision": pert["precision"],
         "pertinence_recall": pert["recall"],
         "pertinence_f1": pert["f1"],
-        "editorial": {
-            **editorial,
+        "editorial_proxy": {
+            **editorial_proxy,
             "method": "structural_proxy_vs_human_categorical",
-            "token_alignment_status": "methodological_pending",
-            "note": (
-                "exec.md §11.3 exige PR de tokens vs referência humana delimitada; "
-                "este bloco compara editorial_complete/identity_confirmed com proxy estrutural "
-                "do inventário — não substitui métricas de extração por token."
-            ),
         },
-        "editorial_precision": editorial["precision"],
-        "editorial_recall": editorial["recall"],
-        "editorial_f1": editorial["f1"],
+        "editorial_proxy_precision": editorial_proxy["precision"],
+        "editorial_proxy_recall": editorial_proxy["recall"],
+        "editorial_proxy_f1": editorial_proxy["f1"],
+        "editorial": editorial_extraction,
+        "editorial_token_pr_status": token_status,
+        "editorial_precision": extraction_blocked["precision"],
+        "editorial_recall": extraction_blocked["recall"],
+        "editorial_f1": extraction_blocked["f1"],
         "critical_sentinels": crit,
         "critical_cases_pass_rate": crit.get("critical_cases_pass_rate"),
+        "critical_cases_requirement_met": crit.get("critical_cases_requirement_met"),
         "counts": pert["counts"],
-        "editorial_counts": editorial["counts"],
+        "editorial_proxy_counts": editorial_proxy["counts"],
         "abstained": abstained,
         "pertinence_not_evaluable": pert_not_evaluable,
         "editorial_not_evaluable": editorial_not_evaluable,
@@ -1383,6 +1650,13 @@ def build_engineering_human_stage_readiness(
             "editorial_token_pr": "methodological_pending",
             "critical_sentinels": crit_metrics,
             "automated_predictions_frozen": predictions_ready,
+            "predictions_artifact": str(
+                DEFAULT_DEV_PREDICTIONS_ARTIFACT.relative_to(PROJECT_ROOT)
+            ),
+            "predictions_complement_artifact": str(
+                DEFAULT_ACCEPTANCE_PREDICTIONS_COMPLEMENT.relative_to(PROJECT_ROOT)
+            ),
+            "automated_predictions_task_coverage": "308+30+53=391",
             "aggregate_ready": metrics_full,
         },
         "operational_collection": {
